@@ -5,6 +5,33 @@ Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.
 
 **Putusan awal: BELUM siap dieksekusi di level produksi.** Mutu kode dan rancangan keamanannya tinggi dan sebagian besar kontrol produksi sudah terpasang, tetapi ada 5 penghambat rilis yang harus diselesaikan lebih dahulu. Tidak satu pun penghambat itu bersifat arsitektural — semuanya soal konfigurasi, bukti verifikasi, dan satu uji yang basi.
 
+---
+
+## B-6 Repositori publik membatalkan seluruh pagar harga (23 November 2026)
+
+**Penghambat rilis baru, belum terselesaikan. Jangan jalankan push pertama sebelum ini diputuskan.**
+
+Remote `origin` mengarah ke `https://github.com/serayamg/RTIInstitute.git` dan repositori itu dinyatakan **publik**. Isi repositori yang terlacak membuat status publik tidak dapat dipertemukan dengan mekanisme pagar harga aplikasi:
+
+| Berkas terlacak | Isi |
+|---|---|
+| `prisma/catalog-data.ts` | matriks harga 18 tier lengkap: `inhousePrice`, `publicPrice`, `rangeLow`, `rangeHigh`, serta `basePrice`/`addonPrice` Flagship |
+| `prisma/data/master-catalog-2027.json` | 949 KB sumber katalog master 2027 dengan field harga yang sama |
+| `storage/catalog-price-documents/` | keenam dokumen investasi berpagar + `Template_Import_Katalog_RTI_2027.xlsx` |
+
+Konsekuensinya: `visibilityMode`, `PRICE_ACCESS_SECRET`, `/api/pricing/unlock`, daftar putih `PRICING_DOCUMENTS`, dan rute berizin `/downloads/[filename]` semuanya dapat dilewati hanya dengan membuka repositori. Kebocoran lewat `prisma/catalog-data.ts` justru lebih lengkap daripada lewat PDF-nya, karena berkas itu adalah sumber kebenaran yang terbaca mesin.
+
+**Belum ada kebocoran.** Verifikasi pada 23 November 2026: nol remote branch, tidak ada upstream pada `main`, dan setiap percobaan push dari daemon auto-sync gagal pada autentikasi (`could not read Username for 'https://github.com'`). Seluruh sembilan commit masih lokal.
+
+Catatan tentang daemon `scripts/git-auto-sync.mjs`: berkas `.git/auto-sync.pid` menyimpan PID 23092 yang prosesnya sudah mati, sehingga `npm run git:autosync:status` melaporkan AKTIF secara keliru. Perlindungan terhadap rahasia pada daemon itu bergantung pada `.gitignore` (yang memadai, `.env*` tertutup), bukan pada daftar `IGNORED_SEGMENTS` di skrip — daftar itu hanya menyaring event pengawas, sedangkan isi commit ditentukan `git add -A`.
+
+### Dua jalur penyelesaian
+
+1. **Jadikan repositori privat** — direkomendasikan. Satu perubahan setelan, tidak ada kode atau riwayat yang perlu disentuh, dan jalur provisioning tetap utuh.
+2. **Pertahankan publik dan keluarkan data komersial dari repositori** — ini perubahan desain, bukan pembersihan. `prisma/catalog-data.ts` dan `prisma/data/master-catalog-2027.json` dipakai `db:initialize`, importir katalog, dan ambang kesiapan 306 program; menghapusnya memutus jalur provisioning yang didokumentasikan, sehingga keduanya harus diganti sumber data yang disediakan di luar repositori. `storage/catalog-price-documents/` juga harus tetap ikut artefak aplikasi menurut dokumen operasi, jadi penyediaannya pindah ke luar git. Karena ketujuh berkas dokumen dan kedua berkas data sudah ada pada commit `d523f0b`, menghentikan pelacakan saja tidak cukup — blob-nya tetap terdorong bersama riwayat, sehingga riwayat harus ditulis ulang lebih dahulu.
+
+Cadangan seluruh riwayat sebelum keputusan ini tersedia sebagai git bundle 49 MB di direktori sementara sesi audit; buat ulang dengan `git bundle create <tujuan>.bundle --all` bila diperlukan lagi.
+
 ## Status perbaikan (22 November 2026, commit `d523f0b`)
 
 | Temuan | Status |
@@ -14,6 +41,7 @@ Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.
 | B-3 Tidak ada repositori git | **Sebagian** — repositori diinisialisasi dan di-commit; workflow CI masih menunggu push ke GitHub |
 | B-4 Environment produksi belum dikonfigurasi | **Sebagian** — `.env` dibersihkan dari tiga kunci basi; nilai rahasia produksi tetap tindakan operator |
 | B-5 Migrasi belum diterapkan | **Selesai pada database lokal** — ketiga migrasi tercatat, tanpa drift; database produksi tetap tindakan operator |
+| B-6 Repositori publik membatalkan pagar harga | **BELUM SELESAI** — menunggu keputusan; lihat bagian di atas |
 | H-1 `/api/pricing/calculate` tanpa kontrol permintaan | **Selesai** |
 | H-2 Sembilan titik log mencatat galat mentah | **Selesai** |
 | H-3 Dokumen berpagar di `/dokumen` | **Dikoreksi** — temuan awal keliru; lihat catatan di bawah |
@@ -139,7 +167,7 @@ Bagian ini sengaja dirinci: sebagian besar permukaan produksi memang sudah matan
 Seluruh temuan yang dapat diselesaikan di dalam kode sudah diterapkan pada commit `d523f0b`. Yang berikut memerlukan akses host, kredensial, atau database produksi.
 
 1. **Naikkan Node ke 26.13.1+ (seri 26) atau 24.22.3+ (seri 24)** di host build dan host runtime (B-1). Host audit memakai 26.13.0, dan gerbang runtime menolak boot pada versi itu.
-2. **Push ke GitHub dan jalankan `.github/workflows/verify.yml` sampai hijau** (B-3). Workflow memverifikasi `prisma migrate diff --exit-code`, uji restore PostgreSQL, dan `npm run test:production` — tiga bukti yang diwajibkan dokumen operasi dan belum pernah dihasilkan. Simpan hasilnya bersama commit sumber dan hash artefak.
+2. **Selesaikan B-6 lebih dahulu**, lalu **push ke GitHub dan jalankan `.github/workflows/verify.yml` sampai hijau** (B-3). Push pertama ke repositori publik akan mempublikasikan matriks harga dan dokumen berpagar, jadi urutannya tidak boleh dibalik. Workflow memverifikasi `prisma migrate diff --exit-code`, uji restore PostgreSQL, dan `npm run test:production` — tiga bukti yang diwajibkan dokumen operasi dan belum pernah dihasilkan. Simpan hasilnya bersama commit sumber dan hash artefak.
 3. **Susun environment produksi dari `.env.example`** (B-4): empat kunci 32 byte yang masing-masing dihasilkan terpisah, konfigurasi ingress, dua rahasia relay yang berbeda, `NEXT_PUBLIC_SITE_URL` HTTPS, dan `RTI_MIN_PUBLISHED_PROGRAMS`. Tetapkan `TOTP_ENCRYPTION_KEY` sebelum autentikator didaftarkan.
 4. **Terapkan migrasi pada database produksi** (B-5), lalu `db:initialize` dan `db:provision-admin`. Rangkaian migrasi kini berisi tiga berkas; `20261122002000_content_version_unique` menyertakan penyesuaian data untuk nomor versi ganda yang mungkin sudah tersimpan.
 
