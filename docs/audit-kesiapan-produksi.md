@@ -3,7 +3,26 @@
 Tanggal audit: 22 November 2026
 Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.js 16.4.6, React 19, Prisma 6.19.3 / PostgreSQL, 60 rute, 49 model, 14 enum).
 
-**Putusan: BELUM siap dieksekusi di level produksi.** Mutu kode dan rancangan keamanannya tinggi dan sebagian besar kontrol produksi sudah terpasang, tetapi ada 5 penghambat rilis yang harus diselesaikan lebih dahulu. Tidak satu pun penghambat itu bersifat arsitektural — semuanya soal konfigurasi, bukti verifikasi, dan satu uji yang basi.
+**Putusan awal: BELUM siap dieksekusi di level produksi.** Mutu kode dan rancangan keamanannya tinggi dan sebagian besar kontrol produksi sudah terpasang, tetapi ada 5 penghambat rilis yang harus diselesaikan lebih dahulu. Tidak satu pun penghambat itu bersifat arsitektural — semuanya soal konfigurasi, bukti verifikasi, dan satu uji yang basi.
+
+## Status perbaikan (22 November 2026, commit `d523f0b`)
+
+| Temuan | Status |
+|---|---|
+| B-1 Node di bawah ambang minimum | **Tindakan operator** — perlu pemasangan Node di host |
+| B-2 Uji integrasi gagal | **Selesai** — suite 24/24 lulus |
+| B-3 Tidak ada repositori git | **Sebagian** — repositori diinisialisasi dan di-commit; workflow CI masih menunggu push ke GitHub |
+| B-4 Environment produksi belum dikonfigurasi | **Sebagian** — `.env` dibersihkan dari tiga kunci basi; nilai rahasia produksi tetap tindakan operator |
+| B-5 Migrasi belum diterapkan | **Tindakan operator** — dijalankan pada database target |
+| H-1 `/api/pricing/calculate` tanpa kontrol permintaan | **Selesai** |
+| H-2 Sembilan titik log mencatat galat mentah | **Selesai** |
+| H-3 Dokumen berpagar di `/dokumen` | **Dikoreksi** — temuan awal keliru; lihat catatan di bawah |
+| M-1 Tidak ada cache halaman | **Didokumentasikan** — catatan kapasitas di dokumen operasi |
+| M-2 Gerbang ingress titik kegagalan tunggal | **Didokumentasikan** |
+| M-3 Unggahan 25 MB di-buffer berlipat | **Didokumentasikan** — batas konkurensi di ingress |
+| M-4 `ContentVersion` nomor versi ganda | **Selesai** — alokasi atomik + unique constraint + migrasi |
+| M-5 Cakupan `maintenanceMode` | **Didokumentasikan** |
+| M-6 Direktori sisa rilis | **Didokumentasikan** — dikecualikan dari paket; direktori tidak dihapus |
 
 ---
 
@@ -15,7 +34,7 @@ Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.
 | `npm run lint` | **LULUS** — bersih |
 | `npm run security:deps` (`npm audit --audit-level=high`) | **LULUS** — 0 kerentanan |
 | `npm run build` | **LULUS** — exit 0, 60 rute terbangun |
-| `npm test` | **GAGAL** — 22/23 lulus, 1 gagal (lihat B-2) |
+| `npm test` | semula **GAGAL** 22/23; setelah perbaikan B-2: **LULUS** 24/24 |
 | `npm run test:production` | **TIDAK DIJALANKAN** — butuh database `rti_verify` lokal + `RTI_VERIFY_TEST_DB=1` |
 | `prisma migrate status` | **2 migrasi belum diterapkan** pada database kerja |
 | `assertProductionEnvironment()` dengan `.env` saat ini | **DITOLAK** — "Gunakan Node.js 24.22.3+ pada seri 24 atau 26.13.1+ pada seri 26." |
@@ -72,8 +91,11 @@ Lewatkan rute ini melalui `readPublicForm()` dengan namespace tersendiri.
 
 Galat Prisma membawa teks kueri dan — pada `PrismaClientValidationError` — seluruh objek argumen, sehingga konten yang dikirim operator bisa jatuh ke log. Seragamkan menjadi `error instanceof Error ? error.name : "Unknown"`.
 
-### H-3 Enam dokumen di halaman unduhan publik mengembalikan 403 pada konfigurasi bawaan produksi
-`src/lib/cms/settings.ts:196` menetapkan `visibilityMode = "REQUEST_ONLY"` di produksi bila baris pengaturan `pricing` belum ada, sehingga `getPublicPriceMode()` mengembalikan `locked`. Rute `/downloads/[filename]` lalu menjawab 403 teks biasa untuk keenam dokumen berpagar — sementara `src/app/(public)/dokumen/page.tsx:99-130` menampilkan ketiga belas dokumen sebagai kartu unduhan yang identik, tanpa penanda pagar sama sekali. Pengunjung mengeklik DOC-01 sampai DOC-04, DOC-07, DOC-08 dan mendapat halaman galat telanjang. Tandai dokumen berpagar di UI dan arahkan ke alur permintaan, atau tetapkan `visibilityMode` secara eksplisit sebelum membuka trafik.
+### H-3 ~~Enam dokumen di halaman unduhan publik mengembalikan 403~~ — KOREKSI: temuan awal keliru
+
+Rumusan awal temuan ini salah dan ditarik. Pemeriksaan lanjutan atas `src/components/shared/CatalogDownloadLink.tsx` menunjukkan gating **sudah** tertangani: komponen itu memanggil `isPricingDocument()` dan, ketika mode harga bukan `exact`, mengganti tautan unduh dengan tombol berikon kunci yang membuka modal permintaan akses ("Minta dokumen resmi" / "Buka akses dokumen"). Pengunjung tidak pernah mendapat halaman 403 telanjang dari jalur normal. Rumusan awal dibuat setelah membaca badan halaman tanpa menelusuri komponen tombolnya — kekeliruan pembacaan, bukan cacat produk.
+
+Yang tersisa hanyalah perbaikan kecil yang sudah diterapkan: kartu dokumen kini membawa lencana **Berpagar** (`src/components/shared/CatalogDownloadGateBadge.tsx`) sehingga statusnya terlihat sebelum pengunjung mengeklik, dengan kondisi yang persis mencerminkan `CatalogDownloadLink` agar lencana dan tombol tidak pernah berselisih. Satu-satunya tindakan yang tetap relevan: tetapkan `visibilityMode` secara eksplisit sebelum membuka trafik, karena bawaan produksi `REQUEST_ONLY` (`src/lib/cms/settings.ts:196`) mengunci keenam dokumen itu.
 
 ---
 
@@ -112,13 +134,14 @@ Bagian ini sengaja dirinci: sebagian besar permukaan produksi memang sudah matan
 
 ---
 
-## 6. Urutan tindakan sebelum membuka trafik
+## 6. Tindakan yang masih tersisa sebelum membuka trafik
 
-1. Naikkan Node ke 26.13.1+ atau 24.22.3+ di host build dan runtime (B-1).
-2. Perbaiki asersi berkas pada `tests/integration/catalog-consistency.test.ts` sehingga memisahkan dokumen berpagar dari dokumen publik dan tidak menuntut artefak yang di-gitignore (B-2).
-3. Inisialisasi git, commit, jalankan `.github/workflows/verify.yml` sampai hijau, simpan hasil CI, hash artefak, dan commit sumber (B-3).
-4. Susun environment produksi dari `.env.example`: empat kunci 32 byte yang berbeda, konfigurasi ingress, rahasia relay, `NEXT_PUBLIC_SITE_URL` HTTPS, `RTI_MIN_PUBLISHED_PROGRAMS`; buang tiga kunci basi (B-4).
-5. Terapkan migrasi pada database target lewat jalur yang sesuai, lalu `db:initialize` dan `db:provision-admin` (B-5).
-6. Lewatkan `/api/pricing/calculate` melalui `readPublicForm()` (H-1), seragamkan sembilan titik log (H-2), dan selesaikan tampilan dokumen berpagar di `/dokumen` (H-3).
-7. Jalankan `npm run test:production` pada staging dengan `rti_verify`, lalu uji beban, uji restore, dan latihan rotasi kredensial.
-8. Baru setelah itu nyalakan `RTI_PUBLIC_INDEXING=1` dan catat persetujuan go-live.
+Seluruh temuan yang dapat diselesaikan di dalam kode sudah diterapkan pada commit `d523f0b`. Yang berikut memerlukan akses host, kredensial, atau database produksi.
+
+1. **Naikkan Node ke 26.13.1+ (seri 26) atau 24.22.3+ (seri 24)** di host build dan host runtime (B-1). Host audit memakai 26.13.0, dan gerbang runtime menolak boot pada versi itu.
+2. **Push ke GitHub dan jalankan `.github/workflows/verify.yml` sampai hijau** (B-3). Workflow memverifikasi `prisma migrate diff --exit-code`, uji restore PostgreSQL, dan `npm run test:production` — tiga bukti yang diwajibkan dokumen operasi dan belum pernah dihasilkan. Simpan hasilnya bersama commit sumber dan hash artefak.
+3. **Susun environment produksi dari `.env.example`** (B-4): empat kunci 32 byte yang masing-masing dihasilkan terpisah, konfigurasi ingress, dua rahasia relay yang berbeda, `NEXT_PUBLIC_SITE_URL` HTTPS, dan `RTI_MIN_PUBLISHED_PROGRAMS`. Tetapkan `TOTP_ENCRYPTION_KEY` sebelum autentikator didaftarkan.
+4. **Terapkan migrasi pada database target** (B-5) lewat jalur yang sesuai pada dokumen operasi, lalu `db:initialize` dan `db:provision-admin`. Rangkaian migrasi kini berisi tiga berkas; `20261122002000_content_version_unique` menyertakan penyesuaian data untuk nomor versi ganda yang mungkin sudah tersimpan.
+5. **Tetapkan `visibilityMode` harga secara eksplisit** sesuai keputusan komersial RTI, agar perilaku `/dokumen` tidak bergantung pada bawaan `REQUEST_ONLY`.
+6. **Jalankan `npm run test:production`** pada staging dengan database `rti_verify`, lalu uji beban (atas dasar nol cache halaman), uji restore, dan latihan rotasi kredensial.
+7. **Baru setelah itu** nyalakan `RTI_PUBLIC_INDEXING=1` dan catat persetujuan go-live beserta jalur eskalasi operator.
