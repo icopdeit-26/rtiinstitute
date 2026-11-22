@@ -25,8 +25,18 @@ export interface HeaderAcademyLink {
 
 const SERVICE_LINKS = [
   {
-    label: "Pelatihan In-House & TNA",
-    desc: "Rancangan kurikulum khusus sesuai kebutuhan Bank",
+    label: "Solusi HRD & Corporate University",
+    desc: "10 solusi TNA, Competency Gap, Training Plan & Evaluasi",
+    href: "/solusi-hrd-bank",
+  },
+  {
+    label: "In-House Training Perbankan",
+    desc: "Kurikulum custom 25–30 peserta/batch & studi kasus bank",
+    href: "/in-house-training-perbankan",
+  },
+  {
+    label: "TNA Form & Request Proposal (RFQ)",
+    desc: "Formulir resmi TNA 2027 & pengajuan penawaran",
     href: "/tna",
   },
   {
@@ -36,12 +46,12 @@ const SERVICE_LINKS = [
   },
   {
     label: "Request Tema Khusus",
-    desc: "Ajukan topik pelatihan & pendampingan custom",
+    desc: "Ajukan topik pelatihan custom — draft silabus < 24 jam",
     href: "/request-tema",
   },
   {
     label: "Harga & Kemitraan Tahunan",
-    desc: "Estimasi investasi & Annual Learning Partnership",
+    desc: "Estimasi investasi & Annual Learning Partnership (6–21%)",
     href: "/harga",
   },
   {
@@ -78,12 +88,15 @@ export function SiteHeader({
 
   const isProgramActive =
     pathname.startsWith("/program") ||
+    pathname.startsWith("/training-perbankan") ||
     pathname.startsWith("/academy") ||
     pathname.startsWith("/flagship") ||
     pathname.startsWith("/kalender") ||
     pathname.startsWith("/pathway");
 
   const isServiceActive =
+    pathname.startsWith("/solusi-hrd-bank") ||
+    pathname.startsWith("/in-house-training-perbankan") ||
     pathname.startsWith("/tna") ||
     pathname.startsWith("/solusi") ||
     pathname.startsWith("/request-tema") ||
@@ -209,6 +222,13 @@ export function SiteHeader({
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3.5 text-xs dark:border-white/10">
+                    <Link
+                      href="/training-perbankan"
+                      onClick={() => setProgramMenuOpen(false)}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/10 dark:bg-white/5 dark:text-white"
+                    >
+                      Ringkasan Training Perbankan
+                    </Link>
                     <Link
                       href="/flagship"
                       onClick={() => setProgramMenuOpen(false)}

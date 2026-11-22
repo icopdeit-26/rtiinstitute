@@ -5,20 +5,21 @@ import type { SiteSettings } from "@/lib/cms/settings";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 const CATALOG_LINKS = [
+  { label: "Training Perbankan", href: "/training-perbankan" },
+  { label: "In-House Training Bank", href: "/in-house-training-perbankan" },
   { label: "Katalog 306 Program 2027", href: "/program" },
   { label: "15 Program Flagship", href: "/flagship" },
   { label: "Kalender Pelatihan 2027", href: "/kalender" },
   { label: "15 Learning Pathway & Matriks", href: "/pathway" },
-  { label: "Referensi Regulasi OJK & BI", href: "/regulasi" },
 ];
 
 const SERVICE_LINKS = [
+  { label: "Solusi HRD & CorpU Bank", href: "/solusi-hrd-bank" },
   { label: "Harga & Annual Partnership", href: "/harga" },
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
   { label: "Request Tema Kustom", href: "/request-tema" },
+  { label: "Referensi Regulasi OJK & BI", href: "/regulasi" },
   { label: "Pusat Unduhan Katalog 2027", href: "/dokumen" },
-  { label: "Tentang RTI Institute", href: "/tentang" },
-  { label: "Kontak & Konsultasi", href: "/kontak" },
 ];
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -175,14 +176,17 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             &copy; {new Date().getFullYear()} {settings.brand.name} ({settings.brand.legalName}). Seluruh hak cipta dilindungi.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/dokumen" className="hover:text-[#0F2342] dark:hover:text-white">
-              Unduh Katalog 2027
+            <Link href="/tentang" className="hover:text-[#0F2342] dark:hover:text-white">
+              Tentang Kami
             </Link>
             <Link href="/kontak" className="hover:text-[#0F2342] dark:hover:text-white">
               Konsultasi
             </Link>
             <Link href="/privasi" className="hover:text-[#0F2342] dark:hover:text-white">
               Kebijakan Privasi (UU PDP)
+            </Link>
+            <Link href="/terms" className="hover:text-[#0F2342] dark:hover:text-white">
+              Syarat &amp; Ketentuan
             </Link>
           </div>
         </div>

@@ -34,6 +34,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${base}/training-perbankan`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.96 },
+    { url: `${base}/in-house-training-perbankan`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/solusi-hrd-bank`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.94 },
     { url: `${base}/program`, lastModified: latestCatalogUpdate, changeFrequency: "daily", priority: 0.95 },
     { url: `${base}/flagship`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.92 },
     { url: `${base}/harga`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.92 },
@@ -46,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/kontak`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/tentang`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.78 },
     { url: `${base}/privasi`, lastModified: latestCatalogUpdate, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${base}/terms`, lastModified: latestCatalogUpdate, changeFrequency: "yearly", priority: 0.4 },
   ];
 
   return [
