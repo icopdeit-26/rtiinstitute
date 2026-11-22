@@ -25,6 +25,11 @@ export interface HeaderAcademyLink {
 
 const SERVICE_LINKS = [
   {
+    label: "HRD Training Planner (Interaktif)",
+    desc: "Petakan kebutuhan & dapatkan rekomendasi dari 306 program",
+    href: "/hrd-planner",
+  },
+  {
     label: "Solusi HRD & Corporate University",
     desc: "10 solusi TNA, Competency Gap, Training Plan & Evaluasi",
     href: "/solusi-hrd-bank",
@@ -95,6 +100,7 @@ export function SiteHeader({
     pathname.startsWith("/pathway");
 
   const isServiceActive =
+    pathname.startsWith("/hrd-planner") ||
     pathname.startsWith("/solusi-hrd-bank") ||
     pathname.startsWith("/in-house-training-perbankan") ||
     pathname.startsWith("/tna") ||

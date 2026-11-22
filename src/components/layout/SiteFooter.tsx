@@ -14,11 +14,11 @@ const CATALOG_LINKS = [
 ];
 
 const SERVICE_LINKS = [
+  { label: "HRD Training Planner", href: "/hrd-planner" },
   { label: "Solusi HRD & CorpU Bank", href: "/solusi-hrd-bank" },
   { label: "Harga & Annual Partnership", href: "/harga" },
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
   { label: "Request Tema Kustom", href: "/request-tema" },
-  { label: "Referensi Regulasi OJK & BI", href: "/regulasi" },
   { label: "Pusat Unduhan Katalog 2027", href: "/dokumen" },
 ];
 
