@@ -52,14 +52,17 @@ export function proxy(request: NextRequest) {
 
   const nonce = randomBytes(16).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
+  const hasGa4 = /^G-[A-Z0-9]{6,16}$/.test(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "");
+  const gaScriptSrc = hasGa4 ? " https://www.googletagmanager.com" : "";
+  const gaConnectSrc = hasGa4 ? " https://www.google-analytics.com https://region1.google-analytics.com" : "";
   const policy = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${gaScriptSrc}${isDev ? " 'unsafe-eval'" : ""}`,
     `style-src 'self' 'nonce-${nonce}'`,
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+    `${isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'"}${gaConnectSrc}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

@@ -90,6 +90,7 @@ export function PdpConsentBanner({ settings }: { settings: SiteSettings }) {
       try {
         localStorage.setItem("rti_pdp_consent_v", settings.pdp.policyVersion);
         localStorage.setItem("rti_pdp_prefs", JSON.stringify({ essential: true, ...prefs }));
+        window.dispatchEvent(new Event("rti-consent-updated"));
       } catch {
         // The server has recorded the preference.
       }

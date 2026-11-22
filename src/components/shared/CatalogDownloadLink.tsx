@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 import { isPricingDocument } from "@/lib/catalog/documents";
+import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 
 export function CatalogDownloadLink({ href, label, className, children }: {
   href: string;
@@ -21,5 +22,14 @@ export function CatalogDownloadLink({ href, label, className, children }: {
       </button>
     );
   }
-  return <a href={href} download className={className}>{children}</a>;
+  return (
+    <a
+      href={href}
+      download
+      onClick={() => dispatchAnalyticsEvent("download_catalog", { document_name: filename })}
+      className={className}
+    >
+      {children}
+    </a>
+  );
 }

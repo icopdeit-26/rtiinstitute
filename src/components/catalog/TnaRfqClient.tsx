@@ -14,6 +14,7 @@ import {
 import { useApp } from "@/components/providers/AppProviders";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { formSubmissionAttempt, type FormSubmissionAttempt } from "@/lib/leads/submission-request";
+import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 
 export interface CatalogOptionItem {
   code: string;
@@ -206,6 +207,11 @@ export function TnaRfqClient({
       }
       attempt.current = null;
       setResult({ docCode: json.docCode, leadCode: json.leadCode });
+      dispatchAnalyticsEvent("submit_request_proposal", {
+        submission_type: tab === "tna" ? "TNA" : "RFQ",
+        program_count: programs.filter((p) => p.title.trim()).length,
+        format: formatPreference,
+      });
     } catch {
       setError("Gagal terhubung ke server. Silakan coba lagi.");
     } finally {

@@ -7,6 +7,7 @@ import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { QuoteCartDrawer } from "@/components/layout/QuoteCartDrawer";
 import { CompareDrawer } from "@/components/catalog/CompareDrawer";
 import { PdpConsentBanner } from "@/components/shared/PdpConsentBanner";
+import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +51,7 @@ export default async function PublicLayout({
       <QuoteCartDrawer />
       <CompareDrawer />
       <PdpConsentBanner settings={settings} />
+      <AnalyticsProvider policyVersion={settings.pdp.policyVersion} />
     </div>
   );
 }

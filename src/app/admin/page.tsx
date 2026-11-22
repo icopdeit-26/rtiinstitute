@@ -9,12 +9,14 @@ export default async function AdminDashboardPage() {
   if (!session || !session.totpVerified) redirect("/admin/login");
   const canReadPricing = hasPermission(session.roleCode, "pricing:read");
   const canReadAudit = hasPermission(session.roleCode, "audit:read");
+  const canManageCrm = hasPermission(session.roleCode, "crm:manage");
 
   const [
     academiesCount,
     programsCount,
     flagshipsCount,
     tiersCount,
+    leadsCount,
     consentCount,
     recentAudits,
   ] = await Promise.all([
@@ -22,6 +24,7 @@ export default async function AdminDashboardPage() {
     prisma.program.count({ where: { deletedAt: null } }),
     prisma.flagship.count({ where: { deletedAt: null } }),
     canReadPricing ? prisma.priceTier.count({ where: { deletedAt: null } }) : null,
+    canManageCrm ? prisma.publicLeadSubmission.count({ where: { lead: { deletedAt: null } } }) : null,
     canReadAudit ? prisma.consentRecord.count() : null,
     canReadAudit ? prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 8 }) : null,
   ]);
@@ -30,6 +33,7 @@ export default async function AdminDashboardPage() {
     { label: "Academy Aktif", value: academiesCount, href: "/admin/katalog" },
     { label: "Total Program Katalog", value: programsCount, href: "/admin/katalog" },
     { label: "Program Flagship", value: flagshipsCount, href: "/admin/katalog" },
+    { label: "Prospek Masuk (CRM)", value: leadsCount, href: "/admin/prospek" },
     { label: "Tier Harga Aktif", value: tiersCount, href: "/admin/harga" },
     { label: "Catatan Consent PDP", value: consentCount, href: "/admin/audit#consent-pdp" },
   ];
