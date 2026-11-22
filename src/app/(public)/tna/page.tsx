@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { ClipboardCheck, Clock, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
+import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { TnaRfqClient } from "@/components/catalog/TnaRfqClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/tna" },
-  title: "TNA Form 2027 & Permintaan Penawaran (RFQ) — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Formulir TNA 2027 & Permintaan Penawaran Pelatihan (RFQ)",
   description:
-    "Isi Formulir Training Needs Analysis (TNA) 2027 per unit kerja atau ajukan Permintaan Penawaran Training (RFQ) resmi secara online maupun unduh template Word.",
-};
+    "Isi Training Needs Analysis (TNA) 2027 per unit kerja bank atau ajukan Request for Quotation (RFQ) resmi untuk in-house training & Annual Partnership. Target penawaran 3 hari kerja.",
+  canonicalPath: "/tna",
+  keywords: [
+    "TNA training perbankan",
+    "request for quotation pelatihan bank",
+    "minta penawaran in-house training",
+    "formulir TNA SDM bank",
+  ],
+});
 
 export default async function TnaRfqPage({
   searchParams,
@@ -19,7 +30,7 @@ export default async function TnaRfqPage({
   const sp = await searchParams;
   const initialTab = sp.tab === "rfq" ? "rfq" : "tna";
 
-  const [programs, flagships] = await Promise.all([
+  const [programs, flagships, settings, requestHeaders] = await Promise.all([
     prisma.program.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { code: "asc" },
@@ -30,15 +41,33 @@ export default async function TnaRfqPage({
       orderBy: { code: "asc" },
       select: { code: true, titleId: true, level: true },
     }),
+    getSiteSettings(),
+    headers(),
   ]);
 
   const catalogOptions = [
     ...flagships.map((f) => ({ code: f.code, title: f.titleId, level: f.level })),
     ...programs.map((p) => ({ code: p.code, title: p.titleId, level: p.level })),
   ];
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "TNA & Permintaan Penawaran (RFQ)", path: "/tna" },
+  ]);
+  const serviceJsonLd = buildServiceJsonLd({
+    siteUrl,
+    name: "Training Needs Analysis (TNA) & Request for Quotation (RFQ) Perbankan 2027",
+    description:
+      "Layanan pemetaan kesenjangan kompetensi unit kerja dan penyusunan penawaran resmi pelatihan in-house perbankan.",
+    path: "/tna",
+    serviceType: "Training Needs Analysis & Corporate Proposal Advisory",
+    providerName: settings.brand.name,
+  });
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, serviceJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "TNA Form 2027 & Permintaan Penawaran (RFQ)" }]} />

@@ -1,17 +1,28 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowRight, Download, FileSpreadsheet, FileText, FolderDown, ShieldCheck } from "lucide-react";
+import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CATALOG_DOWNLOADS_2027, type CatalogDownloadItem } from "@/data/catalog-reference-2027";
 import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import { CatalogDownloadGateBadge } from "@/components/shared/CatalogDownloadGateBadge";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/dokumen" },
-  title: "Pusat Unduhan Katalog & Dokumen Resmi 2027 — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Pusat Unduhan Katalog Pelatihan Perbankan & Dokumen Resmi 2027",
   description:
-    "Unduh seluruh dokumen resmi Banking Learning & Development Catalog 2027: Katalog Lengkap PDF/Word, Executive Summary, Master Workbook Excel, Competency Matrix, Kalender 2027, Pricing Matrix, Flagship Brochure, Referensi Regulasi, TNA Form & Template RFQ.",
-};
+    "Unduh dokumen resmi Banking Learning & Development Catalog 2027: Katalog Lengkap PDF/Word, Executive Summary, Master Workbook Excel, Competency Matrix, Kalender, Pricing Matrix, TNA Form & Template RFQ.",
+  canonicalPath: "/dokumen",
+  keywords: [
+    "download katalog pelatihan perbankan 2027",
+    "brosur training perbankan PDF",
+    "template TNA training bank",
+    "template RFQ pelatihan bank",
+  ],
+});
 
 const FORMAT_BADGE: Record<CatalogDownloadItem["format"], string> = {
   PDF: "bg-rose-700/12 text-rose-800 dark:text-rose-300 border-rose-700/25",
@@ -51,9 +62,18 @@ const CATEGORY_GROUPS: Array<{
   },
 ];
 
-export default function DocumentCenterPage() {
+export default async function DocumentCenterPage() {
+  const [settings, requestHeaders] = await Promise.all([getSiteSettings(), headers()]);
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Pusat Unduhan Katalog 2027", path: "/dokumen" },
+  ]);
+
   return (
     <div>
+      <JsonLd data={breadcrumbJsonLd} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Pusat Unduhan Dokumen 2027" }]} />

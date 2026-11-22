@@ -6,8 +6,8 @@ import "./globals.css";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getPriceAccessSession } from "@/lib/auth/price-access";
 import { getServerLocale } from "@/lib/i18n/locale";
-import { canIndexPublicSite, getPublicSiteOrigin } from "@/lib/seo/publication";
-import { buildOrganizationJsonLd, serializeJsonLd } from "@/lib/seo/structured-data";
+import { buildRootMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildOrganizationJsonLd, buildWebSiteJsonLd, serializeJsonLd } from "@/lib/seo/structured-data";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { PriceUnlockModal } from "@/components/shared/PriceUnlockModal";
 
@@ -28,23 +28,7 @@ const fraunces = Fraunces({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const indexed = canIndexPublicSite(settings);
-  return {
-    metadataBase: getPublicSiteOrigin() ?? new URL(`https://${settings.brand.websiteDomain}`),
-    robots: { index: indexed, follow: indexed },
-    title: {
-      default: `${settings.brand.name} — ${settings.brand.positioning}`,
-      template: `%s | ${settings.brand.name}`,
-    },
-    description: `${settings.brand.tagline} ${settings.brand.brandPromise}`,
-    openGraph: {
-      type: "website",
-      locale: "id_ID",
-      siteName: settings.brand.name,
-      title: `${settings.brand.name} — Learning Commerce & Strategic Human Capital Partner`,
-      description: settings.brand.tagline,
-    },
-  };
+  return buildRootMetadata(settings);
 }
 
 export default async function RootLayout({
@@ -58,7 +42,10 @@ export default async function RootLayout({
     getServerLocale(),
     headers(),
   ]);
-  const orgJsonLd = buildOrganizationJsonLd(settings);
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const orgJsonLd = buildOrganizationJsonLd(settings, siteUrl);
+  const webSiteJsonLd = buildWebSiteJsonLd(settings, siteUrl);
 
   const theme = {
     "--navy": settings.theme.navy,
@@ -79,8 +66,13 @@ export default async function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          nonce={requestHeaders.get("x-nonce") ?? undefined}
+          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(webSiteJsonLd) }}
         />
       </head>
       <body className="min-h-screen antialiased selection:bg-[var(--royal)] selection:text-white">

@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import React from "react";
 import { getAdminSession } from "@/lib/auth/session";
 import { AdminShell } from "@/components/admin/AdminShell";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({
   children,

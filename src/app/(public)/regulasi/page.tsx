@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowRight, BarChart3, BookOpenCheck, Download, Flame, Radar, ShieldAlert } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
+import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { RegulatoryReferenceFilter } from "@/components/catalog/RegulatoryRadarClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
 import {
   BUSINESS_DYNAMICS_2027,
   INDUSTRY_INDICATORS_DETAILED,
@@ -12,15 +18,22 @@ import {
   RESEARCH_SOURCES_2027,
 } from "@/data/catalog-reference-2027";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/regulasi" },
-  title: "Referensi Regulasi, Radar 2027 & Dinamika Bisnis — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Referensi Regulasi OJK/BI, Radar 2027 & Dinamika Bisnis Perbankan",
   description:
-    "Daftar rujukan 2026–2027 untuk perencanaan pembelajaran perbankan: indikator OJK/BI/BPS, 6 dinamika bisnis, Radar Regulasi 2027, 30 acuan regulasi/standar, dan 8 Hot Topics.",
-};
+    "Rujukan resmi 2026–2027 untuk perencanaan pelatihan & RBB bank: indikator OJK/BI/BPS, 6 dinamika bisnis, Radar Regulasi 2027 (POJK 17/2026, CRMS, ICOFR, UU PDP), dan 8 Hot Topics.",
+  canonicalPath: "/regulasi",
+  keywords: [
+    "regulasi OJK perbankan 2027",
+    "POJK 17 2026 RBB",
+    "radar regulasi perbankan",
+    "pelatihan kepatuhan OJK BI",
+    "CRMS ICOFR UU PDP bank",
+  ],
+});
 
 export default async function RegulatoryReferencePage() {
-  const [regulations, hotTopics, programs, flagships] = await Promise.all([
+  const [regulations, hotTopics, programs, flagships, settings, requestHeaders] = await Promise.all([
     prisma.regulation.findMany({
       where: { deletedAt: null },
       orderBy: [{ category: "asc" }, { code: "asc" }],
@@ -39,13 +52,33 @@ export default async function RegulatoryReferencePage() {
       where: { status: "PUBLISHED", deletedAt: null },
       select: { code: true, slug: true },
     }),
+    getSiteSettings(),
+    headers(),
   ]);
 
   const progSlugByCode = new Map(programs.map((p) => [p.code, p.slug]));
   const flgSlugByCode = new Map(flagships.map((f) => [f.code, f.slug]));
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Regulasi & Topik 2027", path: "/regulasi" },
+  ]);
+  const itemListJsonLd = buildItemListJsonLd({
+    siteUrl,
+    name: "8 Prioritas Strategis & Hot Topics Perbankan 2027",
+    description: "Agenda kepatuhan OJK, Bank Indonesia, dan transformasi bisnis perbankan 2027.",
+    path: "/regulasi",
+    items: hotTopics.map((ht) => ({
+      name: `Topik 0${ht.no}: ${ht.titleId}`,
+      url: `/topik/${ht.slug}`,
+      description: ht.whyNowId,
+    })),
+  });
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Referensi Regulasi & Dinamika Bisnis 2027" }]} />
@@ -316,6 +349,14 @@ export default async function RegulatoryReferencePage() {
             tidak menggantikan kebijakan resmi bank.
           </div>
         </div>
+
+        <ContextualLeadCta
+          eyebrow="KESIAPAN KEPATUHAN OJK & BI 2027"
+          title="Butuh Pelatihan Penyelarasan Regulasi Terbaru (POJK 17/2026, CRMS, ICOFR, UU PDP)?"
+          description="Tim konsultan dan praktisi perbankan RTI Institute siap merancang in-house workshop maupun pendampingan implementasi sesuai temuan audit dan agenda kepatuhan bank Anda."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai pelatihan kepatuhan regulasi OJK/BI 2027 untuk bank kami.`}
+        />
       </section>
     </div>
   );

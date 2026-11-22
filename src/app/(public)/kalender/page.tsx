@@ -1,24 +1,36 @@
 import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck2, FileSpreadsheet } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
+import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { AnnualCalendarClient } from "@/components/catalog/AnnualCalendarClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 import {
   ANNUAL_CALENDAR_BY_SEGMENT,
   ANNUAL_CALENDAR_MONTHLY,
 } from "@/data/catalog-reference-2027";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/kalender" },
-  title: "Annual Training Calendar 2027 — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Annual Training Calendar Perbankan 2027 (Jadwal 12 Bulan & RBB)",
   description:
-    "Kalender pembelajaran perbankan 12 bulan (Jan–Des 2027) per level kompetensi Basic–Executive dan kalender triwulanan untuk 7 segmen unit kerja bank.",
-};
+    "Kalender pelatihan perbankan 12 bulan (Jan–Des 2027) per level kompetensi Basic–Executive dan kalender triwulanan 7 segmen unit kerja, selaras batas RBB 2028.",
+  canonicalPath: "/kalender",
+  keywords: [
+    "kalender pelatihan perbankan 2027",
+    "jadwal training bank 2027",
+    "perencanaan training RBB",
+    "annual training calendar bank",
+  ],
+});
 
 export default async function AnnualCalendarPage() {
-  const [programs, flagships] = await Promise.all([
+  const [programs, flagships, settings, requestHeaders] = await Promise.all([
     prisma.program.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       select: { code: true, slug: true },
@@ -27,14 +39,23 @@ export default async function AnnualCalendarPage() {
       where: { status: "PUBLISHED", deletedAt: null },
       select: { code: true, slug: true },
     }),
+    getSiteSettings(),
+    headers(),
   ]);
 
   const codeHrefMap: Record<string, string> = {};
   for (const p of programs) codeHrefMap[p.code] = `/program/${p.slug}`;
   for (const f of flagships) codeHrefMap[f.code] = `/flagship/${f.slug}`;
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Kalender Pelatihan 2027", path: "/kalender" },
+  ]);
 
   return (
     <div>
+      <JsonLd data={breadcrumbJsonLd} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Annual Training Calendar 2027" }]} />
@@ -77,6 +98,14 @@ export default async function AnnualCalendarPage() {
           monthly={ANNUAL_CALENDAR_MONTHLY}
           bySegment={ANNUAL_CALENDAR_BY_SEGMENT}
           codeHrefMap={codeHrefMap}
+        />
+
+        <ContextualLeadCta
+          eyebrow="KALENDER IN-HOUSE & KONTRAK TAHUNAN"
+          title="Susun Kalender Pelatihan 12 Bulan Khusus Institusi Anda"
+          description="Amankan jadwal trainer praktisi dan efisiensi anggaran 6–21% dengan Annual Learning Partnership yang disesuaikan kalender RBB & audit internal bank Anda."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin menyusun kalender pelatihan tahunan 2027 untuk institusi kami.`}
         />
       </section>
     </div>

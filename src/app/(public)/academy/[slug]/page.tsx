@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
 import { mapProgramToCardDTO, publishProgramCard } from "@/lib/catalog/queries";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
@@ -16,13 +21,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const ac = await prisma.academy.findFirst({
     where: { status: "PUBLISHED", deletedAt: null, OR: [{ slug }, { code: { equals: slug, mode: "insensitive" } }] },
+    include: { _count: { select: { programs: { where: { status: "PUBLISHED", deletedAt: null } } } } },
   });
-  if (!ac) return { title: "Academy tidak ditemukan" };
-  return {
-    title: `${ac.code} — ${ac.nameId}`,
-    description: ac.focusId,
-    alternates: { canonical: `/academy/${ac.slug}` },
-  };
+  if (!ac) {
+    return {
+      title: "Academy tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
+  return buildPageMetadata({
+    title: `Pelatihan ${ac.nameId} (${ac.code}) — ${ac._count.programs} Program 2027`,
+    description: `${ac.focusId} Tersedia ${ac._count.programs} program in-house & publik level Basic hingga Executive sesuai regulasi OJK & kebutuhan bank.`,
+    canonicalPath: `/academy/${ac.slug}`,
+    keywords: [
+      `pelatihan ${ac.nameId}`,
+      `training ${ac.shortName}`,
+      ac.code,
+      "pelatihan perbankan in-house",
+    ],
+  });
 }
 
 export default async function AcademyDetailPage({
@@ -53,12 +70,32 @@ export default async function AcademyDetailPage({
     return await checkSlugRedirectOrNotFound(`/academy/${slug}`);
   }
 
-  const { pricing } = await getSiteSettings();
+  const [settings, requestHeaders] = await Promise.all([getSiteSettings(), headers()]);
+  const { pricing } = settings;
   const mode = await getPublicPriceMode(pricing);
   const cards = academy.programs.map((program) => publishProgramCard(mapProgramToCardDTO(program), mode, pricing));
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Program", path: "/program" },
+    { name: academy.nameId, path: `/academy/${academy.slug}` },
+  ]);
+  const itemListJsonLd = buildItemListJsonLd({
+    siteUrl,
+    name: `${academy.code} — ${academy.nameId}`,
+    description: academy.focusId,
+    path: `/academy/${academy.slug}`,
+    items: cards.map((p) => ({
+      name: `${p.code} — ${p.titleId}`,
+      url: `/program/${p.slug}`,
+      description: p.taglineId,
+    })),
+  });
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section
         className="py-12 text-white"
         style={{
@@ -126,6 +163,14 @@ export default async function AcademyDetailPage({
             <ProgramCard key={p.id} program={p} />
           ))}
         </div>
+
+        <ContextualLeadCta
+          eyebrow={`ACADEMY #${academy.no} · ${academy.code}`}
+          title={`Susun Program In-House ${academy.shortName} untuk Tim Anda`}
+          description={`Konsultasikan kebutuhan pelatihan lintas level di ${academy.nameId}. Tim RTI Institute menyiapkan silabus kustom, opsi trainer praktisi, dan estimasi paket multi-batch dalam < 24 jam kerja.`}
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai pelatihan pada ${academy.code} — ${academy.nameId}.`}
+        />
       </section>
     </div>
   );

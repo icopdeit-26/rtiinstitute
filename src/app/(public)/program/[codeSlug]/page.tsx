@@ -25,8 +25,15 @@ import { getProgramDetailBySlugOrCode, publishProgramCard } from "@/lib/catalog/
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
-import { getPublicSiteOrigin } from "@/lib/seo/publication";
-import { buildBreadcrumbJsonLd, buildCourseJsonLd, serializeJsonLd } from "@/lib/seo/structured-data";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  buildCourseJsonLd,
+  buildFaqJsonLd,
+  type FaqSchemaItem,
+} from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
 import {
   ProgramDetailActions,
@@ -44,13 +51,31 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { codeSlug } = await params;
   const detail = await getProgramDetailBySlugOrCode(codeSlug);
-  if (!detail) return { title: "Program tidak ditemukan" };
+  if (!detail) {
+    return {
+      title: "Program tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  return {
-    title: detail.program.seoTitle || `${detail.program.code} ${detail.program.titleId}`,
-    description: detail.program.seoDescription || detail.program.taglineId,
-    alternates: { canonical: `/program/${detail.program.slug}` },
-  };
+  const { program } = detail;
+  const regCodes = program.regulations.map((r) => r.regulation.code);
+  return buildPageMetadata({
+    title: program.seoTitle || `${program.titleId} (${program.code}) — Training Perbankan`,
+    description:
+      program.seoDescription ||
+      `${program.taglineId} Durasi ${Number(program.days)} hari · Level ${program.level} · Tersedia In-House (25–30 peserta), Online & Publik. Minta silabus & proposal < 24 jam.`,
+    canonicalPath: `/program/${program.slug}`,
+    useRouteOgImage: true,
+    keywords: [
+      program.code,
+      program.titleId,
+      `pelatihan ${program.titleId}`,
+      `training ${program.academy.shortName}`,
+      "in-house training perbankan",
+      ...regCodes.slice(0, 4),
+    ],
+  });
 }
 
 const HERO_BENEFITS = [
@@ -93,25 +118,46 @@ export default async function ProgramDetailPage({
   }
 
   const { program, card, related } = detail;
-  const siteUrl = getPublicSiteOrigin()?.origin ?? `https://${settings.brand.websiteDomain}`;
+  const siteUrl = resolveSiteUrl(settings);
   const mode = await getPublicPriceMode(settings.pricing);
   const publicCard = publishProgramCard(card, mode, settings.pricing);
   const isRange = mode === "range";
   const preferredFormat = program.formats.includes("INHOUSE") ? "INHOUSE" : program.formats[0] ?? "INHOUSE";
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const durationLabel =
+    card.days < 1 ? `${Math.round(card.days * 8)} Jam` : `${card.days} Hari`;
+
+  const heroCover = resolveProgramCoverImage(
+    program.academy.code,
+    program.code,
+    program.titleId
+  );
+  const courseImageUrl = heroCover.endsWith(".svg")
+    ? `${siteUrl}/opengraph-image`
+    : `${siteUrl}${heroCover}`;
 
   const courseJsonLd = buildCourseJsonLd({
     siteUrl,
     code: program.code,
     slug: program.slug,
     title: program.titleId,
-    description: program.taglineId,
+    description: program.seoDescription || program.taglineId,
     providerName: settings.brand.name,
     level: program.level,
+    days: card.days,
+    formats: program.formats,
+    languages: program.languages,
+    targetAudience: program.target,
+    teaches: [...program.competencies, ...program.objectives],
+    about: [program.academy.nameId, ...program.regulations.map((r) => r.regulation.code)],
+    imageUrl: courseImageUrl,
     inhousePrice: card.inhousePrice,
     publicPrice: card.publicPrice,
     exposePrice: settings.pricing.visibilityMode === "PUBLIC",
-    inhouseRange: publicCard.inhousePrice.kind === "range" ? publicCard.inhousePrice.range : null,
+    inhouseRange:
+      settings.pricing.visibilityMode === "RANGE" && publicCard.inhousePrice.kind === "range"
+        ? publicCard.inhousePrice.range
+        : null,
   });
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
@@ -121,13 +167,26 @@ export default async function ProgramDetailPage({
     { name: program.titleId, path: `/program/${program.slug}` },
   ]);
 
-  const heroCover = resolveProgramCoverImage(
-    program.academy.code,
-    program.code,
-    program.titleId
-  );
-  const durationLabel =
-    card.days < 1 ? `${Math.round(card.days * 8)} Jam` : `${card.days} Hari`;
+  const programFaqs: FaqSchemaItem[] = [
+    {
+      question: `Siapa peserta yang paling sesuai mengikuti ${program.titleId} (${program.code})?`,
+      answer: `Program level ${program.level} ini dirancang khusus untuk ${program.target}. Prasyarat peserta: ${program.prerequisite}`,
+    },
+    {
+      question: `Apakah pelatihan ${program.code} dapat diselenggarakan secara In-House atau Online untuk bank kami?`,
+      answer: `Ya. Program berdurasi ${durationLabel} ini tersedia dalam format In-House (kapasitas standar 25–30 peserta per kelas), Online/Live Virtual, maupun Hybrid dengan kustomisasi studi kasus sesuai profil risiko dan regulasi institusi Anda.`,
+    },
+    {
+      question: "Apa saja deliverable dan evaluasi yang diterima HRD pasca pelatihan?",
+      answer: `Peserta dan unit kerja memperoleh modul digital, workbook/template praktik (${program.deliverables.slice(0, 3).join("; ")}), evaluasi pre-test & post-test (Kirkpatrick Level 1–2), sertifikat resmi, serta laporan pelaksanaan untuk pertanggungjawaban HRD.`,
+    },
+    {
+      question: "Bagaimana cara mendapatkan silabus lengkap, CV trainer, dan proposal resmi?",
+      answer: `Klik tombol Ajukan Penawaran di halaman ini atau kirimkan kebutuhan melalui halaman TNA/RFQ. Tim konsultan RTI Institute mengirimkan draft silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam < 24 jam kerja.`,
+    },
+  ];
+  const faqJsonLd = buildFaqJsonLd(programFaqs);
+
   const hasOnline =
     program.formats.includes("ONLINE") || program.formats.includes("HYBRID");
   const formatShortLabel = hasOnline ? "In-Class / Online" : "In-House / In-Class";
@@ -143,16 +202,7 @@ export default async function ProgramDetailPage({
 
   return (
     <div className="bg-[#F6F8FC] dark:bg-[#07101D]">
-      <script
-        type="application/ld+json"
-        nonce={nonce}
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        nonce={nonce}
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={[courseJsonLd, breadcrumbJsonLd, faqJsonLd]} nonce={nonce} />
 
       {/* 1. HERO BANNER (Deep Navy Left + Gold Diagonal Accent + Right Thematic Image) */}
       <section className="relative overflow-hidden bg-[#0E2240] pb-20 pt-6 sm:pb-24 sm:pt-8">
@@ -389,7 +439,12 @@ export default async function ProgramDetailPage({
                       className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-slate-300"
                     >
                       {idx > 0 && <span className="text-slate-300">&bull;</span>}
-                      <span>{regulation.code}</span>
+                      <Link
+                        href={`/program?regulation=${encodeURIComponent(regulation.code)}`}
+                        className="underline-offset-2 transition hover:text-[#1B4B8A] hover:underline dark:hover:text-[#F3CB6E]"
+                      >
+                        {regulation.code}
+                      </Link>
                     </span>
                   ))}
                 </div>
@@ -798,7 +853,23 @@ export default async function ProgramDetailPage({
             </div>
           </div>
         )}
+
+        <ContextualLeadCta
+          eyebrow={`IN-HOUSE & KUSTOMISASI · ${program.code}`}
+          title={`Ingin Menyelenggarakan ${program.titleId} untuk Tim Anda?`}
+          description="Dapatkan draft silabus 25 elemen, rekomendasi trainer praktisi perbankan, dan estimasi investasi in-house maupun multi-batch dalam < 24 jam kerja."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta silabus & penawaran untuk program ${program.code} — ${program.titleId}.`}
+        />
       </section>
+
+      <SeoFaqSection
+        eyebrow={`FAQ PROGRAM · ${program.code}`}
+        title={`Pertanyaan Umum tentang ${program.titleId}`}
+        items={programFaqs}
+        ctaHref="/tna?tab=rfq"
+        ctaLabel="Minta Proposal Program Ini"
+      />
     </div>
   );
 }

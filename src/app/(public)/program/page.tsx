@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -13,13 +14,43 @@ import { getFilterFacets, queryPublicPrograms } from "@/lib/catalog/queries";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { ProgramExplorerClient } from "@/components/catalog/ProgramExplorerClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/program" },
-  title: "Katalog Program 2027 — Program Pengembangan Kompetensi Perbankan",
-  description:
-    "Pilihan program training yang komprehensif, relevan dengan regulasi dan kebutuhan bisnis bank, dari level Basic – Intermediate – Advanced.",
-};
+const FILTER_QUERY_KEYS = [
+  "q", "category", "academy", "cluster", "level", "days", "duration",
+  "format", "segment", "regulation", "flagship", "lang", "sort", "page",
+] as const;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const hasFacetParams = FILTER_QUERY_KEYS.some((key) => {
+    const val = sp[key];
+    if (typeof val !== "string" || !val.trim()) return false;
+    if (key === "page" && val === "1") return false;
+    return true;
+  });
+
+  return buildPageMetadata({
+    title: "Katalog 306 Program Pelatihan Perbankan 2027 (In-House, Online & Publik)",
+    description:
+      "Jelajahi 306 program pelatihan perbankan & LJK lintas 12 Academy dari level Basic hingga Executive. Filter berdasarkan regulasi OJK/BI, segmen bank, dan durasi — minta proposal < 24 jam.",
+    canonicalPath: "/program",
+    noIndex: hasFacetParams,
+    keywords: [
+      "katalog pelatihan perbankan 2027",
+      "daftar training perbankan",
+      "pelatihan in-house bank",
+      "pelatihan regulasi OJK",
+      "program kompetensi bank",
+    ],
+  });
+}
 
 const PROCESS_STEPS = [
   {
@@ -53,7 +84,8 @@ export default async function ProgramExplorerPage({
   const pick = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
 
   const facetsTask = getFilterFacets();
-  const { pricing } = await getSiteSettings();
+  const [settings, requestHeaders] = await Promise.all([getSiteSettings(), headers()]);
+  const { pricing } = settings;
   const mode = await getPublicPriceMode(pricing);
   const [results, facets] = await Promise.all([
     queryPublicPrograms({
@@ -83,8 +115,28 @@ export default async function ProgramExplorerPage({
     facetsTask,
   ]);
 
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Katalog Program 2027", path: "/program" },
+  ]);
+  const itemListJsonLd = buildItemListJsonLd({
+    siteUrl,
+    name: "Katalog 306 Program Pelatihan Perbankan 2027",
+    description:
+      "Daftar program pelatihan perbankan & jasa keuangan RTI Institute berbasis kebutuhan industri dan regulasi OJK/BI.",
+    path: "/program",
+    items: results.items.map((p) => ({
+      name: `${p.code} — ${p.titleId}`,
+      url: `/program/${p.slug}`,
+      description: p.taglineId,
+    })),
+  });
+
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       {/* Curved Navy & Gold Catalog Hero Banner */}
       <section className="relative overflow-hidden bg-[#0E2240] pb-20 pt-10 sm:pb-24 sm:pt-12">
         {/* Right Bank Building Background Image */}

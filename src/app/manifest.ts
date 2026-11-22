@@ -1,0 +1,23 @@
+import type { MetadataRoute } from "next";
+import { DEFAULT_SITE_SETTINGS } from "@/lib/cms/settings";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: `${DEFAULT_SITE_SETTINGS.brand.name} — Pelatihan Perbankan & Human Capital Partner`,
+    short_name: DEFAULT_SITE_SETTINGS.brand.name,
+    description:
+      "Katalog pelatihan perbankan & jasa keuangan 2027: 12 Academy, 306 program berbasis regulasi OJK & BI, 15 Flagship, dan Annual Learning Partnership.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#F7F9FC",
+    theme_color: "#0B1F3A",
+    lang: "id",
+    icons: [
+      {
+        src: "/icon.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+  };
+}

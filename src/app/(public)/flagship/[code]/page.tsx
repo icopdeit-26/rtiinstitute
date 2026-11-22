@@ -1,5 +1,6 @@
 import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Download, Layers, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
@@ -7,6 +8,15 @@ import { getSiteSettings, getPricingRulesConfig } from "@/lib/cms/settings";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { projectPrice } from "@/lib/pricing/visibility";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  buildCourseJsonLd,
+  buildFaqJsonLd,
+  type FaqSchemaItem,
+} from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LevelBadge } from "@/components/shared/LevelBadge";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
@@ -23,8 +33,24 @@ export async function generateMetadata({
   const flg = await prisma.flagship.findFirst({
     where: { status: "PUBLISHED", deletedAt: null, OR: [{ slug: code.toLowerCase() }, { code: { equals: code, mode: "insensitive" } }] },
   });
-  if (!flg) return { title: "Flagship tidak ditemukan" };
-  return { title: `${flg.code} ${flg.titleId}`, description: flg.taglineId, alternates: { canonical: `/flagship/${flg.slug}` } };
+  if (!flg) {
+    return {
+      title: "Flagship tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
+  return buildPageMetadata({
+    title: `${flg.titleId} (${flg.code}) — Flagship Training Perbankan`,
+    description: `${flg.taglineId} Durasi ${flg.durationLabel} · Learning Journey 4 Tahap (Diagnose, Learn, Apply, Review) & Opsi Investasi A/B/C.`,
+    canonicalPath: `/flagship/${flg.slug}`,
+    useRouteOgImage: true,
+    keywords: [
+      flg.code,
+      flg.titleId,
+      `flagship training ${flg.titleId}`,
+      "in-house training perbankan",
+    ],
+  });
 }
 
 export default async function FlagshipDetailPage({
@@ -33,7 +59,7 @@ export default async function FlagshipDetailPage({
   params: Promise<{ code: string }>;
 }) {
   const { code } = await params;
-  const [flg, settings, rules] = await Promise.all([
+  const [flg, settings, rules, requestHeaders] = await Promise.all([
     prisma.flagship.findFirst({
       where: {
         OR: [{ slug: code.toLowerCase() }, { code: { equals: code, mode: "insensitive" } }],
@@ -53,6 +79,7 @@ export default async function FlagshipDetailPage({
     }),
     getSiteSettings(),
     getPricingRulesConfig(),
+    headers(),
   ]);
 
   if (!flg) {
@@ -84,9 +111,63 @@ export default async function FlagshipDetailPage({
   const journey = (flg.journeyJson as Array<{ stage: string; title: string; description: string; outputs?: string[] }>) || [];
   const agenda = (flg.agendaJson as Array<{ day: string; title: string; topics: string[] }>) || [];
   const accent = flg.academy?.colorHex ?? "#10243D";
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const basePriceProjected = projectPrice(basePrice, mode, settings.pricing);
+  const daysMatch = flg.durationLabel.match(/\d+/);
+  const parsedDays = daysMatch ? Number(daysMatch[0]) : 3;
+
+  const courseJsonLd = buildCourseJsonLd({
+    siteUrl,
+    code: flg.code,
+    slug: flg.slug,
+    pathPrefix: "/flagship",
+    title: flg.titleId,
+    description: flg.overview || flg.taglineId,
+    providerName: settings.brand.name,
+    level: flg.level,
+    days: parsedDays,
+    formats: ["INHOUSE", "HYBRID"],
+    targetAudience: flg.target,
+    teaches: [...flg.deliverables, ...journey.map((j) => `${j.stage}: ${j.title}`)],
+    about: [flg.academy?.nameId ?? "Flagship Perbankan 2027"],
+    imageUrl: `${siteUrl}/opengraph-image`,
+    inhousePrice: basePrice,
+    publicPrice: null,
+    exposePrice: settings.pricing.visibilityMode === "PUBLIC",
+    inhouseRange:
+      settings.pricing.visibilityMode === "RANGE" && basePriceProjected.kind === "range"
+        ? basePriceProjected.range
+        : null,
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "15 Program Flagship", path: "/flagship" },
+    { name: flg.titleId, path: `/flagship/${flg.slug}` },
+  ]);
+
+  const flagshipFaqs: FaqSchemaItem[] = [
+    {
+      question: `Apa perbedaan Opsi A, Opsi B, dan Opsi C pada ${flg.code} (${flg.titleId})?`,
+      answer: `Opsi A adalah pelaksanaan 1 batch in-house (${flg.durationLabel}, 25–30 peserta) lengkap dengan workbook dan evaluasi Level 1–2. Opsi B menambahkan pendampingan implementasi (${flg.addonLabel}) agar materi diterapkan di unit kerja. Opsi C mencakup rollout ${flg.rolloutBatches} batch lintas cabang/divisi dengan potongan multi-batch otomatis.`,
+    },
+    {
+      question: "Apakah program Flagship ini bisa menggunakan Learning Credit Annual Learning Partnership?",
+      answer: extraMeta?.learningCredit
+        ? `Ya. ${flg.code} setara dengan ${extraMeta.learningCredit} Learning Credit dalam skema Annual Learning Partnership RTI Institute.`
+        : "Ya. Seluruh program Flagship dapat dikonversi menggunakan Learning Credit pada kontrak Annual Learning Partnership sesuai tabel konversi resmi 2027.",
+    },
+    {
+      question: `Siapa target peserta utama untuk ${flg.titleId}?`,
+      answer: `Program level ${flg.level} ini dirancang untuk ${flg.target}, dengan fokus menjawab tantangan operasional dan kepatuhan di industri jasa keuangan.`,
+    },
+  ];
+  const faqJsonLd = buildFaqJsonLd(flagshipFaqs);
 
   return (
     <div>
+      <JsonLd data={[courseJsonLd, breadcrumbJsonLd, faqJsonLd]} nonce={nonce} />
       <section
         className="py-12 text-white"
         style={{ background: `linear-gradient(135deg, #10243D 0%, ${accent} 100%)` }}
@@ -399,6 +480,14 @@ export default async function FlagshipDetailPage({
           </div>
         </div>
       </section>
+
+      <SeoFaqSection
+        eyebrow={`FAQ FLAGSHIP · ${flg.code}`}
+        title={`Pertanyaan Umum tentang ${flg.titleId}`}
+        items={flagshipFaqs}
+        ctaHref="/tna?tab=rfq"
+        ctaLabel="Ajukan Proposal Flagship (RFQ)"
+      />
     </div>
   );
 }

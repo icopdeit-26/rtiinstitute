@@ -1,5 +1,6 @@
 import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Check, Download, FileText, MapPin, Sparkles, X as XIcon } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
@@ -11,8 +12,17 @@ import { BreakevenCalculator } from "@/components/pricing/BreakevenCalculator";
 import { PricingComparisonInfographic } from "@/components/home/VisualInfographics";
 import { ProgramDetailActions } from "@/components/catalog/ProgramDetailActions";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { projectPrice } from "@/lib/pricing/visibility";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  type FaqSchemaItem,
+} from "@/lib/seo/structured-data";
 import { formatIDR } from "@/lib/utils";
 import {
   ANNUAL_PARTNERSHIP_CYCLE_5,
@@ -24,15 +34,45 @@ import {
   PROPOSAL_ALLOCATION_36_CREDITS,
 } from "@/data/catalog-reference-2027";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/harga" },
-  title: "Harga, Tier Investasi & Annual Learning Partnership 2027",
+const PRICING_FAQS: FaqSchemaItem[] = [
+  {
+    question: "Berapa kapasitas peserta standar untuk pelatihan In-House di RTI Institute?",
+    answer:
+      "Kapasitas standar setiap kelas In-House adalah 25–30 peserta per batch. Apabila jumlah peserta melebihi 30 orang, peserta tambahan dikenakan biaya 60% dari tarif kelas publik per peserta.",
+  },
+  {
+    question: "Kapan pelatihan In-House lebih hemat dibanding mengirim pegawai ke Kelas Publik?",
+    answer:
+      "Secara umum, In-House Training lebih efisien secara biaya ketika institusi mengirimkan 9 peserta atau lebih untuk topik yang sama. Anda dapat mensimulasikan titik impas (breakeven) langsung pada kalkulator di halaman ini.",
+  },
+  {
+    question: "Bagaimana potongan multi-batch dan efisiensi Annual Learning Partnership bekerja?",
+    answer:
+      "Pemesanan 3–5 batch mendapatkan diskon multi-batch 5%, dan 6–11 batch mendapatkan diskon 8%. Untuk kebutuhan 12 kelas atau lebih per tahun, paket Annual Learning Partnership (12–60+ Learning Credits) memberikan efisiensi anggaran 6–21% dengan satu perjanjian induk.",
+  },
+  {
+    question: "Apakah estimasi tarif sudah termasuk PPN dan pelaksanaan di luar Jakarta?",
+    answer:
+      "Seluruh tarif pada katalog merupakan estimasi awal wilayah Jakarta & sekitarnya (Jabodetabek) dan belum termasuk PPN. Untuk pelaksanaan di luar Jabodetabek, terdapat penyesuaian biaya transportasi dan akomodasi tim fasilitator sesuai ruang lingkup yang disepakati pada penawaran resmi.",
+  },
+];
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Harga Training Perbankan, Tier Investasi & Annual Learning Partnership 2027",
   description:
-    "Transparansi harga in-house, kelas publik, online/hybrid, kalkulator titik impas, 5 paket Annual Learning Partnership (efisiensi 6–21%), 9 bundel konsultasi, dan survei harga pasar Nov 2026.",
-};
+    "Bandingkan estimasi biaya in-house training bank, kelas publik, online/hybrid, kalkulator titik impas, dan 5 paket Annual Learning Partnership (efisiensi 6–21%) untuk perencanaan anggaran SDM.",
+  canonicalPath: "/harga",
+  keywords: [
+    "biaya training perbankan",
+    "harga in-house training bank",
+    "rate card pelatihan perbankan 2027",
+    "annual learning partnership bank",
+    "kalkulator biaya training in-house",
+  ],
+});
 
 export default async function PricingPage() {
-  const [tiers, packages, bundles, rules, settings, locale] = await Promise.all([
+  const [tiers, packages, bundles, rules, settings, locale, requestHeaders] = await Promise.all([
     prisma.priceTier.findMany({
       where: { deletedAt: null },
       orderBy: [{ format: "asc" }, { inhousePrice: "asc" }],
@@ -48,8 +88,29 @@ export default async function PricingPage() {
     getPricingRulesConfig(),
     getSiteSettings(),
     getServerLocale(),
+    headers(),
   ]);
   const isEn = locale === "en";
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Harga & Kemitraan 2027", path: "/harga" },
+  ]);
+  const serviceJsonLd = buildServiceJsonLd({
+    siteUrl,
+    name: "Skema Investasi Pelatihan Perbankan & Annual Learning Partnership 2027",
+    description:
+      "Layanan In-House Training, Kelas Publik, Online/Hybrid, 5 paket Annual Learning Partnership (efisiensi 6–21%), dan 9 bundel Training + Consulting.",
+    path: "/harga",
+    serviceType: "Corporate Banking Training & Advisory Packages",
+    providerName: settings.brand.name,
+    catalogItems: [
+      ...packages.map((p) => p.name),
+      ...bundles.slice(0, 5).map((b) => b.name),
+    ],
+  });
+  const faqJsonLd = buildFaqJsonLd(PRICING_FAQS);
 
   const mode = await getPublicPriceMode(settings.pricing);
 
@@ -73,6 +134,7 @@ export default async function PricingPage() {
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: isEn ? "Pricing & Partnerships" : "Harga & Paket" }]} />
@@ -610,7 +672,23 @@ export default async function PricingPage() {
             </div>
           </div>
         </div>
+
+        <ContextualLeadCta
+          eyebrow="SIMULASI ANGGARAN & PENAWARAN RESMI"
+          title="Butuh Simulasi Anggaran RBB atau Penawaran Resmi untuk Procurement?"
+          description="Sampaikan target jumlah kelas, divisi peserta, dan jadwal pelaksanaan. Tim konsultan RTI Institute menyiapkan simulasi penghematan Annual Learning Partnership dan penawaran resmi."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta simulasi anggaran & penawaran resmi pelatihan 2027 / Annual Learning Partnership.`}
+        />
       </section>
+
+      <SeoFaqSection
+        eyebrow="FAQ BIAYA & PENGADAAN PELATIHAN"
+        title="Pertanyaan Umum tentang Tarif In-House, PPN & Kemitraan Tahunan"
+        items={PRICING_FAQS}
+        ctaHref="/tna?tab=rfq"
+        ctaLabel="Ajukan Permintaan Penawaran (RFQ)"
+      />
     </div>
   );
 }

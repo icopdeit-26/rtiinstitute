@@ -44,7 +44,9 @@ export function proxy(request: NextRequest) {
   }
 
   if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/_next/") ||
-      pathname.startsWith("/downloads/") || ["/robots.txt", "/sitemap.xml", "/icon.png"].includes(pathname)) {
+      pathname.startsWith("/downloads/") ||
+      ["/robots.txt", "/sitemap.xml", "/icon.png", "/manifest.webmanifest"].includes(pathname) ||
+      /\/(?:opengraph|twitter)-image(?:-[a-z0-9]+)?$/i.test(pathname)) {
     return NextResponse.next();
   }
 

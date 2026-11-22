@@ -1,5 +1,6 @@
 import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,6 +15,9 @@ import {
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getServerLocale } from "@/lib/i18n/locale";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildAboutPageJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 import {
   CAPABILITY_MODEL_6_STEPS,
   DELIVERY_METHODS_12,
@@ -27,19 +31,37 @@ import {
   WHY_RTI_12,
 } from "@/data/catalog-reference-2027";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/tentang" },
-  title: "Tentang RTI Institute — Strategic Learning & Human Capital Partner",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Tentang Kami — Strategic Learning & Human Capital Partner Perbankan",
   description:
-    "Developing People. Strengthening Institutions. Transforming Banking. 4 Peran RTI Institute, Strategic Partnership Model, 6-Step Capability Development Model, Kirkpatrick Level 1–4, dan 12 Keunggulan RTI.",
-};
+    "Profil RTI Institute (Riset Teknologi Indonesia): 4 Peran Strategis, Strategic Partnership Model, 6-Step Capability Development Model, Evaluasi Kirkpatrick Level 1–4, dan 12 Keunggulan Layanan.",
+  canonicalPath: "/tentang",
+  keywords: [
+    "tentang RTI Institute",
+    "Riset Teknologi Indonesia",
+    "lembaga pelatihan perbankan Jakarta",
+    "konsultan human capital perbankan",
+  ],
+});
 
 export default async function AboutPage() {
-  const [settings, locale] = await Promise.all([getSiteSettings(), getServerLocale()]);
+  const [settings, locale, requestHeaders] = await Promise.all([
+    getSiteSettings(),
+    getServerLocale(),
+    headers(),
+  ]);
   const isEn = locale === "en";
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Tentang Kami", path: "/tentang" },
+  ]);
+  const aboutJsonLd = buildAboutPageJsonLd(settings, siteUrl);
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, aboutJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: isEn ? "About Us" : "Tentang Kami" }]} />

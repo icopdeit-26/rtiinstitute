@@ -1,21 +1,35 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Clock, ClipboardList, Download, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getServerLocale } from "@/lib/i18n/locale";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { QrCodeSvg } from "@/components/shared/QrCodeSvg";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildContactPageJsonLd } from "@/lib/seo/structured-data";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/kontak" },
-  title: "Kontak & Konsultasi — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Kontak & Konsultasi Pelatihan Perbankan (SLA < 15 Menit)",
   description:
-    "Hubungi tim Business & Training Consultation RTI Institute melalui WhatsApp resmi atau jadwalkan konsultasi 30 menit.",
-};
+    "Hubungi tim Business & Training Consultation RTI Institute di Jakarta Selatan melalui WhatsApp resmi, email, atau jadwalkan diskusi TNA & proposal in-house training bank.",
+  canonicalPath: "/kontak",
+  keywords: [
+    "kontak RTI Institute",
+    "konsultasi training perbankan",
+    "nomor WhatsApp RTI Institute",
+    "alamat RTI Institute Jakarta Selatan",
+  ],
+});
 
 export default async function ContactPage() {
-  const [settings, locale] = await Promise.all([getSiteSettings(), getServerLocale()]);
+  const [settings, locale, requestHeaders] = await Promise.all([
+    getSiteSettings(),
+    getServerLocale(),
+    headers(),
+  ]);
   const isEn = locale === "en";
 
   const waUrl = buildWhatsAppUrl(
@@ -24,10 +38,17 @@ export default async function ContactPage() {
       ? `Hello ${settings.brand.name} Team, I would like to schedule a training consultation or request an official proposal.`
       : `Halo Tim ${settings.brand.name}, saya ingin menjadwalkan konsultasi pelatihan / meminta penawaran resmi.`
   );
-  const siteUrl = `https://${settings.brand.websiteDomain}`;
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Kontak & Konsultasi", path: "/kontak" },
+  ]);
+  const contactJsonLd = buildContactPageJsonLd(settings, siteUrl);
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, contactJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: isEn ? "Contact & Consultation" : "Kontak & Konsultasi" }]} />

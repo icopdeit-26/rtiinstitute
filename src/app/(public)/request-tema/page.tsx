@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, FileCheck2, MessageCircle, ShieldCheck } from "lucide-react";
@@ -7,17 +8,26 @@ import { getSiteSettings } from "@/lib/cms/settings";
 import { getServerLocale } from "@/lib/i18n/locale";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CustomTopicRequestForm } from "@/components/catalog/CustomTopicRequestForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/structured-data";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/request-tema" },
-  title: "Request Tema Pelatihan Kustom — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Request Tema Pelatihan Perbankan Kustom (Draft Silabus < 24 Jam)",
   description:
-    "Ajukan kebutuhan tema pelatihan khusus untuk bank & institusi jasa keuangan Anda. Dapatkan draft silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam < 24 jam kerja.",
-};
+    "Ajukan kebutuhan tema pelatihan in-house khusus untuk bank & LJK Anda. Dapatkan draft silabus 25 elemen, kurasi trainer praktisi perbankan, dan estimasi awal dalam < 24 jam kerja.",
+  canonicalPath: "/request-tema",
+  keywords: [
+    "request tema pelatihan bank",
+    "custom in-house training perbankan",
+    "kurikulum pelatihan bank khusus",
+    "konsultan kurikulum perbankan",
+  ],
+});
 
 export default async function CustomTopicRequestPage() {
-  const [academies, settings, locale] = await Promise.all([
+  const [academies, settings, locale, requestHeaders] = await Promise.all([
     prisma.academy.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { sortOrder: "asc" },
@@ -25,7 +35,23 @@ export default async function CustomTopicRequestPage() {
     }),
     getSiteSettings(),
     getServerLocale(),
+    headers(),
   ]);
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Request Tema Kustom", path: "/request-tema" },
+  ]);
+  const serviceJsonLd = buildServiceJsonLd({
+    siteUrl,
+    name: "Desain Kurikulum & In-House Training Kustom Perbankan",
+    description:
+      "Penyusunan silabus 25 elemen, studi kasus khusus bank, dan opsi trainer praktisi dalam waktu kurang dari 24 jam kerja.",
+    path: "/request-tema",
+    serviceType: "Custom Banking Curriculum Design",
+    providerName: settings.brand.name,
+  });
 
   const isEn = locale === "en";
   const processSteps = isEn
@@ -51,6 +77,7 @@ export default async function CustomTopicRequestPage() {
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, serviceJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-11 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: isEn ? "Request Custom Topic" : "Request Tema Pelatihan" }]} />

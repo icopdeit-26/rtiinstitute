@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowRight, Flame, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
 import { mapProgramToCardDTO, publishProgramCard } from "@/lib/catalog/queries";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
@@ -19,8 +24,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const ht = await prisma.hotTopic.findFirst({ where: { slug, status: "PUBLISHED", deletedAt: null } });
-  if (!ht) return { title: "Topik tidak ditemukan" };
-  return { title: `Hot Topic 2027: ${ht.titleId}`, description: ht.whyNowId };
+  if (!ht) {
+    return {
+      title: "Topik tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
+  return buildPageMetadata({
+    title: `Hot Topic Perbankan 2027: ${ht.titleId}`,
+    description: `${ht.whyNowId} Lihat program pelatihan prioritas, regulasi OJK/BI terkait, dan deliverable praktis untuk bank Anda.`,
+    canonicalPath: `/topik/${ht.slug}`,
+    keywords: [
+      ht.titleId,
+      `pelatihan ${ht.titleId}`,
+      "hot topic perbankan 2027",
+      "kepatuhan OJK BI",
+    ],
+  });
 }
 
 export default async function HotTopicDetailPage({
@@ -60,16 +80,36 @@ export default async function HotTopicDetailPage({
     return await checkSlugRedirectOrNotFound(`/topik/${slug}`);
   }
 
-  const { pricing } = await getSiteSettings();
+  const [settings, requestHeaders] = await Promise.all([getSiteSettings(), headers()]);
+  const { pricing } = settings;
   const mode = await getPublicPriceMode(pricing);
   const cards = topic.programs
     .filter(({ program }) => program.status === "PUBLISHED" && !program.deletedAt)
     .map(({ program }) => publishProgramCard(mapProgramToCardDTO(program), mode, pricing));
   const priorityGroup = HOT_TOPICS_PRIORITY_2027.find((g) => g.no === topic.no);
   const coreSlugByCode = new Map(topic.programs.map((tp) => [tp.program.code, tp.program.slug]));
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Regulasi & Topik 2027", path: "/regulasi" },
+    { name: topic.titleId, path: `/topik/${topic.slug}` },
+  ]);
+  const itemListJsonLd = buildItemListJsonLd({
+    siteUrl,
+    name: `Hot Topic 2027: ${topic.titleId}`,
+    description: topic.whyNowId,
+    path: `/topik/${topic.slug}`,
+    items: cards.map((p) => ({
+      name: `${p.code} — ${p.titleId}`,
+      url: `/program/${p.slug}`,
+      description: p.taglineId,
+    })),
+  });
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
@@ -277,6 +317,14 @@ export default async function HotTopicDetailPage({
             </div>
           </aside>
         </div>
+
+        <ContextualLeadCta
+          eyebrow={`PRIORITAS STRATEGIS #0${topic.no}`}
+          title={`Siapkan Tim Anda Menghadapi Agenda ${topic.titleId}`}
+          description="Dapatkan rancangan program in-house & workshop implementasi yang selaras dengan ketentuan OJK/BI serta target RBB bank Anda."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin mendiskusikan program pelatihan untuk Hot Topic 2027: ${topic.titleId}.`}
+        />
       </section>
     </div>
   );

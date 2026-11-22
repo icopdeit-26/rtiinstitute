@@ -20,29 +20,71 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     prisma.segment.findMany({ where: { status: "PUBLISHED", deletedAt: null }, select: { slug: true, updatedAt: true } }),
   ]);
 
+  const latestCatalogUpdate = [
+    ...academies,
+    ...programs,
+    ...flagships,
+    ...pathways,
+    ...topics,
+    ...segments,
+  ].reduce<Date>(
+    (latest, row) => (row.updatedAt > latest ? row.updatedAt : latest),
+    new Date("2026-11-21T00:00:00.000Z")
+  );
+
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: base, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/program`, changeFrequency: "daily", priority: 0.95 },
-    { url: `${base}/flagship`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/kalender`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/pathway`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/regulasi`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/harga`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/tna`, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${base}/dokumen`, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${base}/request-tema`, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${base}/tentang`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/kontak`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/privasi`, changeFrequency: "yearly", priority: 0.4 },
+    { url: base, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${base}/program`, lastModified: latestCatalogUpdate, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/flagship`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${base}/harga`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${base}/tna`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/request-tema`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
+    { url: `${base}/kalender`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
+    { url: `${base}/pathway`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
+    { url: `${base}/regulasi`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
+    { url: `${base}/dokumen`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${base}/kontak`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${base}/tentang`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.78 },
+    { url: `${base}/privasi`, lastModified: latestCatalogUpdate, changeFrequency: "yearly", priority: 0.4 },
   ];
 
   return [
     ...staticRoutes,
-    ...academies.map((a) => ({ url: `${base}/academy/${a.slug}`, lastModified: a.updatedAt, priority: 0.85 })),
-    ...flagships.map((f) => ({ url: `${base}/flagship/${f.slug}`, lastModified: f.updatedAt, priority: 0.85 })),
-    ...topics.map((t) => ({ url: `${base}/topik/${t.slug}`, lastModified: t.updatedAt, priority: 0.8 })),
-    ...pathways.map((p) => ({ url: `${base}/pathway/${p.slug}`, lastModified: p.updatedAt, priority: 0.75 })),
-    ...segments.map((s) => ({ url: `${base}/solusi/${s.slug}`, lastModified: s.updatedAt, priority: 0.8 })),
-    ...programs.map((p) => ({ url: `${base}/program/${p.slug}`, lastModified: p.updatedAt, priority: 0.7 })),
+    ...academies.map((a) => ({
+      url: `${base}/academy/${a.slug}`,
+      lastModified: a.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.88,
+    })),
+    ...flagships.map((f) => ({
+      url: `${base}/flagship/${f.slug}`,
+      lastModified: f.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.88,
+    })),
+    ...segments.map((s) => ({
+      url: `${base}/solusi/${s.slug}`,
+      lastModified: s.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.86,
+    })),
+    ...topics.map((t) => ({
+      url: `${base}/topik/${t.slug}`,
+      lastModified: t.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.84,
+    })),
+    ...pathways.map((p) => ({
+      url: `${base}/pathway/${p.slug}`,
+      lastModified: p.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...programs.map((p) => ({
+      url: `${base}/program/${p.slug}`,
+      lastModified: p.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.78,
+    })),
   ];
 }

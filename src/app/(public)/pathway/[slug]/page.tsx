@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LevelBadge } from "@/components/shared/LevelBadge";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
@@ -16,8 +21,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const pw = await prisma.pathway.findFirst({ where: { slug, status: "PUBLISHED", deletedAt: null } });
-  if (!pw) return { title: "Learning Pathway tidak ditemukan" };
-  return { title: `Pathway: ${pw.nameId}`, description: pw.descriptionId, alternates: { canonical: `/pathway/${pw.slug}` } };
+  if (!pw) {
+    return {
+      title: "Learning Pathway tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
+  return buildPageMetadata({
+    title: `Learning Pathway: ${pw.nameId}`,
+    description: `${pw.descriptionId} Susun jalur pengembangan kompetensi bertahap untuk unit kerja bank Anda.`,
+    canonicalPath: `/pathway/${pw.slug}`,
+    keywords: [
+      `learning pathway ${pw.nameId}`,
+      `pelatihan ${pw.nameId}`,
+      "jalur karier perbankan",
+    ],
+  });
 }
 
 export default async function PathwayPage({
@@ -26,7 +45,7 @@ export default async function PathwayPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [pathway, allPathways, { pricing }] = await Promise.all([
+  const [pathway, allPathways, settings, requestHeaders] = await Promise.all([
     prisma.pathway.findUnique({
       where: { slug, status: "PUBLISHED", deletedAt: null },
       include: {
@@ -47,15 +66,36 @@ export default async function PathwayPage({
       select: { slug: true, nameId: true, colorHex: true },
     }),
     getSiteSettings(),
+    headers(),
   ]);
 
   if (!pathway) {
     return await checkSlugRedirectOrNotFound(`/pathway/${slug}`);
   }
+  const { pricing } = settings;
   const mode = await getPublicPriceMode(pricing);
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Pathway & Matriks", path: "/pathway" },
+    { name: pathway.nameId, path: `/pathway/${pathway.slug}` },
+  ]);
+  const itemListJsonLd = buildItemListJsonLd({
+    siteUrl,
+    name: `Learning Pathway: ${pathway.nameId}`,
+    description: pathway.descriptionId,
+    path: `/pathway/${pathway.slug}`,
+    items: pathway.steps.map((st) => ({
+      name: `Tahap ${st.stepOrder}: ${st.program.code} — ${st.program.titleId}`,
+      url: `/program/${st.program.slug}`,
+      description: st.program.taglineId,
+    })),
+  });
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section
         className="py-12 text-white"
         style={{ background: `linear-gradient(135deg, #10243D 0%, ${pathway.colorHex} 100%)` }}
@@ -142,6 +182,14 @@ export default async function PathwayPage({
             </ul>
           </aside>
         </div>
+
+        <ContextualLeadCta
+          eyebrow={`JALUR KARIER · ${pathway.steps.length} TAHAP`}
+          title={`Jalankan Seluruh ${pathway.steps.length} Tahap ${pathway.nameId} sebagai Program Tahunan`}
+          description="Gabungkan tahapan dalam pathway ini ke dalam paket Multi-Batch atau Annual Learning Partnership untuk efisiensi anggaran 6–21% dan evaluasi kompetensi berjenjang."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami tertarik menjalankan Learning Pathway: ${pathway.nameId} untuk tim kami.`}
+        />
       </section>
     </div>
   );

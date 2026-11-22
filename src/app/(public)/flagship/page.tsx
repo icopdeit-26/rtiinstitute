@@ -1,5 +1,6 @@
 import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowRight, Download, Sparkles } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
@@ -8,18 +9,28 @@ import { getServerLocale } from "@/lib/i18n/locale";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LevelBadge } from "@/components/shared/LevelBadge";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { projectPrice } from "@/lib/pricing/visibility";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/flagship" },
-  title: "15 Program Flagship 2027 — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "15 Program Flagship Pelatihan Perbankan 2027 (4-Stage Learning Journey)",
   description:
-    "15 program unggulan dengan learning journey 4 tahap (Diagnose, Learn, Apply, Review) dan pilihan opsi investasi A/B/C.",
-};
+    "15 program unggulan perbankan dengan learning journey 4 tahap (Diagnose, Learn, Apply, Review), studi kasus OJK/BI, dan pilihan opsi investasi A/B/C untuk bank & LJK.",
+  canonicalPath: "/flagship",
+  keywords: [
+    "program flagship pelatihan perbankan",
+    "pelatihan eksekutif bank",
+    "in-house training flagship bank",
+    "pelatihan RBB ICOFR CRMS AI banking",
+  ],
+});
 
 export default async function FlagshipListPage() {
-  const [flagships, settings, locale] = await Promise.all([
+  const [flagships, settings, locale, requestHeaders] = await Promise.all([
     prisma.flagship.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { sortOrder: "asc" },
@@ -27,12 +38,31 @@ export default async function FlagshipListPage() {
     }),
     getSiteSettings(),
     getServerLocale(),
+    headers(),
   ]);
   const isEn = locale === "en";
   const mode = await getPublicPriceMode(settings.pricing);
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "15 Program Flagship 2027", path: "/flagship" },
+  ]);
+  const itemListJsonLd = buildItemListJsonLd({
+    siteUrl,
+    name: "15 Program Flagship Pelatihan Perbankan 2027",
+    description: "Program unggulan perbankan RTI Institute dengan 4-Stage Learning Journey & Opsi Investasi A/B/C.",
+    path: "/flagship",
+    items: flagships.map((flg) => ({
+      name: `${flg.code} — ${flg.titleId}`,
+      url: `/flagship/${flg.slug}`,
+      description: flg.taglineId,
+    })),
+  });
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: isEn ? "Flagship Programs" : "Program Flagship" }]} />
@@ -120,6 +150,14 @@ export default async function FlagshipListPage() {
           ))}
         </div>
         <p className="mt-6 text-xs text-[var(--text-secondary)]">{settings.pricing.disclaimerText}</p>
+
+        <ContextualLeadCta
+          eyebrow="FLAGSHIP ROLLOUT & PENDAMPINGAN"
+          title="Ingin Menjalankan Program Flagship untuk Divisi atau Lintas Cabang?"
+          description="Pilih Opsi A (Core Flagship), Opsi B (+ Pendampingan Implementasi Unit), atau Opsi C (Multi-Batch Rollout dengan potongan otomatis)."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai Program Flagship 2027 (Opsi A/B/C) untuk institusi kami.`}
+        />
       </section>
     </div>
   );

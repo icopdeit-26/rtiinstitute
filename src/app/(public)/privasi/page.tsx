@@ -1,23 +1,35 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { ShieldCheck } from "lucide-react";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PrivacyPreferencesButton } from "@/components/shared/PdpConsentBanner";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Kebijakan Privasi & Kepatuhan UU No. 27/2022 (UU PDP)",
   description:
-    "Informasi pemrosesan data pribadi, hak subjek data, retensi data, dan kontak Pejabat Pelindungan Data Pribadi (DPO) RTI Institute.",
-};
+    "Informasi pemrosesan data pribadi, hak subjek data, retensi data, dan kontak Pejabat Pelindungan Data Pribadi (DPO) RTI Institute sesuai UU PDP.",
+  canonicalPath: "/privasi",
+});
 
 export default async function PrivacyPage() {
-  const settings = await getSiteSettings();
+  const [settings, requestHeaders] = await Promise.all([getSiteSettings(), headers()]);
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Kebijakan Privasi (UU PDP)", path: "/privasi" },
+  ]);
   const configuredRetention = Number(process.env.RTI_PUBLIC_FORM_RETENTION_DAYS);
   const retentionDays = Number.isInteger(configuredRetention) && configuredRetention >= 1 && configuredRetention <= 3650
     ? configuredRetention : null;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} nonce={nonce} />
       <Breadcrumbs items={[{ label: "Kebijakan Privasi (UU PDP)" }]} />
 
       <div className="rti-card p-6 sm:p-8">

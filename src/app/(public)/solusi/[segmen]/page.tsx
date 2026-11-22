@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { AlertCircle, ArrowRight, Award, CheckCircle2, Compass, MessageCircle } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+} from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { mapProgramToCardDTO, publishProgramCard } from "@/lib/catalog/queries";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -17,12 +25,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { segmen } = await params;
   const seg = await prisma.segment.findFirst({ where: { slug: segmen, status: "PUBLISHED", deletedAt: null } });
-  if (!seg) return { title: "Segmen tidak ditemukan" };
-  return {
-    title: `Solusi ${seg.nameId}`,
-    description: seg.summaryId,
-    robots: seg.status === "DRAFT" ? { index: false, follow: true } : undefined,
-  };
+  if (!seg) {
+    return {
+      title: "Segmen tidak ditemukan",
+      robots: { index: false, follow: false },
+    };
+  }
+  return buildPageMetadata({
+    title: `Solusi Pelatihan Perbankan untuk ${seg.nameId}`,
+    description: `${seg.summaryId} Fokus utama: ${seg.dominantNeeds}. Kurikulum in-house & Annual Learning Partnership terkurasi untuk ${seg.nameId}.`,
+    canonicalPath: `/solusi/${seg.slug}`,
+    keywords: [
+      `pelatihan ${seg.nameId}`,
+      `training ${seg.nameId}`,
+      "in-house training perbankan",
+      seg.dominantNeeds,
+    ],
+  });
 }
 
 export default async function SegmentSolutionPage({
@@ -31,7 +50,7 @@ export default async function SegmentSolutionPage({
   params: Promise<{ segmen: string }>;
 }) {
   const { segmen } = await params;
-  const [segment, allSegments, settings] = await Promise.all([
+  const [segment, allSegments, settings, requestHeaders] = await Promise.all([
     prisma.segment.findUnique({
       where: { slug: segmen, status: "PUBLISHED", deletedAt: null },
       include: {
@@ -52,11 +71,12 @@ export default async function SegmentSolutionPage({
       },
     }),
     prisma.segment.findMany({
-      where: { deletedAt: null },
+      where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { sortOrder: "asc" },
       select: { slug: true, nameId: true, status: true },
     }),
     getSiteSettings(),
+    headers(),
   ]);
 
   if (!segment) {
@@ -80,8 +100,32 @@ export default async function SegmentSolutionPage({
     `Halo Tim ${settings.brand.name}, institusi kami berasal dari segmen ${segment.nameId} dan ingin berkonsultasi mengenai rekomendasi program 2027.`
   );
 
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const schemas: Array<Record<string, unknown>> = [
+    buildBreadcrumbJsonLd(siteUrl, [
+      { name: "Beranda", path: "/" },
+      { name: `Solusi ${segment.nameId}`, path: `/solusi/${segment.slug}` },
+    ]),
+    buildServiceJsonLd({
+      siteUrl,
+      name: `Solusi Pelatihan Perbankan untuk ${segment.nameId}`,
+      description: segment.summaryId,
+      path: `/solusi/${segment.slug}`,
+      serviceType: "Corporate Financial Services Training",
+      providerName: settings.brand.name,
+      catalogItems: cards.slice(0, 8).map((c) => `${c.code} — ${c.titleId}`),
+    }),
+  ];
+  if (copy.faqs?.length) {
+    schemas.push(
+      buildFaqJsonLd(copy.faqs.map((f) => ({ question: f.q, answer: f.a })))
+    );
+  }
+
   return (
     <div>
+      <JsonLd data={schemas} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Solusi per Industri" }, { label: segment.nameId }]} />

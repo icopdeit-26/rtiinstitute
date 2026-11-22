@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowRight, Award, Download, GraduationCap, Grid3X3, ShieldCheck, Target } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
+import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
 import {
   COMPETENCY_LEVELS_4,
   COMPETENCY_MATRIX_FUNCTIONS,
@@ -12,12 +18,18 @@ import {
   type CalendarProgramRef,
 } from "@/data/catalog-reference-2027";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/pathway" },
-  title: "Competency Matrix & 15 Learning Pathways 2027 — RTI Institute",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Competency Matrix & 15 Learning Pathways Perbankan 2027",
   description:
-    "Peta 15 Learning Pathway berjenjang, Matriks Kompetensi 13 Fungsi × 4 Jenjang Jabatan, 6 Kompetensi Inti Seluruh Pegawai, dan 13 Sasaran Strategis × 12 Academy.",
-};
+    "Peta 15 Learning Pathway berjenjang, Matriks Kompetensi 13 Fungsi × 4 Jenjang Jabatan, 6 Kompetensi Inti Pegawai Bank, dan pemetaan 13 Sasaran Strategis RBB × 12 Academy.",
+  canonicalPath: "/pathway",
+  keywords: [
+    "competency matrix perbankan",
+    "learning pathway bank",
+    "IDP pegawai bank",
+    "matriks kompetensi SDM bank",
+  ],
+});
 
 function MatrixCellLinks({
   items,
@@ -62,7 +74,7 @@ function MatrixCellLinks({
 }
 
 export default async function PathwayMatrixIndexPage() {
-  const [pathways, programs, flagships, academies] = await Promise.all([
+  const [pathways, programs, flagships, academies, settings, requestHeaders] = await Promise.all([
     prisma.pathway.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { sortOrder: "asc" },
@@ -85,15 +97,35 @@ export default async function PathwayMatrixIndexPage() {
       where: { status: "PUBLISHED", deletedAt: null },
       select: { code: true, slug: true, shortName: true },
     }),
+    getSiteSettings(),
+    headers(),
   ]);
 
   const codeHrefMap: Record<string, string> = {};
   for (const p of programs) codeHrefMap[p.code] = `/program/${p.slug}`;
   for (const f of flagships) codeHrefMap[f.code] = `/flagship/${f.slug}`;
   const academySlugByCode = new Map(academies.map((a) => [a.code, a.slug]));
+  const siteUrl = resolveSiteUrl(settings);
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Beranda", path: "/" },
+    { name: "Pathway & Matriks Kompetensi", path: "/pathway" },
+  ]);
+  const itemListJsonLd = buildItemListJsonLd({
+    siteUrl,
+    name: "15 Learning Pathway Spesialis Perbankan 2027",
+    description: "Jalur pengembangan kompetensi berjenjang dari level Basic hingga Executive.",
+    path: "/pathway",
+    items: pathways.map((pw) => ({
+      name: pw.nameId,
+      url: `/pathway/${pw.slug}`,
+      description: pw.descriptionId,
+    })),
+  });
 
   return (
     <div>
+      <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Learning Pathway & Competency Matrix" }]} />
@@ -380,6 +412,14 @@ export default async function PathwayMatrixIndexPage() {
             </table>
           </div>
         </div>
+
+        <ContextualLeadCta
+          eyebrow="PENYUSUNAN IDP & CORPORATE ACADEMY"
+          title="Butuh Pemetaan Kompetensi & Rancangan IDP Unit Kerja Anda?"
+          description="Tim konsultan RTI Institute membantu menyelaraskan matriks kompetensi, jalur karier spesialis, dan paket Annual Learning Partnership dengan target RBB bank Anda."
+          whatsappNumber={settings.contact.whatsappNumber}
+          whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai penyusunan Learning Pathway & Competency Matrix untuk institusi kami.`}
+        />
       </section>
     </div>
   );
