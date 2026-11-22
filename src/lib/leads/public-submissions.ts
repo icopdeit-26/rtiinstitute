@@ -1,0 +1,173 @@
+import { createHash, createHmac, randomBytes } from "node:crypto";
+import { Prisma, type LeadSource, type LeadStage, type PublicLeadKind } from "@prisma/client";
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { prisma } from "@/lib/db/prisma";
+import { checkRateLimit } from "@/lib/auth/rate-limit";
+import { getRateLimitClient, readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
+import { getAuthSecret } from "@/lib/auth/secrets";
+
+export const FREE_EMAIL_DOMAINS = new Set(["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com"]);
+
+const legacyRetryWindowMs = 15 * 60 * 1000;
+const submissionSelection = {
+  payloadDigest: true,
+  referenceCode: true,
+  formRecordId: true,
+  organization: true,
+  lead: { select: { code: true } },
+} satisfies Prisma.PublicLeadSubmissionSelect;
+
+class SubmissionConflict extends Error {}
+
+function digest(...parts: string[]): string {
+  return createHmac("sha256", getAuthSecret("AUTH_RATE_LIMIT_SECRET"))
+    .update(JSON.stringify(parts)).digest("hex");
+}
+
+export async function readPublicForm(request: Request, maxBytes: number, namespace = "public-forms") {
+  requireSameOrigin(request);
+  const clientIp = getRateLimitClient(request);
+  await checkRateLimit(namespace, [clientIp], { limit: 120, windowSeconds: 600 });
+  return { body: await readJsonBody(request, maxBytes), clientIp };
+}
+
+export function publicConsentFingerprint(clientIp: string) {
+  return digest("request-ip", clientIp).slice(0, 32);
+}
+
+export function preferencePolicyHash(policyVersion: string) {
+  return createHash("sha256").update(policyVersion).digest("hex");
+}
+
+export function formError(error: unknown, message: string, route: string) {
+  if (error instanceof SubmissionConflict) {
+    return NextResponse.json({ error: error.message }, { status: 409 });
+  }
+  const securityResponse = requestSecurityResponse(error);
+  if (securityResponse) return securityResponse;
+  console.error("Public form failed", { route, errorType: error instanceof Error ? error.name : "Unknown" });
+  return NextResponse.json({ error: message }, { status: 500 });
+}
+
+async function readAttribution(policyVersion: string) {
+  const cookieStore = await cookies();
+  if (cookieStore.get("rti_analytics_allowed")?.value !== preferencePolicyHash(policyVersion)) return undefined;
+  const raw = cookieStore.get("rti_utm")?.value;
+  if (!raw || raw.length > 2048) return undefined;
+  try {
+    const input: unknown = JSON.parse(raw);
+    if (typeof input !== "object" || input === null || Array.isArray(input)) return undefined;
+    const result: Record<string, string> = {};
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const value = (input as Record<string, unknown>)[key];
+      if (typeof value === "string" && value.length <= 200) result[key] = value;
+    }
+    return Object.keys(result).length ? result : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+interface SubmissionInput {
+  request: Request;
+  clientIp: string;
+  kind: PublicLeadKind;
+  payload: object;
+  policyVersion: string;
+  contact: { name: string; email: string; title: string; organization: string; whatsapp: string };
+  source: LeadSource;
+  stage: LeadStage;
+  segment: string;
+  score: number;
+  summary: (referenceCode: string) => string;
+  formRecord?: (referenceCode: string) => Omit<Prisma.TnaSubmissionUncheckedCreateInput, "leadId">;
+}
+
+export async function savePublicSubmission(input: SubmissionInput) {
+  const rawKey = input.request.headers.get("idempotency-key");
+  if (rawKey && !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(rawKey)) {
+    throw new SubmissionConflict("Kunci pengajuan tidak valid. Muat ulang formulir dan coba lagi.");
+  }
+  const payloadDigest = digest("form-payload", input.kind, JSON.stringify(input.payload));
+  const idempotencyKey = rawKey
+    ? digest("form-key", input.kind, rawKey.toLowerCase())
+    : digest("form-legacy", input.kind, input.clientIp, payloadDigest, String(Math.floor(Date.now() / legacyRetryWindowMs)));
+  const verifyReplay = (submission: Prisma.PublicLeadSubmissionGetPayload<{ select: typeof submissionSelection }>) => {
+    if (submission.payloadDigest !== payloadDigest) {
+      throw new SubmissionConflict("Kunci pengajuan sudah digunakan untuk data berbeda.");
+    }
+    return submission;
+  };
+  const findExisting = () => prisma.publicLeadSubmission.findUnique({ where: { idempotencyKey }, select: submissionSelection });
+  const alreadySaved = await findExisting();
+  if (alreadySaved) return verifyReplay(alreadySaved);
+
+  const attribution = await readAttribution(input.policyVersion);
+  const year = new Date().getUTCFullYear();
+  const suffix = randomBytes(10).toString("hex").toUpperCase();
+  const leadCode = `LD-${year}-${suffix}`;
+  const referenceCode = input.kind === "PRICE_UNLOCK" ? leadCode : `${input.kind === "TOPIC" ? "REQ" : input.kind}-${year}-${suffix}`;
+
+  try {
+    return await prisma.$transaction(async (tx) => {
+      // Anonymous claims are retained on this submission only. Promotion into CRM is a separate staff decision.
+      const lead = await tx.lead.create({
+        data: {
+          code: leadCode,
+          source: input.source,
+          segment: input.segment,
+          needSummary: input.summary(referenceCode).slice(0, 500),
+          score: input.score,
+          stage: input.stage,
+          utmJson: attribution,
+        },
+        select: { id: true },
+      });
+      const formRecord = input.formRecord && await tx.tnaSubmission.create({
+        data: { ...input.formRecord(referenceCode), leadId: lead.id },
+        select: { id: true },
+      });
+      const consent = await tx.consentRecord.create({
+        data: {
+          sessionId: referenceCode,
+          categoriesJson: { essential: true, requestProcessing: true, purpose: input.kind },
+          policyVersion: input.policyVersion,
+          ipHash: publicConsentFingerprint(input.clientIp),
+          userAgent: input.request.headers.get("user-agent")?.slice(0, 200),
+        },
+        select: { id: true },
+      });
+      const submission = await tx.publicLeadSubmission.create({
+        data: {
+          ...input.contact,
+          email: input.contact.email.toLowerCase(),
+          leadId: lead.id,
+          consentRecordId: consent.id,
+          kind: input.kind,
+          idempotencyKey,
+          payloadDigest,
+          referenceCode,
+          formRecordId: formRecord?.id,
+        },
+        select: submissionSelection,
+      });
+      await tx.leadNotificationOutbox.create({ data: { leadId: lead.id } });
+      await tx.auditLog.create({
+        data: {
+          action: "PUBLIC_REQUEST_SUBMITTED",
+          entityType: "LEAD",
+          entityId: lead.id,
+          afterJson: { referenceCode, leadCode, kind: input.kind },
+        },
+      });
+      return submission;
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      const concurrent = await findExisting();
+      if (concurrent) return verifyReplay(concurrent);
+    }
+    throw error;
+  }
+}

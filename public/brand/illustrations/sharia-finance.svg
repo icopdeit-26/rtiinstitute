@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07252B"/>
+      <stop offset="50%" stop-color="#0D3B3E"/>
+      <stop offset="100%" stop-color="#0A1E36"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBE29D"/>
+      <stop offset="52%" stop-color="#D69F38"/>
+      <stop offset="100%" stop-color="#9E6E1A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <!-- Subtle architectural arch silhouette -->
+  <path d="M190 360 V185 C190 105, 255 52, 320 26 C385 52, 450 105, 450 185 V360" fill="#FFFFFF" fill-opacity="0.04" stroke="url(#gold)" stroke-opacity="0.38" stroke-width="2"/>
+  <path d="M222 360 V192 C222 128, 270 84, 320 62 C370 84, 418 128, 418 192 V360" fill="none" stroke="url(#gold)" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Geometric 8-Point Islamic Star Emblem -->
+  <g transform="translate(320 186)">
+    <rect x="-58" y="-58" width="116" height="116" rx="6" fill="#0B2D33" fill-opacity="0.65" stroke="url(#gold)" stroke-width="2.5"/>
+    <rect x="-58" y="-58" width="116" height="116" rx="6" transform="rotate(45)" fill="#0B2D33" fill-opacity="0.55" stroke="url(#gold)" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="36" fill="#091E2D" stroke="url(#gold)" stroke-width="2"/>
+    <path d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6 Z" fill="url(#gold)"/>
+  </g>
+  <!-- Decorative subtle side geometric rings -->
+  <circle cx="96" cy="186" r="56" stroke="#F3CB6E" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="544" cy="186" r="56" stroke="#F3CB6E" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="5 5"/>
+</svg>

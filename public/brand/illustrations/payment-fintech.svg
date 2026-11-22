@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1E3D"/>
+      <stop offset="55%" stop-color="#173B74"/>
+      <stop offset="100%" stop-color="#0E2448"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3F7A"/>
+      <stop offset="100%" stop-color="#0B1B36"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE39C"/>
+      <stop offset="50%" stop-color="#D9A33A"/>
+      <stop offset="100%" stop-color="#B07D20"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <!-- Contactless radio arcs -->
+  <g stroke="#F3CB6E" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round">
+    <path d="M352 132 A 44 44 0 0 1 352 212"/>
+    <path d="M372 114 A 68 68 0 0 1 372 230"/>
+    <path d="M392 96 A 94 94 0 0 1 392 248" stroke-opacity="0.16"/>
+  </g>
+  <!-- Sleek Corporate Banking Card -->
+  <g transform="rotate(-7 220 185)">
+    <rect x="76" y="96" width="268" height="168" rx="18" fill="url(#cardGrad)" stroke="url(#gold)" stroke-width="2.5"/>
+    <rect x="104" y="132" width="44" height="32" rx="6" fill="url(#gold)"/>
+    <line x1="118" y1="132" x2="118" y2="164" stroke="#0B1B36" stroke-opacity="0.35" stroke-width="1.5"/>
+    <line x1="134" y1="132" x2="134" y2="164" stroke="#0B1B36" stroke-opacity="0.35" stroke-width="1.5"/>
+    <rect x="104" y="188" width="165" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.72"/>
+    <rect x="104" y="210" width="96" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.35"/>
+    <circle cx="292" cy="214" r="16" fill="#F3CB6E" fill-opacity="0.85"/>
+    <circle cx="310" cy="214" r="16" fill="#38BDF8" fill-opacity="0.75"/>
+  </g>
+  <!-- Mobile QR / Instant Settlement Phone -->
+  <rect x="430" y="64" width="136" height="232" rx="22" fill="#09162D" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="2.5"/>
+  <rect x="444" y="88" width="108" height="178" rx="12" fill="#102952"/>
+  <!-- Stylized QR Grid -->
+  <g transform="translate(466 112)" fill="#FFFFFF" fill-opacity="0.9">
+    <rect x="0" y="0" width="22" height="22" rx="3" fill="none" stroke="#F3CB6E" stroke-width="3"/>
+    <rect x="6" y="6" width="10" height="10" rx="1.5" fill="#F3CB6E"/>
+    <rect x="42" y="0" width="22" height="22" rx="3" fill="none" stroke="#F3CB6E" stroke-width="3"/>
+    <rect x="48" y="6" width="10" height="10" rx="1.5" fill="#F3CB6E"/>
+    <rect x="0" y="42" width="22" height="22" rx="3" fill="none" stroke="#F3CB6E" stroke-width="3"/>
+    <rect x="6" y="48" width="10" height="10" rx="1.5" fill="#F3CB6E"/>
+    <rect x="30" y="30" width="10" height="10" rx="2" fill="#7DD3FC"/>
+    <rect x="44" y="44" width="20" height="8" rx="2"/>
+    <rect x="44" y="56" width="12" height="8" rx="2" fill="#7DD3FC"/>
+  </g>
+  <!-- Verified pill inside phone -->
+  <rect x="462" y="206" width="72" height="24" rx="12" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-width="1.5"/>
+  <path d="M489 218 L495 224 L507 212" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,1023 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum ContentStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CompetencyLevel {
+  BASIC
+  INTERMEDIATE
+  ADVANCED
+  EXECUTIVE
+}
+
+enum DeliveryFormat {
+  INHOUSE
+  PUBLIC
+  ONLINE
+  HYBRID
+  WEBINAR
+}
+
+enum RegulationCategory {
+  BINDING
+  GUIDELINE
+  STANDARD
+  BEST_PRACTICE
+}
+
+enum PricingRuleType {
+  MULTI_BATCH
+  EXTRA_PARTICIPANT
+  TAX
+  CREDIT_CONVERSION
+}
+
+enum RoleCode {
+  SUPER_ADMIN
+  CONTENT_EDITOR
+  PRICING_MANAGER
+  SALES_AM
+  TRAINING_OPS
+  CHATBOT_MANAGER
+  VIEWER
+}
+
+enum SocialProofType {
+  TESTIMONIAL
+  CLIENT_LOGO
+  DELIVERABLE_PREVIEW
+}
+
+enum LeadSource {
+  FORM
+  CHAT
+  WHATSAPP
+  QUIZ
+  TNA
+  DOWNLOAD
+  QUOTE_CART
+  PUBLIC_REG
+}
+
+enum LeadStage {
+  NEW
+  CONTACTED
+  QUALIFIED
+  QUOTE_SENT
+  NEGOTIATION
+  WON
+  LOST
+  DELIVERED
+  RENEWAL_UPSELL
+}
+
+enum QuoteStatus {
+  DRAFT
+  PENDING_APPROVAL
+  SENT
+  VIEWED
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum TrainingAssetCategory {
+  SYLLABUS
+  SLIDE_DECK
+  WORKBOOK
+  TOOL_TEMPLATE
+  CASE_STUDY
+  ASSESSMENT
+  FACILITATOR_GUIDE
+  OTHER_KIT
+}
+
+enum AssetVisibility {
+  INTERNAL_ONLY
+  CLIENT_PORTAL
+  PUBLIC_PREVIEW
+}
+
+// ============================================================================
+// 1. CATALOG CORE (FASE 1)
+// ============================================================================
+
+model Academy {
+  id           String        @id @default(uuid()) @db.Uuid
+  code         String        @unique
+  no           Int
+  slug         String        @unique
+  nameId       String
+  nameEn       String?
+  shortName    String
+  colorHex     String
+  icon         String
+  focusId      String
+  focusEn      String?
+  whyId        String
+  whyEn        String?
+  goals        String[]
+  kpi          String[]
+  trainerQual  String
+  activities   String
+  evaluation   String
+  sortOrder    Int           @default(0)
+  status       ContentStatus @default(PUBLISHED)
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+
+  clusters     Cluster[]
+  programs     Program[]
+  flagships    Flagship[]
+
+  @@index([status, sortOrder])
+}
+
+model Cluster {
+  id        String    @id @default(uuid()) @db.Uuid
+  academyId String    @db.Uuid
+  key       String    @unique
+  nameId    String
+  nameEn    String?
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  academy   Academy   @relation(fields: [academyId], references: [id], onDelete: Cascade)
+  programs  Program[]
+
+  @@index([academyId, sortOrder])
+}
+
+model Program {
+  id                   String           @id @default(uuid()) @db.Uuid
+  code                 String           @unique
+  slug                 String           @unique
+  academyId            String           @db.Uuid
+  clusterId            String?          @db.Uuid
+
+  titleId              String
+  titleEn              String?
+  taglineId            String
+  taglineEn            String?
+  level                CompetencyLevel
+  days                 Decimal          @db.Decimal(4, 1)
+  priceTierKey         String
+
+  // 25 Catalog Elements
+  whyId                String
+  whyEn                String?
+  businessRelevance    String
+  regulatoryRelevance  String
+  target               String
+  objectives           String[]
+  competencies         String[]
+  topics               String[]
+  activities           String
+  caseStudy            String
+  deliverables         String[]
+  outcomes             String[]
+  impact               String[]
+  method               String
+  trainerQual          String
+  prerequisite         String
+  evaluation           String
+  packageOptions       String
+  nextProgramId        String?          @db.Uuid
+
+  // Delivery & Pricing Overrides
+  formats              DeliveryFormat[]
+  languages            String[]         @default(["id"])
+  priceOverrideInhouse Decimal?         @db.Decimal(14, 2)
+  priceOverridePublic  Decimal?         @db.Decimal(14, 2)
+
+  // Flags & Discovery
+  tags                 String[]
+  isFlagship           Boolean          @default(false)
+  isNew                Boolean          @default(false)
+  hasEarlyBird         Boolean          @default(false)
+  popularityScore      Int              @default(0)
+
+  // SEO
+  seoTitle             String?
+  seoDescription       String?
+  ogImageUrl           String?
+
+  // Syllabus & Training Kit Metadata
+  syllabusJson         Json?            // [{day, sessionNo, timeRange, title, subtopics[], method, durationMin}]
+  trainingChecklistJson Json?           // {roomSetup[], softwareTools[], participantPrework[], evaluationTools[]}
+
+  status               ContentStatus    @default(PUBLISHED)
+  publishedAt          DateTime?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  deletedAt            DateTime?
+
+  academy              Academy          @relation(fields: [academyId], references: [id])
+  cluster              Cluster?         @relation(fields: [clusterId], references: [id])
+  priceTier            PriceTier        @relation(fields: [priceTierKey], references: [key])
+  nextProgram          Program?         @relation("ProgramProgression", fields: [nextProgramId], references: [id])
+  previousPrograms     Program[]        @relation("ProgramProgression")
+
+  regulations          ProgramRegulation[]
+  segments             ProgramSegment[]
+  flagships            FlagshipProgram[]
+  hotTopics            HotTopicProgram[]
+  pathwaySteps         PathwayStep[]
+  publicSessions       PublicSession[]
+  trainingAssets       ProgramTrainingAsset[]
+
+  @@index([academyId, level, status])
+  @@index([priceTierKey])
+  @@index([status, popularityScore])
+}
+
+model ProgramTrainingAsset {
+  id            String                @id @default(uuid()) @db.Uuid
+  programId     String                @db.Uuid
+  category      TrainingAssetCategory
+  title         String
+  description   String?
+  fileUrl       String?
+  fileName      String?
+  mimeType      String?
+  fileSizeBytes Int?
+  versionLabel  String                @default("v1.0")
+  visibility    AssetVisibility       @default(INTERNAL_ONLY)
+  sortOrder     Int                   @default(0)
+  uploadedById  String?               @db.Uuid
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  deletedAt     DateTime?
+
+  program       Program               @relation(fields: [programId], references: [id], onDelete: Cascade)
+  binary        TrainingAssetBinary?
+
+  @@index([programId, category])
+}
+
+model TrainingAssetBinary {
+  assetId String               @id @db.Uuid
+  content Bytes
+  asset   ProgramTrainingAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+}
+
+model Flagship {
+  id             String           @id @default(uuid()) @db.Uuid
+  code           String           @unique
+  slug           String           @unique
+  academyId      String?          @db.Uuid
+  titleId        String
+  titleEn        String?
+  taglineId      String
+  taglineEn      String?
+  level          CompetencyLevel
+  durationLabel  String
+  format         String
+  target         String
+  overview       String
+  challenges     String[]
+  journeyJson    Json             // [{stage: "Diagnose"|"Learn"|"Apply"|"Review", title, description, outputs[]}]
+  agendaJson     Json             // [{day, title, topics[]}]
+  competencies   String[]
+  deliverables   String[]
+  impact         String[]
+  trainerQual    String
+  basePrice      Decimal          @db.Decimal(14, 2) // Option A (IDR)
+  addonLabel     String
+  addonPrice     Decimal          @db.Decimal(14, 2) // Option B addon (IDR)
+  rolloutBatches Int              @default(3)        // Option C default batches
+  sortOrder      Int              @default(0)
+  status         ContentStatus    @default(PUBLISHED)
+  publishedAt    DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  deletedAt      DateTime?
+
+  academy        Academy?         @relation(fields: [academyId], references: [id])
+  programs       FlagshipProgram[]
+
+  @@index([status, sortOrder])
+}
+
+model FlagshipProgram {
+  flagshipId String   @db.Uuid
+  programId  String   @db.Uuid
+  sortOrder  Int      @default(0)
+
+  flagship   Flagship @relation(fields: [flagshipId], references: [id], onDelete: Cascade)
+  program    Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@id([flagshipId, programId])
+}
+
+model Pathway {
+  id            String        @id @default(uuid()) @db.Uuid
+  slug          String        @unique
+  nameId        String
+  nameEn        String?
+  colorHex      String
+  descriptionId String
+  descriptionEn String?
+  certification String?
+  sortOrder     Int           @default(0)
+  status        ContentStatus @default(PUBLISHED)
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  deletedAt     DateTime?
+
+  steps         PathwayStep[]
+}
+
+model PathwayStep {
+  id        String  @id @default(uuid()) @db.Uuid
+  pathwayId String  @db.Uuid
+  programId String  @db.Uuid
+  stepOrder Int
+  stageName String?
+
+  pathway   Pathway @relation(fields: [pathwayId], references: [id], onDelete: Cascade)
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@unique([pathwayId, stepOrder])
+  @@index([programId])
+}
+
+model HotTopic {
+  id           String        @id @default(uuid()) @db.Uuid
+  no           Int           @unique
+  slug         String        @unique
+  titleId      String
+  titleEn      String?
+  whyNowId     String
+  whyNowEn     String?
+  whyClientId  String
+  whyClientEn  String?
+  competencies String[]
+  deliverables String[]
+  impact       String[]
+  sortOrder    Int           @default(0)
+  status       ContentStatus @default(PUBLISHED)
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+
+  programs     HotTopicProgram[]
+  regulations  HotTopicRegulation[]
+}
+
+model HotTopicProgram {
+  hotTopicId String   @db.Uuid
+  programId  String   @db.Uuid
+
+  hotTopic   HotTopic @relation(fields: [hotTopicId], references: [id], onDelete: Cascade)
+  program    Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@id([hotTopicId, programId])
+}
+
+model Regulation {
+  id             String             @id @default(uuid()) @db.Uuid
+  code           String             @unique
+  title          String
+  category       RegulationCategory
+  regStatus      String
+  effectiveDate  DateTime?
+  notes          String?
+  sourceUrl      String?
+  lastVerifiedAt DateTime           @default(now())
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  deletedAt      DateTime?
+
+  programs       ProgramRegulation[]
+  hotTopics      HotTopicRegulation[]
+}
+
+model ProgramRegulation {
+  programId    String     @db.Uuid
+  regulationId String     @db.Uuid
+
+  program      Program    @relation(fields: [programId], references: [id], onDelete: Cascade)
+  regulation   Regulation @relation(fields: [regulationId], references: [id], onDelete: Cascade)
+
+  @@id([programId, regulationId])
+}
+
+model HotTopicRegulation {
+  hotTopicId   String     @db.Uuid
+  regulationId String     @db.Uuid
+
+  hotTopic     HotTopic   @relation(fields: [hotTopicId], references: [id], onDelete: Cascade)
+  regulation   Regulation @relation(fields: [regulationId], references: [id], onDelete: Cascade)
+
+  @@id([hotTopicId, regulationId])
+}
+
+model Segment {
+  id                 String        @id @default(uuid()) @db.Uuid
+  slug               String        @unique
+  nameId             String
+  nameEn             String?
+  icon               String
+  summaryId          String
+  summaryEn          String?
+  examplesText       String
+  dominantNeeds      String
+  copyJson           Json          // {heroHeadline, painPoints[], regulations[], recommendedPackage, faqs[]}
+  featuredProgramIds String[]
+  detectionRulesJson Json          // {utmKeywords[], emailDomains[]}
+  sortOrder          Int           @default(0)
+  status             ContentStatus @default(PUBLISHED)
+  publishedAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  deletedAt          DateTime?
+
+  programs           ProgramSegment[]
+}
+
+model ProgramSegment {
+  programId String  @db.Uuid
+  segmentId String  @db.Uuid
+
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+  segment   Segment @relation(fields: [segmentId], references: [id], onDelete: Cascade)
+
+  @@id([programId, segmentId])
+}
+
+// ============================================================================
+// 2. PRICING & PACKAGES (SINGLE SOURCE OF TRUTH)
+// ============================================================================
+
+model PriceTier {
+  id           String           @id @default(uuid()) @db.Uuid
+  key          String           @unique // E0.5, B1, B2, I1, I2, I3, A1, A2, A3, A5, E1, E2, WEB, ONL-H, ONL-F, ONL-I, HYB-1, HYB-2
+  level        CompetencyLevel?
+  days         Decimal          @db.Decimal(4, 1)
+  tierName     String
+  format       DeliveryFormat   @default(INHOUSE)
+  inhousePrice Decimal          @db.Decimal(14, 2) // IDR
+  publicPrice  Decimal?         @db.Decimal(14, 2) // IDR per participant
+  rangeLow     Decimal?         @db.Decimal(14, 2)
+  rangeHigh    Decimal?         @db.Decimal(14, 2)
+  validFrom    DateTime         @default(now())
+  validTo      DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  deletedAt    DateTime?
+
+  programs     Program[]
+}
+
+model PricingRule {
+  id         String          @id @default(uuid()) @db.Uuid
+  key        String          @unique
+  type       PricingRuleType
+  name       String
+  paramsJson Json
+  active     Boolean         @default(true)
+  validFrom  DateTime        @default(now())
+  validTo    DateTime?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  deletedAt  DateTime?
+}
+
+model PartnershipPackage {
+  id         String        @id @default(uuid()) @db.Uuid
+  slug       String        @unique
+  name       String
+  credits    Int           // 0 for custom >60
+  price      Decimal?      @db.Decimal(14, 2) // IDR, null for custom
+  rangeLow   Decimal?      @db.Decimal(14, 2)
+  rangeHigh  Decimal?      @db.Decimal(14, 2)
+  inclusions String[]
+  highlight  Boolean       @default(false)
+  isCustom   Boolean       @default(false)
+  sortOrder  Int           @default(0)
+  status     ContentStatus @default(PUBLISHED)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  deletedAt  DateTime?
+}
+
+model ConsultBundle {
+  id         String        @id @default(uuid()) @db.Uuid
+  slug       String        @unique
+  name       String
+  scope      String
+  priceLabel String
+  sortOrder  Int           @default(0)
+  status     ContentStatus @default(PUBLISHED)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  deletedAt  DateTime?
+}
+
+// ============================================================================
+// 3. CMS, THEME, MENU, PARAMETERS, VERSIONING & REDIRECTS
+// ============================================================================
+
+model Page {
+  id             String        @id @default(uuid()) @db.Uuid
+  slug           String        @unique
+  titleId        String
+  titleEn        String?
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus @default(PUBLISHED)
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+
+  blocks         PageBlock[]
+}
+
+model PageBlock {
+  id            String    @id @default(uuid()) @db.Uuid
+  pageId        String    @db.Uuid
+  blockKey      String
+  blockType     String
+  titleId       String?
+  titleEn       String?
+  configJson    Json
+  sortOrder     Int       @default(0)
+  isActive      Boolean   @default(true)
+  scheduleStart DateTime?
+  scheduleEnd   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  page          Page      @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, blockKey])
+  @@index([pageId, sortOrder])
+}
+
+model HeroSlide {
+  id               String        @id @default(uuid()) @db.Uuid
+  titleId          String
+  titleEn          String?
+  subtitleId       String
+  subtitleEn       String?
+  badgeId          String?
+  badgeEn          String?
+  mediaUrl         String?
+  mediaType        String        @default("pattern") // image | video | pattern
+  accentHex        String?
+  ctaPrimaryJson   Json          // {labelId, labelEn, href}
+  ctaSecondaryJson Json?         // {labelId, labelEn, href}
+  targetSegments   String[]
+  publishStart     DateTime?
+  publishEnd       DateTime?
+  sortOrder        Int           @default(0)
+  status           ContentStatus @default(PUBLISHED)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  deletedAt        DateTime?
+}
+
+model Menu {
+  id        String   @id @default(uuid()) @db.Uuid
+  location  String   @unique // HEADER | FOOTER | MOBILE_BAR
+  itemsJson Json
+  updatedAt DateTime @updatedAt
+}
+
+model Setting {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique
+  group       String   // BRAND | CONTACT | THEME | PRICING | PDP | SEO | CHATBOT | SYSTEM
+  valueJson   Json
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model MediaAsset {
+  id           String    @id @default(uuid()) @db.Uuid
+  filename     String
+  url          String
+  mimeType     String
+  sizeBytes    Int
+  width        Int?
+  height       Int?
+  altText      String
+  folder       String    @default("general")
+  uploadedById String?   @db.Uuid
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+}
+
+model VerifiedSocialProof {
+  id             String          @id @default(uuid()) @db.Uuid
+  type           SocialProofType
+  title          String
+  contentJson    Json
+  isVerified     Boolean         @default(false)
+  clientApproved Boolean         @default(false)
+  approvedAt     DateTime?
+  sortOrder      Int             @default(0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  deletedAt      DateTime?
+}
+
+model SlugRedirect {
+  id         String   @id @default(uuid()) @db.Uuid
+  entityType String
+  oldPath    String   @unique
+  newPath    String
+  statusCode Int      @default(301)
+  createdAt  DateTime @default(now())
+}
+
+model ContentVersion {
+  id           String   @id @default(uuid()) @db.Uuid
+  entityType   String
+  entityId     String   @db.Uuid
+  versionNo    Int
+  snapshotJson Json
+  note         String?
+  createdById  String?  @db.Uuid
+  createdAt    DateTime @default(now())
+
+  @@unique([entityType, entityId, versionNo])
+}
+
+// ============================================================================
+// 4. RBAC, AUTH, 2FA, AUDIT LOG & UU PDP CONSENT
+// ============================================================================
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        RoleCode @unique
+  name        String
+  description String
+  permissions String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+}
+
+model User {
+  id                  String    @id @default(uuid()) @db.Uuid
+  email               String    @unique
+  name                String
+  passwordHash        String
+  roleId              String    @db.Uuid
+  totpSecretEncrypted String?
+  totpEnabled         Boolean   @default(false)
+  totpLastUsedStep    BigInt?
+  isActive            Boolean   @default(true)
+  lastLoginAt         DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  deletedAt           DateTime?
+
+  role                Role      @relation(fields: [roleId], references: [id])
+  auditLogs           AuditLog[]
+  ownedLeads          Lead[]
+  adminSessions       AdminSession[]
+}
+
+model AdminSession {
+  tokenHash    String   @id @db.VarChar(64)
+  userId       String   @db.Uuid
+  totpVerified Boolean  @default(false)
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuthRateLimit {
+  key             String   @id @db.VarChar(64)
+  counter         Int
+  windowStartedAt DateTime
+  expiresAt       DateTime
+
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  actorEmail String?
+  action     String
+  entityType String
+  entityId   String?
+  beforeJson Json?
+  afterJson  Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  actor      User?    @relation(fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model ConsentRecord {
+  id             String    @id @default(uuid()) @db.Uuid
+  sessionId      String
+  contactId      String?   @db.Uuid
+  categoriesJson Json      // {essential: true, analytics: boolean, marketing: boolean, whatsapp: boolean, aiChat: boolean}
+  policyVersion  String
+  ipHash         String?
+  userAgent      String?
+  consentedAt    DateTime  @default(now())
+  revokedAt      DateTime?
+  publicSubmission PublicLeadSubmission?
+
+  @@index([sessionId])
+}
+
+// ============================================================================
+// 5. PHASE 2-4 PREPARED ENTITIES (CRM, QUOTES, SESSIONS, CHATBOT, PORTAL)
+// ============================================================================
+
+model PublicSession {
+  id              String         @id @default(uuid()) @db.Uuid
+  programId       String         @db.Uuid
+  startDate       DateTime
+  endDate         DateTime
+  cityOrOnline    String
+  isOnline        Boolean        @default(false)
+  capacity        Int            @default(25)
+  seatsLeft       Int            @default(25)
+  price           Decimal        @db.Decimal(14, 2)
+  earlyBirdPrice  Decimal?       @db.Decimal(14, 2)
+  earlyBirdUntil  DateTime?
+  meetingUrl      String?
+  status          String         @default("OPEN") // OPEN | FULL | CANCELLED | COMPLETED
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  deletedAt       DateTime?
+
+  program         Program        @relation(fields: [programId], references: [id])
+  registrations   Registration[]
+}
+
+model Organization {
+  id        String          @id @default(uuid()) @db.Uuid
+  name      String
+  segment   String?
+  domain    String?         @unique
+  address   String?
+  npwp      String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  deletedAt DateTime?
+
+  contacts  Contact[]
+  leads     Lead[]
+  quotes    Quote[]
+  catalogs  ClientCatalog[]
+}
+
+model Contact {
+  id               String        @id @default(uuid()) @db.Uuid
+  organizationId   String?       @db.Uuid
+  name             String
+  title            String?
+  email            String        @unique
+  whatsapp         String?
+  consentFlagsJson Json?
+  preferredChannel String        @default("whatsapp")
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  deletedAt        DateTime?
+
+  organization     Organization? @relation(fields: [organizationId], references: [id])
+  leads            Lead[]
+}
+
+model Lead {
+  id             String         @id @default(uuid()) @db.Uuid
+  code           String         @unique // e.g. LD-2027-0001
+  organizationId String?        @db.Uuid
+  contactId      String?        @db.Uuid
+  source         LeadSource
+  segment        String?
+  needSummary    String?
+  score          Int            @default(0)
+  stage          LeadStage      @default(NEW)
+  lostReason     String?
+  ownerId        String?        @db.Uuid
+  utmJson        Json?
+  estimatedValue Decimal?       @db.Decimal(14, 2)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  deletedAt      DateTime?
+
+  organization   Organization?  @relation(fields: [organizationId], references: [id])
+  contact        Contact?       @relation(fields: [contactId], references: [id])
+  owner          User?          @relation(fields: [ownerId], references: [id])
+  quotes         Quote[]
+  tnaSubmissions TnaSubmission[]
+  conversations  Conversation[]
+  publicSubmission PublicLeadSubmission?
+  notification LeadNotificationOutbox?
+}
+
+enum PublicLeadKind {
+  TNA
+  RFQ
+  TOPIC
+  PRICE_UNLOCK
+}
+
+model PublicLeadSubmission {
+  id               String         @id @default(uuid()) @db.Uuid
+  leadId           String         @unique @db.Uuid
+  consentRecordId  String         @unique @db.Uuid
+  kind             PublicLeadKind
+  idempotencyKey   String         @unique @db.VarChar(64)
+  payloadDigest    String         @db.VarChar(64)
+  referenceCode    String         @unique
+  formRecordId     String?        @db.Uuid
+  name             String
+  email            String
+  title            String
+  organization     String
+  whatsapp         String
+  createdAt        DateTime       @default(now())
+
+  lead             Lead           @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  consent          ConsentRecord  @relation(fields: [consentRecordId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+}
+
+enum LeadNotificationStatus {
+  PENDING
+  SENDING
+  SENT
+  DEAD
+}
+
+model LeadNotificationOutbox {
+  leadId         String                 @id @db.Uuid
+  status         LeadNotificationStatus @default(PENDING)
+  attempts       Int                    @default(0)
+  nextAttemptAt  DateTime               @default(now())
+  leaseUntil     DateTime?
+  claimToken     String?                @db.Uuid
+  sentAt         DateTime?
+  lastError      String?
+  createdAt      DateTime               @default(now())
+  lead           Lead                   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@index([status, leaseUntil])
+}
+
+model Quote {
+  id             String        @id @default(uuid()) @db.Uuid
+  number         String        @unique
+  version        Int           @default(1)
+  leadId         String?       @db.Uuid
+  organizationId String?       @db.Uuid
+  subtotal       Decimal       @db.Decimal(14, 2)
+  discount       Decimal       @db.Decimal(14, 2) @default(0)
+  tax            Decimal       @db.Decimal(14, 2) @default(0)
+  total          Decimal       @db.Decimal(14, 2)
+  validUntil     DateTime
+  status         QuoteStatus   @default(DRAFT)
+  approvalState  String        @default("NOT_REQUIRED")
+  pdfUrl         String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+
+  lead           Lead?         @relation(fields: [leadId], references: [id])
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  items          QuoteItem[]
+}
+
+model QuoteItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  quoteId      String   @db.Uuid
+  refType      String   // program | flagship | package | bundle
+  refId        String
+  title        String
+  participants Int      @default(25)
+  batches      Int      @default(1)
+  format       String   @default("INHOUSE")
+  targetMonth  String?
+  unitPrice    Decimal  @db.Decimal(14, 2)
+  lineTotal    Decimal  @db.Decimal(14, 2)
+
+  quote        Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+}
+
+model TnaSubmission {
+  id                 String   @id @default(uuid()) @db.Uuid
+  leadId             String?  @db.Uuid
+  organizationName   String
+  unitName           String
+  kpiText            String?
+  gapsJson           Json
+  requestedPrograms  Json
+  recommendationJson Json?
+  createdAt          DateTime @default(now())
+
+  lead               Lead?    @relation(fields: [leadId], references: [id])
+}
+
+model Registration {
+  id               String        @id @default(uuid()) @db.Uuid
+  sessionId        String        @db.Uuid
+  participantsJson Json
+  paymentStatus    String        @default("PENDING")
+  invoiceNo        String?       @unique
+  promoCode        String?
+  totalAmount      Decimal       @db.Decimal(14, 2)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  session          PublicSession @relation(fields: [sessionId], references: [id])
+}
+
+model Promo {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique
+  type        String   // PERCENT | FIXED | EARLY_BIRD | GROUP | BUNDLE
+  value       Decimal  @db.Decimal(14, 2)
+  validFrom   DateTime
+  validTo     DateTime
+  quota       Int?
+  usedCount   Int      @default(0)
+  segmentIds  String[]
+  programIds  String[]
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Conversation {
+  id             String    @id @default(uuid()) @db.Uuid
+  channel        String    @default("web") // web | whatsapp
+  leadId         String?   @db.Uuid
+  transcriptJson Json
+  handoffAt      DateTime?
+  agentId        String?   @db.Uuid
+  rating         Int?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  lead           Lead?     @relation(fields: [leadId], references: [id])
+}
+
+model KbDocument {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String
+  sourceType   String   // pdf | docx | url | db
+  chunksJson   Json
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+}
+
+model ClientCatalog {
+  id              String       @id @default(uuid()) @db.Uuid
+  organizationId  String       @db.Uuid
+  slug            String       @unique
+  accessTokenHash String
+  programIds      String[]
+  customPricesJson Json?
+  brandingJson    Json?
+  expiresAt       DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id])
+}

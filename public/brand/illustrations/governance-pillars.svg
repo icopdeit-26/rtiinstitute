@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1D3A"/>
+      <stop offset="55%" stop-color="#153260"/>
+      <stop offset="100%" stop-color="#0D2242"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE39C"/>
+      <stop offset="50%" stop-color="#D9A33A"/>
+      <stop offset="100%" stop-color="#A6741D"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="320" cy="150" r="175" fill="#F3CB6E" fill-opacity="0.09"/>
+  <!-- Architectural Pediment Roof -->
+  <polygon points="145,124 320,46 495,124" fill="#10294E" stroke="url(#gold)" stroke-width="3"/>
+  <polygon points="182,114 320,58 458,114" fill="url(#gold)" fill-opacity="0.16"/>
+  <circle cx="320" cy="92" r="14" fill="url(#gold)"/>
+  <!-- Top Entablature -->
+  <rect x="136" y="124" width="368" height="18" rx="4" fill="url(#gold)"/>
+  <!-- 4 Classical Governance Pillars (TARIF / GCG) -->
+  <g fill="#FFFFFF" fill-opacity="0.12" stroke="#F3CB6E" stroke-opacity="0.55" stroke-width="1.8">
+    <rect x="168" y="146" width="38" height="136" rx="4"/>
+    <rect x="256" y="146" width="38" height="136" rx="4"/>
+    <rect x="346" y="146" width="38" height="136" rx="4"/>
+    <rect x="434" y="146" width="38" height="136" rx="4"/>
+  </g>
+  <!-- Fluted inner highlights -->
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2">
+    <line x1="181" y1="158" x2="181" y2="270"/>
+    <line x1="193" y1="158" x2="193" y2="270"/>
+    <line x1="269" y1="158" x2="269" y2="270"/>
+    <line x1="281" y1="158" x2="281" y2="270"/>
+    <line x1="359" y1="158" x2="359" y2="270"/>
+    <line x1="371" y1="158" x2="371" y2="270"/>
+    <line x1="447" y1="158" x2="447" y2="270"/>
+    <line x1="459" y1="158" x2="459" y2="270"/>
+  </g>
+  <!-- Stepped Base -->
+  <rect x="132" y="282" width="376" height="16" rx="4" fill="url(#gold)" fill-opacity="0.9"/>
+  <rect x="110" y="298" width="420" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.16"/>
+</svg>

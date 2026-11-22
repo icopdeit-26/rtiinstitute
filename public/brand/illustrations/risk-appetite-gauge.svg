@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1D39"/>
+      <stop offset="55%" stop-color="#132E58"/>
+      <stop offset="100%" stop-color="#0D2242"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7D98B"/>
+      <stop offset="50%" stop-color="#D9A33A"/>
+      <stop offset="100%" stop-color="#B07D20"/>
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="160" y1="220" x2="480" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="52%" stop-color="#F3CB6E"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B1D39" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <!-- Subtle drafting grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 72H640M0 144H640M0 216H640M0 288H640"/>
+    <path d="M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/>
+  </g>
+  <!-- Left glass card: Risk Heatmap -->
+  <rect x="34" y="54" width="150" height="196" rx="14" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <rect x="50" y="72" width="76" height="8" rx="4" fill="#F3CB6E" fill-opacity="0.85"/>
+  <rect x="50" y="88" width="114" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.22"/>
+  <!-- 4x4 Heatmap matrix -->
+  <g transform="translate(50 110)">
+    <rect x="0" y="0" width="24" height="24" rx="5" fill="#10B981" fill-opacity="0.55"/>
+    <rect x="30" y="0" width="24" height="24" rx="5" fill="#F3CB6E" fill-opacity="0.65"/>
+    <rect x="60" y="0" width="24" height="24" rx="5" fill="#F59E0B" fill-opacity="0.8"/>
+    <rect x="90" y="0" width="24" height="24" rx="5" fill="#EF4444" fill-opacity="0.85"/>
+    <rect x="0" y="30" width="24" height="24" rx="5" fill="#10B981" fill-opacity="0.7"/>
+    <rect x="30" y="30" width="24" height="24" rx="5" fill="#10B981" fill-opacity="0.45"/>
+    <rect x="60" y="30" width="24" height="24" rx="5" fill="#F3CB6E" fill-opacity="0.8"/>
+    <rect x="90" y="30" width="24" height="24" rx="5" fill="#F59E0B" fill-opacity="0.85"/>
+    <rect x="0" y="60" width="24" height="24" rx="5" fill="#0EA5E9" fill-opacity="0.5"/>
+    <rect x="30" y="60" width="24" height="24" rx="5" fill="#10B981" fill-opacity="0.75"/>
+    <rect x="60" y="60" width="24" height="24" rx="5" fill="#10B981" fill-opacity="0.55"/>
+    <rect x="90" y="60" width="24" height="24" rx="5" fill="#F3CB6E" fill-opacity="0.85"/>
+    <rect x="0" y="90" width="24" height="24" rx="5" fill="#0EA5E9" fill-opacity="0.35"/>
+    <rect x="30" y="90" width="24" height="24" rx="5" fill="#0EA5E9" fill-opacity="0.5"/>
+    <rect x="60" y="90" width="24" height="24" rx="5" fill="#10B981" fill-opacity="0.7"/>
+    <rect x="90" y="90" width="24" height="24" rx="5" fill="#10B981" fill-opacity="0.55"/>
+  </g>
+  <!-- Center-right Risk Appetite Gauge Card -->
+  <rect x="208" y="38" width="398" height="270" rx="18" fill="#0A1830" fill-opacity="0.72" stroke="#F3CB6E" stroke-opacity="0.32" stroke-width="1.5"/>
+  <!-- Outer dashed dial ring -->
+  <path d="M 272 232 A 136 136 0 0 1 544 232" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="4 6"/>
+  <!-- Main color tolerance arc -->
+  <path d="M 294 232 A 114 114 0 0 1 522 232" stroke="url(#arcGrad)" stroke-width="20" stroke-linecap="round"/>
+  <!-- Inner track -->
+  <path d="M 322 232 A 86 86 0 0 1 494 232" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="3"/>
+  <!-- Gold needle pointing to optimal tolerance zone -->
+  <g transform="translate(408 232)">
+    <polygon points="-6,0 0,-98 6,0" transform="rotate(-18)" fill="url(#gold)"/>
+    <circle cx="0" cy="0" r="14" fill="#0F2342" stroke="url(#gold)" stroke-width="4"/>
+    <circle cx="0" cy="0" r="5" fill="#F7D98B"/>
+  </g>
+  <!-- Bottom KPI mini bars -->
+  <g transform="translate(244 264)">
+    <rect x="0" y="0" width="96" height="24" rx="6" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.45"/>
+    <rect x="12" y="9" width="44" height="6" rx="3" fill="#34D399"/>
+    <rect x="114" y="0" width="98" height="24" rx="6" fill="#F3CB6E" fill-opacity="0.18" stroke="#F3CB6E" stroke-opacity="0.55"/>
+    <rect x="126" y="9" width="54" height="6" rx="3" fill="#F7D98B"/>
+    <rect x="230" y="0" width="96" height="24" rx="6" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-opacity="0.4"/>
+    <rect x="242" y="9" width="38" height="6" rx="3" fill="#FCA5A5"/>
+  </g>
+</svg>

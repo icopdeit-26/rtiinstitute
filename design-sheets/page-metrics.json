@@ -1,0 +1,488 @@
+[
+  {
+    "id": "01",
+    "slug": "beranda",
+    "name": "Beranda (Homepage)",
+    "route": "/",
+    "template": "/",
+    "filename": "01-beranda.png",
+    "sizeKB": 3051,
+    "scale": 1.5,
+    "title": "RTI Institute — Strategic Learning & Human Capital Development Partner",
+    "h1": "Developing People. Strengthening Institutions. Transforming Banking.",
+    "h2s": [
+      "Susun RBB 2028 yang Patuh Regulasi & Terukur Eksekusinya",
+      "Efisiensi Biaya 6–21% untuk Kalender Kompetensi Tahunan Institusi",
+      "Percepat Adopsi AI & Ketahanan Siber Tanpa Mengorbankan Kepatuhan",
+      "Kurasi Program untuk 10 Segmen Jasa Keuangan",
+      "Dari Kebutuhan TNA ke Pelaksanaan dalam 4 Langkah",
+      "Arsitektur Kurikulum Berdasarkan Fungsi Perbankan",
+      "Program Unggulan dengan Metodologi 4 Tahap",
+      "Prioritas Kepatuhan OJK, Bank Indonesia & Industri",
+      "Skema Kemitraan Berjenjang Sesuai Maturitas Institusi",
+      "Deliverable Terstandar untuk Pertanggungjawaban HRD",
+      "Diskusikan Rencana Pengembangan SDM & RBB 2027 Institusi Anda"
+    ],
+    "width": 1440,
+    "height": 7829,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Developing People. Strengthening Institutions. Transforming Banking.",
+        "height": 732
+      },
+      {
+        "index": 2,
+        "heading": "Pengumuman Katalog 2027",
+        "height": 138
+      },
+      {
+        "index": 3,
+        "heading": "Kurasi Program untuk 10 Segmen Jasa Keuangan",
+        "height": 730
+      },
+      {
+        "index": 4,
+        "heading": "Dari Kebutuhan TNA ke Pelaksanaan dalam 4 Langkah",
+        "height": 633
+      },
+      {
+        "index": 5,
+        "heading": "Section 5",
+        "height": 185
+      },
+      {
+        "index": 6,
+        "heading": "Pemetaan Program Berdasarkan Jenjang Jabatan Bank",
+        "height": 539
+      },
+      {
+        "index": 7,
+        "heading": "Arsitektur Kurikulum Berdasarkan Fungsi Perbankan",
+        "height": 634
+      },
+      {
+        "index": 8,
+        "heading": "Program Unggulan dengan Metodologi 4 Tahap",
+        "height": 709
+      },
+      {
+        "index": 9,
+        "heading": "Prioritas Kepatuhan OJK, Bank Indonesia & Industri",
+        "height": 1132
+      },
+      {
+        "index": 10,
+        "heading": "Skema Kemitraan Berjenjang Sesuai Maturitas Institusi",
+        "height": 561
+      },
+      {
+        "index": 11,
+        "heading": "Deliverable Terstandar untuk Pertanggungjawaban HRD",
+        "height": 678
+      },
+      {
+        "index": 12,
+        "heading": "Diskusikan Rencana Pengembangan SDM & RBB 2027 Institusi Anda",
+        "height": 610
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "slug": "program-explorer",
+    "name": "Katalog Program Explorer",
+    "route": "/program",
+    "template": "/program",
+    "filename": "02-program-explorer.png",
+    "sizeKB": 1126,
+    "scale": 1.5,
+    "title": "Program Explorer — 306 Program Pelatihan Jasa Keuangan 2027 | RTI Institute",
+    "h1": "Program Explorer Katalog 2027",
+    "h2s": [],
+    "width": 1440,
+    "height": 4142,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Program Explorer Katalog 2027",
+        "height": 279
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "slug": "detail-program",
+    "name": "Detail Program",
+    "route": "/program/dtc-01-digital-banking-fundamentals",
+    "template": "/program/[codeSlug]",
+    "filename": "03-detail-program.png",
+    "sizeKB": 833,
+    "scale": 1.5,
+    "title": "SBG-01 Fundamental Banking Sales & Product Knowledge | RTI Institute",
+    "h1": "Fundamental Banking Sales & Product Knowledge",
+    "h2s": [
+      "Latar Belakang, Relevansi Bisnis & Regulasi",
+      "Tujuan Pembelajaran, Kompetensi & Pokok Bahasan",
+      "Deliverable Kerja, Learning Outcomes & Metodologi",
+      "Program Terkait di Sales & Growth"
+    ],
+    "width": 1440,
+    "height": 2840,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Fundamental Banking Sales & Product Knowledge",
+        "height": 481
+      },
+      {
+        "index": 2,
+        "heading": "Latar Belakang, Relevansi Bisnis & Regulasi",
+        "height": 2088
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "slug": "detail-academy",
+    "name": "Detail Academy",
+    "route": "/academy/banking-sales-business-growth",
+    "template": "/academy/[slug]",
+    "filename": "04-detail-academy.png",
+    "sizeKB": 2539,
+    "scale": 1.5,
+    "title": "SBG — Banking Sales & Business Growth | RTI Institute",
+    "h1": "Banking Sales & Business Growth",
+    "h2s": [
+      "Mengapa Academy Ini Penting",
+      "Sasaran & KPI Utama",
+      "Standar Trainer & Evaluasi",
+      "Daftar 44 Program Sales & Growth"
+    ],
+    "width": 1440,
+    "height": 8089,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Banking Sales & Business Growth",
+        "height": 270
+      },
+      {
+        "index": 2,
+        "heading": "Mengapa Academy Ini Penting",
+        "height": 7270
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "slug": "flagship-index",
+    "name": "Daftar Program Flagship",
+    "route": "/flagship",
+    "template": "/flagship",
+    "filename": "05-flagship-index.png",
+    "sizeKB": 648,
+    "scale": 1.5,
+    "title": "15 Program Flagship 2027 — RTI Institute | RTI Institute",
+    "h1": "Program Unggulan dengan Learning Journey 4 Tahap",
+    "h2s": [
+      "Banking Business Growth Accelerator",
+      "CASA & Funding Excellence",
+      "Advanced Credit Analysis Masterclass",
+      "Collateral Valuation & Risk Management",
+      "Strategic Branch Manager Development",
+      "Treasury, ALCO & Balance Sheet Management",
+      "Integrated GRC Masterclass",
+      "Banking Internal Audit & ICOFR Excellence",
+      "CRMS & Sustainable Banking Masterclass",
+      "AI for Banking Professionals",
+      "Banking Cybersecurity & Digital Resilience",
+      "Customer Trust & Service Excellence Challenge"
+    ],
+    "width": 1440,
+    "height": 2532,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Program Unggulan dengan Learning Journey 4 Tahap",
+        "height": 327
+      },
+      {
+        "index": 2,
+        "heading": "Banking Business Growth Accelerator",
+        "height": 1656
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "slug": "detail-flagship",
+    "name": "Detail Program Flagship",
+    "route": "/flagship/flg-01-banking-business-growth-accelerator",
+    "template": "/flagship/[code]",
+    "filename": "06-detail-flagship.png",
+    "sizeKB": 984,
+    "scale": 1.5,
+    "title": "FLG-01 Banking Business Growth Accelerator | RTI Institute",
+    "h1": "Banking Business Growth Accelerator",
+    "h2s": [
+      "Learning Journey 4 Tahap",
+      "Agenda & Struktur Modul",
+      "Deliverable & Indikator Dampak",
+      "Pilihan Opsi Investasi (A / B / C)"
+    ],
+    "width": 1440,
+    "height": 2680,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Banking Business Growth Accelerator",
+        "height": 300
+      },
+      {
+        "index": 2,
+        "heading": "Learning Journey 4 Tahap",
+        "height": 1447
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "slug": "learning-pathway",
+    "name": "Detail Learning Pathway",
+    "route": "/pathway/relationship-manager-commercial",
+    "template": "/pathway/[slug]",
+    "filename": "07-learning-pathway.png",
+    "sizeKB": 679,
+    "scale": 1.5,
+    "title": "Pathway: Relationship Manager & Commercial Banker | RTI Institute",
+    "h1": "Relationship Manager & Commercial Banker",
+    "h2s": [
+      "Urutan Program Bertahap",
+      "Seluruh 15 Learning Pathway"
+    ],
+    "width": 1440,
+    "height": 1503,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Relationship Manager & Commercial Banker",
+        "height": 236
+      },
+      {
+        "index": 2,
+        "heading": "Urutan Program Bertahap",
+        "height": 718
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "slug": "solusi-segmen",
+    "name": "Solusi per Segmen Industri",
+    "route": "/solusi/bank-umum-bpd",
+    "template": "/solusi/[segmen]",
+    "filename": "08-solusi-segmen.png",
+    "sizeKB": 1059,
+    "scale": 1.5,
+    "title": "Solusi Bank Umum & BPD | RTI Institute",
+    "h1": "Bangun Kapabilitas Bank Umum & BPD yang Patuh Regulasi dan Unggul secara Komersial",
+    "h2s": [
+      "Tantangan Khas & Prioritas Kompetensi",
+      "Program Rekomendasi untuk Bank Umum & BPD (12)",
+      "Pertanyaan yang Sering Diajukan"
+    ],
+    "width": 1440,
+    "height": 3656,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Bangun Kapabilitas Bank Umum & BPD yang Patuh Regulasi dan Unggul secara Komersial",
+        "height": 403
+      },
+      {
+        "index": 2,
+        "heading": "Tantangan Khas & Prioritas Kompetensi",
+        "height": 2704
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "slug": "hot-topic-2027",
+    "name": "Detail Hot Topic 2027",
+    "route": "/topik/rbb-pojk-17-2026",
+    "template": "/topik/[slug]",
+    "filename": "09-hot-topic-2027.png",
+    "sizeKB": 1056,
+    "scale": 1.5,
+    "title": "Hot Topic 2027: Kesiapan RBB & Strategi 2027–2028 (POJK 17/2026) | RTI Institute",
+    "h1": "Kesiapan RBB & Strategi 2027–2028 (POJK 17/2026)",
+    "h2s": [
+      "Dampak bagi Institusi",
+      "Deliverable Utama",
+      "Rujukan Regulasi & Standar",
+      "Program Terkait Topik Ini (6)",
+      "8 Hot Topics 2027"
+    ],
+    "width": 1440,
+    "height": 3996,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Kesiapan RBB & Strategi 2027–2028 (POJK 17/2026)",
+        "height": 326
+      },
+      {
+        "index": 2,
+        "heading": "Dampak bagi Institusi",
+        "height": 1807
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "slug": "harga-kemitraan",
+    "name": "Harga & Kemitraan Tahunan",
+    "route": "/harga",
+    "template": "/harga",
+    "filename": "10-harga-kemitraan.png",
+    "sizeKB": 1849,
+    "scale": 1.5,
+    "title": "Harga, Tier Investasi & Annual Learning Partnership 2027 | RTI Institute",
+    "h1": "Skema Investasi & Kemitraan Tahunan 2027",
+    "h2s": [
+      "Tier Harga In-House & Kelas Publik",
+      "Paket Kemitraan Tahunan (Efisiensi 6–21%)",
+      "Bundel Training + Consulting",
+      "8 Skema Kerja Sama Fleksibel",
+      "Cakupan Investasi Standar"
+    ],
+    "width": 1440,
+    "height": 6743,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Skema Investasi & Kemitraan Tahunan 2027",
+        "height": 305
+      },
+      {
+        "index": 2,
+        "heading": "Kelas Publik",
+        "height": 3838
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "slug": "request-tema",
+    "name": "Request Tema Pelatihan Kustom",
+    "route": "/request-tema",
+    "template": "/request-tema",
+    "filename": "11-request-tema.png",
+    "sizeKB": 839,
+    "scale": 1.5,
+    "title": "Request Tema Pelatihan Kustom — RTI Institute | RTI Institute",
+    "h1": "Request Tema Pelatihan Khusus Institusi Anda",
+    "h2s": [
+      "Spesifikasi Tema & Ruang Lingkup Pelatihan",
+      "Profil PIC & Institusi (Tujuan Pengiriman Proposal & Silabus)",
+      "Konsultasi Cepat dengan Tim Kurikulum"
+    ],
+    "width": 1440,
+    "height": 2233,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Request Tema Pelatihan Khusus Institusi Anda",
+        "height": 399
+      },
+      {
+        "index": 2,
+        "heading": "Spesifikasi Tema & Ruang Lingkup Pelatihan",
+        "height": 1285
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "slug": "tentang-kami",
+    "name": "Tentang RTI Institute",
+    "route": "/tentang",
+    "template": "/tentang",
+    "filename": "12-tentang-kami.png",
+    "sizeKB": 986,
+    "scale": 1.5,
+    "title": "Tentang RTI Institute — Strategic Learning & Human Capital Partner | RTI Institute",
+    "h1": "RTI Institute — Strategic Learning & Human Capital Development Partner",
+    "h2s": [
+      "Beyond Training. Building Capabilities. Delivering Business Impact.",
+      "Mulai Perencanaan SDM 2027"
+    ],
+    "width": 1440,
+    "height": 1772,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "RTI Institute — Strategic Learning & Human Capital Development Partner",
+        "height": 438
+      },
+      {
+        "index": 2,
+        "heading": "Beyond Training. Building Capabilities. Delivering Business Impact.",
+        "height": 786
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "slug": "kontak-konsultasi",
+    "name": "Kontak & Konsultasi",
+    "route": "/kontak",
+    "template": "/kontak",
+    "filename": "13-kontak-konsultasi.png",
+    "sizeKB": 300,
+    "scale": 1.5,
+    "title": "Kontak & Konsultasi — RTI Institute | RTI Institute",
+    "h1": "Hubungi Tim Business & Training Consultation",
+    "h2s": [
+      "Saluran Resmi RTI Institute",
+      "Pindai QR untuk Konsultasi Cepat"
+    ],
+    "width": 1440,
+    "height": 1356,
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Hubungi Tim Business & Training Consultation",
+        "height": 279
+      },
+      {
+        "index": 2,
+        "heading": "Saluran Resmi RTI Institute",
+        "height": 528
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "slug": "kebijakan-privasi",
+    "name": "Kebijakan Privasi (UU PDP)",
+    "route": "/privasi",
+    "template": "/privasi",
+    "filename": "14-kebijakan-privasi.png",
+    "sizeKB": 309,
+    "scale": 1.5,
+    "title": "Kebijakan Privasi & Kepatuhan UU No. 27/2022 (UU PDP) | RTI Institute",
+    "h1": "Kebijakan Pelindungan Data Pribadi",
+    "h2s": [
+      "1. Tujuan & Dasar Pemrosesan Data",
+      "2. Hak Subjek Data Pribadi",
+      "3. Retensi & Keamanan Data",
+      "Kontak Pejabat Pelindungan Data Pribadi (DPO)"
+    ],
+    "width": 1440,
+    "height": 1265,
+    "sections": []
+  }
+]

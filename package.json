@@ -1,0 +1,74 @@
+{
+  "name": "rti-institute-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RTI Institute — Learning Commerce & AI Sales Platform",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src prisma scripts tests next.config.ts vitest.config.ts",
+    "typecheck": "tsc --noEmit",
+    "security:deps": "npm audit --audit-level=high",
+    "db:local": "node scripts/dev-postgres.mjs",
+    "db:generate": "prisma generate",
+    "db:push": "node --env-file-if-exists=.env --import tsx scripts/dev-schema.ts push",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx scripts/dev-schema.ts migrate",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node --env-file-if-exists=.env --import tsx prisma/seed.ts",
+    "db:initialize": "node --env-file-if-exists=.env --import tsx prisma/seed.ts --initialize",
+    "db:provision-admin": "node --env-file-if-exists=.env --import tsx scripts/provision-admin.ts",
+    "db:import:excel": "node --env-file-if-exists=.env --import tsx prisma/importers/cli.ts",
+    "db:import:training-assets": "node --env-file-if-exists=.env --import tsx scripts/import-training-assets.ts",
+    "db:retention": "node --env-file-if-exists=.env --import tsx scripts/lead-data-retention.ts",
+    "db:studio": "prisma studio",
+    "test": "vitest run",
+    "test:production": "tsx scripts/verify-production.ts",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "^3.0.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "framer-motion": "^12.15.0",
+    "jose": "^6.0.11",
+    "lucide-react": "^0.511.0",
+    "next": "16.4.6",
+    "otplib": "^12.0.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@electric-sql/pglite-socket": "^0.2.20",
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.15.29",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "16.4.6",
+    "prisma": "6.19.3",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": "^24.22.3 || ^26.13.1"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.5"
+    }
+  }
+}

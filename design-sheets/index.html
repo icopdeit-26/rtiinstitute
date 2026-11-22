@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTI Institute — Website Design Sheets (14 Halaman Publik, Atas ke Bawah)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-deep: #071528;
+      --royal: #1B4B8A;
+      --gold: #A8843E;
+      --gold-light: #E2C78E;
+      --teal: #0F766E;
+      --surface: #F4F7FB;
+      --card: #FFFFFF;
+      --text: #0B1F3A;
+      --muted: #475569;
+      --border: rgba(11, 31, 58, 0.12);
+      --border-strong: rgba(11, 31, 58, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--text); background: var(--surface); }
+    body { margin: 0; }
+    h1, h2, .serif { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(7, 21, 40, 0.96); color: #fff;
+      border-bottom: 2px solid var(--gold);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 1520px; margin: 0 auto; padding: 12px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy-deep); font-weight: 800; font-size: 13px;
+      display: grid; place-items: center; font-family: ui-monospace, monospace;
+    }
+    .brand strong { display: block; font-size: 14px; letter-spacing: -0.01em; }
+    .brand span { display: block; font-size: 10.5px; color: var(--gold-light); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .jump-select {
+      height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #fff; padding: 0 10px; font-size: 12px; font-weight: 600;
+    }
+    .jump-select option { color: #0B1F3A; background: #fff; }
+    .mode-group { display: inline-flex; background: rgba(255,255,255,0.08); border-radius: 8px; padding: 3px; border: 1px solid rgba(255,255,255,0.15); }
+    .mode-btn {
+      border: 0; background: transparent; color: rgba(255,255,255,0.75);
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--gold-light); color: var(--navy-deep); }
+    .btn-pdf {
+      height: 36px; border-radius: 8px; border: 1px solid rgba(226,199,142,0.45);
+      background: var(--teal); color: #fff; padding: 0 14px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-pdf:hover { filter: brightness(1.1); }
+
+    .container { max-width: 1520px; margin: 0 auto; padding: 28px 24px 64px; }
+
+    /* Cover Sheet */
+    .cover {
+      background: linear-gradient(135deg, #071528 0%, #0E2749 60%, #0B1F3A 100%);
+      color: #fff; border-radius: 16px; padding: 36px 40px;
+      border: 1px solid rgba(226,199,142,0.3); position: relative; overflow: hidden;
+      box-shadow: 0 18px 40px -18px rgba(7,21,40,0.45);
+    }
+    .cover::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+    .cover-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light);
+    }
+    .cover-kicker::before { content: ""; width: 26px; height: 2px; background: var(--gold-light); }
+    .cover h1 { margin: 14px 0 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; font-weight: 600; }
+    .cover h1 em { color: var(--gold-light); font-style: italic; }
+    .cover-sub { margin: 12px 0 0; max-width: 780px; color: rgba(255,255,255,0.8); font-size: 14.5px; line-height: 1.6; }
+    .cover-stats {
+      margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.14);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px;
+    }
+    .stat strong { display: block; font-family: 'Fraunces', serif; font-size: 30px; color: var(--gold-light); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .stat span { display: block; margin-top: 4px; font-size: 11.5px; color: rgba(255,255,255,0.75); font-weight: 600; }
+
+    /* Design System & TOC */
+    .overview-grid { margin-top: 24px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+    @media (max-width: 1080px) { .overview-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; box-shadow: 0 2px 12px -6px rgba(11,31,58,0.08);
+    }
+    .kicker { font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); display: block; }
+    .card h3 { margin: 6px 0 14px; font-family: 'Fraunces', serif; font-size: 21px; font-weight: 600; }
+
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .swatches { grid-template-columns: repeat(2, 1fr); } }
+    .swatch { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .swatch-color { height: 42px; }
+    .swatch-meta { padding: 8px 9px; }
+    .swatch-meta strong { display: block; font-size: 11px; }
+    .swatch-meta code { display: block; font-size: 9.5px; color: var(--royal); margin-top: 2px; }
+    .swatch-meta span { display: block; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+
+    .typo-box {
+      margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .typo-box .sample-serif { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; margin: 4px 0; }
+    .typo-box .sample-sans { font-size: 13px; color: var(--muted); margin: 4px 0; line-height: 1.45; }
+    .levels-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .lvl { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 5px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .lvl-b { background: rgba(15,118,110,0.14); color: #0F766E; }
+    .lvl-i { background: rgba(27,75,138,0.14); color: #1B4B8A; }
+    .lvl-a { background: rgba(91,67,158,0.14); color: #5B439E; }
+    .lvl-e { background: #0B1F3A; color: #E2C78E; }
+
+    /* TOC */
+    .toc-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-row {
+      display: grid; grid-template-columns: 36px 1.2fr 1.1fr 96px 115px 54px; align-items: center; gap: 8px;
+      padding: 8.5px 12px; font-size: 11.5px; text-decoration: none; color: var(--text);
+      border-bottom: 1px solid var(--border); transition: background 0.15s;
+    }
+    .toc-row:last-child { border-bottom: 0; }
+    .toc-row:hover { background: var(--surface); }
+    .toc-no { font-family: ui-monospace, monospace; font-weight: 800; color: var(--gold); }
+    .toc-name { font-weight: 700; }
+    .toc-route code { color: var(--royal); font-size: 10.5px; }
+    .toc-cat { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .toc-dim { font-family: ui-monospace, monospace; font-size: 10.5px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .toc-sec { font-size: 10px; font-weight: 700; text-align: right; color: var(--teal); }
+    @media (max-width: 780px) {
+      .toc-row { grid-template-columns: 30px 1fr auto; }
+      .toc-route, .toc-cat, .toc-sec { display: none; }
+    }
+
+    /* Sheet View */
+    .sheets-stack { margin-top: 32px; display: flex; flex-direction: column; gap: 36px; }
+    .design-sheet {
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 8px 26px -14px rgba(11,31,58,0.16);
+      scroll-margin-top: 84px;
+    }
+    .sheet-bar {
+      background: #0B1F3A; color: #fff; padding: 16px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .sheet-bar-left { display: flex; align-items: center; gap: 14px; }
+    .sheet-badge {
+      background: var(--gold-light); color: var(--navy-deep); font-family: ui-monospace, monospace;
+      font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 6px; letter-spacing: 0.08em; flex-shrink: 0;
+    }
+    .sheet-bar h2 { margin: 0; font-size: 20px; font-weight: 600; color: #fff; }
+    .sheet-meta-line { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: rgba(255,255,255,0.72); }
+    .sheet-meta-line code { color: var(--gold-light); }
+    .sheet-bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .dim-pill, .cat-pill {
+      font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700;
+      padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+    }
+    .btn-zoom, .btn-raw {
+      height: 32px; padding: 0 12px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn-zoom { border: 0; background: var(--gold-light); color: var(--navy-deep); }
+    .btn-raw { border: 1px solid rgba(255,255,255,0.28); color: #fff; background: transparent; }
+    .btn-zoom:hover, .btn-raw:hover { filter: brightness(1.08); }
+
+    .sheet-grid {
+      display: grid; grid-template-columns: 390px 1fr; gap: 24px; padding: 22px; align-items: start;
+      background: #EDF2F8;
+    }
+    @media (max-width: 1080px) { .sheet-grid { grid-template-columns: 1fr; } }
+
+    .spec-panel {
+      position: sticky; top: 82px; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; max-height: calc(100vh - 104px); overflow-y: auto;
+    }
+    .spec-purpose { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .spec-purpose p { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+    .spec-sections { margin-top: 14px; }
+    .sec-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 9px; }
+    .sec-item { display: flex; gap: 10px; align-items: flex-start; padding-bottom: 9px; border-bottom: 1px dashed var(--border); }
+    .sec-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sec-num {
+      flex-shrink: 0; width: 24px; height: 22px; border-radius: 5px; background: var(--navy);
+      color: var(--gold-light); font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800;
+      display: grid; place-items: center; margin-top: 1px;
+    }
+    .sec-body strong { display: block; font-size: 12px; color: var(--text); }
+    .sec-body p { margin: 2px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
+
+    .artboard-wrap {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border-strong);
+      background: #fff; box-shadow: 0 12px 30px -14px rgba(11,31,58,0.22);
+    }
+    .browser-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 14px; background: #F1F5F9; border-bottom: 1px solid var(--border);
+    }
+    .chrome-dots { display: flex; gap: 6px; }
+    .chrome-dots span { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; }
+    .chrome-dots span:nth-child(1) { background: #F87171; }
+    .chrome-dots span:nth-child(2) { background: #FBBF24; }
+    .chrome-dots span:nth-child(3) { background: #34D399; }
+    .chrome-url {
+      flex: 1; text-align: center; font-family: ui-monospace, monospace; font-size: 11px;
+      color: var(--muted); background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .chrome-size { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; color: var(--royal); }
+    .artboard-btn { display: block; width: 100%; border: 0; padding: 0; background: #fff; cursor: zoom-in; }
+    .artboard-btn img { display: block; width: 100%; height: auto; }
+
+    /* Gallery Mode */
+    .gallery-grid {
+      display: none; margin-top: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; align-items: start;
+    }
+    body.mode-gallery .sheets-stack { display: none; }
+    body.mode-gallery .gallery-grid { display: grid; }
+    .gal-card {
+      background: #fff; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden;
+      box-shadow: 0 6px 20px -10px rgba(11,31,58,0.14);
+    }
+    .gal-head {
+      background: var(--navy); color: #fff; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--gold);
+    }
+    .gal-title { flex: 1; min-width: 0; }
+    .gal-title strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gal-title code { display: block; font-size: 10px; color: var(--gold-light); margin-top: 2px; }
+    .btn-zoom-sm {
+      border: 0; background: var(--gold-light); color: var(--navy-deep); font-size: 11px; font-weight: 800;
+      padding: 5px 9px; border-radius: 6px; cursor: pointer;
+    }
+    .gal-img-wrap { cursor: zoom-in; background: #fff; }
+    .gal-img-wrap img { display: block; width: 100%; height: auto; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 120; background: rgba(7, 21, 40, 0.92);
+      display: none; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 20px; background: #071528; border-bottom: 1px solid rgba(255,255,255,0.14); color: #fff;
+    }
+    .lb-title { font-size: 14px; font-weight: 700; }
+    .lb-title small { display: block; font-size: 11px; color: var(--gold-light); font-family: ui-monospace, monospace; }
+    .lb-actions { display: flex; align-items: center; gap: 8px; }
+    .lb-btn {
+      height: 34px; padding: 0 12px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .lb-btn.primary { background: var(--gold-light); color: var(--navy-deep); border-color: transparent; }
+    .lb-stage { flex: 1; overflow: auto; padding: 24px; text-align: center; }
+    .lb-stage img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .lb-stage.actual img { max-width: none; width: 1440px; }
+
+    @media print {
+      .topbar, .btn-zoom, .btn-raw, .lightbox { display: none !important; }
+      body { background: #fff; }
+      .container { padding: 0; max-width: none; }
+      .design-sheet { break-before: page; box-shadow: none; }
+      .spec-panel { position: static; max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">RTI</div>
+        <div>
+          <strong>RTI Institute — Website Design Sheets</strong>
+          <span>14 Halaman Publik · Full-Page Top-to-Bottom · 1440px</span>
+        </div>
+      </div>
+      <div class="controls">
+        <select class="jump-select" id="jumpSelect" aria-label="Lompat ke halaman">
+          <option value="">Lompat ke Halaman (01–14)…</option>
+          <option value="sheet-01">01 — Beranda (Homepage) (/)</option>
+<option value="sheet-02">02 — Katalog Program Explorer (/program)</option>
+<option value="sheet-03">03 — Detail Program (/program/[codeSlug])</option>
+<option value="sheet-04">04 — Detail Academy (/academy/[slug])</option>
+<option value="sheet-05">05 — Daftar Program Flagship (/flagship)</option>
+<option value="sheet-06">06 — Detail Program Flagship (/flagship/[code])</option>
+<option value="sheet-07">07 — Detail Learning Pathway (/pathway/[slug])</option>
+<option value="sheet-08">08 — Solusi per Segmen Industri (/solusi/[segmen])</option>
+<option value="sheet-09">09 — Detail Hot Topic 2027 (/topik/[slug])</option>
+<option value="sheet-10">10 — Harga &amp; Kemitraan Tahunan (/harga)</option>
+<option value="sheet-11">11 — Request Tema Pelatihan Kustom (/request-tema)</option>
+<option value="sheet-12">12 — Tentang RTI Institute (/tentang)</option>
+<option value="sheet-13">13 — Kontak &amp; Konsultasi (/kontak)</option>
+<option value="sheet-14">14 — Kebijakan Privasi (UU PDP) (/privasi)</option>
+        </select>
+        <div class="mode-group" role="tablist">
+          <button type="button" class="mode-btn active" id="btnSheetMode">Sheet + Spec</button>
+          <button type="button" class="mode-btn" id="btnGalleryMode">Artboard Wall</button>
+        </div>
+        <a href="./RTI-Institute-Design-Sheets.pdf" target="_blank" class="btn-pdf">Buka Versi PDF ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cover">
+      <span class="cover-kicker">DOKUMENTASI VISUAL &amp; SPESIFIKASI UI/UX · KATALOG 2027</span>
+      <h1>Lembaran Desain Website <em>Atas ke Bawah</em> — RTI Institute</h1>
+      <p class="cover-sub">
+        Kompilasi utuh seluruh <strong>14 template halaman publik</strong> platform <strong>RTI Institute (rtiinstitute.id)</strong>
+        yang menaungi <strong>366 URL terindeks</strong> (306 Program, 12 Academy, 15 Flagship, 15 Learning Pathway, 8 Hot Topics 2027, dan 10 Segmen Industri).
+        Klik pada gambar halaman mana pun untuk inspeksi <em>full-resolution</em> 1440px.
+      </p>
+      <div class="cover-stats">
+        <div class="stat"><strong>14</strong><span>Template Halaman Publik</span></div>
+        <div class="stat"><strong>366</strong><span>Total URL Publik Terindeks</span></div>
+        <div class="stat"><strong>1440 px</strong><span>Lebar Kanvas Desktop (@1.5x)</span></div>
+        <div class="stat"><strong>50.636 px</strong><span>Akumulasi Tinggi Visual</span></div>
+      </div>
+    </section>
+
+    <section class="overview-grid">
+      <div class="card">
+        <span class="kicker">DESIGN SYSTEM TOKENS</span>
+        <h3>Identitas Swiss-Banking Editorial</h3>
+        <div class="swatches">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0B1F3A; "></div>
+      <div class="swatch-meta">
+        <strong>Sovereign Navy</strong>
+        <code>#0B1F3A · --navy</code>
+        <span>Primary Brand & CTA</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#071528; "></div>
+      <div class="swatch-meta">
+        <strong>Deep Navy</strong>
+        <code>#071528 · --navy-deep</code>
+        <span>Footer & Dark Contrast</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1B4B8A; "></div>
+      <div class="swatch-meta">
+        <strong>Institutional Royal</strong>
+        <code>#1B4B8A · --royal</code>
+        <span>Links, Focus & Active</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#A8843E; "></div>
+      <div class="swatch-meta">
+        <strong>Brass Gold</strong>
+        <code>#A8843E · --gold</code>
+        <span>Kicker & Accents</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E2C78E; "></div>
+      <div class="swatch-meta">
+        <strong>Warm Gold Light</strong>
+        <code>#E2C78E · --gold-light</code>
+        <span>Navy Surface Highlights</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0F766E; "></div>
+      <div class="swatch-meta">
+        <strong>Compliance Teal</strong>
+        <code>#0F766E · --teal</code>
+        <span>WhatsApp, Savings & PDP</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F7F9FC; border-bottom:1px solid rgba(11,31,58,0.12);"></div>
+      <div class="swatch-meta">
+        <strong>Canvas Surface</strong>
+        <code>#F7F9FC · --surface</code>
+        <span>Main Page Canvas</span>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#EEF2F7; border-bottom:1px solid rgba(11,31,58,0.12);"></div>
+      <div class="swatch-meta">
+        <strong>Muted Surface</strong>
+        <code>#EEF2F7 · --surface-muted</code>
+        <span>Secondary Sections & Inputs</span>
+      </div>
+    </div></div>
+        <div class="typo-box">
+          <div>
+            <span class="kicker">DISPLAY / HEADING</span>
+            <div class="sample-serif">Fraunces Editorial</div>
+            <div class="sample-sans">Weight 500–700 · Normal &amp; Italic · H1 &amp; H2</div>
+          </div>
+          <div>
+            <span class="kicker">UI &amp; BODY COPY</span>
+            <div style="font-size:16px;font-weight:700;margin:4px 0;">Plus Jakarta Sans</div>
+            <div class="sample-sans">Weight 400–800 · Tabular Nums · Monospace Kicker</div>
+          </div>
+        </div>
+        <div class="levels-row">
+          <span class="lvl lvl-b">L1 · Basic</span>
+          <span class="lvl lvl-i">L2 · Intermediate</span>
+          <span class="lvl lvl-a">L3 · Advanced</span>
+          <span class="lvl lvl-e">L4 · Executive</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="kicker">DAFTAR ISI LEMBARAN DESAIN (01–14)</span>
+        <h3>Indeks Seluruh Halaman Publik</h3>
+        <div class="toc-list">
+      <a href="#sheet-01" class="toc-row">
+        <span class="toc-no">01</span>
+        <span class="toc-name">Beranda (Homepage)</span>
+        <span class="toc-route"><code>/</code></span>
+        <span class="toc-cat">Core Landing</span>
+        <span class="toc-dim">1440 × 7.829 px</span>
+        <span class="toc-sec">14 blok</span>
+      </a>
+      <a href="#sheet-02" class="toc-row">
+        <span class="toc-no">02</span>
+        <span class="toc-name">Katalog Program Explorer</span>
+        <span class="toc-route"><code>/program</code></span>
+        <span class="toc-cat">Catalog</span>
+        <span class="toc-dim">1440 × 4.142 px</span>
+        <span class="toc-sec">6 blok</span>
+      </a>
+      <a href="#sheet-03" class="toc-row">
+        <span class="toc-no">03</span>
+        <span class="toc-name">Detail Program</span>
+        <span class="toc-route"><code>/program/[codeSlug]</code></span>
+        <span class="toc-cat">Catalog Detail</span>
+        <span class="toc-dim">1440 × 2.840 px</span>
+        <span class="toc-sec">7 blok</span>
+      </a>
+      <a href="#sheet-04" class="toc-row">
+        <span class="toc-no">04</span>
+        <span class="toc-name">Detail Academy</span>
+        <span class="toc-route"><code>/academy/[slug]</code></span>
+        <span class="toc-cat">Academy Pillar</span>
+        <span class="toc-dim">1440 × 8.089 px</span>
+        <span class="toc-sec">6 blok</span>
+      </a>
+      <a href="#sheet-05" class="toc-row">
+        <span class="toc-no">05</span>
+        <span class="toc-name">Daftar Program Flagship</span>
+        <span class="toc-route"><code>/flagship</code></span>
+        <span class="toc-cat">Flagship</span>
+        <span class="toc-dim">1440 × 2.532 px</span>
+        <span class="toc-sec">4 blok</span>
+      </a>
+      <a href="#sheet-06" class="toc-row">
+        <span class="toc-no">06</span>
+        <span class="toc-name">Detail Program Flagship</span>
+        <span class="toc-route"><code>/flagship/[code]</code></span>
+        <span class="toc-cat">Flagship Detail</span>
+        <span class="toc-dim">1440 × 2.680 px</span>
+        <span class="toc-sec">6 blok</span>
+      </a>
+      <a href="#sheet-07" class="toc-row">
+        <span class="toc-no">07</span>
+        <span class="toc-name">Detail Learning Pathway</span>
+        <span class="toc-route"><code>/pathway/[slug]</code></span>
+        <span class="toc-cat">Pathway</span>
+        <span class="toc-dim">1440 × 1.503 px</span>
+        <span class="toc-sec">5 blok</span>
+      </a>
+      <a href="#sheet-08" class="toc-row">
+        <span class="toc-no">08</span>
+        <span class="toc-name">Solusi per Segmen Industri</span>
+        <span class="toc-route"><code>/solusi/[segmen]</code></span>
+        <span class="toc-cat">Vertical Solution</span>
+        <span class="toc-dim">1440 × 3.656 px</span>
+        <span class="toc-sec">6 blok</span>
+      </a>
+      <a href="#sheet-09" class="toc-row">
+        <span class="toc-no">09</span>
+        <span class="toc-name">Detail Hot Topic 2027</span>
+        <span class="toc-route"><code>/topik/[slug]</code></span>
+        <span class="toc-cat">Regulatory Hub</span>
+        <span class="toc-dim">1440 × 3.996 px</span>
+        <span class="toc-sec">5 blok</span>
+      </a>
+      <a href="#sheet-10" class="toc-row">
+        <span class="toc-no">10</span>
+        <span class="toc-name">Harga &amp; Kemitraan Tahunan</span>
+        <span class="toc-route"><code>/harga</code></span>
+        <span class="toc-cat">Pricing &amp; ROI</span>
+        <span class="toc-dim">1440 × 6.743 px</span>
+        <span class="toc-sec">9 blok</span>
+      </a>
+      <a href="#sheet-11" class="toc-row">
+        <span class="toc-no">11</span>
+        <span class="toc-name">Request Tema Pelatihan Kustom</span>
+        <span class="toc-route"><code>/request-tema</code></span>
+        <span class="toc-cat">Lead Capture</span>
+        <span class="toc-dim">1440 × 2.233 px</span>
+        <span class="toc-sec">6 blok</span>
+      </a>
+      <a href="#sheet-12" class="toc-row">
+        <span class="toc-no">12</span>
+        <span class="toc-name">Tentang RTI Institute</span>
+        <span class="toc-route"><code>/tentang</code></span>
+        <span class="toc-cat">Corporate Profile</span>
+        <span class="toc-dim">1440 × 1.772 px</span>
+        <span class="toc-sec">5 blok</span>
+      </a>
+      <a href="#sheet-13" class="toc-row">
+        <span class="toc-no">13</span>
+        <span class="toc-name">Kontak &amp; Konsultasi</span>
+        <span class="toc-route"><code>/kontak</code></span>
+        <span class="toc-cat">Contact</span>
+        <span class="toc-dim">1440 × 1.356 px</span>
+        <span class="toc-sec">4 blok</span>
+      </a>
+      <a href="#sheet-14" class="toc-row">
+        <span class="toc-no">14</span>
+        <span class="toc-name">Kebijakan Privasi (UU PDP)</span>
+        <span class="toc-route"><code>/privasi</code></span>
+        <span class="toc-cat">Legal &amp; Governance</span>
+        <span class="toc-dim">1440 × 1.265 px</span>
+        <span class="toc-sec">4 blok</span>
+      </a></div>
+      </div>
+    </section>
+
+    <section class="sheets-stack" id="sheetsStack">
+      
+      <article id="sheet-01" class="design-sheet" data-index="0">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 01</span>
+            <div>
+              <h2>Beranda (Homepage)</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 7.829 px</span>
+            <span class="cat-pill">Core Landing</span>
+            <button type="button" class="btn-zoom" data-zoom-index="0">Perbesar Full-Res</button>
+            <a href="./screenshots/01-beranda.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Gerbang utama Learning Commerce B2B; memandu HRD/L&amp;D menemukan program dalam &lt; 3 klik, membangun otoritas regulasi OJK, dan mengonversi permintaan penawaran.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (14 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Sticky 70px)</strong>
+              <p>Brand lockup, 8 menu utama + Mega-Menu 12 Academy (780px), toggle ID/EN &amp; Dark Mode, Quote Cart, WhatsApp, CTA Minta Penawaran.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Hero Carousel + Enterprise Search</strong>
+              <p>Split 7/5: 4 slide Fraunces italic + dual CTA + Assurance Ledger 3 kol; kanan Boardroom Dossier Card dgn foto eksekutif. Bawah: live autocomplete search + 6 Quick Query Chips.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Catalog Release Notice 2027</strong>
+              <p>Banner formal beraksen brass kiri, status rilis Katalog 2027 (12 Academy, 306 Program, 15 Flagship) + CTA Harga &amp; Kemitraan.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>10 Segmen Jasa Keuangan</strong>
+              <p>Grid 5×2 kartu profil institusi (Bank Umum/BPD, Syariah, BPR, Multifinance, Asuransi, Fintech, Koperasi, BUMN, Pemda, Individu).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Alur Akuisisi Layanan 4 Langkah</strong>
+              <p>Split 7/5: diagram 4 langkah (TNA → Proposal &lt;24j → Eksekusi → Evaluasi 30-60-90) + foto workshop eksekutif &amp; 3 KPI.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>Executive Factual Stats Ledger</strong>
+              <p>Banner Deep Navy (.rti-hex-grid) 5 kolom berpemisah: 12 Academy, 306 Program, 15 Flagship, 15 Pathway, 4 Level.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">06</span>
+            <div class="sec-body">
+              <strong>Infografis Peta Kompetensi &amp; Distribusi</strong>
+              <p>Grid 2 panel: Tangga 4 Level Kompetensi (L1–L4 klik-filter) + Bar Chart 6 Academy dengan portofolio program terbanyak.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">07</span>
+            <div class="sec-body">
+              <strong>Carousel 12 Academy Spesialis</strong>
+              <p>Embla carousel horizontal, top accent bar warna academy, badge kode &amp; jumlah program, link Detail Kurikulum &amp; Lihat Program.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">08</span>
+            <div class="sec-body">
+              <strong>Carousel 15 Program Flagship</strong>
+              <p>Header Deep Navy per kartu, LevelBadge, accordion interaktif 4 tahap (Diagnose–Review), kisaran investasi A/B/C &amp; tombol +Penawaran.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">09</span>
+            <div class="sec-body">
+              <strong>8 Hot Topics &amp; Agenda Regulasi 2027</strong>
+              <p>Grid asimetris 4 kol: Topik #01 (POJK 17/2026 RBB) col-span-2 Navy+foto; Topik #02–#08 kartu putih dengan tag regulasi.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">10</span>
+            <div class="sec-body">
+              <strong>Tangga Kemitraan 4 Tahap</strong>
+              <p>Grid 4 kolom (Tahap 01–04) visual bar meningkat, sorotan pada Kontrak Tahunan (Efisiensi 6–21%) + tombol Simulasi Kemitraan.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">11</span>
+            <div class="sec-body">
+              <strong>Deliverable Terstandar HRD</strong>
+              <p>3 kartu specimen dokumen terverifikasi (DOC-GRC-01 RCM, DOC-ALCO-02 Proyeksi RBB, DOC-IMP-03 Action Plan 30-60-90).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">12</span>
+            <div class="sec-body">
+              <strong>Final CTA &amp; Procurement Desk</strong>
+              <p>Kartu besar Deep Navy 7/5 kol: 3 tombol aksi (Penawaran, Konsultasi 30m, WhatsApp) + kartu SLA HRD &amp; Procurement Desk.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">13</span>
+            <div class="sec-body">
+              <strong>SiteFooter (Institutional)</strong>
+              <p>4 kolom Deep Navy (#071528) + garis emas atas + 2 QR Code SVG (WhatsApp Resmi &amp; rtiinstitute.id).</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="0" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/01-beranda.png" alt="Full-page design sheet Beranda (Homepage)" loading="eager" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-02" class="design-sheet" data-index="1">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 02</span>
+            <div>
+              <h2>Katalog Program Explorer</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/program</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/program</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/program/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 4.142 px</span>
+            <span class="cat-pill">Catalog</span>
+            <button type="button" class="btn-zoom" data-zoom-index="1">Perbesar Full-Res</button>
+            <a href="./screenshots/02-program-explorer.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Mesin pencari dan filter faset untuk menjelajahi 306 program lintas 12 Academy, membandingkan hingga 3 program, atau memasukkan ke keranjang penawaran.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (6 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Menu Program Aktif)</strong>
+              <p>Sticky header dengan garis bawah aktif pada menu Program.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Page Header Aura</strong>
+              <p>Breadcrumb, badge Katalog 2027 · 306 Program, H1 Fraunces, subjudul navigasi &lt; 3 klik.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Search, Sort &amp; View Toolbar</strong>
+              <p>Input pencarian teks penuh, tombol Cari, counter hasil (18 dari 306), dropdown Urutkan, toggle Grid/List.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Sidebar Filter Faset (3 kol)</strong>
+              <p>Checkbox Flagship Saja, Select Academy (12), 4 toggle Level Kompetensi, Select Format, Segmen Industri, Regulasi &amp; Disclaimer.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Program Cards Grid (9 kol, 3×6)</strong>
+              <p>18 ProgramCard per halaman: badge Academy &amp; Level, durasi, kode, tag Flagship/Early Bird, 3 topik, deliverable, kisaran harga, +Penawaran &amp; Bandingkan.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>Paginasi &amp; SiteFooter</strong>
+              <p>Navigasi halaman (1 dari 17) dilanjutkan SiteFooter institusional.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/program</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="1" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/02-program-explorer.png" alt="Full-page design sheet Katalog Program Explorer" loading="eager" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-03" class="design-sheet" data-index="2">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 03</span>
+            <div>
+              <h2>Detail Program</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/program/[codeSlug]</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/program/dtc-01-digital-banking-fundamentals</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/program/[codeSlug]/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 2.840 px</span>
+            <span class="cat-pill">Catalog Detail</span>
+            <button type="button" class="btn-zoom" data-zoom-index="2">Perbesar Full-Res</button>
+            <a href="./screenshots/03-detail-program.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Menyajikan 25 elemen kurikulum lengkap standar pengadaan HRD bank, kalkulator breakeven langsung, dan posisi program dalam Learning Pathway.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (7 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader + JSON-LD Course</strong>
+              <p>Sticky header + structured data Course &amp; BreadcrumbList.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Program Hero &amp; Pricing Aside (8+4)</strong>
+              <p>Kiri: Breadcrumb, Kode, Academy pill, LevelBadge, Durasi, H1, tagline, tombol Minta Penawaran &amp; WhatsApp. Kanan: Kartu Kisaran Investasi In-House &amp; Publik.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Latar Belakang, Bisnis &amp; Regulasi</strong>
+              <p>Grid 3 box (Urgensi Program, Relevansi Bisnis, Relevansi Regulasi) + pill Rujukan Regulasi (POJK, PSAK).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Tujuan, Kompetensi &amp; Pokok Bahasan</strong>
+              <p>2 kolom checklist Learning Objectives &amp; daftar bernomor Pokok Bahasan + deretan chip Kompetensi.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Deliverable, Dampak &amp; Metodologi</strong>
+              <p>2 box aksen (Deliverable Peserta &amp; Indikator Dampak) + tabel 6 metadata (Target, Prasyarat, Metode, Studi Kasus, Trainer, Evaluasi).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>Right Rail Interaktif (4 kol)</strong>
+              <p>Kalkulator Breakeven (slider 1–45 peserta), Posisi dalam Learning Pathway terkait, dan kartu promo Annual Learning Partnership.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">06</span>
+            <div class="sec-body">
+              <strong>Program Terkait &amp; SiteFooter</strong>
+              <p>Grid 4 kolom ProgramCard terkait dalam Academy yang sama + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/program/dtc-01-digital-banking-fundamentals</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="2" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/03-detail-program.png" alt="Full-page design sheet Detail Program" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-04" class="design-sheet" data-index="3">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 04</span>
+            <div>
+              <h2>Detail Academy</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/academy/[slug]</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/academy/banking-sales-business-growth</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/academy/[slug]/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 8.089 px</span>
+            <span class="cat-pill">Academy Pillar</span>
+            <button type="button" class="btn-zoom" data-zoom-index="3">Perbesar Full-Res</button>
+            <a href="./screenshots/04-detail-academy.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Halaman pilar untuk setiap 12 Academy Spesialis — menampilkan urgensi, KPI, standar trainer, klaster tematik, dan seluruh daftar programnya.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (6 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader</strong>
+              <p>Sticky header dengan menu Program aktif.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Dynamic Gradient Academy Hero</strong>
+              <p>Gradien dari #10243D ke warna khas Academy, breadcrumb putih, pill ACADEMY #1 · SBG · 44 PROGRAM, H1 &amp; fokus utama.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>3 Pillar Info Cards</strong>
+              <p>Grid 3 kolom: Mengapa Academy Ini Penting, Sasaran &amp; KPI Utama, dan Standar Trainer &amp; Evaluasi.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Klaster Quick-Filter Chips</strong>
+              <p>Deretan chip klaster tematik yang langsung membuka filter di Program Explorer.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Daftar Lengkap Program (Grid 3 kol)</strong>
+              <p>Seluruh ProgramCard dalam Academy (44 program pada SBG, diurutkan Flagship terlebih dahulu).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>SiteFooter</strong>
+              <p>Footer institusional 4 kolom + QR Code.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/academy/banking-sales-business-growth</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="3" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/04-detail-academy.png" alt="Full-page design sheet Detail Academy" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-05" class="design-sheet" data-index="4">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 05</span>
+            <div>
+              <h2>Daftar Program Flagship</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/flagship</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/flagship</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/flagship/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 2.532 px</span>
+            <span class="cat-pill">Flagship</span>
+            <button type="button" class="btn-zoom" data-zoom-index="4">Perbesar Full-Res</button>
+            <a href="./screenshots/05-flagship-index.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Katalog terkurasi 15 Program Flagship 2027 dengan metodologi 4 tahap (Diagnose–Learn–Apply–Review) dan opsi investasi A/B/C.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (4 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Menu Flagship Aktif)</strong>
+              <p>Sticky header dengan indikator aktif pada Flagship.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Page Header Aura</strong>
+              <p>Breadcrumb, badge emas 15 Program Flagship 2027, H1 Fraunces, penjelasan metodologi 4 tahap.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>15 Flagship Cards Grid (3 kol)</strong>
+              <p>Header pita warna Academy (FLG-01..FLG-15 + durasi), LevelBadge, judul, tagline, kisaran investasi &amp; tombol Detail &amp; Opsi A/B/C.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Disclaimer &amp; SiteFooter</strong>
+              <p>Catatan ketentuan estimasi awal &amp; wilayah Jakarta + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/flagship</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="4" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/05-flagship-index.png" alt="Full-page design sheet Daftar Program Flagship" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-06" class="design-sheet" data-index="5">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 06</span>
+            <div>
+              <h2>Detail Program Flagship</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/flagship/[code]</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/flagship/flg-01-banking-business-growth-accelerator</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/flagship/[code]/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 2.680 px</span>
+            <span class="cat-pill">Flagship Detail</span>
+            <button type="button" class="btn-zoom" data-zoom-index="5">Perbesar Full-Res</button>
+            <a href="./screenshots/06-detail-flagship.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Memaparkan arsitektur lengkap program unggulan, agenda harian, deliverable, dan matriks konversi 3 opsi paket investasi (Opsi A / B / C).</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (6 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader</strong>
+              <p>Sticky header global.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Flagship Gradient Hero</strong>
+              <p>Gradien Navy-Academy, badge emas FLG-01, LevelBadge, durasi &amp; format, H1, tagline, Target Peserta.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Learning Journey 4 Tahap</strong>
+              <p>Grid 4 kartu berurutan (01 Diagnose, 02 Learn, 03 Apply, 04 Review) dengan nomor lingkaran Navy-Gold.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Agenda &amp; Deliverable Split (7+5)</strong>
+              <p>Kiri: Agenda &amp; Struktur Modul per hari. Kanan: Deliverable peserta, indikator dampak non-jaminan &amp; kualifikasi trainer.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Pilihan Opsi Investasi A / B / C</strong>
+              <p>3 kartu komparasi: Opsi A Core (Royal), Opsi B + Implementasi (Gold, Direkomendasikan), Opsi C Rollout Multi-Batch (Teal) + CTA Penawaran &amp; WhatsApp.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>SiteFooter</strong>
+              <p>Footer institusional 4 kolom.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/flagship/flg-01-banking-business-growth-accelerator</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="5" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/06-detail-flagship.png" alt="Full-page design sheet Detail Program Flagship" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-07" class="design-sheet" data-index="6">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 07</span>
+            <div>
+              <h2>Detail Learning Pathway</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/pathway/[slug]</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/pathway/relationship-manager-commercial</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/pathway/[slug]/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 1.503 px</span>
+            <span class="cat-pill">Pathway</span>
+            <button type="button" class="btn-zoom" data-zoom-index="6">Perbesar Full-Res</button>
+            <a href="./screenshots/07-learning-pathway.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Memvisualisasikan peta jenjang kompetensi berbasis jabatan secara bertahap dengan direktori perpindahan cepat ke seluruh 15 Learning Pathway.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (5 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader</strong>
+              <p>Sticky header global.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Pathway Gradient Hero</strong>
+              <p>Gradien dinamis warna pathway, breadcrumb, pill jalur karier/sertifikasi, H1 &amp; deskripsi.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Urutan Program Bertahap (8 kol)</strong>
+              <p>Daftar kartu vertikal Tahap 1 s.d. N: badge tahap, LevelBadge, kode, judul, tagline, kisaran investasi &amp; link Detail Program.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Sidebar 15 Learning Pathway (4 kol)</strong>
+              <p>Navigasi lengkap 15 jalur karier dengan dot warna dan sorotan aktif.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>SiteFooter</strong>
+              <p>Footer institusional 4 kolom.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/pathway/relationship-manager-commercial</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="6" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/07-learning-pathway.png" alt="Full-page design sheet Detail Learning Pathway" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-08" class="design-sheet" data-index="7">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 08</span>
+            <div>
+              <h2>Solusi per Segmen Industri</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/solusi/[segmen]</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/solusi/bank-umum-bpd</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/solusi/[segmen]/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 3.656 px</span>
+            <span class="cat-pill">Vertical Solution</span>
+            <button type="button" class="btn-zoom" data-zoom-index="7">Perbesar Full-Res</button>
+            <a href="./screenshots/08-solusi-segmen.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Halaman solusi industri yang memetakan tantangan khas, paket rekomendasi HRD, program kurasi, dan FAQ untuk tiap 10 segmen lembaga keuangan.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (6 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Menu Solusi Aktif)</strong>
+              <p>Sticky header dengan indikator aktif pada Solusi.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Segment Hero Aura</strong>
+              <p>Breadcrumb, badge segmen, H1 headline khusus segmen, ringkasan, Contoh Institusi &amp; Fokus Utama.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Segment Switcher Tabs</strong>
+              <p>Deretan tab 10 segmen industri untuk berpindah antar profil institusi secara instan.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Tantangan &amp; Paket Disarankan (7+5)</strong>
+              <p>Kiri: Analisis Kebutuhan &amp; Pain Points. Kanan: Kartu Rekomendasi HRD dengan CTA WhatsApp &amp; Explore Program.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Program Rekomendasi Segmen</strong>
+              <p>Grid 3 kolom hingga 12 ProgramCard terkurasi khusus segmen.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>FAQ Segmen &amp; SiteFooter</strong>
+              <p>Kartu pertanyaan umum khusus segmen + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/solusi/bank-umum-bpd</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="7" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/08-solusi-segmen.png" alt="Full-page design sheet Solusi per Segmen Industri" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-09" class="design-sheet" data-index="8">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 09</span>
+            <div>
+              <h2>Detail Hot Topic 2027</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/topik/[slug]</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/topik/rbb-pojk-17-2026</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/topik/[slug]/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 3.996 px</span>
+            <span class="cat-pill">Regulatory Hub</span>
+            <button type="button" class="btn-zoom" data-zoom-index="8">Perbesar Full-Res</button>
+            <a href="./screenshots/09-hot-topic-2027.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Hub tematik dan kepatuhan regulasi OJK/BI untuk 8 agenda prioritas 2027, menghubungkan regulasi terverifikasi langsung ke program pelatihan terkait.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (5 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Menu Topik 2027 Aktif)</strong>
+              <p>Sticky header dengan indikator aktif pada Topik 2027.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Hot Topic Hero Aura</strong>
+              <p>Breadcrumb, badge Deep Navy Hot Topic 2027 #1, H1 judul topik, dan urgensi regulasi.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Dampak, Deliverable &amp; Regulasi (8 kol)</strong>
+              <p>2 kartu (Dampak bagi Institusi &amp; Deliverable Utama) + kartu Rujukan Regulasi &amp; Standar (status berlaku &amp; tanggal verifikasi).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Program Terkait Topik (Grid 2 kol)</strong>
+              <p>Daftar ProgramCard yang terhubung langsung dengan agenda regulasi tersebut.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Sidebar 8 Hot Topics &amp; SiteFooter</strong>
+              <p>Navigasi kanan indeks #1–#8 Hot Topics 2027 + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/topik/rbb-pojk-17-2026</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="8" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/09-hot-topic-2027.png" alt="Full-page design sheet Detail Hot Topic 2027" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-10" class="design-sheet" data-index="9">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 10</span>
+            <div>
+              <h2>Harga &amp; Kemitraan Tahunan</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/harga</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/harga</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/harga/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 6.743 px</span>
+            <span class="cat-pill">Pricing &amp; ROI</span>
+            <button type="button" class="btn-zoom" data-zoom-index="9">Perbesar Full-Res</button>
+            <a href="./screenshots/10-harga-kemitraan.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Pusat transparansi investasi HRD &amp; Procurement: panduan skema, kalkulator titik impas, matriks tier, paket Annual Partnership, dan bundel advisory.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (9 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Menu Harga Aktif)</strong>
+              <p>Sticky header dengan indikator aktif pada Harga.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Pricing Hero Aura</strong>
+              <p>Breadcrumb, badge teal Skema Investasi, H1 &amp; penjelasan mode kisaran estimasi awal.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Infografis Skema &amp; Grafik Efisiensi</strong>
+              <p>Split 8/4: 3 kartu panduan (Publik, In-House, Partnership) + grafik batang Navy efisiensi -6% s.d. -21%.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Kalkulator Breakeven Interaktif</strong>
+              <p>Pilih tier/durasi + slider 1–45 peserta → perbandingan otomatis In-House vs Publik dengan badge Lebih Hemat.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Tabel Tier In-House &amp; Publik + Ketentuan</strong>
+              <p>Tabel 5 kolom (Tier E0.5–A5, In-House, Publik, Learning Credit) + kotak 2 kolom Ketentuan Wilayah Jakarta &amp; Sifat Estimasi Awal.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>Format Online, Webinar &amp; Hybrid</strong>
+              <p>Grid 3 kolom 6 kartu tarif format daring &amp; hybrid (ONL-H, ONL-F, ONL-I, HYB-1, HYB-2, WEB).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">06</span>
+            <div class="sec-body">
+              <strong>6 Paket Annual Learning Partnership</strong>
+              <p>Grid 3×2 (Essential 12 Kredit s.d. Strategic 60 Kredit + Custom Corporate Academy) dengan badge Hemat 6–21%.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">07</span>
+            <div class="sec-body">
+              <strong>Bundel Training + Consulting</strong>
+              <p>Grid 2 kolom 4 paket pelatihan + pendampingan implementasi (RBB, ICOFR, CRMS, AI Governance).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">08</span>
+            <div class="sec-body">
+              <strong>8 Skema Kerja Sama &amp; Cakupan Standar</strong>
+              <p>Split 5/7: daftar 8 skema fleksibel + tabel Termasuk vs Belum Termasuk (PPN 11%, masa berlaku 60 hari) + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/harga</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="9" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/10-harga-kemitraan.png" alt="Full-page design sheet Harga &amp; Kemitraan Tahunan" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-11" class="design-sheet" data-index="10">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 11</span>
+            <div>
+              <h2>Request Tema Pelatihan Kustom</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/request-tema</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/request-tema</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/request-tema/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 2.233 px</span>
+            <span class="cat-pill">Lead Capture</span>
+            <button type="button" class="btn-zoom" data-zoom-index="10">Perbesar Full-Res</button>
+            <a href="./screenshots/11-request-tema.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Formulir pengajuan kebutuhan tema kustom / TNA lintas regulasi dengan preset inspirasi cepat dan jaminan draft silabus 25 elemen dalam &lt; 24 jam kerja.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (6 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Request Tema Aktif)</strong>
+              <p>Sticky header dengan indikator aktif pada Request Tema.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Custom Curriculum Hero Aura</strong>
+              <p>Breadcrumb, kicker brass, H1, subjudul, dan 3 indikator jaminan SLA (&lt; 24 Jam, 25 Elemen, Kustomisasi Bank).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Form Blok 01 — Spesifikasi Tema (8 kol)</strong>
+              <p>Input judul + 6 chip inspirasi cepat, Academy, Level, Format, Durasi, Peserta, Kota Lokasi (peringatan dinamis luar Jakarta), Timeline, Scope &amp; Trainer.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Form Blok 02 — Profil PIC &amp; Institusi</strong>
+              <p>Nama PIC, Jabatan/Divisi, Nama Institusi, Segmen (10 opsi), Email, WhatsApp, checkbox persetujuan UU PDP &amp; tombol submit.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>Sidebar Alur 4 Langkah &amp; Konsultasi (4 kol)</strong>
+              <p>Kartu berfoto Alur Penyusunan Tema Kustom (01–04) + kartu Konsultasi Cepat SLA &lt; 15 menit (WhatsApp &amp; 306 Program).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">05</span>
+            <div class="sec-body">
+              <strong>SiteFooter</strong>
+              <p>Footer institusional 4 kolom.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/request-tema</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="10" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/11-request-tema.png" alt="Full-page design sheet Request Tema Pelatihan Kustom" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-12" class="design-sheet" data-index="11">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 12</span>
+            <div>
+              <h2>Tentang RTI Institute</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/tentang</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/tentang</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/tentang/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 1.772 px</span>
+            <span class="cat-pill">Corporate Profile</span>
+            <button type="button" class="btn-zoom" data-zoom-index="11">Perbesar Full-Res</button>
+            <a href="./screenshots/12-tentang-kami.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Membangun kredibilitas institusional melalui positioning, metrik katalog, metodologi 4 tahap, tata kelola mutu, dan standar keluaran per kelas.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (5 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Menu Tentang Aktif)</strong>
+              <p>Sticky header dengan indikator aktif pada Tentang.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Editorial About Hero (7+5 kol)</strong>
+              <p>Breadcrumb, legal name, H1 positioning, tagline, 4 angka metrik (12, 306, 15, 10) + foto workshop eksekutif.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Metodologi Pembelajaran 4 Tahap</strong>
+              <p>Kartu penuh 4 kolom langkah (01 Diagnose, 02 Learn, 03 Apply, 04 Review) dengan badge Navy-Gold.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>3 Pilar Tata Kelola + Keluaran Kelas (8 kol)</strong>
+              <p>3 kartu nilai (Transparansi Rate Card, Integritas Terverifikasi, Kepatuhan UU PDP) + kartu horizontal berfoto Keluaran Nyata per Kelas.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">04</span>
+            <div class="sec-body">
+              <strong>CTA Sidebar &amp; SiteFooter (4 kol)</strong>
+              <p>Kartu Mulai Perencanaan SDM 2027 (3 tombol CTA bertumpuk) + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/tentang</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="11" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/12-tentang-kami.png" alt="Full-page design sheet Tentang RTI Institute" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-13" class="design-sheet" data-index="12">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 13</span>
+            <div>
+              <h2>Kontak &amp; Konsultasi</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/kontak</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/kontak</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/kontak/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 1.356 px</span>
+            <span class="cat-pill">Contact</span>
+            <button type="button" class="btn-zoom" data-zoom-index="12">Perbesar Full-Res</button>
+            <a href="./screenshots/13-kontak-konsultasi.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Menyediakan akses langsung ke tim Business &amp; Training Consultation melalui saluran resmi, tombol WhatsApp, dan 2 QR Code besar siap pindai.</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (4 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader (Menu Kontak Aktif)</strong>
+              <p>Sticky header dengan indikator aktif pada Kontak.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Contact Hero Aura</strong>
+              <p>Breadcrumb, badge SLA Respons &lt; 15 Menit Jam Kerja, H1 &amp; deskripsi layanan konsultasi.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>Kartu Saluran Resmi (7 kol)</strong>
+              <p>5 baris info berikon (Telepon, WhatsApp Resmi, Email, Jam Operasional, Alamat) + tombol primer Chat WhatsApp Sekarang.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Kartu Pindai QR Cepat (5 kol)</strong>
+              <p>2 QR Code SVG 140×140px berlabel (WhatsApp Resmi RTI &amp; rtiinstitute.id) + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/kontak</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="12" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/13-kontak-konsultasi.png" alt="Full-page design sheet Kontak &amp; Konsultasi" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article id="sheet-14" class="design-sheet" data-index="13">
+        <div class="sheet-bar">
+          <div class="sheet-bar-left">
+            <span class="sheet-badge">SHEET 14</span>
+            <div>
+              <h2>Kebijakan Privasi (UU PDP)</h2>
+              <div class="sheet-meta-line">
+                <span>Template: <code>/privasi</code></span>
+                <span>•</span>
+                <span>Sampel: <code>/privasi</code></span>
+                <span>•</span>
+                <span>File: <code>src/app/(public)/privasi/page.tsx</code></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-bar-right">
+            <span class="dim-pill">1440 × 1.265 px</span>
+            <span class="cat-pill">Legal &amp; Governance</span>
+            <button type="button" class="btn-zoom" data-zoom-index="13">Perbesar Full-Res</button>
+            <a href="./screenshots/14-kebijakan-privasi.png" target="_blank" class="btn-raw">PNG Asli ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <aside class="spec-panel">
+            <div class="spec-purpose">
+              <span class="kicker">TUJUAN HALAMAN</span>
+              <p>Dokumen kepatuhan hukum UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi dengan layout bacaan terfokus (single-column max-w-4xl).</p>
+            </div>
+            <div class="spec-sections">
+              <div class="spec-sections-head">
+                <span class="kicker">STRUKTUR ATAS → BAWAH (4 BLOK)</span>
+              </div>
+              <ol class="sec-list">
+                
+          <li class="sec-item">
+            <span class="sec-num">00</span>
+            <div class="sec-body">
+              <strong>SiteHeader</strong>
+              <p>Sticky header global.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">01</span>
+            <div class="sec-body">
+              <strong>Breadcrumb &amp; Header Kebijakan</strong>
+              <p>Container max-w-4xl: Breadcrumb, ikon ShieldCheck teal, Versi Kebijakan 2027.1 · UU No. 27/2022, H1.</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">02</span>
+            <div class="sec-body">
+              <strong>3 Pasal Pelindungan Data</strong>
+              <p>1. Tujuan &amp; Dasar Pemrosesan Data · 2. Hak Subjek Data Pribadi · 3. Retensi (730 hari) &amp; Keamanan Data (notifikasi insiden ≤ 3×24 jam).</p>
+            </div>
+          </li>
+          <li class="sec-item">
+            <span class="sec-num">03</span>
+            <div class="sec-body">
+              <strong>Box Kontak DPO &amp; SiteFooter</strong>
+              <p>Kartu muted kontak Pejabat Pelindungan Data Pribadi (privacy@rtiinstitute.id) + SiteFooter.</p>
+            </div>
+          </li>
+              </ol>
+            </div>
+          </aside>
+
+          <div class="artboard-wrap">
+            <div class="browser-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url">https://rtiinstitute.id/privasi</div>
+              <div class="chrome-size">Desktop 1440px</div>
+            </div>
+            <button type="button" class="artboard-btn" data-zoom-index="13" title="Klik untuk melihat ukuran penuh">
+              <img src="./screenshots/14-kebijakan-privasi.png" alt="Full-page design sheet Kebijakan Privasi (UU PDP)" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="gallery-grid" id="galleryGrid">
+      
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">01</span>
+          <div class="gal-title">
+            <strong>Beranda (Homepage)</strong>
+            <code>/ · 1440×7829px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="0">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="0">
+          <img src="./screenshots/01-beranda.png" alt="Beranda (Homepage)" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">02</span>
+          <div class="gal-title">
+            <strong>Katalog Program Explorer</strong>
+            <code>/program · 1440×4142px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="1">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="1">
+          <img src="./screenshots/02-program-explorer.png" alt="Katalog Program Explorer" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">03</span>
+          <div class="gal-title">
+            <strong>Detail Program</strong>
+            <code>/program/[codeSlug] · 1440×2840px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="2">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="2">
+          <img src="./screenshots/03-detail-program.png" alt="Detail Program" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">04</span>
+          <div class="gal-title">
+            <strong>Detail Academy</strong>
+            <code>/academy/[slug] · 1440×8089px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="3">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="3">
+          <img src="./screenshots/04-detail-academy.png" alt="Detail Academy" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">05</span>
+          <div class="gal-title">
+            <strong>Daftar Program Flagship</strong>
+            <code>/flagship · 1440×2532px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="4">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="4">
+          <img src="./screenshots/05-flagship-index.png" alt="Daftar Program Flagship" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">06</span>
+          <div class="gal-title">
+            <strong>Detail Program Flagship</strong>
+            <code>/flagship/[code] · 1440×2680px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="5">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="5">
+          <img src="./screenshots/06-detail-flagship.png" alt="Detail Program Flagship" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">07</span>
+          <div class="gal-title">
+            <strong>Detail Learning Pathway</strong>
+            <code>/pathway/[slug] · 1440×1503px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="6">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="6">
+          <img src="./screenshots/07-learning-pathway.png" alt="Detail Learning Pathway" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">08</span>
+          <div class="gal-title">
+            <strong>Solusi per Segmen Industri</strong>
+            <code>/solusi/[segmen] · 1440×3656px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="7">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="7">
+          <img src="./screenshots/08-solusi-segmen.png" alt="Solusi per Segmen Industri" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">09</span>
+          <div class="gal-title">
+            <strong>Detail Hot Topic 2027</strong>
+            <code>/topik/[slug] · 1440×3996px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="8">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="8">
+          <img src="./screenshots/09-hot-topic-2027.png" alt="Detail Hot Topic 2027" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">10</span>
+          <div class="gal-title">
+            <strong>Harga &amp; Kemitraan Tahunan</strong>
+            <code>/harga · 1440×6743px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="9">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="9">
+          <img src="./screenshots/10-harga-kemitraan.png" alt="Harga &amp; Kemitraan Tahunan" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">11</span>
+          <div class="gal-title">
+            <strong>Request Tema Pelatihan Kustom</strong>
+            <code>/request-tema · 1440×2233px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="10">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="10">
+          <img src="./screenshots/11-request-tema.png" alt="Request Tema Pelatihan Kustom" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">12</span>
+          <div class="gal-title">
+            <strong>Tentang RTI Institute</strong>
+            <code>/tentang · 1440×1772px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="11">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="11">
+          <img src="./screenshots/12-tentang-kami.png" alt="Tentang RTI Institute" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">13</span>
+          <div class="gal-title">
+            <strong>Kontak &amp; Konsultasi</strong>
+            <code>/kontak · 1440×1356px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="12">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="12">
+          <img src="./screenshots/13-kontak-konsultasi.png" alt="Kontak &amp; Konsultasi" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gal-card">
+        <div class="gal-head">
+          <span class="sheet-badge">14</span>
+          <div class="gal-title">
+            <strong>Kebijakan Privasi (UU PDP)</strong>
+            <code>/privasi · 1440×1265px</code>
+          </div>
+          <button type="button" class="btn-zoom-sm" data-zoom-index="13">Zoom</button>
+        </div>
+        <div class="gal-img-wrap" data-zoom-index="13">
+          <img src="./screenshots/14-kebijakan-privasi.png" alt="Kebijakan Privasi (UU PDP)" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full resolution preview">
+    <div class="lb-bar">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lbPrev">← Sebelumnya</button>
+        <button type="button" class="lb-btn" id="lbNext">Berikutnya →</button>
+        <button type="button" class="lb-btn primary" id="lbToggleSize">Ukuran 100% (1440px)</button>
+        <button type="button" class="lb-btn" id="lbClose">Tutup (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    const PAGES = [{"id":"01","name":"Beranda (Homepage)","route":"/","template":"/","filename":"01-beranda.png","width":1440,"height":7829},{"id":"02","name":"Katalog Program Explorer","route":"/program","template":"/program","filename":"02-program-explorer.png","width":1440,"height":4142},{"id":"03","name":"Detail Program","route":"/program/dtc-01-digital-banking-fundamentals","template":"/program/[codeSlug]","filename":"03-detail-program.png","width":1440,"height":2840},{"id":"04","name":"Detail Academy","route":"/academy/banking-sales-business-growth","template":"/academy/[slug]","filename":"04-detail-academy.png","width":1440,"height":8089},{"id":"05","name":"Daftar Program Flagship","route":"/flagship","template":"/flagship","filename":"05-flagship-index.png","width":1440,"height":2532},{"id":"06","name":"Detail Program Flagship","route":"/flagship/flg-01-banking-business-growth-accelerator","template":"/flagship/[code]","filename":"06-detail-flagship.png","width":1440,"height":2680},{"id":"07","name":"Detail Learning Pathway","route":"/pathway/relationship-manager-commercial","template":"/pathway/[slug]","filename":"07-learning-pathway.png","width":1440,"height":1503},{"id":"08","name":"Solusi per Segmen Industri","route":"/solusi/bank-umum-bpd","template":"/solusi/[segmen]","filename":"08-solusi-segmen.png","width":1440,"height":3656},{"id":"09","name":"Detail Hot Topic 2027","route":"/topik/rbb-pojk-17-2026","template":"/topik/[slug]","filename":"09-hot-topic-2027.png","width":1440,"height":3996},{"id":"10","name":"Harga & Kemitraan Tahunan","route":"/harga","template":"/harga","filename":"10-harga-kemitraan.png","width":1440,"height":6743},{"id":"11","name":"Request Tema Pelatihan Kustom","route":"/request-tema","template":"/request-tema","filename":"11-request-tema.png","width":1440,"height":2233},{"id":"12","name":"Tentang RTI Institute","route":"/tentang","template":"/tentang","filename":"12-tentang-kami.png","width":1440,"height":1772},{"id":"13","name":"Kontak & Konsultasi","route":"/kontak","template":"/kontak","filename":"13-kontak-konsultasi.png","width":1440,"height":1356},{"id":"14","name":"Kebijakan Privasi (UU PDP)","route":"/privasi","template":"/privasi","filename":"14-kebijakan-privasi.png","width":1440,"height":1265}];
+
+    const jumpSelect = document.getElementById("jumpSelect");
+    jumpSelect.addEventListener("change", () => {
+      if (!jumpSelect.value) return;
+      document.body.classList.remove("mode-gallery");
+      btnSheetMode.classList.add("active");
+      btnGalleryMode.classList.remove("active");
+      const el = document.getElementById(jumpSelect.value);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    });
+
+    const btnSheetMode = document.getElementById("btnSheetMode");
+    const btnGalleryMode = document.getElementById("btnGalleryMode");
+    btnSheetMode.addEventListener("click", () => {
+      document.body.classList.remove("mode-gallery");
+      btnSheetMode.classList.add("active");
+      btnGalleryMode.classList.remove("active");
+    });
+    btnGalleryMode.addEventListener("click", () => {
+      document.body.classList.add("mode-gallery");
+      btnGalleryMode.classList.add("active");
+      btnSheetMode.classList.remove("active");
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbStage = document.getElementById("lbStage");
+    const lbToggleSize = document.getElementById("lbToggleSize");
+    let currentIdx = 0;
+
+    function openLightbox(idx) {
+      currentIdx = (idx + PAGES.length) % PAGES.length;
+      const p = PAGES[currentIdx];
+      lbImg.src = "./screenshots/" + p.filename;
+      lbImg.alt = p.name;
+      lbTitle.innerHTML = "SHEET " + p.id + " — " + p.name + "<small>" + p.route + " · " + p.width + " × " + p.height.toLocaleString("id-ID") + " px</small>";
+      lb.classList.add("open");
+      lbStage.scrollTop = 0;
+    }
+
+    document.querySelectorAll("[data-zoom-index]").forEach((el) => {
+      el.addEventListener("click", () => openLightbox(Number(el.getAttribute("data-zoom-index"))));
+    });
+
+    document.getElementById("lbPrev").addEventListener("click", () => openLightbox(currentIdx - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightbox(currentIdx + 1));
+    document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+    lbToggleSize.addEventListener("click", () => {
+      const actual = lbStage.classList.toggle("actual");
+      lbToggleSize.textContent = actual ? "Pas Layar (Fit)" : "Ukuran 100% (1440px)";
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "ArrowLeft") openLightbox(currentIdx - 1);
+      if (e.key === "ArrowRight") openLightbox(currentIdx + 1);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3048 @@
+{
+  "calendarMonthly": [
+    {
+      "month": "Jan",
+      "theme": "Strategic Planning, RBB & Business Alignment",
+      "momentum": "Cascading KPI dan anggaran 2027",
+      "basic": [
+        {
+          "code": "LHP-01",
+          "label": "Personal Effectiveness",
+          "raw": "LHP-01 Personal Effectiveness"
+        },
+        {
+          "code": "LHP-04",
+          "label": "Time & Priority Management",
+          "raw": "LHP-04 Time & Priority Management"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "CSD-04",
+          "label": "Balanced Scorecard",
+          "raw": "CSD-04 Balanced Scorecard"
+        },
+        {
+          "code": "CSD-06",
+          "label": "KPI Development & Monitoring",
+          "raw": "CSD-06 KPI Development & Monitoring"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "CSD-05",
+          "label": "Strategy Execution Management",
+          "raw": "CSD-05 Strategy Execution Management"
+        },
+        {
+          "code": "FLG-14",
+          "label": "Banking Strategic Planning & RBB Masterclass",
+          "raw": "FLG-14 Banking Strategic Planning & RBB Masterclass"
+        }
+      ],
+      "executive": [
+        {
+          "code": "CSD-21",
+          "label": "Executive Decision-Making",
+          "raw": "CSD-21 Executive Decision-Making"
+        }
+      ]
+    },
+    {
+      "month": "Feb",
+      "theme": "Funding, CASA & Business Growth",
+      "momentum": "Awal siklus APBD & payroll",
+      "basic": [
+        {
+          "code": "SBG-F01",
+          "label": "Fundamental Banking Funding",
+          "raw": "SBG-F01 Fundamental Banking Funding"
+        },
+        {
+          "code": "SBG-T01",
+          "label": "Transaction Banking Fundamentals",
+          "raw": "SBG-T01 Transaction Banking Fundamentals"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "SBG-F02",
+          "label": "Effective Funding Officer",
+          "raw": "SBG-F02 Effective Funding Officer"
+        },
+        {
+          "code": "SBG-T05",
+          "label": "QRIS Business Development",
+          "raw": "SBG-T05 QRIS Business Development"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "FLG-02",
+          "label": "CASA & Funding Excellence Program",
+          "raw": "FLG-02 CASA & Funding Excellence Program"
+        },
+        {
+          "code": "FLG-01",
+          "label": "Banking Business Growth Accelerator",
+          "raw": "FLG-01 Banking Business Growth Accelerator"
+        }
+      ],
+      "executive": [
+        {
+          "code": "TFB-07",
+          "label": "ALCO Management & Simulation",
+          "raw": "TFB-07 ALCO Management & Simulation"
+        }
+      ]
+    },
+    {
+      "month": "Mar",
+      "theme": "Credit Excellence & Quality Lending",
+      "momentum": "Review kualitas aset TW I",
+      "basic": [
+        {
+          "code": "SBG-L01",
+          "label": "Fundamental Credit Analysis",
+          "raw": "SBG-L01 Fundamental Credit Analysis"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "SBG-L02",
+          "label": "Financial Statement Analysis",
+          "raw": "SBG-L02 Financial Statement Analysis"
+        },
+        {
+          "code": "SBG-L15",
+          "label": "Credit Monitoring",
+          "raw": "SBG-L15 Credit Monitoring"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "FLG-03",
+          "label": "Advanced Credit Analysis Masterclass",
+          "raw": "FLG-03 Advanced Credit Analysis Masterclass"
+        },
+        {
+          "code": "FLG-04",
+          "label": "Collateral Valuation & Risk Management",
+          "raw": "FLG-04 Collateral Valuation & Risk Management"
+        }
+      ],
+      "executive": [
+        {
+          "code": "GRC-C02",
+          "label": "Board & Committee Governance",
+          "raw": "GRC-C02 Board & Committee Governance"
+        }
+      ]
+    },
+    {
+      "month": "Apr",
+      "theme": "Operational Excellence & Digital Transformation",
+      "momentum": "Pascapenutupan laporan tahunan",
+      "basic": [
+        {
+          "code": "OPX-01",
+          "label": "Banking Operations Fundamentals",
+          "raw": "OPX-01 Banking Operations Fundamentals"
+        },
+        {
+          "code": "DTC-13",
+          "label": "AI-Powered Office Productivity",
+          "raw": "DTC-13 AI-Powered Office Productivity"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "OPX-02",
+          "label": "Branch Operations Excellence",
+          "raw": "OPX-02 Branch Operations Excellence"
+        },
+        {
+          "code": "OPX-14",
+          "label": "SOP Development & Process Improvement",
+          "raw": "OPX-14 SOP Development & Process Improvement"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "OPX-15",
+          "label": "Business Process Management",
+          "raw": "OPX-15 Business Process Management"
+        },
+        {
+          "code": "FLG-10",
+          "label": "AI for Banking Professionals",
+          "raw": "FLG-10 AI for Banking Professionals"
+        }
+      ],
+      "executive": [
+        {
+          "code": "FLG-10",
+          "label": "eksekutif AI for Banking Professionals",
+          "raw": "FLG-10 eksekutif AI for Banking Professionals"
+        }
+      ]
+    },
+    {
+      "month": "Mei",
+      "theme": "Customer Experience & Service Excellence",
+      "momentum": "Kick-off service challenge",
+      "basic": [
+        {
+          "code": "CXS-01",
+          "label": "Banking Service Excellence",
+          "raw": "CXS-01 Banking Service Excellence"
+        },
+        {
+          "code": "CXS-10",
+          "label": "Teller Excellence",
+          "raw": "CXS-10 Teller Excellence"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "CXS-07",
+          "label": "Complaint Handling",
+          "raw": "CXS-07 Complaint Handling"
+        },
+        {
+          "code": "FLG-12",
+          "label": "Customer Trust & Service Excellence Challenge",
+          "raw": "FLG-12 Customer Trust & Service Excellence Challenge"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "CXS-19",
+          "label": "Service Leadership",
+          "raw": "CXS-19 Service Leadership"
+        },
+        {
+          "code": "CXS-21",
+          "label": "Customer Experience Analytics",
+          "raw": "CXS-21 Customer Experience Analytics"
+        }
+      ],
+      "executive": [
+        {
+          "code": "CXS-23",
+          "label": "Service Culture Transformation",
+          "raw": "CXS-23 Service Culture Transformation"
+        }
+      ]
+    },
+    {
+      "month": "Jun",
+      "theme": "Treasury, Finance & Mid-Year Performance",
+      "momentum": "Laporan semester & review RBB",
+      "basic": [
+        {
+          "code": "TFB-01",
+          "label": "Treasury Fundamentals",
+          "raw": "TFB-01 Treasury Fundamentals"
+        },
+        {
+          "code": "TFB-17",
+          "label": "Banking Accounting",
+          "raw": "TFB-17 Banking Accounting"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "TFB-21",
+          "label": "Banking Financial Performance Analysis",
+          "raw": "TFB-21 Banking Financial Performance Analysis"
+        },
+        {
+          "code": "TFB-11",
+          "label": "Liquidity Coverage Ratio (LCR)",
+          "raw": "TFB-11 Liquidity Coverage Ratio (LCR)"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "FLG-06",
+          "label": "Treasury, ALCO & Balance Sheet Management",
+          "raw": "FLG-06 Treasury, ALCO & Balance Sheet Management"
+        },
+        {
+          "code": "TFB-15",
+          "label": "NIM Optimization",
+          "raw": "TFB-15 NIM Optimization"
+        }
+      ],
+      "executive": [
+        {
+          "code": "TFB-07",
+          "label": "ALCO Management & Simulation",
+          "raw": "TFB-07 ALCO Management & Simulation"
+        }
+      ]
+    },
+    {
+      "month": "Jul",
+      "theme": "Leadership & Talent Development",
+      "momentum": "Talent review & suksesi",
+      "basic": [
+        {
+          "code": "LHP-02",
+          "label": "Growth Mindset",
+          "raw": "LHP-02 Growth Mindset"
+        },
+        {
+          "code": "LHP-03",
+          "label": "Professional Communication",
+          "raw": "LHP-03 Professional Communication"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "LHP-11",
+          "label": "Effective Supervisory Skills",
+          "raw": "LHP-11 Effective Supervisory Skills"
+        },
+        {
+          "code": "LHP-12",
+          "label": "First-Time Manager Development",
+          "raw": "LHP-12 First-Time Manager Development"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "FLG-05",
+          "label": "Strategic Branch Manager Development Program",
+          "raw": "FLG-05 Strategic Branch Manager Development Program"
+        },
+        {
+          "code": "LHP-17",
+          "label": "Coaching & Mentoring",
+          "raw": "LHP-17 Coaching & Mentoring"
+        }
+      ],
+      "executive": [
+        {
+          "code": "FLG-15",
+          "label": "Future Banking Leadership Development Program",
+          "raw": "FLG-15 Future Banking Leadership Development Program"
+        }
+      ]
+    },
+    {
+      "month": "Agu",
+      "theme": "Risk Management & Banking Resilience",
+      "momentum": "Mulai penyusunan RBB 2028",
+      "basic": [
+        {
+          "code": "GRC-R01",
+          "label": "Fundamental Banking Risk Management",
+          "raw": "GRC-R01 Fundamental Banking Risk Management"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "GRC-R05",
+          "label": "Risk Control Self-Assessment (RCSA)",
+          "raw": "GRC-R05 Risk Control Self-Assessment (RCSA)"
+        },
+        {
+          "code": "GRC-R06",
+          "label": "Key Risk Indicator (KRI)",
+          "raw": "GRC-R06 Key Risk Indicator (KRI)"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "FLG-07",
+          "label": "Integrated GRC Masterclass",
+          "raw": "FLG-07 Integrated GRC Masterclass"
+        },
+        {
+          "code": "GRC-R16",
+          "label": "Integrated Stress Testing",
+          "raw": "GRC-R16 Integrated Stress Testing"
+        }
+      ],
+      "executive": [
+        {
+          "code": "FLG-14",
+          "label": "RBB lab Banking Strategic Planning & RBB Masterclass",
+          "raw": "FLG-14 RBB lab Banking Strategic Planning & RBB Masterclass"
+        }
+      ]
+    },
+    {
+      "month": "Sep",
+      "theme": "Governance, Compliance & Anti-Fraud",
+      "momentum": "Self-assessment tata kelola",
+      "basic": [
+        {
+          "code": "GRC-C03",
+          "label": "Banking Regulatory Compliance",
+          "raw": "GRC-C03 Banking Regulatory Compliance"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "GRC-C08",
+          "label": "APU, PPT & PPPSPM",
+          "raw": "GRC-C08 APU, PPT & PPPSPM"
+        },
+        {
+          "code": "GRC-C13",
+          "label": "Fraud Risk Assessment",
+          "raw": "GRC-C13 Fraud Risk Assessment"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "GRC-C12",
+          "label": "Anti-Fraud Strategy",
+          "raw": "GRC-C12 Anti-Fraud Strategy"
+        },
+        {
+          "code": "GRC-C04",
+          "label": "Regulatory Impact Assessment",
+          "raw": "GRC-C04 Regulatory Impact Assessment"
+        }
+      ],
+      "executive": [
+        {
+          "code": "GRC-C02",
+          "label": "Board & Committee Governance",
+          "raw": "GRC-C02 Board & Committee Governance"
+        }
+      ]
+    },
+    {
+      "month": "Okt",
+      "theme": "Sustainable Finance & Climate Risk",
+      "momentum": "RAKB 2028 bersama RBB",
+      "basic": [
+        {
+          "code": "SBC-01",
+          "label": "Sustainable Banking Fundamentals",
+          "raw": "SBC-01 Sustainable Banking Fundamentals"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "SBC-02",
+          "label": "ESG for Banking",
+          "raw": "SBC-02 ESG for Banking"
+        },
+        {
+          "code": "SBC-12",
+          "label": "Sustainable Finance Taxonomy",
+          "raw": "SBC-12 Sustainable Finance Taxonomy"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "FLG-09",
+          "label": "CRMS & Sustainable Banking Masterclass",
+          "raw": "FLG-09 CRMS & Sustainable Banking Masterclass"
+        },
+        {
+          "code": "SBC-14",
+          "label": "IFRS S1 & IFRS S2",
+          "raw": "SBC-14 IFRS S1 & IFRS S2"
+        }
+      ],
+      "executive": [
+        {
+          "code": "SBC-16",
+          "label": "Sustainable Finance Action Plan",
+          "raw": "SBC-16 Sustainable Finance Action Plan"
+        }
+      ]
+    },
+    {
+      "month": "Nov",
+      "theme": "Internal Audit, ICOFR & Cyber Resilience",
+      "momentum": "RBB 2028 paling lambat 30 Nov 2027",
+      "basic": [
+        {
+          "code": "IAC-01",
+          "label": "Banking Internal Audit Fundamentals",
+          "raw": "IAC-01 Banking Internal Audit Fundamentals"
+        },
+        {
+          "code": "DTC-17",
+          "label": "Cybersecurity Awareness",
+          "raw": "DTC-17 Cybersecurity Awareness"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "IAC-02",
+          "label": "Risk-Based Internal Audit",
+          "raw": "IAC-02 Risk-Based Internal Audit"
+        },
+        {
+          "code": "IAC-16",
+          "label": "IT General Control",
+          "raw": "IAC-16 IT General Control"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "FLG-08",
+          "label": "Banking Internal Audit & ICOFR Excellence",
+          "raw": "FLG-08 Banking Internal Audit & ICOFR Excellence"
+        },
+        {
+          "code": "FLG-11",
+          "label": "Banking Cybersecurity & Digital Resilience",
+          "raw": "FLG-11 Banking Cybersecurity & Digital Resilience"
+        }
+      ],
+      "executive": [
+        {
+          "code": "FLG-11",
+          "label": "tabletop Banking Cybersecurity & Digital Resilience",
+          "raw": "FLG-11 tabletop Banking Cybersecurity & Digital Resilience"
+        }
+      ]
+    },
+    {
+      "month": "Des",
+      "theme": "Strategy Review & Future Skills Preparation",
+      "momentum": "TNA & kalender 2028",
+      "basic": [
+        {
+          "code": "DTC-13",
+          "label": "AI-Powered Office Productivity",
+          "raw": "DTC-13 AI-Powered Office Productivity"
+        }
+      ],
+      "intermediate": [
+        {
+          "code": "LHP-22",
+          "label": "Training Needs Analysis",
+          "raw": "LHP-22 Training Needs Analysis"
+        },
+        {
+          "code": "DTC-06",
+          "label": "Data Analytics for Banking",
+          "raw": "DTC-06 Data Analytics for Banking"
+        }
+      ],
+      "advanced": [
+        {
+          "code": "LHP-21",
+          "label": "Competency-Based Human Capital Management",
+          "raw": "LHP-21 Competency-Based Human Capital Management"
+        },
+        {
+          "code": "LHP-23",
+          "label": "Human Capital Analytics",
+          "raw": "LHP-23 Human Capital Analytics"
+        }
+      ],
+      "executive": [
+        {
+          "code": "CSD-21",
+          "label": "Executive Decision-Making",
+          "raw": "CSD-21 Executive Decision-Making"
+        }
+      ]
+    }
+  ],
+  "calendarBySegment": [
+    {
+      "segment": "Kantor Pusat",
+      "q1": [
+        {
+          "code": "CSD-05",
+          "label": "Strategy Execution Management",
+          "raw": "CSD-05 Strategy Execution Management"
+        },
+        {
+          "code": "FLG-14",
+          "label": "Banking Strategic Planning & RBB Masterclass",
+          "raw": "FLG-14 Banking Strategic Planning & RBB Masterclass"
+        }
+      ],
+      "q2": [
+        {
+          "code": "FLG-06",
+          "label": "Treasury, ALCO & Balance Sheet Management",
+          "raw": "FLG-06 Treasury, ALCO & Balance Sheet Management"
+        },
+        {
+          "code": "FLG-10",
+          "label": "AI for Banking Professionals",
+          "raw": "FLG-10 AI for Banking Professionals"
+        }
+      ],
+      "q3": [
+        {
+          "code": "FLG-07",
+          "label": "Integrated GRC Masterclass",
+          "raw": "FLG-07 Integrated GRC Masterclass"
+        },
+        {
+          "code": "LHP-17",
+          "label": "Coaching & Mentoring",
+          "raw": "LHP-17 Coaching & Mentoring"
+        }
+      ],
+      "q4": [
+        {
+          "code": "FLG-09",
+          "label": "CRMS & Sustainable Banking Masterclass",
+          "raw": "FLG-09 CRMS & Sustainable Banking Masterclass"
+        },
+        {
+          "code": "LHP-22",
+          "label": "Training Needs Analysis",
+          "raw": "LHP-22 Training Needs Analysis"
+        }
+      ]
+    },
+    {
+      "segment": "Kantor Cabang",
+      "q1": [
+        {
+          "code": "FLG-01",
+          "label": "Banking Business Growth Accelerator",
+          "raw": "FLG-01 Banking Business Growth Accelerator"
+        },
+        {
+          "code": "SBG-F02",
+          "label": "Effective Funding Officer",
+          "raw": "SBG-F02 Effective Funding Officer"
+        }
+      ],
+      "q2": [
+        {
+          "code": "FLG-12",
+          "label": "Customer Trust & Service Excellence Challenge",
+          "raw": "FLG-12 Customer Trust & Service Excellence Challenge"
+        },
+        {
+          "code": "OPX-02",
+          "label": "Branch Operations Excellence",
+          "raw": "OPX-02 Branch Operations Excellence"
+        }
+      ],
+      "q3": [
+        {
+          "code": "FLG-05",
+          "label": "Strategic Branch Manager Development Program",
+          "raw": "FLG-05 Strategic Branch Manager Development Program"
+        },
+        {
+          "code": "OPX-13",
+          "label": "Fraud Prevention in Banking Operations",
+          "raw": "OPX-13 Fraud Prevention in Banking Operations"
+        }
+      ],
+      "q4": [
+        {
+          "code": "SBG-L15",
+          "label": "Credit Monitoring",
+          "raw": "SBG-L15 Credit Monitoring"
+        },
+        {
+          "code": "DTC-17",
+          "label": "Cybersecurity Awareness",
+          "raw": "DTC-17 Cybersecurity Awareness"
+        }
+      ]
+    },
+    {
+      "segment": "Unit Bisnis",
+      "q1": [
+        {
+          "code": "FLG-02",
+          "label": "CASA & Funding Excellence Program",
+          "raw": "FLG-02 CASA & Funding Excellence Program"
+        },
+        {
+          "code": "FLG-03",
+          "label": "Advanced Credit Analysis Masterclass",
+          "raw": "FLG-03 Advanced Credit Analysis Masterclass"
+        }
+      ],
+      "q2": [
+        {
+          "code": "FLG-13",
+          "label": "Government Transaction Banking Accelerator",
+          "raw": "FLG-13 Government Transaction Banking Accelerator"
+        },
+        {
+          "code": "SBG-T11",
+          "label": "Ecosystem Banking",
+          "raw": "SBG-T11 Ecosystem Banking"
+        }
+      ],
+      "q3": [
+        {
+          "code": "SBG-L19",
+          "label": "Risk-Based Loan Pricing",
+          "raw": "SBG-L19 Risk-Based Loan Pricing"
+        },
+        {
+          "code": "SBG-T12",
+          "label": "Banking Fee-Based Income Acceleration",
+          "raw": "SBG-T12 Banking Fee-Based Income Acceleration"
+        }
+      ],
+      "q4": [
+        {
+          "code": "SBC-04",
+          "label": "Green Financing",
+          "raw": "SBC-04 Green Financing"
+        },
+        {
+          "code": "RDG-11",
+          "label": "Regional Supply Chain Financing",
+          "raw": "RDG-11 Regional Supply Chain Financing"
+        }
+      ]
+    },
+    {
+      "segment": "Unit Operasional",
+      "q1": [
+        {
+          "code": "OPX-01",
+          "label": "Banking Operations Fundamentals",
+          "raw": "OPX-01 Banking Operations Fundamentals"
+        },
+        {
+          "code": "OPX-04",
+          "label": "Banking Settlement & Reconciliation",
+          "raw": "OPX-04 Banking Settlement & Reconciliation"
+        }
+      ],
+      "q2": [
+        {
+          "code": "OPX-14",
+          "label": "SOP Development & Process Improvement",
+          "raw": "OPX-14 SOP Development & Process Improvement"
+        },
+        {
+          "code": "OPX-16",
+          "label": "Lean Banking",
+          "raw": "OPX-16 Lean Banking"
+        }
+      ],
+      "q3": [
+        {
+          "code": "OPX-12",
+          "label": "Banking Operational Control",
+          "raw": "OPX-12 Banking Operational Control"
+        },
+        {
+          "code": "GRC-R21",
+          "label": "Business Continuity Management",
+          "raw": "GRC-R21 Business Continuity Management"
+        }
+      ],
+      "q4": [
+        {
+          "code": "OPX-20",
+          "label": "Robotic Process Automation",
+          "raw": "OPX-20 Robotic Process Automation"
+        },
+        {
+          "code": "DTC-23",
+          "label": "IT Disaster Recovery",
+          "raw": "DTC-23 IT Disaster Recovery"
+        }
+      ]
+    },
+    {
+      "segment": "Unit Usaha Syariah",
+      "q1": [
+        {
+          "code": "ISB-01",
+          "label": "Islamic Banking Fundamentals",
+          "raw": "ISB-01 Islamic Banking Fundamentals"
+        },
+        {
+          "code": "ISB-04",
+          "label": "Akad & Struktur Pembiayaan Syariah",
+          "raw": "ISB-04 Akad & Struktur Pembiayaan Syariah"
+        }
+      ],
+      "q2": [
+        {
+          "code": "ISB-05",
+          "label": "Sharia Funding Strategy",
+          "raw": "ISB-05 Sharia Funding Strategy"
+        },
+        {
+          "code": "ISB-03",
+          "label": "Islamic Financing Analysis",
+          "raw": "ISB-03 Islamic Financing Analysis"
+        }
+      ],
+      "q3": [
+        {
+          "code": "ISB-06",
+          "label": "Sharia Risk Management",
+          "raw": "ISB-06 Sharia Risk Management"
+        },
+        {
+          "code": "ISB-08",
+          "label": "Sharia Compliance",
+          "raw": "ISB-08 Sharia Compliance"
+        }
+      ],
+      "q4": [
+        {
+          "code": "ISB-11",
+          "label": "Sharia Audit",
+          "raw": "ISB-11 Sharia Audit"
+        },
+        {
+          "code": "ISB-15",
+          "label": "Strategic Transformation of Islamic Banking",
+          "raw": "ISB-15 Strategic Transformation of Islamic Banking"
+        }
+      ]
+    },
+    {
+      "segment": "Risk, Compliance & Audit",
+      "q1": [
+        {
+          "code": "GRC-R04",
+          "label": "Risk Register Development",
+          "raw": "GRC-R04 Risk Register Development"
+        },
+        {
+          "code": "IAC-03",
+          "label": "Audit Planning",
+          "raw": "IAC-03 Audit Planning"
+        }
+      ],
+      "q2": [
+        {
+          "code": "GRC-R05",
+          "label": "Risk Control Self-Assessment (RCSA)",
+          "raw": "GRC-R05 Risk Control Self-Assessment (RCSA)"
+        },
+        {
+          "code": "FLG-07",
+          "label": "Integrated GRC Masterclass",
+          "raw": "FLG-07 Integrated GRC Masterclass"
+        }
+      ],
+      "q3": [
+        {
+          "code": "GRC-C12",
+          "label": "Anti-Fraud Strategy",
+          "raw": "GRC-C12 Anti-Fraud Strategy"
+        },
+        {
+          "code": "GRC-R16",
+          "label": "Integrated Stress Testing",
+          "raw": "GRC-R16 Integrated Stress Testing"
+        }
+      ],
+      "q4": [
+        {
+          "code": "FLG-08",
+          "label": "Banking Internal Audit & ICOFR Excellence",
+          "raw": "FLG-08 Banking Internal Audit & ICOFR Excellence"
+        },
+        {
+          "code": "FLG-11",
+          "label": "Banking Cybersecurity & Digital Resilience",
+          "raw": "FLG-11 Banking Cybersecurity & Digital Resilience"
+        }
+      ]
+    },
+    {
+      "segment": "Senior Management",
+      "q1": [
+        {
+          "code": "FLG-14",
+          "label": "Banking Strategic Planning & RBB Masterclass",
+          "raw": "FLG-14 Banking Strategic Planning & RBB Masterclass"
+        },
+        {
+          "code": "CSD-21",
+          "label": "Executive Decision-Making",
+          "raw": "CSD-21 Executive Decision-Making"
+        }
+      ],
+      "q2": [
+        {
+          "code": "TFB-07",
+          "label": "ALCO Management & Simulation",
+          "raw": "TFB-07 ALCO Management & Simulation"
+        },
+        {
+          "code": "FLG-10",
+          "label": "AI for Banking Professionals",
+          "raw": "FLG-10 AI for Banking Professionals"
+        }
+      ],
+      "q3": [
+        {
+          "code": "FLG-15",
+          "label": "Future Banking Leadership Development Program",
+          "raw": "FLG-15 Future Banking Leadership Development Program"
+        },
+        {
+          "code": "GRC-C02",
+          "label": "Board & Committee Governance",
+          "raw": "GRC-C02 Board & Committee Governance"
+        }
+      ],
+      "q4": [
+        {
+          "code": "CXS-23",
+          "label": "Service Culture Transformation",
+          "raw": "CXS-23 Service Culture Transformation"
+        },
+        {
+          "code": "SBC-16",
+          "label": "Sustainable Finance Action Plan",
+          "raw": "SBC-16 Sustainable Finance Action Plan"
+        }
+      ]
+    }
+  ],
+  "competencyFunctions": [
+    {
+      "functionName": "Bisnis Dana & Transaksi",
+      "staff": [
+        {
+          "code": "SBG-F01",
+          "label": "Fundamental Banking Funding",
+          "raw": "SBG-F01 Fundamental Banking Funding"
+        },
+        {
+          "code": "SBG-T01",
+          "label": "Transaction Banking Fundamentals",
+          "raw": "SBG-T01 Transaction Banking Fundamentals"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "SBG-F02",
+          "label": "Effective Funding Officer",
+          "raw": "SBG-F02 Effective Funding Officer"
+        },
+        {
+          "code": "SBG-T05",
+          "label": "QRIS Business Development",
+          "raw": "SBG-T05 QRIS Business Development"
+        }
+      ],
+      "manager": [
+        {
+          "code": "SBG-F03",
+          "label": "CASA Growth Strategy",
+          "raw": "SBG-F03 CASA Growth Strategy"
+        },
+        {
+          "code": "SBG-T12",
+          "label": "Banking Fee-Based Income Acceleration",
+          "raw": "SBG-T12 Banking Fee-Based Income Acceleration"
+        }
+      ],
+      "executive": [
+        {
+          "code": "TFB-07",
+          "label": "ALCO Management & Simulation",
+          "raw": "TFB-07 ALCO Management & Simulation"
+        },
+        {
+          "code": "FLG-02",
+          "label": "CASA & Funding Excellence Program",
+          "raw": "FLG-02 CASA & Funding Excellence Program"
+        }
+      ]
+    },
+    {
+      "functionName": "Kredit & Pembiayaan",
+      "staff": [
+        {
+          "code": "SBG-L01",
+          "label": "Fundamental Credit Analysis",
+          "raw": "SBG-L01 Fundamental Credit Analysis"
+        },
+        {
+          "code": "SBG-L02",
+          "label": "Financial Statement Analysis",
+          "raw": "SBG-L02 Financial Statement Analysis"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "SBG-L03",
+          "label": "Commercial Credit Analysis",
+          "raw": "SBG-L03 Commercial Credit Analysis"
+        },
+        {
+          "code": "SBG-L13",
+          "label": "Collateral Valuation & Risk Management",
+          "raw": "SBG-L13 Collateral Valuation & Risk Management"
+        }
+      ],
+      "manager": [
+        {
+          "code": "SBG-L14",
+          "label": "Early Warning System",
+          "raw": "SBG-L14 Early Warning System"
+        },
+        {
+          "code": "SBG-L19",
+          "label": "Risk-Based Loan Pricing",
+          "raw": "SBG-L19 Risk-Based Loan Pricing"
+        }
+      ],
+      "executive": [
+        {
+          "code": "SBG-L20",
+          "label": "Advanced Credit Portfolio Management",
+          "raw": "SBG-L20 Advanced Credit Portfolio Management"
+        },
+        {
+          "code": "FLG-03",
+          "label": "Advanced Credit Analysis Masterclass",
+          "raw": "FLG-03 Advanced Credit Analysis Masterclass"
+        }
+      ]
+    },
+    {
+      "functionName": "Pemerintahan & Ekonomi Daerah",
+      "staff": [
+        {
+          "code": "RDG-03",
+          "label": "Pengelolaan Rekening Kas Umum Daerah",
+          "raw": "RDG-03 Pengelolaan Rekening Kas Umum Daerah"
+        },
+        {
+          "code": "RDG-17",
+          "label": "Financial Inclusion & Literacy",
+          "raw": "RDG-17 Financial Inclusion & Literacy"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "RDG-02",
+          "label": "Pemerintah Daerah Banking Ecosystem",
+          "raw": "RDG-02 Pemerintah Daerah Banking Ecosystem"
+        },
+        {
+          "code": "RDG-04",
+          "label": "Digitalisasi Transaksi Pemerintah Daerah",
+          "raw": "RDG-04 Digitalisasi Transaksi Pemerintah Daerah"
+        }
+      ],
+      "manager": [
+        {
+          "code": "RDG-08",
+          "label": "Government Institutional Relationship Management",
+          "raw": "RDG-08 Government Institutional Relationship Management"
+        },
+        {
+          "code": "RDG-01",
+          "label": "Regional Development Banking Strategy",
+          "raw": "RDG-01 Regional Development Banking Strategy"
+        }
+      ],
+      "executive": [
+        {
+          "code": "FLG-13",
+          "label": "Government Transaction Banking Accelerator",
+          "raw": "FLG-13 Government Transaction Banking Accelerator"
+        },
+        {
+          "code": "CSD-14",
+          "label": "Regional Economic Development Strategy",
+          "raw": "CSD-14 Regional Economic Development Strategy"
+        }
+      ]
+    },
+    {
+      "functionName": "Treasury & ALM",
+      "staff": [
+        {
+          "code": "TFB-01",
+          "label": "Treasury Fundamentals",
+          "raw": "TFB-01 Treasury Fundamentals"
+        },
+        {
+          "code": "TFB-11",
+          "label": "Liquidity Coverage Ratio (LCR)",
+          "raw": "TFB-11 Liquidity Coverage Ratio (LCR)"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "TFB-02",
+          "label": "Money Market Operations",
+          "raw": "TFB-02 Money Market Operations"
+        },
+        {
+          "code": "TFB-04",
+          "label": "Fixed Income & Bond Valuation",
+          "raw": "TFB-04 Fixed Income & Bond Valuation"
+        }
+      ],
+      "manager": [
+        {
+          "code": "TFB-06",
+          "label": "Asset Liability Management",
+          "raw": "TFB-06 Asset Liability Management"
+        },
+        {
+          "code": "TFB-09",
+          "label": "IRRBB Management",
+          "raw": "TFB-09 IRRBB Management"
+        }
+      ],
+      "executive": [
+        {
+          "code": "TFB-07",
+          "label": "ALCO Management & Simulation",
+          "raw": "TFB-07 ALCO Management & Simulation"
+        },
+        {
+          "code": "FLG-06",
+          "label": "Treasury, ALCO & Balance Sheet Management",
+          "raw": "FLG-06 Treasury, ALCO & Balance Sheet Management"
+        }
+      ]
+    },
+    {
+      "functionName": "Keuangan & Akuntansi",
+      "staff": [
+        {
+          "code": "TFB-17",
+          "label": "Banking Accounting",
+          "raw": "TFB-17 Banking Accounting"
+        },
+        {
+          "code": "DTC-08",
+          "label": "Microsoft Excel for Banking",
+          "raw": "DTC-08 Microsoft Excel for Banking"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "TFB-18",
+          "label": "PSAK 109 (sebelumnya PSAK 71)",
+          "raw": "TFB-18 PSAK 109 (sebelumnya PSAK 71)"
+        },
+        {
+          "code": "TFB-21",
+          "label": "Banking Financial Performance Analysis",
+          "raw": "TFB-21 Banking Financial Performance Analysis"
+        }
+      ],
+      "manager": [
+        {
+          "code": "TFB-19",
+          "label": "Expected Credit Loss & CKPN Modelling",
+          "raw": "TFB-19 Expected Credit Loss & CKPN Modelling"
+        },
+        {
+          "code": "TFB-24",
+          "label": "Capital Management & ICAAP",
+          "raw": "TFB-24 Capital Management & ICAAP"
+        }
+      ],
+      "executive": [
+        {
+          "code": "TFB-25",
+          "label": "Banking Profitability Management",
+          "raw": "TFB-25 Banking Profitability Management"
+        },
+        {
+          "code": "CSD-20",
+          "label": "Strategic Cost Management",
+          "raw": "CSD-20 Strategic Cost Management"
+        }
+      ]
+    },
+    {
+      "functionName": "Operasional & Layanan",
+      "staff": [
+        {
+          "code": "OPX-01",
+          "label": "Banking Operations Fundamentals",
+          "raw": "OPX-01 Banking Operations Fundamentals"
+        },
+        {
+          "code": "CXS-01",
+          "label": "Banking Service Excellence",
+          "raw": "CXS-01 Banking Service Excellence"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "OPX-02",
+          "label": "Branch Operations Excellence",
+          "raw": "OPX-02 Branch Operations Excellence"
+        },
+        {
+          "code": "CXS-07",
+          "label": "Complaint Handling",
+          "raw": "CXS-07 Complaint Handling"
+        }
+      ],
+      "manager": [
+        {
+          "code": "OPX-15",
+          "label": "Business Process Management",
+          "raw": "OPX-15 Business Process Management"
+        },
+        {
+          "code": "CXS-19",
+          "label": "Service Leadership",
+          "raw": "CXS-19 Service Leadership"
+        }
+      ],
+      "executive": [
+        {
+          "code": "OPX-18",
+          "label": "Operational Cost Optimization",
+          "raw": "OPX-18 Operational Cost Optimization"
+        },
+        {
+          "code": "CXS-23",
+          "label": "Service Culture Transformation",
+          "raw": "CXS-23 Service Culture Transformation"
+        }
+      ]
+    },
+    {
+      "functionName": "Manajemen Risiko",
+      "staff": [
+        {
+          "code": "GRC-R01",
+          "label": "Fundamental Banking Risk Management",
+          "raw": "GRC-R01 Fundamental Banking Risk Management"
+        },
+        {
+          "code": "GRC-R07",
+          "label": "Loss Event Database (LED)",
+          "raw": "GRC-R07 Loss Event Database (LED)"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "GRC-R05",
+          "label": "Risk Control Self-Assessment (RCSA)",
+          "raw": "GRC-R05 Risk Control Self-Assessment (RCSA)"
+        },
+        {
+          "code": "GRC-R06",
+          "label": "Key Risk Indicator (KRI)",
+          "raw": "GRC-R06 Key Risk Indicator (KRI)"
+        }
+      ],
+      "manager": [
+        {
+          "code": "GRC-R03",
+          "label": "Risk Appetite & Risk Tolerance",
+          "raw": "GRC-R03 Risk Appetite & Risk Tolerance"
+        },
+        {
+          "code": "GRC-R16",
+          "label": "Integrated Stress Testing",
+          "raw": "GRC-R16 Integrated Stress Testing"
+        }
+      ],
+      "executive": [
+        {
+          "code": "GRC-R20",
+          "label": "Recovery Plan Development",
+          "raw": "GRC-R20 Recovery Plan Development"
+        },
+        {
+          "code": "FLG-07",
+          "label": "Integrated GRC Masterclass",
+          "raw": "FLG-07 Integrated GRC Masterclass"
+        }
+      ]
+    },
+    {
+      "functionName": "Kepatuhan, APU PPT & Anti-Fraud",
+      "staff": [
+        {
+          "code": "GRC-C03",
+          "label": "Banking Regulatory Compliance",
+          "raw": "GRC-C03 Banking Regulatory Compliance"
+        },
+        {
+          "code": "GRC-C09",
+          "label": "Customer Due Diligence & Enhanced Due Diligence",
+          "raw": "GRC-C09 Customer Due Diligence & Enhanced Due Diligence"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "GRC-C08",
+          "label": "APU, PPT & PPPSPM",
+          "raw": "GRC-C08 APU, PPT & PPPSPM"
+        },
+        {
+          "code": "GRC-C13",
+          "label": "Fraud Risk Assessment",
+          "raw": "GRC-C13 Fraud Risk Assessment"
+        }
+      ],
+      "manager": [
+        {
+          "code": "GRC-C04",
+          "label": "Regulatory Impact Assessment",
+          "raw": "GRC-C04 Regulatory Impact Assessment"
+        },
+        {
+          "code": "GRC-C12",
+          "label": "Anti-Fraud Strategy",
+          "raw": "GRC-C12 Anti-Fraud Strategy"
+        }
+      ],
+      "executive": [
+        {
+          "code": "GRC-C02",
+          "label": "Board & Committee Governance",
+          "raw": "GRC-C02 Board & Committee Governance"
+        },
+        {
+          "code": "GRC-C01",
+          "label": "Good Corporate Governance",
+          "raw": "GRC-C01 Good Corporate Governance"
+        }
+      ]
+    },
+    {
+      "functionName": "Audit Intern",
+      "staff": [
+        {
+          "code": "IAC-01",
+          "label": "Banking Internal Audit Fundamentals",
+          "raw": "IAC-01 Banking Internal Audit Fundamentals"
+        },
+        {
+          "code": "IAC-20",
+          "label": "Audit Report Writing",
+          "raw": "IAC-20 Audit Report Writing"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "IAC-02",
+          "label": "Risk-Based Internal Audit",
+          "raw": "IAC-02 Risk-Based Internal Audit"
+        },
+        {
+          "code": "IAC-18",
+          "label": "Test of Design & Test of Effectiveness",
+          "raw": "IAC-18 Test of Design & Test of Effectiveness"
+        }
+      ],
+      "manager": [
+        {
+          "code": "IAC-14",
+          "label": "Internal Control over Financial Reporting (ICOFR)",
+          "raw": "IAC-14 Internal Control over Financial Reporting (ICOFR)"
+        },
+        {
+          "code": "IAC-23",
+          "label": "Combined Assurance Framework",
+          "raw": "IAC-23 Combined Assurance Framework"
+        }
+      ],
+      "executive": [
+        {
+          "code": "IAC-24",
+          "label": "Global Internal Audit Standards",
+          "raw": "IAC-24 Global Internal Audit Standards"
+        },
+        {
+          "code": "FLG-08",
+          "label": "Banking Internal Audit & ICOFR Excellence",
+          "raw": "FLG-08 Banking Internal Audit & ICOFR Excellence"
+        }
+      ]
+    },
+    {
+      "functionName": "TI, Data & Keamanan Siber",
+      "staff": [
+        {
+          "code": "DTC-17",
+          "label": "Cybersecurity Awareness",
+          "raw": "DTC-17 Cybersecurity Awareness"
+        },
+        {
+          "code": "DTC-01",
+          "label": "Digital Banking Fundamentals",
+          "raw": "DTC-01 Digital Banking Fundamentals"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "DTC-06",
+          "label": "Data Analytics for Banking",
+          "raw": "DTC-06 Data Analytics for Banking"
+        },
+        {
+          "code": "DTC-21",
+          "label": "Digital Fraud Detection",
+          "raw": "DTC-21 Digital Fraud Detection"
+        }
+      ],
+      "manager": [
+        {
+          "code": "DTC-18",
+          "label": "Banking Cyber Risk Management",
+          "raw": "DTC-18 Banking Cyber Risk Management"
+        },
+        {
+          "code": "DTC-26",
+          "label": "IT Governance & IT Risk",
+          "raw": "DTC-26 IT Governance & IT Risk"
+        }
+      ],
+      "executive": [
+        {
+          "code": "DTC-27",
+          "label": "Digital Operational Resilience",
+          "raw": "DTC-27 Digital Operational Resilience"
+        },
+        {
+          "code": "DTC-14",
+          "label": "AI Governance & Model Risk",
+          "raw": "DTC-14 AI Governance & Model Risk"
+        }
+      ]
+    },
+    {
+      "functionName": "Perencanaan & Strategi",
+      "staff": [
+        {
+          "code": "CSD-11",
+          "label": "Competitor Analysis",
+          "raw": "CSD-11 Competitor Analysis"
+        },
+        {
+          "code": "DTC-08",
+          "label": "Microsoft Excel for Banking",
+          "raw": "DTC-08 Microsoft Excel for Banking"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "CSD-03",
+          "label": "Corporate Planning & Budgeting",
+          "raw": "CSD-03 Corporate Planning & Budgeting"
+        },
+        {
+          "code": "CSD-06",
+          "label": "KPI Development & Monitoring",
+          "raw": "CSD-06 KPI Development & Monitoring"
+        }
+      ],
+      "manager": [
+        {
+          "code": "CSD-02",
+          "label": "Penyusunan Rencana Bisnis Bank",
+          "raw": "CSD-02 Penyusunan Rencana Bisnis Bank"
+        },
+        {
+          "code": "CSD-05",
+          "label": "Strategy Execution Management",
+          "raw": "CSD-05 Strategy Execution Management"
+        }
+      ],
+      "executive": [
+        {
+          "code": "CSD-21",
+          "label": "Executive Decision-Making",
+          "raw": "CSD-21 Executive Decision-Making"
+        },
+        {
+          "code": "FLG-14",
+          "label": "Banking Strategic Planning & RBB Masterclass",
+          "raw": "FLG-14 Banking Strategic Planning & RBB Masterclass"
+        }
+      ]
+    },
+    {
+      "functionName": "SDM & Learning",
+      "staff": [
+        {
+          "code": "LHP-01",
+          "label": "Personal Effectiveness",
+          "raw": "LHP-01 Personal Effectiveness"
+        },
+        {
+          "code": "LHP-03",
+          "label": "Professional Communication",
+          "raw": "LHP-03 Professional Communication"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "LHP-22",
+          "label": "Training Needs Analysis",
+          "raw": "LHP-22 Training Needs Analysis"
+        },
+        {
+          "code": "LHP-24",
+          "label": "Training of Trainers",
+          "raw": "LHP-24 Training of Trainers"
+        }
+      ],
+      "manager": [
+        {
+          "code": "LHP-21",
+          "label": "Competency-Based Human Capital Management",
+          "raw": "LHP-21 Competency-Based Human Capital Management"
+        },
+        {
+          "code": "LHP-19",
+          "label": "Talent Management",
+          "raw": "LHP-19 Talent Management"
+        }
+      ],
+      "executive": [
+        {
+          "code": "LHP-25",
+          "label": "Organizational Culture Transformation",
+          "raw": "LHP-25 Organizational Culture Transformation"
+        },
+        {
+          "code": "FLG-15",
+          "label": "Future Banking Leadership Development Program",
+          "raw": "FLG-15 Future Banking Leadership Development Program"
+        }
+      ]
+    },
+    {
+      "functionName": "Unit Usaha Syariah",
+      "staff": [
+        {
+          "code": "ISB-01",
+          "label": "Islamic Banking Fundamentals",
+          "raw": "ISB-01 Islamic Banking Fundamentals"
+        },
+        {
+          "code": "ISB-02",
+          "label": "Sharia Banking Product Knowledge",
+          "raw": "ISB-02 Sharia Banking Product Knowledge"
+        }
+      ],
+      "supervisor": [
+        {
+          "code": "ISB-03",
+          "label": "Islamic Financing Analysis",
+          "raw": "ISB-03 Islamic Financing Analysis"
+        },
+        {
+          "code": "ISB-08",
+          "label": "Sharia Compliance",
+          "raw": "ISB-08 Sharia Compliance"
+        }
+      ],
+      "manager": [
+        {
+          "code": "ISB-06",
+          "label": "Sharia Risk Management",
+          "raw": "ISB-06 Sharia Risk Management"
+        },
+        {
+          "code": "ISB-14",
+          "label": "Sharia Business Development",
+          "raw": "ISB-14 Sharia Business Development"
+        }
+      ],
+      "executive": [
+        {
+          "code": "ISB-07",
+          "label": "Sharia Governance",
+          "raw": "ISB-07 Sharia Governance"
+        },
+        {
+          "code": "ISB-15",
+          "label": "Strategic Transformation of Islamic Banking",
+          "raw": "ISB-15 Strategic Transformation of Islamic Banking"
+        }
+      ]
+    }
+  ],
+  "coreCompetencies": [
+    {
+      "competency": "Banking & regulatory literacy",
+      "code": "GRC-C03",
+      "label": "Banking Regulatory Compliance",
+      "raw": "GRC-C03 Banking Regulatory Compliance"
+    },
+    {
+      "competency": "Risk awareness & anti-fraud",
+      "code": "GRC-R18",
+      "label": "Risk Culture Development",
+      "raw": "GRC-R18 Risk Culture Development"
+    },
+    {
+      "competency": "Digital & AI literacy",
+      "code": "DTC-13",
+      "label": "AI-Powered Office Productivity",
+      "raw": "DTC-13 AI-Powered Office Productivity"
+    },
+    {
+      "competency": "Cyber hygiene",
+      "code": "DTC-17",
+      "label": "Cybersecurity Awareness",
+      "raw": "DTC-17 Cybersecurity Awareness"
+    },
+    {
+      "competency": "Customer trust",
+      "code": "CXS-03",
+      "label": "Customer Trust Development",
+      "raw": "CXS-03 Customer Trust Development"
+    },
+    {
+      "competency": "Collaboration & growth mindset",
+      "code": "LHP-02",
+      "label": "Growth Mindset",
+      "raw": "LHP-02 Growth Mindset"
+    }
+  ],
+  "strategicGoalsMatrix": [
+    {
+      "goal": "Pertumbuhan kredit berkualitas",
+      "scores": {
+        "SBG": 2,
+        "OPX": 0,
+        "TFB": 1,
+        "CSD": 1,
+        "GRC": 2,
+        "IAC": 0,
+        "DTC": 0,
+        "CXS": 0,
+        "LHP": 0,
+        "SBC": 1,
+        "RDG": 2,
+        "ISB": 2
+      }
+    },
+    {
+      "goal": "Peningkatan CASA dan dana pihak ketiga",
+      "scores": {
+        "SBG": 2,
+        "OPX": 0,
+        "TFB": 1,
+        "CSD": 0,
+        "GRC": 0,
+        "IAC": 0,
+        "DTC": 1,
+        "CXS": 2,
+        "LHP": 0,
+        "SBC": 0,
+        "RDG": 2,
+        "ISB": 2
+      }
+    },
+    {
+      "goal": "Pertumbuhan fee-based income",
+      "scores": {
+        "SBG": 2,
+        "OPX": 1,
+        "TFB": 1,
+        "CSD": 1,
+        "GRC": 0,
+        "IAC": 0,
+        "DTC": 2,
+        "CXS": 1,
+        "LHP": 0,
+        "SBC": 0,
+        "RDG": 2,
+        "ISB": 1
+      }
+    },
+    {
+      "goal": "Penguatan ekosistem bisnis institusi & pemda",
+      "scores": {
+        "SBG": 1,
+        "OPX": 0,
+        "TFB": 0,
+        "CSD": 1,
+        "GRC": 1,
+        "IAC": 0,
+        "DTC": 1,
+        "CXS": 1,
+        "LHP": 0,
+        "SBC": 0,
+        "RDG": 2,
+        "ISB": 0
+      }
+    },
+    {
+      "goal": "Pengembangan segmen UMKM",
+      "scores": {
+        "SBG": 2,
+        "OPX": 0,
+        "TFB": 0,
+        "CSD": 1,
+        "GRC": 0,
+        "IAC": 0,
+        "DTC": 1,
+        "CXS": 0,
+        "LHP": 0,
+        "SBC": 1,
+        "RDG": 2,
+        "ISB": 2
+      }
+    },
+    {
+      "goal": "Peningkatan kualitas aset",
+      "scores": {
+        "SBG": 2,
+        "OPX": 1,
+        "TFB": 2,
+        "CSD": 0,
+        "GRC": 2,
+        "IAC": 2,
+        "DTC": 0,
+        "CXS": 0,
+        "LHP": 0,
+        "SBC": 1,
+        "RDG": 1,
+        "ISB": 1
+      }
+    },
+    {
+      "goal": "Optimalisasi profitabilitas",
+      "scores": {
+        "SBG": 1,
+        "OPX": 2,
+        "TFB": 2,
+        "CSD": 2,
+        "GRC": 1,
+        "IAC": 1,
+        "DTC": 0,
+        "CXS": 1,
+        "LHP": 0,
+        "SBC": 0,
+        "RDG": 1,
+        "ISB": 1
+      }
+    },
+    {
+      "goal": "Produktivitas jaringan kantor",
+      "scores": {
+        "SBG": 2,
+        "OPX": 2,
+        "TFB": 0,
+        "CSD": 2,
+        "GRC": 0,
+        "IAC": 0,
+        "DTC": 1,
+        "CXS": 2,
+        "LHP": 2,
+        "SBC": 0,
+        "RDG": 1,
+        "ISB": 0
+      }
+    },
+    {
+      "goal": "Digitalisasi layanan",
+      "scores": {
+        "SBG": 1,
+        "OPX": 1,
+        "TFB": 0,
+        "CSD": 1,
+        "GRC": 0,
+        "IAC": 0,
+        "DTC": 2,
+        "CXS": 2,
+        "LHP": 1,
+        "SBC": 0,
+        "RDG": 2,
+        "ISB": 0
+      }
+    },
+    {
+      "goal": "Efisiensi operasional",
+      "scores": {
+        "SBG": 0,
+        "OPX": 2,
+        "TFB": 1,
+        "CSD": 2,
+        "GRC": 0,
+        "IAC": 2,
+        "DTC": 2,
+        "CXS": 0,
+        "LHP": 1,
+        "SBC": 0,
+        "RDG": 0,
+        "ISB": 0
+      }
+    },
+    {
+      "goal": "Penguatan tata kelola dan manajemen risiko",
+      "scores": {
+        "SBG": 1,
+        "OPX": 2,
+        "TFB": 2,
+        "CSD": 1,
+        "GRC": 2,
+        "IAC": 2,
+        "DTC": 2,
+        "CXS": 0,
+        "LHP": 1,
+        "SBC": 2,
+        "RDG": 0,
+        "ISB": 2
+      }
+    },
+    {
+      "goal": "Penguatan budaya pelayanan",
+      "scores": {
+        "SBG": 1,
+        "OPX": 0,
+        "TFB": 0,
+        "CSD": 0,
+        "GRC": 0,
+        "IAC": 0,
+        "DTC": 1,
+        "CXS": 2,
+        "LHP": 2,
+        "SBC": 0,
+        "RDG": 1,
+        "ISB": 1
+      }
+    },
+    {
+      "goal": "Pengembangan bisnis berkelanjutan",
+      "scores": {
+        "SBG": 1,
+        "OPX": 0,
+        "TFB": 1,
+        "CSD": 2,
+        "GRC": 1,
+        "IAC": 0,
+        "DTC": 1,
+        "CXS": 1,
+        "LHP": 1,
+        "SBC": 2,
+        "RDG": 2,
+        "ISB": 2
+      }
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "POJK 17/2026 Rencana Bisnis Bank Umum",
+      "date": "30 Sep 2026",
+      "implication": "RBB 2028 menjadi RBB pertama berdasarkan ketentuan baru; materi lebih luas dan sanksi lebih tegas.",
+      "programTitle": "Penyusunan Rencana Bisnis Bank",
+      "programCode": "CSD-02"
+    },
+    {
+      "title": "RP3I 2026-2030 & Panduan CRMS 2026",
+      "date": "Okt 2026",
+      "implication": "Arah pengembangan perbankan lima tahun; CRMS diperbarui menjadi tujuh buku.",
+      "programTitle": "Climate Risk Management & Scenario Analysis (CRMS)",
+      "programCode": "SBC-07"
+    },
+    {
+      "title": "UU 4/2026 perubahan UU P2SK",
+      "date": "2026",
+      "implication": "Menjadi dasar hukum POJK terbaru; perlu dipetakan dampaknya terhadap kebijakan internal.",
+      "programTitle": "Regulatory Impact Assessment",
+      "programCode": "GRC-C04"
+    },
+    {
+      "title": "PADK Penyelenggaraan TI Bank Umum",
+      "date": "1 Mar 2026",
+      "implication": "Mencabut SEOJK 21/2017; tata kelola dan manajemen risiko TI perlu disesuaikan.",
+      "programTitle": "IT Governance & IT Risk",
+      "programCode": "DTC-26"
+    },
+    {
+      "title": "POJK 24/2025 Pengelolaan Rekening",
+      "date": "7 Mei 2026",
+      "implication": "Status rekening aktif, tidak aktif, dan dormant diseragamkan; proses reaktivasi wajib mudah.",
+      "programTitle": "Customer Acquisition & Retention",
+      "programCode": "SBG-F05"
+    },
+    {
+      "title": "PSPK 1 & PSPK 2",
+      "date": "1 Jan 2027",
+      "implication": "Pengungkapan keberlanjutan & iklim berbasis IFRS S1/S2 mulai periode pelaporan 2027.",
+      "programTitle": "IFRS S1 & IFRS S2",
+      "programCode": "SBC-14"
+    },
+    {
+      "title": "TKBI Versi 3",
+      "date": "5 Feb 2026",
+      "implication": "Klasifikasi aktivitas berkelanjutan untuk seluruh sektor NDC; penilaian entitas & portofolio.",
+      "programTitle": "Sustainable Finance Taxonomy",
+      "programCode": "SBC-12"
+    },
+    {
+      "title": "KKI segmen ritel",
+      "date": "17 Agu 2026",
+      "implication": "Kartu kredit domestik berbasis QRIS untuk masyarakat; peluang produk & ekosistem.",
+      "programTitle": "Kartu Kredit Indonesia & Kartu Kredit Pemerintah Daerah",
+      "programCode": "RDG-06"
+    }
+  ],
+  "researchSources": [
+    "OJK — Siaran Pers SP 183/DPKU/OJK/X/2026: Peluncuran RP3I 2026–2030 dan CRMS 2026 (2 Okt 2026).",
+    "OJK — Panduan Climate Risk Management and Scenario Analysis (CRMS) Perbankan 2026 (Okt 2026); Climate Risk and Banking Resilience Assessment 2026.",
+    "OJK — POJK 17 Tahun 2026 tentang Rencana Bisnis Bank Umum, abstrak, FAQ, dan Siaran Pers SP 191/OJK/DKPU/X/2026 (15 Okt 2026).",
+    "OJK — SEOJK 14/SEOJK.03/2025 tentang Penerapan Tata Kelola bagi Bank Umum, abstrak dan FAQ (24 Jun 2025).",
+    "OJK — Roadmap Penguatan Bank Pembangunan Daerah 2024–2027 dan siaran pers peluncuran (14 Okt 2024).",
+    "OJK — Tata Kelola Kecerdasan Artifisial Perbankan Indonesia dan Siaran Pers SP 67/GKPB/OJK/IV/2025 (29 Apr 2025).",
+    "OJK — POJK 12 Tahun 2024 tentang Penerapan Strategi Anti Fraud bagi LJK; POJK 24 Tahun 2025 tentang Pengelolaan Rekening pada Bank Umum (SP 200, 19 Nov 2025).",
+    "OJK — Taksonomi untuk Keuangan Berkelanjutan Indonesia (TKBI) Versi 3 (Feb 2026).",
+    "OJK/Satgas PASTI — data Indonesia Anti-Scam Centre (IASC), Siaran Pers SP 127/OJK/DKPU/VII/2026 dan pemberitaan Kontan (17 Nov 2026).",
+    "Bisnis.com & Investortrust — PADK OJK tentang Penyelenggaraan Teknologi Informasi oleh Bank Umum, berlaku 1 Mar 2026 (Sep 2026).",
+    "Bank Indonesia — Blueprint Sistem Pembayaran Indonesia 2030; data QRIS, BI-FAST, dan KKI (pemberitaan Katadata, Fortune, Antara, Metro TV, 2026).",
+    "Ikatan Akuntan Indonesia (DSK IAI) — Pengesahan PSPK 1 & PSPK 2, efektif 1 Januari 2027.",
+    "BPS — Berita Resmi Statistik Pertumbuhan Ekonomi Indonesia Triwulan III-2026 (5 Nov 2026).",
+    "OJK — Hasil RDK Bulanan Oktober 2026: kinerja perbankan per September 2026 (via Bisnis.com, Kontan, Investortrust, 5-17 Nov 2026).",
+    "The Institute of Internal Auditors — Global Internal Audit Standards (efektif 9 Januari 2025); ISO, NIST, BCBS, PCAF, GHG Protocol, IFC.",
+    "Bank Indonesia — Siaran Pers No. 28/254/DKom: BI-Rate naik 25 bps menjadi 6,00% (RDG 17-18 Nov 2026); konferensi pers RDG (kredit Okt 2026 13,21%, AL/DPK 23,22%).",
+    "OJK — Konferensi pers RDKB Oktober 2026 (5 Nov 2026): kredit Sep 2026 13,26% yoy, DPK 8,22%, NPL gross 2,07%, NPL net 0,82%, LAR 8,5% (Bisnis.com, Kontan, IDX Channel).",
+    "OJK — Prospek intermediasi perbankan 2027 (Katadata, 17 Nov 2026); Bank Indonesia, Laporan Perekonomian Indonesia 2025 (target kredit 2027 9-13%, Bisnis.com, 28 Jan 2026).",
+    "Survei harga pasar (20-21 Nov 2026): Belajarlagi.id; BF Institute Training Center; PSKN; Eltasa Training; HRDspot; Gemilang; Expertindo; Training Bandung; Mutu Institute; PPM Manajemen; LPPI x IMD; Indo-Asia.",
+    "INKINDO — Pedoman Standar Minimal Remunerasi/Biaya Personil (Billing Rate) dan Biaya Langsung 2025 (SK DPN No. 05/SK.DPN/I/2025).",
+    "Batas administrasi kabupaten/kota: GADM (data terbuka, diolah)."
+  ],
+  "hotTopicsPriority": [
+    {
+      "no": 1,
+      "slug": "regulatory-transformation-banking-resilience",
+      "titleId": "Regulatory Transformation & Banking Resilience",
+      "regulationsText": "RP3I 2026-2030, POJK 17/2026, POJK 17/2023 & SEOJK 14/2025, Roadmap Penguatan BPD 2024-2027, UU 4/2026 (perubahan UU P2SK)",
+      "priorityPrograms": [
+        {
+          "code": "FRB-1.01",
+          "title": "Implementasi RP3I 2026-2030",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "CSD-01",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        },
+        {
+          "code": "FRB-1.02",
+          "title": "Implementasi Roadmap Penguatan BPD 2024-2027",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "RDG-01",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        },
+        {
+          "code": "FRB-1.03",
+          "title": "Penyusunan RBB berdasarkan POJK 17 Tahun 2026",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "CSD-02",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-1.04",
+          "title": "Penguatan Tata Kelola: POJK 17/2023 & SEOJK 14/2025",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "GRC-C01",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-1.05",
+          "title": "Strengthening Risk-Based Banking Supervision",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "GRC-R17",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-1.06",
+          "title": "Integrated Governance, Risk & Compliance",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "IAC-23",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-1.07",
+          "title": "Banking Capital & Liquidity Resilience",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "TFB-24",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-1.08",
+          "title": "Penguatan Recovery Plan & Crisis Management",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "GRC-R20",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "slug": "profitable-growth-balance-sheet-optimization",
+      "titleId": "Profitable Growth & Balance Sheet Optimization",
+      "regulationsText": "POJK 40/2019 Kualitas Aset, PSAK 109, POJK LCR & NSFR, Ketentuan IRRBB, POJK 17/2026 (rencana penyediaan dana)",
+      "priorityPrograms": [
+        {
+          "code": "FRB-2.01",
+          "title": "CASA Acceleration in a Competitive Funding Market",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "SBG-F03",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-2.02",
+          "title": "Managing Cost of Fund",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBG-F11",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-2.03",
+          "title": "NIM & Profitability Optimization",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "TFB-15",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-2.04",
+          "title": "Risk-Based Pricing",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBG-L19",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-2.05",
+          "title": "ALCO Strategic Decision Making",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "TFB-07",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        },
+        {
+          "code": "FRB-2.06",
+          "title": "Integrated Credit, Market & Liquidity Stress Testing",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "GRC-R16",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-2.07",
+          "title": "Sustainable Credit Growth",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBG-L07",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-2.08",
+          "title": "Early Warning System & NPL Reduction",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBG-L14",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-2.09",
+          "title": "Credit Portfolio Optimization",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBG-L20",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-2.10",
+          "title": "Risk-Adjusted Return on Capital",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBG-F12",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "slug": "regional-banking-government-ecosystem",
+      "titleId": "Regional Banking & Government Ecosystem",
+      "regulationsText": "Roadmap Penguatan BPD (Pilar 3), UU 1/2022 HKPD, Permendagri 79/2022 KKPD, Ketentuan BI tentang QRIS & KKI",
+      "priorityPrograms": [
+        {
+          "code": "FRB-3.01",
+          "title": "Digitalisasi Ekosistem Keuangan Pemerintah Daerah",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "RDG-04",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-3.02",
+          "title": "Government Transaction Banking",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "SBG-T03",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-3.03",
+          "title": "Regional Cash Management Excellence",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "RDG-05",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-3.04",
+          "title": "Merchant & QRIS Ecosystem Acceleration",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "SBG-T04",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-3.05",
+          "title": "Business Expansion through Regional Supply Chains",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "RDG-11",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-3.06",
+          "title": "Productive UMKM Financing",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "RDG-12",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-3.07",
+          "title": "Agricultural Value Chain Financing",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "RDG-13",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-3.08",
+          "title": "Regional Economic Intelligence for Banking Strategy",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "RDG-16",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "slug": "artificial-intelligence-digital-transformation",
+      "titleId": "Artificial Intelligence & Digital Transformation",
+      "regulationsText": "Tata Kelola AI Perbankan Indonesia (OJK, 2025), PADK TI Bank Umum (1 Mar 2026), SEOJK 24/SEOJK.03/2023 maturitas digital, UU 27/2022 PDP, ISO/IEC 42001; NIST AI RMF",
+      "priorityPrograms": [
+        {
+          "code": "FRB-4.01",
+          "title": "Generative AI for Banking Professionals",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "DTC-12",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-4.02",
+          "title": "AI-Powered Sales Productivity",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "SBG-T06",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-4.03",
+          "title": "AI for Credit Analysis",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "SBG-L08",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-4.04",
+          "title": "AI for Risk Management",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "GRC-R19",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-4.05",
+          "title": "AI for Internal Audit",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "IAC-11",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-4.06",
+          "title": "AI for Financial Analysis",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "TFB-23",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-4.07",
+          "title": "AI-Powered Customer Experience",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "CXS-17",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-4.08",
+          "title": "Responsible AI & AI Governance",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "DTC-14",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-4.09",
+          "title": "AI Agent & Workflow Automation",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "DTC-15",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-4.10",
+          "title": "AI-Driven Banking Transformation",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "DTC-03",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        },
+        {
+          "code": "FRB-4.11",
+          "title": "Data Privacy & Security in AI Implementation",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "GRC-C17",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "slug": "cybersecurity-digital-fraud-consumer-trust",
+      "titleId": "Cybersecurity, Digital Fraud & Consumer Trust",
+      "regulationsText": "POJK 12/2024 SAF, POJK 24/2025 Pengelolaan Rekening, SEOJK 29/SEOJK.03/2022, POJK 22/2023, UU 27/2022 PDP",
+      "priorityPrograms": [
+        {
+          "code": "FRB-5.01",
+          "title": "Banking Cyber Resilience",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "DTC-18",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-5.02",
+          "title": "Deepfake & AI-Driven Fraud Awareness",
+          "level": "BASIC",
+          "days": 1,
+          "coreProgramCode": "DTC-17",
+          "tierKey": "B1",
+          "inhousePriceJt": 15
+        },
+        {
+          "code": "FRB-5.03",
+          "title": "Digital Identity Fraud",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "GRC-C09",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-5.04",
+          "title": "Social Engineering Prevention",
+          "level": "BASIC",
+          "days": 1,
+          "coreProgramCode": "DTC-17",
+          "tierKey": "B1",
+          "inhousePriceJt": 15
+        },
+        {
+          "code": "FRB-5.05",
+          "title": "Scam Detection & Response",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "DTC-21",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-5.06",
+          "title": "Fraud Analytics",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "GRC-C11",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-5.07",
+          "title": "Cyber Crisis Simulation",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "GRC-R22",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        },
+        {
+          "code": "FRB-5.08",
+          "title": "Ransomware Readiness",
+          "level": "ADVANCED",
+          "days": 1,
+          "coreProgramCode": "DTC-22",
+          "tierKey": "A1",
+          "inhousePriceJt": 27.5
+        },
+        {
+          "code": "FRB-5.09",
+          "title": "Third-Party Cyber Risk",
+          "level": "ADVANCED",
+          "days": 1,
+          "coreProgramCode": "GRC-R23",
+          "tierKey": "A1",
+          "inhousePriceJt": 27.5
+        },
+        {
+          "code": "FRB-5.10",
+          "title": "Personal Data Protection",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "GRC-C17",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-5.11",
+          "title": "Digital Consumer Protection",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "GRC-C18",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-5.12",
+          "title": "Tata Kelola Rekening Aktif, Tidak Aktif & Dormant",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "SBG-F05",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-5.13",
+          "title": "Scam Response & IASC Awareness",
+          "level": "BASIC",
+          "days": 1,
+          "coreProgramCode": "CXS-03",
+          "tierKey": "B1",
+          "inhousePriceJt": 15
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "slug": "climate-risk-sustainable-finance",
+      "titleId": "Climate Risk & Sustainable Finance",
+      "regulationsText": "CRMS Perbankan 2026, TKBI v3, PSPK 1 & 2 (1 Jan 2027), POJK 51/2017, RP3I Prioritas 4",
+      "priorityPrograms": [
+        {
+          "code": "FRB-6.01",
+          "title": "Implementasi CRMS Perbankan 2026",
+          "level": "ADVANCED",
+          "days": 3,
+          "coreProgramCode": "SBC-07",
+          "tierKey": "A3",
+          "inhousePriceJt": 62.5
+        },
+        {
+          "code": "FRB-6.02",
+          "title": "Pengembangan Climate Risk Governance",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "SBC-06",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        },
+        {
+          "code": "FRB-6.03",
+          "title": "Climate Scenario Analysis",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBC-08",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-6.04",
+          "title": "Climate Risk Transmission into Credit Risk",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBC-09",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-6.05",
+          "title": "Physical Risk Assessment",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "SBC-09",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-6.06",
+          "title": "Financed Emissions Calculation",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBC-10",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-6.07",
+          "title": "Green Financing Opportunities",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "SBC-04",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-6.08",
+          "title": "Sustainable Finance Taxonomy",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "SBC-12",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-6.09",
+          "title": "Sustainability Reporting Readiness",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBC-14",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-6.10",
+          "title": "Integrasi Risiko Iklim dalam Strategi & Manajemen Risiko",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "SBC-17",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "slug": "payment-system-modernization",
+      "titleId": "Payment System Modernization",
+      "regulationsText": "BSPI 2030, Ketentuan BI tentang QRIS, BI-FAST, SNAP, KKI segmen ritel & pemerintah, UU 27/2022 PDP",
+      "priorityPrograms": [
+        {
+          "code": "FRB-7.01",
+          "title": "Blueprint Sistem Pembayaran Indonesia 2030",
+          "level": "ADVANCED",
+          "days": 1,
+          "coreProgramCode": "OPX-05",
+          "tierKey": "A1",
+          "inhousePriceJt": 27.5
+        },
+        {
+          "code": "FRB-7.02",
+          "title": "Implementasi Perkembangan Regulasi Sistem Pembayaran",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "OPX-05",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-7.03",
+          "title": "BI-FAST & Payment Transformation",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "OPX-08",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-7.04",
+          "title": "QRIS Ecosystem Development",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "SBG-T05",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-7.05",
+          "title": "Payment Data Governance",
+          "level": "ADVANCED",
+          "days": 1,
+          "coreProgramCode": "DTC-24",
+          "tierKey": "A1",
+          "inhousePriceJt": 27.5
+        },
+        {
+          "code": "FRB-7.06",
+          "title": "Open API & Transaction Banking",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "DTC-04",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-7.07",
+          "title": "Payment Fraud Risk Management",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "DTC-21",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-7.08",
+          "title": "Embedded Finance",
+          "level": "ADVANCED",
+          "days": 1,
+          "coreProgramCode": "SBG-T11",
+          "tierKey": "A1",
+          "inhousePriceJt": 27.5
+        },
+        {
+          "code": "FRB-7.09",
+          "title": "Digital Payment Business Opportunities",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "SBG-T01",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "slug": "future-workforce-human-capital-transformation",
+      "titleId": "Future Workforce & Human Capital Transformation",
+      "regulationsText": "RP3I Enabler: Penguatan Kapasitas SDM, POJK 17/2023 (tata kelola & remunerasi), Roadmap Penguatan BPD",
+      "priorityPrograms": [
+        {
+          "code": "FRB-8.01",
+          "title": "AI-Ready Banking Workforce",
+          "level": "BASIC",
+          "days": 1,
+          "coreProgramCode": "DTC-13",
+          "tierKey": "B1",
+          "inhousePriceJt": 15
+        },
+        {
+          "code": "FRB-8.02",
+          "title": "Future Skills for Bankers",
+          "level": "BASIC",
+          "days": 1,
+          "coreProgramCode": "LHP-02",
+          "tierKey": "B1",
+          "inhousePriceJt": 15
+        },
+        {
+          "code": "FRB-8.03",
+          "title": "Digital Leadership",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "LHP-15",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-8.04",
+          "title": "Data-Driven Decision Making",
+          "level": "INTERMEDIATE",
+          "days": 2,
+          "coreProgramCode": "DTC-06",
+          "tierKey": "I2",
+          "inhousePriceJt": 35
+        },
+        {
+          "code": "FRB-8.05",
+          "title": "Adaptive Leadership",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "LHP-14",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-8.06",
+          "title": "Strategic Talent Management",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "LHP-19",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-8.07",
+          "title": "High-Performance Banking Culture",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "LHP-25",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        },
+        {
+          "code": "FRB-8.08",
+          "title": "Reskilling & Upskilling Strategy",
+          "level": "ADVANCED",
+          "days": 2,
+          "coreProgramCode": "LHP-21",
+          "tierKey": "A2",
+          "inhousePriceJt": 46.5
+        },
+        {
+          "code": "FRB-8.09",
+          "title": "Managing Multigenerational Workforce",
+          "level": "INTERMEDIATE",
+          "days": 1,
+          "coreProgramCode": "LHP-26",
+          "tierKey": "I1",
+          "inhousePriceJt": 21.5
+        },
+        {
+          "code": "FRB-8.10",
+          "title": "Customer-Centric Culture Transformation",
+          "level": "EXECUTIVE",
+          "days": 1,
+          "coreProgramCode": "CXS-23",
+          "tierKey": "E1",
+          "inhousePriceJt": 38
+        }
+      ]
+    }
+  ],
+  "cooperationSchemes": [
+    {
+      "name": "Pay per Class",
+      "mechanism": "Pembayaran per kelas in-house yang terlaksana.",
+      "bestFor": "Kebutuhan insidental, uji coba program baru"
+    },
+    {
+      "name": "Pay per Participant",
+      "mechanism": "Pendaftaran peserta ke kelas publik/terbuka.",
+      "bestFor": "Peserta sedikit, kebutuhan spesialis"
+    },
+    {
+      "name": "Prepaid Training Credit",
+      "mechanism": "Membeli kredit di muka (min. 10 kredit) dengan potongan 5-10%, berlaku 12 bulan.",
+      "bestFor": "Anggaran disetujui di awal tahun, jadwal fleksibel"
+    },
+    {
+      "name": "Corporate Learning Subscription",
+      "mechanism": "Biaya tetap bulanan/kuartalan untuk akses kelas, webinar, dan microlearning.",
+      "bestFor": "Pembelajaran berkelanjutan seluruh pegawai"
+    },
+    {
+      "name": "Multi-Batch Program",
+      "mechanism": "Satu program diulang untuk beberapa angkatan; diskon 5% (3-5 batch), 8% (6-11 batch).",
+      "bestFor": "Roll-out ke seluruh cabang/wilayah"
+    },
+    {
+      "name": "Train-the-Trainer Package",
+      "mechanism": "Pelatihan trainer internal + lisensi materi untuk replikasi di internal bank.",
+      "bestFor": "Skala besar, membangun kapabilitas internal"
+    },
+    {
+      "name": "Customized Annual Academy",
+      "mechanism": "Kurikulum, kalender, evaluasi, dan pelaporan dirancang khusus untuk satu tahun anggaran.",
+      "bestFor": "Transformasi kompetensi terintegrasi"
+    },
+    {
+      "name": "Training & Consulting Bundling",
+      "mechanism": "Pelatihan dirangkai dengan pendampingan implementasi atau konsultasi.",
+      "bestFor": "Hasil pelatihan harus menjadi perubahan proses/kebijakan"
+    }
+  ],
+  "proposalAllocation36": [
+    {
+      "quarter": "TW I",
+      "code": "FLG-02",
+      "program": "CASA & Funding Excellence Program",
+      "credits": 3.5,
+      "payPerClassJt": 62.5
+    },
+    {
+      "quarter": "TW I",
+      "code": "FLG-03",
+      "program": "Advanced Credit Analysis Masterclass",
+      "credits": 3.5,
+      "payPerClassJt": 62.5
+    },
+    {
+      "quarter": "TW I",
+      "code": "CSD-06",
+      "program": "KPI Development & Monitoring",
+      "credits": 2,
+      "payPerClassJt": 35
+    },
+    {
+      "quarter": "TW II",
+      "code": "FLG-10",
+      "program": "AI for Banking Professionals",
+      "credits": 2.5,
+      "payPerClassJt": 47.5
+    },
+    {
+      "quarter": "TW II",
+      "code": "FLG-12",
+      "program": "Customer Trust & Service Excellence Challenge",
+      "credits": 2,
+      "payPerClassJt": 35
+    },
+    {
+      "quarter": "TW II",
+      "code": "FLG-06",
+      "program": "Treasury, ALCO & Balance Sheet Management",
+      "credits": 3.5,
+      "payPerClassJt": 62.5
+    },
+    {
+      "quarter": "TW III",
+      "code": "FLG-05",
+      "program": "Strategic Branch Manager Development Program",
+      "credits": 6,
+      "payPerClassJt": 110
+    },
+    {
+      "quarter": "TW III",
+      "code": "FLG-14",
+      "program": "Banking Strategic Planning & RBB Masterclass",
+      "credits": 3.5,
+      "payPerClassJt": 62.5
+    },
+    {
+      "quarter": "TW III",
+      "code": "FLG-07",
+      "program": "Integrated GRC Masterclass",
+      "credits": 3.5,
+      "payPerClassJt": 62.5
+    },
+    {
+      "quarter": "TW IV",
+      "code": "FLG-08",
+      "program": "Banking Internal Audit & ICOFR Excellence",
+      "credits": 3.5,
+      "payPerClassJt": 62.5
+    },
+    {
+      "quarter": "TW IV",
+      "code": "FLG-11",
+      "program": "Banking Cybersecurity & Digital Resilience",
+      "credits": 2.5,
+      "payPerClassJt": 46.5
+    }
+  ],
+  "marketSurveyBenchmarks": [
+    {
+      "benchmark": "In-house 1 hari (umum/dasar)",
+      "marketPrice": "Rp10-30 jt per batch",
+      "source": "Belajarlagi.id, ulasan biaya corporate training 2026"
+    },
+    {
+      "benchmark": "In-house 1 hari, maks. 25 peserta (leadership)",
+      "marketPrice": "Rp15,9 jt per kelas",
+      "source": "BF Institute Training Center, Semarang"
+    },
+    {
+      "benchmark": "In-house 2 hari, 25-30 peserta",
+      "marketPrice": "Rp26-34 jt per batch",
+      "source": "PSKN; Eltasa Training (kondisional, menyesuaikan tempat)"
+    },
+    {
+      "benchmark": "In-house teknis 2 hari terkustomisasi",
+      "marketPrice": "Rp15-50 jt per batch",
+      "source": "Belajarlagi.id 2026"
+    },
+    {
+      "benchmark": "Honor trainer profesional",
+      "marketPrice": "Rp5-25 jt per hari",
+      "source": "Belajarlagi.id 2026"
+    },
+    {
+      "benchmark": "Publik 2-3 hari (umum)",
+      "marketPrice": "Rp2-9 jt per peserta",
+      "source": "Belajarlagi.id 2026"
+    },
+    {
+      "benchmark": "Publik perbankan/risiko 2 hari",
+      "marketPrice": "Rp4,5-6 jt per peserta",
+      "source": "Penyelenggara training perbankan publik (HRDspot, Gemilang, Expertindo, Training Bandung)"
+    },
+    {
+      "benchmark": "Persiapan sertifikasi risiko",
+      "marketPrice": "Rp5,9-8,9 jt per peserta",
+      "source": "Mutu Institute (CROP, CRPP)"
+    },
+    {
+      "benchmark": "Pelatihan + uji kompetensi BNSP",
+      "marketPrice": "Rp11-13,5 jt per peserta",
+      "source": "PPM Manajemen (program bersertifikasi)"
+    },
+    {
+      "benchmark": "Executive program perbankan internasional",
+      "marketPrice": "Rp60 jt per peserta (2 hari)",
+      "source": "LPPI x IMD"
+    },
+    {
+      "benchmark": "Pelatihan daring + asesmen",
+      "marketPrice": "Rp5-5,75 jt per peserta",
+      "source": "Indo-Asia (program sertifikasi daring)"
+    },
+    {
+      "benchmark": "Billing rate tenaga ahli konsultan",
+      "marketPrice": "Acuan minimal per orang-bulan",
+      "source": "INKINDO, Pedoman Standar Minimal 2025"
+    }
+  ],
+  "flagshipExtra": [
+    {
+      "code": "FLG-01",
+      "regulatoryRelevance": "POJK 17/2026 (keselarasan target RBB); POJK 22/2023 (praktik pemasaran)",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "SBG-F03",
+        "SBG-T12",
+        "SBG-T10",
+        "SBG-F09"
+      ]
+    },
+    {
+      "code": "FLG-02",
+      "regulatoryRelevance": "POJK 17/2026 (rencana pendanaan); UU LPS jo. UU P2SK; POJK 24/2025; POJK 22/2023",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "SBG-F03",
+        "SBG-F11",
+        "SBG-F05",
+        "TFB-14"
+      ]
+    },
+    {
+      "code": "FLG-03",
+      "regulatoryRelevance": "POJK 42/2017 (PPKPB); POJK 40/2019 (kualitas aset); PSAK 109 (indikator SICR)",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "SBG-L03",
+        "SBG-L08",
+        "SBG-L07",
+        "SBG-L14"
+      ]
+    },
+    {
+      "code": "FLG-04",
+      "regulatoryRelevance": "UU Hak Tanggungan; UU Jaminan Fidusia; POJK 40/2019",
+      "learningCredit": 2,
+      "relatedProgramCodes": [
+        "SBG-L13",
+        "OPX-11",
+        "SBG-L17",
+        "SBG-L18"
+      ]
+    },
+    {
+      "code": "FLG-05",
+      "regulatoryRelevance": "POJK 17/2023; POJK 12/2024; POJK 22/2023; POJK 8/2023",
+      "learningCredit": 6,
+      "relatedProgramCodes": [
+        "LHP-13",
+        "CSD-15",
+        "OPX-02",
+        "LHP-18"
+      ]
+    },
+    {
+      "code": "FLG-06",
+      "regulatoryRelevance": "Ketentuan LCR, NSFR, IRRBB OJK; POJK 17/2026 (rencana pendanaan); BCBS IRRBB",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "TFB-06",
+        "TFB-07",
+        "TFB-15",
+        "TFB-09"
+      ]
+    },
+    {
+      "code": "FLG-07",
+      "regulatoryRelevance": "POJK 17/2023 & SEOJK 14/2025; POJK 18/2016; UU 4/2026; ISO 31000; COSO",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "GRC-R02",
+        "GRC-R03",
+        "IAC-23",
+        "GRC-C04"
+      ]
+    },
+    {
+      "code": "FLG-08",
+      "regulatoryRelevance": "POJK 17/2023; Global Internal Audit Standards (IIA, efektif 9 Jan 2025); COSO 2013; PSAK 109",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "IAC-14",
+        "IAC-02",
+        "IAC-18",
+        "IAC-24"
+      ]
+    },
+    {
+      "code": "FLG-09",
+      "regulatoryRelevance": "Panduan CRMS Perbankan 2026; POJK 51/2017; PSPK 1 & 2 (efektif 1 Jan 2027); TKBI v3",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "SBC-07",
+        "SBC-10",
+        "SBC-14",
+        "SBC-12"
+      ]
+    },
+    {
+      "code": "FLG-10",
+      "regulatoryRelevance": "Tata Kelola Kecerdasan Artifisial Perbankan Indonesia (OJK, 2025); UU 27/2022 PDP; POJK 11/2022",
+      "learningCredit": 2.5,
+      "relatedProgramCodes": [
+        "DTC-12",
+        "DTC-15",
+        "DTC-14",
+        "DTC-13"
+      ]
+    },
+    {
+      "code": "FLG-11",
+      "regulatoryRelevance": "POJK 11/2022 & PADK TI 2026; SEOJK 29/2022; UU 27/2022 PDP; NIST CSF 2.0; ISO 27001:2022",
+      "learningCredit": 2.5,
+      "relatedProgramCodes": [
+        "DTC-18",
+        "DTC-27",
+        "DTC-22",
+        "DTC-21"
+      ]
+    },
+    {
+      "code": "FLG-12",
+      "regulatoryRelevance": "POJK 22/2023; ketentuan pengaduan OJK; koordinasi IASC",
+      "learningCredit": 2,
+      "relatedProgramCodes": [
+        "CXS-03",
+        "CXS-07",
+        "CXS-19",
+        "CXS-20"
+      ]
+    },
+    {
+      "code": "FLG-13",
+      "regulatoryRelevance": "UU 1/2022 HKPD; Permendagri 79/2022 KKPD; ketentuan BI tentang QRIS & KKI",
+      "learningCredit": 2.5,
+      "relatedProgramCodes": [
+        "RDG-04",
+        "SBG-T03",
+        "RDG-03",
+        "RDG-06"
+      ]
+    },
+    {
+      "code": "FLG-14",
+      "regulatoryRelevance": "POJK 17/2026 (berlaku 30 Sep 2026; RBB 2028 disampaikan paling lambat 30 Nov 2027); RP3I 2026-2030",
+      "learningCredit": 3.5,
+      "relatedProgramCodes": [
+        "CSD-02",
+        "CSD-01",
+        "CSD-05",
+        "TFB-20"
+      ]
+    },
+    {
+      "code": "FLG-15",
+      "regulatoryRelevance": "POJK 17/2023 (tata kelola & suksesi); RP3I 2026-2030 (penguatan SDM)",
+      "learningCredit": 8,
+      "relatedProgramCodes": [
+        "LHP-15",
+        "LHP-16",
+        "LHP-27",
+        "CSD-16"
+      ]
+    }
+  ]
+}

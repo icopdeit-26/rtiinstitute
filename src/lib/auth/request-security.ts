@@ -1,0 +1,82 @@
+import { NextResponse } from "next/server";
+import { verifiedIngressClientIp } from "./ingress";
+
+export class RequestSecurityError extends Error {
+  constructor(
+    public readonly status: number,
+    message: string,
+    public readonly retryAfter?: number,
+  ) {
+    super(message);
+  }
+}
+
+export function requestSecurityResponse(error: unknown): NextResponse | null {
+  if (!(error instanceof RequestSecurityError)) return null;
+  const headers = new Headers({ "Cache-Control": "private, no-store" });
+  if (error.retryAfter !== undefined) headers.set("Retry-After", String(error.retryAfter));
+  return NextResponse.json({ error: error.message }, { status: error.status, headers });
+}
+
+export function getRequestSiteOrigin(request: Request): string {
+  const environment = process.env;
+  const configuredOrigin = process.env.NODE_ENV === "production" ? environment.NEXT_PUBLIC_SITE_URL : request.url;
+  const expected = configuredOrigin && URL.parse(configuredOrigin)?.origin;
+  if (!expected) throw new RequestSecurityError(503, "Layanan belum tersedia.");
+  return expected;
+}
+
+export function requireSameOrigin(request: Request): void {
+  const expected = getRequestSiteOrigin(request);
+  const origin = request.headers.get("origin");
+  const referrer = request.headers.get("referer");
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (
+    (origin !== null && origin !== expected) ||
+    fetchSite === "cross-site" ||
+    (origin === null && (fetchSite === "same-site" || (referrer !== null && URL.parse(referrer)?.origin !== expected)))
+  ) {
+    throw new RequestSecurityError(403, "Asal permintaan tidak diizinkan.");
+  }
+}
+
+export function getRateLimitClient(request: Request): string {
+  const client = verifiedIngressClientIp(request.headers);
+  if (client) return client;
+  if (process.env.NODE_ENV !== "production") return "local-development";
+  throw new RequestSecurityError(503, "Layanan belum tersedia. Coba lagi sebentar.");
+}
+
+export async function readJsonBody(request: Request, maxBytes: number): Promise<unknown> {
+  const contentType = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
+  if (contentType !== "application/json") throw new RequestSecurityError(415, "Gunakan format application/json.");
+  if (Number(request.headers.get("content-length")) > maxBytes) {
+    void request.body?.cancel().catch(() => undefined);
+    throw new RequestSecurityError(413, "Ukuran permintaan melebihi batas.");
+  }
+  if (!request.body) throw new RequestSecurityError(400, "Isi permintaan JSON tidak valid.");
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
+  let body = "";
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > maxBytes) {
+        void reader.cancel().catch(() => undefined);
+        throw new RequestSecurityError(413, "Ukuran permintaan melebihi batas.");
+      }
+      body += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(body + decoder.decode()) as unknown;
+  } catch (error) {
+    if (error instanceof RequestSecurityError) throw error;
+    void reader.cancel().catch(() => undefined);
+    throw new RequestSecurityError(400, "Isi permintaan JSON tidak valid.");
+  } finally {
+    reader.releaseLock();
+  }
+}

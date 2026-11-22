@@ -1,0 +1,69 @@
+name: Verify release
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: rti_ci
+          POSTGRES_PASSWORD: rti_ci_ephemeral
+          POSTGRES_DB: rti_verify
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rti_ci -d rti_verify"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://rti_ci:rti_ci_ephemeral@127.0.0.1:5432/rti_verify
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SITE_URL: https://rti.example.invalid
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          check-latest: true
+          cache: npm
+      - run: npm ci --ignore-scripts --engine-strict
+      - run: npm run security:deps
+      - run: npm run db:generate
+      - run: npm run db:deploy
+      - run: npm exec -- prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+      - run: npm run db:initialize
+        env:
+          RTI_APPROVE_INITIAL_CATALOG: "1"
+      - name: Verify PostgreSQL restore
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          umask 077
+          dump="$RUNNER_TEMP/rti-verify.dump"
+          docker exec "$PG_CONTAINER" pg_dump -U rti_ci --format=custom rti_verify > "$dump"
+          docker exec -i "$PG_CONTAINER" pg_restore --list < "$dump" > /dev/null
+          docker exec "$PG_CONTAINER" createdb -U rti_ci rti_restore
+          docker exec -i "$PG_CONTAINER" pg_restore -U rti_ci -d rti_restore --single-transaction --exit-on-error --no-owner --no-privileges < "$dump"
+          count_programs="SELECT count(*) FROM \"Program\" WHERE \"status\" = 'PUBLISHED' AND \"deletedAt\" IS NULL"
+          source_count=$(docker exec "$PG_CONTAINER" psql -X -U rti_ci -A -t -d rti_verify -c "$count_programs")
+          restored_count=$(docker exec "$PG_CONTAINER" psql -X -U rti_ci -A -t -d rti_restore -c "$count_programs")
+          test "$source_count" -ge 306 && test "$source_count" = "$restored_count"
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:production
+        env:
+          RTI_VERIFY_TEST_DB: "1"

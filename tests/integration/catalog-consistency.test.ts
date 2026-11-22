@@ -1,0 +1,213 @@
+import fs from "node:fs";
+import path from "node:path";
+import * as XLSX from "xlsx";
+import { afterAll, describe, expect, it } from "vitest";
+import { PrismaClient } from "@prisma/client";
+import { calculatePricing, DEFAULT_PRICING_RULES } from "@/lib/pricing/engine";
+import { mapProgramToCardDTO } from "@/lib/catalog/queries";
+import { CATALOG_DOWNLOADS_2027 } from "@/data/catalog-reference-2027";
+import { CATALOG_IMPORT_TEMPLATE, PRICING_DOCUMENTS, isPricingDocument } from "@/lib/catalog/documents";
+import { importCatalogWorkbook } from "../../prisma/importers/catalog-excel-importer";
+
+const prisma = new PrismaClient();
+
+const EXPECTED_ACADEMY_COUNTS: Record<string, number> = {
+  SBG: 44,
+  GRC: 41,
+  DTC: 27,
+  LHP: 27,
+  TFB: 26,
+  IAC: 24,
+  CXS: 23,
+  OPX: 22,
+  CSD: 21,
+  SBC: 18,
+  RDG: 18,
+  ISB: 15,
+};
+
+const EXPECTED_FLAGSHIP_PRICES: Record<string, number> = {
+  "FLG-01": 62_500_000,
+  "FLG-02": 62_500_000,
+  "FLG-03": 62_500_000,
+  "FLG-04": 35_000_000,
+  "FLG-05": 110_000_000,
+  "FLG-06": 62_500_000,
+  "FLG-07": 62_500_000,
+  "FLG-08": 62_500_000,
+  "FLG-09": 62_500_000,
+  "FLG-10": 47_500_000,
+  "FLG-11": 46_500_000,
+  "FLG-12": 35_000_000,
+  "FLG-13": 46_500_000,
+  "FLG-14": 62_500_000,
+  "FLG-15": 152_000_000,
+};
+
+afterAll(async () => {
+  await prisma.$disconnect();
+});
+
+describe("Catalog 2027 Database Integrity & 306-Program Pricing Consistency", () => {
+  it("contains exactly 12 academies matching Section 11 counts summing to 306 programs", async () => {
+    const academies = await prisma.academy.findMany({
+      where: { status: "PUBLISHED", deletedAt: null },
+      include: { _count: { select: { programs: { where: { status: "PUBLISHED", deletedAt: null } } } } },
+    });
+
+    expect(academies.length).toBe(12);
+    let total = 0;
+    for (const ac of academies) {
+      expect(ac._count.programs).toBe(EXPECTED_ACADEMY_COUNTS[ac.code]);
+      total += ac._count.programs;
+    }
+    expect(total).toBe(306);
+  });
+
+  it("contains all 15 flagships with exact Option A prices from Section 11", async () => {
+    const flagships = await prisma.flagship.findMany({
+      where: { status: "PUBLISHED", deletedAt: null },
+      orderBy: { code: "asc" },
+    });
+    expect(flagships.length).toBe(15);
+    for (const flg of flagships) {
+      expect(Number(flg.basePrice)).toBe(EXPECTED_FLAGSHIP_PRICES[flg.code]);
+    }
+  });
+
+  it("verifies price consistency across all 306 programs between Card DTO and pricing.calculate()", async () => {
+    const programs = await prisma.program.findMany({
+      where: { status: "PUBLISHED", deletedAt: null },
+      include: {
+        academy: { select: { code: true, slug: true, nameId: true, shortName: true, colorHex: true } },
+        cluster: { select: { key: true, nameId: true } },
+        priceTier: {
+          select: { key: true, tierName: true, days: true, inhousePrice: true, publicPrice: true },
+        },
+        segments: { include: { segment: { select: { slug: true, nameId: true } } } },
+        regulations: { include: { regulation: { select: { code: true, title: true } } } },
+      },
+    });
+
+    expect(programs.length).toBe(306);
+
+    for (const p of programs) {
+      const card = mapProgramToCardDTO(p);
+      const calc = calculatePricing(
+        [
+          {
+            refType: "program",
+            refId: p.id,
+            code: p.code,
+            title: p.titleId,
+            tierKey: p.priceTierKey,
+            tier: {
+              key: p.priceTier.key,
+              tierName: p.priceTier.tierName,
+              days: Number(p.priceTier.days),
+              inhousePrice: Number(p.priceTier.inhousePrice),
+              publicPrice: p.priceTier.publicPrice ? Number(p.priceTier.publicPrice) : null,
+            },
+            priceOverrideInhouse: p.priceOverrideInhouse ? Number(p.priceOverrideInhouse) : null,
+            priceOverridePublic: p.priceOverridePublic ? Number(p.priceOverridePublic) : null,
+            format: "INHOUSE",
+            participants: 25,
+            batches: 1,
+          },
+        ],
+        DEFAULT_PRICING_RULES
+      );
+
+      expect(card.inhousePrice).toBe(calc.grandTotal);
+      expect(card.inhousePrice).toBeGreaterThan(0);
+    }
+  });
+
+  it("enforces zero fictitious unverified testimonials or client logos", async () => {
+    const unverifiedPublic = await prisma.verifiedSocialProof.findMany({
+      where: {
+        type: { in: ["TESTIMONIAL", "CLIENT_LOGO"] },
+      },
+    });
+    expect(unverifiedPublic.length).toBe(0);
+  });
+
+  it("runs Excel Importer dry-run idempotently and reports malformed rows clearly", async () => {
+    const wb = XLSX.utils.book_new();
+    const sheetData = [
+      {
+        Code: "SBG-01",
+        "Academy Code": "SBG",
+        Title: "Fundamental Banking Sales & Product Knowledge",
+        Level: "BASIC",
+        Days: 1,
+        "Price Tier": "B1",
+      },
+      {
+        Code: "BAD-01",
+        "Academy Code": "INVALID_AC",
+        Title: "Invalid Program Row",
+        Level: "SUPER",
+        Days: -1,
+        "Price Tier": "UNKNOWN",
+      },
+    ];
+    const ws = XLSX.utils.json_to_sheet(sheetData);
+    XLSX.utils.book_append_sheet(wb, ws, "Master Program");
+    const buffer = XLSX.write(wb, { type: "buffer", bookType: "xlsx" }) as Buffer;
+
+    const report1 = await importCatalogWorkbook(prisma, buffer, "test.xlsx", { dryRun: true });
+    const report2 = await importCatalogWorkbook(prisma, buffer, "test.xlsx", { dryRun: true });
+
+    expect(report1.counts.programsUpserted).toBe(1);
+    expect(report1.errors.length).toBe(1);
+    expect(report1.errors[0].row).toBe(3);
+    expect(report2.counts).toEqual(report1.counts);
+  });
+
+  it("accommodates all official 2027 source documents, regulations, pathways, bundles, and Collateral Valuation kit", async () => {
+    const [regCount, pathwayCount, hotTopicCount, bundleCount, sbgL13] = await Promise.all([
+      prisma.regulation.count({ where: { deletedAt: null } }),
+      prisma.pathway.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.hotTopic.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.consultBundle.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.program.findUnique({
+        where: { code: "SBG-L13" },
+        include: { trainingAssets: { where: { deletedAt: null } } },
+      }),
+    ]);
+
+    expect(regCount).toBe(30);
+    expect(pathwayCount).toBe(15);
+    expect(hotTopicCount).toBe(8);
+    expect(bundleCount).toBe(9);
+    expect(sbgL13).not.toBeNull();
+    expect(Array.isArray(sbgL13?.syllabusJson)).toBe(true);
+    expect((sbgL13?.syllabusJson as unknown[]).length).toBe(8);
+    expect(sbgL13?.trainingAssets.some((a) => a.fileName === "Bank_Kalteng_Collateral_Valuation_Masterclass.pptx")).toBe(true);
+
+    // The Collateral Valuation kit is asserted above through its registered asset row; its
+    // bytes live in TrainingAssetBinary, so no file on disk is asserted here.
+  });
+
+  it("stores every official 2027 document on the disk path its route serves it from", () => {
+    const gatedRoot = path.join(process.cwd(), "storage", "catalog-price-documents");
+    const publicRoot = path.join(process.cwd(), "public", "downloads");
+
+    for (const doc of CATALOG_DOWNLOADS_2027) {
+      // /dokumen always links through /downloads/<filename>: static files resolve from
+      // public/downloads, gated ones fall through to the authorized route handler.
+      expect(doc.fileUrl, `Unexpected download path: ${doc.fileUrl}`).toMatch(/^\/downloads\/[^/]+$/);
+      const filename = doc.fileUrl.slice("/downloads/".length);
+      const root = isPricingDocument(filename) ? gatedRoot : publicRoot;
+      expect(fs.existsSync(path.join(root, filename)), `Missing download: ${doc.fileUrl} (expected in ${root})`).toBe(true);
+    }
+
+    // The gated allowlist must not name a document the route cannot serve, and the admin
+    // import template ships beside them.
+    for (const filename of [...PRICING_DOCUMENTS, CATALOG_IMPORT_TEMPLATE]) {
+      expect(fs.existsSync(path.join(gatedRoot, filename)), `Missing gated document: ${filename}`).toBe(true);
+    }
+    expect(fs.existsSync(path.join(publicRoot, CATALOG_IMPORT_TEMPLATE)), "Import template must not be publicly served").toBe(false);
+  });
+});

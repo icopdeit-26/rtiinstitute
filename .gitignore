@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+.pglite-data
+.rti-production-stage/
+.rti-release-backup-*/
+coverage
+*.tsbuildinfo
+*.log
+*.dump
+next-env.d.ts
+public/uploads/
+storage/training-kits/

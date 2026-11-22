@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071429"/>
+      <stop offset="55%" stop-color="#0E2547"/>
+      <stop offset="100%" stop-color="#08172E"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE39C"/>
+      <stop offset="55%" stop-color="#D9A33A"/>
+      <stop offset="100%" stop-color="#A6741D"/>
+    </linearGradient>
+    <radialGradient id="radarGlow" cx="56%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#1D4ED8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#071429" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#radarGlow)"/>
+  <!-- Radar concentric circles -->
+  <g stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.2">
+    <circle cx="360" cy="175" r="56"/>
+    <circle cx="360" cy="175" r="108"/>
+    <circle cx="360" cy="175" r="160" stroke-dasharray="6 6"/>
+    <circle cx="360" cy="175" r="215" stroke-opacity="0.1"/>
+  </g>
+  <!-- Transaction Network Graph -->
+  <g stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1.8">
+    <line x1="120" y1="108" x2="235" y2="155"/>
+    <line x1="120" y1="238" x2="235" y2="155"/>
+    <line x1="235" y1="155" x2="360" y2="175"/>
+    <line x1="360" y1="175" x2="495" y2="115"/>
+    <line x1="360" y1="175" x2="515" y2="235"/>
+    <line x1="235" y1="155" x2="315" y2="78"/>
+    <line x1="315" y1="78" x2="495" y2="115"/>
+  </g>
+  <!-- Network Nodes -->
+  <circle cx="120" cy="108" r="9" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2.5"/>
+  <circle cx="120" cy="238" r="8" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="235" cy="155" r="12" fill="#0F294E" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="315" cy="78" r="9" fill="#0F294E" stroke="#F3CB6E" stroke-width="2.5"/>
+  <circle cx="495" cy="115" r="11" fill="#0F294E" stroke="#34D399" stroke-width="2.5"/>
+  <circle cx="515" cy="235" r="10" fill="#0F294E" stroke="#F59E0B" stroke-width="2.5"/>
+  <!-- Highlighted Inspected Center Shield inside Magnifying Glass -->
+  <circle cx="360" cy="175" r="68" fill="#0B2142" fill-opacity="0.72" stroke="url(#gold)" stroke-width="5"/>
+  <circle cx="360" cy="175" r="57" fill="#38BDF8" fill-opacity="0.1" stroke="#7DD3FC" stroke-opacity="0.5" stroke-width="1.5"/>
+  <!-- Shield + Checkmark inside lens -->
+  <path d="M360 132 L394 146 V174 C394 197 379 213 360 221 C341 213 326 197 326 174 V146 L360 132 Z" fill="#102C56" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M346 175 L356 185 L376 163" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Magnifying Glass Handle -->
+  <path d="M409 224 L468 283" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M409 224 L468 283" stroke="#FFFBEB" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <!-- Left glass telemetry card -->
+  <rect x="44" y="42" width="142" height="50" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <circle cx="64" cy="67" r="7" fill="#F3CB6E"/>
+  <rect x="80" y="58" width="84" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.8"/>
+  <rect x="80" y="71" width="58" height="5" rx="2.5" fill="#7DD3FC" fill-opacity="0.65"/>
+</svg>

@@ -1,0 +1,2 @@
+# Prisma Migrate lock file. Keep this file in version control.
+provider = "postgresql"

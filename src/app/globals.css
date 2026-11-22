@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0B1F3A;
+  --navy-deep: #071528;
+  --royal: #1B4B8A;
+  --gold: #A8843E;
+  --gold-light: #D4B474;
+  --teal: #0F766E;
+  --surface: #F7F9FC;
+  --surface-muted: #EEF2F7;
+  --card-bg: #FFFFFF;
+  --text-primary: #0B1F3A;
+  --text-secondary: #475569;
+  --border-subtle: rgba(11, 31, 58, 0.11);
+  --border-strong: rgba(11, 31, 58, 0.18);
+  --level-basic: #0F766E;
+  --level-intermediate: #1B4B8A;
+  --level-advanced: #5B439E;
+  --level-executive-bg: #0B1F3A;
+  --level-executive-text: #E2C78E;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --radius-modal: 16px;
+}
+
+.dark {
+  --surface: #07101D;
+  --surface-muted: #0E1B2F;
+  --card-bg: #102038;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-fraunces), Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--royal);
+    outline-offset: 2px;
+  }
+}
+
+/* Institutional Swiss-Banking Hero Canvas (Bright, Authoritative, Crisp) */
+.rti-hero-boardroom {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%);
+}
+
+.dark .rti-hero-boardroom {
+  background-color: #071120;
+  background-image:
+    linear-gradient(180deg, #091628 0%, #07101D 100%);
+}
+
+/* Ultra-fine architectural drafting grid for executive precision */
+.rti-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.dark .rti-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Clean institutional page subheader for inner pages */
+.rti-page-aura {
+  position: relative;
+  background-color: var(--card-bg);
+  background-image:
+    linear-gradient(180deg, var(--card-bg) 0%, var(--surface) 100%);
+}
+
+/* Sovereign Deep Navy institutional surface for CTA, Executive Ledger & Flagship headers */
+.rti-hex-grid {
+  background-color: #0B1F3A;
+  background-image:
+    radial-gradient(ellipse 60% 70% at 92% 10%, rgba(168, 132, 62, 0.16), transparent 55%),
+    linear-gradient(135deg, #091930 0%, #0E2749 60%, #0B1F3A 100%);
+}
+
+/* Delicate dot lattice overlay */
+.rti-dot-pattern {
+  background-image: radial-gradient(color-mix(in srgb, var(--navy) 9%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .rti-dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
+@layer components {
+  /* Structured institutional card — crisp borders, measured elevation.
+     Layered in components so Tailwind utilities (bg-*, border-*, etc.) override cleanly. */
+  .rti-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    box-shadow:
+      0 1px 2px rgba(11, 31, 58, 0.04),
+      0 4px 16px -8px rgba(11, 31, 58, 0.06);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms ease;
+  }
+
+  .rti-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--navy) 28%, var(--border-subtle));
+    box-shadow:
+      0 2px 6px rgba(11, 31, 58, 0.05),
+      0 14px 28px -12px rgba(11, 31, 58, 0.12);
+  }
+
+  .dark .rti-card {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.25),
+      0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  }
+
+  .dark .rti-card-hover:hover {
+    border-color: rgba(212, 180, 116, 0.35);
+  }
+}
+
+/* Clean tabular numbers for HRD budgets, stats, and program counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

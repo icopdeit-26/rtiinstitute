@@ -1,0 +1,95 @@
+import { randomBytes } from "node:crypto";
+import { NextResponse, type NextRequest } from "next/server";
+import { verifiedIngressClientIp } from "@/lib/auth/ingress";
+import { getRequestSiteOrigin, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
+import { SESSION_COOKIE_NAME, isSecureRequest } from "@/lib/auth/session-cookie";
+
+const LEGACY_TRAINING_KITS = "/uploads/training-kits";
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+
+export function proxy(request: NextRequest) {
+  const { pathname, search, searchParams } = request.nextUrl;
+  let decodedPath: string;
+  try {
+    decodedPath = decodeURIComponent(pathname).toLowerCase();
+  } catch {
+    return new NextResponse(null, { status: 400 });
+  }
+  if (decodedPath === LEGACY_TRAINING_KITS || decodedPath.startsWith(`${LEGACY_TRAINING_KITS}/`)) {
+    return new NextResponse(null, { status: 404, headers: { "Cache-Control": "private, no-store" } });
+  }
+  if (process.env.NODE_ENV === "production" && !verifiedIngressClientIp(request.headers)) {
+    return new NextResponse("Layanan sementara tidak tersedia.", {
+      status: 503,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+
+  const isAdmin = decodedPath === "/admin" || decodedPath.startsWith("/admin/");
+  const isAdminApi = decodedPath === "/api/admin" || decodedPath.startsWith("/api/admin/");
+  if (isAdminApi && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
+    try {
+      requireSameOrigin(request);
+    } catch (error) {
+      const rejected = requestSecurityResponse(error);
+      if (rejected) return rejected;
+      throw error;
+    }
+  }
+
+  if (isAdmin && decodedPath !== "/admin/login" && !/^[a-f0-9]{64}$/.test(request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "")) {
+    const loginUrl = new URL("/admin/login", getRequestSiteOrigin(request));
+    loginUrl.searchParams.set("next", pathname + search);
+    return NextResponse.redirect(loginUrl, { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
+  }
+
+  if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/_next/") ||
+      pathname.startsWith("/downloads/") || ["/robots.txt", "/sitemap.xml", "/icon.png"].includes(pathname)) {
+    return NextResponse.next();
+  }
+
+  const nonce = randomBytes(16).toString("base64");
+  const isDev = process.env.NODE_ENV === "development";
+  const policy = [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
+    `style-src 'self' 'nonce-${nonce}'`,
+    "style-src-attr 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+  const headers = new Headers(request.headers);
+  headers.set("x-nonce", nonce);
+  headers.set("Content-Security-Policy", policy);
+  const response = NextResponse.next({ request: { headers } });
+  response.headers.set("Content-Security-Policy", policy);
+  response.headers.set("Cache-Control", "private, no-store");
+
+  if (isAdmin || pathname.startsWith("/portal") || pathname.startsWith("/katalog/")) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
+  const analyticsPolicy = request.cookies.get("rti_analytics_allowed")?.value ?? "";
+  if (request.method === "GET" && !isAdmin && /^[a-f0-9]{64}$/.test(analyticsPolicy)) {
+    const utm = Object.fromEntries(UTM_KEYS.flatMap((key) => {
+      const value = searchParams.get(key)?.trim().slice(0, 120);
+      return value ? [[key, value]] : [];
+    }));
+    if (Object.keys(utm).length) {
+      response.cookies.set("rti_utm", JSON.stringify(utm), {
+        httpOnly: true, sameSite: "lax", secure: isSecureRequest(request), path: "/",
+      });
+    }
+  }
+
+  return response;
+}
+
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|brand/).*)"],
+};
