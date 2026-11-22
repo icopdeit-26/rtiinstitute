@@ -13,7 +13,7 @@ Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.
 | B-2 Uji integrasi gagal | **Selesai** — suite 24/24 lulus |
 | B-3 Tidak ada repositori git | **Sebagian** — repositori diinisialisasi dan di-commit; workflow CI masih menunggu push ke GitHub |
 | B-4 Environment produksi belum dikonfigurasi | **Sebagian** — `.env` dibersihkan dari tiga kunci basi; nilai rahasia produksi tetap tindakan operator |
-| B-5 Migrasi belum diterapkan | **Tindakan operator** — dijalankan pada database target |
+| B-5 Migrasi belum diterapkan | **Selesai pada database lokal** — ketiga migrasi tercatat, tanpa drift; database produksi tetap tindakan operator |
 | H-1 `/api/pricing/calculate` tanpa kontrol permintaan | **Selesai** |
 | H-2 Sembilan titik log mencatat galat mentah | **Selesai** |
 | H-3 Dokumen berpagar di `/dokumen` | **Dikoreksi** — temuan awal keliru; lihat catatan di bawah |
@@ -36,7 +36,7 @@ Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.
 | `npm run build` | **LULUS** — exit 0, 60 rute terbangun |
 | `npm test` | semula **GAGAL** 22/23; setelah perbaikan B-2: **LULUS** 24/24 |
 | `npm run test:production` | **TIDAK DIJALANKAN** — butuh database `rti_verify` lokal + `RTI_VERIFY_TEST_DB=1` |
-| `prisma migrate status` | **2 migrasi belum diterapkan** pada database kerja |
+| `prisma migrate status` | semula **2 migrasi belum diterapkan**; setelah B-5: **"Database schema is up to date!"**, `migrate diff --exit-code` = 0 |
 | `assertProductionEnvironment()` dengan `.env` saat ini | **DITOLAK** — "Gunakan Node.js 24.22.3+ pada seri 24 atau 26.13.1+ pada seri 26." |
 
 Kesetaraan skema diverifikasi secara statis: 49/49 model punya `CREATE TABLE` dan 14/14 enum punya `CREATE TYPE` di dua berkas migrasi. `prisma migrate diff` penuh tidak dapat dijalankan karena memerlukan pembuatan shadow database (izin ditolak di sesi ini) — gerbang itu ada di CI dan masih harus dibuktikan di sana.
@@ -141,7 +141,9 @@ Seluruh temuan yang dapat diselesaikan di dalam kode sudah diterapkan pada commi
 1. **Naikkan Node ke 26.13.1+ (seri 26) atau 24.22.3+ (seri 24)** di host build dan host runtime (B-1). Host audit memakai 26.13.0, dan gerbang runtime menolak boot pada versi itu.
 2. **Push ke GitHub dan jalankan `.github/workflows/verify.yml` sampai hijau** (B-3). Workflow memverifikasi `prisma migrate diff --exit-code`, uji restore PostgreSQL, dan `npm run test:production` — tiga bukti yang diwajibkan dokumen operasi dan belum pernah dihasilkan. Simpan hasilnya bersama commit sumber dan hash artefak.
 3. **Susun environment produksi dari `.env.example`** (B-4): empat kunci 32 byte yang masing-masing dihasilkan terpisah, konfigurasi ingress, dua rahasia relay yang berbeda, `NEXT_PUBLIC_SITE_URL` HTTPS, dan `RTI_MIN_PUBLISHED_PROGRAMS`. Tetapkan `TOTP_ENCRYPTION_KEY` sebelum autentikator didaftarkan.
-4. **Terapkan migrasi pada database target** (B-5) lewat jalur yang sesuai pada dokumen operasi, lalu `db:initialize` dan `db:provision-admin`. Rangkaian migrasi kini berisi tiga berkas; `20261122002000_content_version_unique` menyertakan penyesuaian data untuk nomor versi ganda yang mungkin sudah tersimpan.
+4. **Terapkan migrasi pada database produksi** (B-5), lalu `db:initialize` dan `db:provision-admin`. Rangkaian migrasi kini berisi tiga berkas; `20261122002000_content_version_unique` menyertakan penyesuaian data untuk nomor versi ganda yang mungkin sudah tersimpan.
+
+   Jalur yang sudah dijalankan dan terbukti pada database lokal `db:push`, dan dapat diulang pada target: bandingkan lebih dahulu dengan `prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --script` untuk memastikan perbedaannya tepat sebesar migrasi yang belum diterapkan, lalu `prisma migrate resolve --applied 20261122000000_baseline`, lalu `npm run db:deploy`. Perlu dicatat bahwa `migrate diff` tidak membandingkan fungsi dan trigger; baseline hanya memuat objek yang dimodelkan Prisma sehingga perbandingan itu lengkap untuknya, tetapi `production_controls` memasang `prevent_audit_log_mutation()` beserta dua trigger `AuditLog` yang harus diperiksa terpisah lewat `pg_trigger`. Pada target produksi, ambil cadangan dan uji rangkaian ini pada restore lebih dahulu seperti pada dokumen operasi.
 5. **Tetapkan `visibilityMode` harga secara eksplisit** sesuai keputusan komersial RTI, agar perilaku `/dokumen` tidak bergantung pada bawaan `REQUEST_ONLY`.
 6. **Jalankan `npm run test:production`** pada staging dengan database `rti_verify`, lalu uji beban (atas dasar nol cache halaman), uji restore, dan latihan rotasi kredensial.
 7. **Baru setelah itu** nyalakan `RTI_PUBLIC_INDEXING=1` dan catat persetujuan go-live beserta jalur eskalasi operator.
