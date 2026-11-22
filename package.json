@@ -24,7 +24,12 @@
     "db:studio": "prisma studio",
     "test": "vitest run",
     "test:production": "tsx scripts/verify-production.ts",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "git:sync": "node scripts/git-auto-sync.mjs --once",
+    "git:autosync": "node scripts/git-auto-sync.mjs",
+    "git:autosync:bg": "node scripts/git-auto-sync.mjs --daemon",
+    "git:autosync:stop": "node scripts/git-auto-sync.mjs --stop",
+    "git:autosync:status": "node scripts/git-auto-sync.mjs --status"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",
