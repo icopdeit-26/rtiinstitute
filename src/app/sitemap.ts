@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { INSIGHT_ARTICLES_2027 } from "@/data/insights-2027";
 import { canIndexPublicSite, getPublicSiteOrigin } from "@/lib/seo/publication";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +47,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/kalender`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
     { url: `${base}/pathway`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
     { url: `${base}/regulasi`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
+    { url: `${base}/insight`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.88 },
+    { url: `${base}/trainer`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.82 },
     { url: `${base}/dokumen`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/kontak`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/tentang`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.78 },
@@ -90,6 +93,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: p.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.78,
+    })),
+    ...INSIGHT_ARTICLES_2027.filter((a) => a.status === "PUBLISHED").map((article) => ({
+      url: `${base}/insight/${article.slug}`,
+      lastModified: new Date(article.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
 }

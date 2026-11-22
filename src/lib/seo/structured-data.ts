@@ -370,3 +370,49 @@ export function buildAboutPageJsonLd(settings: SiteSettings, siteUrl: string) {
     },
   };
 }
+
+export function buildArticleJsonLd(params: {
+  siteUrl: string;
+  slug: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  updatedAt: string;
+  section: string;
+  authorName: string;
+  publisherName: string;
+  keywords?: string[];
+}) {
+  const url = `${params.siteUrl}/insight/${params.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    headline: params.title,
+    description: params.description,
+    articleSection: params.section,
+    inLanguage: "id-ID",
+    datePublished: params.publishedAt,
+    dateModified: params.updatedAt,
+    image: `${params.siteUrl}/opengraph-image`,
+    author: {
+      "@type": "Organization",
+      name: params.authorName,
+      url: params.siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${params.siteUrl}/#organization`,
+      name: params.publisherName,
+      logo: {
+        "@type": "ImageObject",
+        url: `${params.siteUrl}/brand/rti-emblem.png`,
+      },
+    },
+    ...(params.keywords?.length ? { keywords: params.keywords.join(", ") } : {}),
+  };
+}

@@ -18,8 +18,8 @@ const SERVICE_LINKS = [
   { label: "Solusi HRD & CorpU Bank", href: "/solusi-hrd-bank" },
   { label: "Harga & Annual Partnership", href: "/harga" },
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
-  { label: "Request Tema Kustom", href: "/request-tema" },
-  { label: "Pusat Unduhan Katalog 2027", href: "/dokumen" },
+  { label: "Insight & Resource Center", href: "/insight" },
+  { label: "Standar Associate Trainer", href: "/trainer" },
 ];
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -176,6 +176,12 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             &copy; {new Date().getFullYear()} {settings.brand.name} ({settings.brand.legalName}). Seluruh hak cipta dilindungi.
           </p>
           <div className="flex flex-wrap items-center gap-4">
+            <Link href="/dokumen" className="hover:text-[#0F2342] dark:hover:text-white">
+              Unduh Katalog
+            </Link>
+            <Link href="/regulasi" className="hover:text-[#0F2342] dark:hover:text-white">
+              Regulasi OJK &amp; BI
+            </Link>
             <Link href="/tentang" className="hover:text-[#0F2342] dark:hover:text-white">
               Tentang Kami
             </Link>

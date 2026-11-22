@@ -110,7 +110,9 @@ export function SiteHeader({
     pathname.startsWith("/dokumen");
 
   const isInsightActive =
-    pathname.startsWith("/regulasi") || pathname.startsWith("/topik");
+    pathname.startsWith("/insight") ||
+    pathname.startsWith("/regulasi") ||
+    pathname.startsWith("/topik");
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/96 backdrop-blur-md dark:border-white/10 dark:bg-[#091527]/96">
@@ -325,7 +327,7 @@ export function SiteHeader({
           </Link>
 
           <Link
-            href="/regulasi"
+            href="/insight"
             className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
               isInsightActive
                 ? "text-[#0F2342] dark:text-white"
