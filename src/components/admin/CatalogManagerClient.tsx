@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import {
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -11,12 +12,15 @@ import {
   Edit3,
   FileSpreadsheet,
   FolderKanban,
+  Globe,
   History,
   RotateCcw,
+  Sliders,
   Upload,
   X,
 } from "lucide-react";
 import { formatIDR } from "@/lib/utils";
+import { Modal } from "@/components/shared/Modal";
 
 export interface AdminProgramRow {
   id: string;
@@ -26,11 +30,56 @@ export interface AdminProgramRow {
   taglineId: string;
   level: string;
   days: number;
+  updatedAt: string;
   status: string;
   priceTierKey: string;
   inhousePrice: number | null;
   academyCode: string;
   academyShort: string;
+}
+
+interface EditableProgram extends AdminProgramRow {
+  titleEn: string;
+  isFlagship: boolean;
+  priceOverrideInhouse: string;
+  priceOverridePublic: string;
+  target: string;
+  whyId: string;
+  businessRelevance: string;
+  regulatoryRelevance: string;
+  topicsText: string;
+  deliverablesText: string;
+  seoTitle: string;
+  seoDescription: string;
+  changeNote: string;
+}
+
+interface ProgramDetailApiResponse {
+  program: {
+    id: string;
+    code: string;
+    slug: string;
+    titleId: string;
+    titleEn?: string | null;
+    taglineId: string;
+    level: string;
+    days: number | string;
+    updatedAt: string;
+    status: string;
+    priceTierKey: string;
+    priceOverrideInhouse?: number | string | null;
+    priceOverridePublic?: number | string | null;
+    isFlagship?: boolean;
+    target?: string;
+    whyId?: string;
+    businessRelevance?: string;
+    regulatoryRelevance?: string;
+    topics?: string[];
+    deliverables?: string[];
+    seoTitle?: string | null;
+    seoDescription?: string | null;
+  };
+  versions: ProgramVersion[];
 }
 
 type ProgramVersion = { versionNo: number; note: string | null; createdAt: string };
@@ -39,6 +88,7 @@ type ImportReport = {
   counts: Record<string, number>;
   errors: Array<{ sheet: string; row: number; code?: string; message: string }>;
 };
+type EditTab = "basic" | "content" | "seo" | "history";
 
 async function readResponse<T>(response: Response): Promise<T> {
   const data = await response.json().catch(() => null);
@@ -52,24 +102,35 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Permintaan tidak dapat diproses.";
 }
 
+function splitNonEmptyLines(text: string): string[] {
+  return text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 export function CatalogManagerClient({
   programs,
   tiers,
   canEditPricing,
   canEditCatalog,
+  canValidateCatalog,
   canImportCatalog,
 }: {
   programs: AdminProgramRow[];
   tiers: Array<{ key: string; tierName: string; inhousePrice: number }>;
   canEditPricing: boolean;
   canEditCatalog: boolean;
+  canValidateCatalog: boolean;
   canImportCatalog: boolean;
 }) {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [pageSize, setPageSize] = useState<10 | 50 | 100>(10);
   const [currentPage, setCurrentPage] = useState(1);
-  const [editing, setEditing] = useState<AdminProgramRow | null>(null);
+  const [editing, setEditing] = useState<EditableProgram | null>(null);
+  const [editTab, setEditTab] = useState<EditTab>("basic");
+  const [detailLoaded, setDetailLoaded] = useState(false);
   const [versions, setVersions] = useState<ProgramVersion[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
@@ -99,21 +160,76 @@ export function CatalogManagerClient({
   function closeEdit() {
     historyRequest.current?.abort();
     setEditing(null);
+    setDetailLoaded(false);
   }
 
   async function openEdit(p: AdminProgramRow) {
     historyRequest.current?.abort();
     const controller = new AbortController();
     historyRequest.current = controller;
-    setEditing({ ...p });
+    setEditTab("basic");
+    setDetailLoaded(false);
+    setEditing({
+      ...p,
+      titleEn: "",
+      isFlagship: false,
+      priceOverrideInhouse: "",
+      priceOverridePublic: "",
+      target: "",
+      whyId: "",
+      businessRelevance: "",
+      regulatoryRelevance: "",
+      topicsText: "",
+      deliverablesText: "",
+      seoTitle: "",
+      seoDescription: "",
+      changeNote: "",
+    });
     setVersions([]);
     setFormError(null);
     setHistoryError(null);
     setHistoryLoading(true);
     try {
       const res = await fetch(`/api/admin/programs/${p.id}`, { signal: controller.signal });
-      const data = await readResponse<{ versions: ProgramVersion[] }>(res);
-      if (!controller.signal.aborted) setVersions(data.versions ?? []);
+      const data = await readResponse<ProgramDetailApiResponse>(res);
+      if (!controller.signal.aborted) {
+        const full = data.program;
+        setEditing((prev) =>
+          prev
+            ? {
+                ...prev,
+                slug: full.slug,
+                titleId: full.titleId,
+                titleEn: full.titleEn ?? "",
+                taglineId: full.taglineId,
+                level: full.level,
+                days: Number(full.days),
+                status: full.status,
+                priceTierKey: full.priceTierKey,
+                updatedAt: full.updatedAt,
+                isFlagship: Boolean(full.isFlagship),
+                priceOverrideInhouse:
+                  full.priceOverrideInhouse !== null && full.priceOverrideInhouse !== undefined
+                    ? String(Number(full.priceOverrideInhouse))
+                    : "",
+                priceOverridePublic:
+                  full.priceOverridePublic !== null && full.priceOverridePublic !== undefined
+                    ? String(Number(full.priceOverridePublic))
+                    : "",
+                target: full.target ?? "",
+                whyId: full.whyId ?? "",
+                businessRelevance: full.businessRelevance ?? "",
+                regulatoryRelevance: full.regulatoryRelevance ?? "",
+                topicsText: Array.isArray(full.topics) ? full.topics.join("\n") : "",
+                deliverablesText: Array.isArray(full.deliverables) ? full.deliverables.join("\n") : "",
+                seoTitle: full.seoTitle ?? "",
+                seoDescription: full.seoDescription ?? "",
+              }
+            : null,
+        );
+        setVersions(data.versions ?? []);
+        setDetailLoaded(true);
+      }
     } catch (error) {
       if (!controller.signal.aborted) setHistoryError(errorMessage(error));
     } finally {
@@ -123,21 +239,57 @@ export function CatalogManagerClient({
 
   async function saveEdit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!editing || changingProgram) return;
+    if (!editing || changingProgram || !detailLoaded) return;
     setChangingProgram(true);
     setFormError(null);
     setMessage(null);
     try {
+      const overrideInhouse =
+        editing.priceOverrideInhouse.trim() === "" ? null : Number(editing.priceOverrideInhouse);
+      const overridePublic =
+        editing.priceOverridePublic.trim() === "" ? null : Number(editing.priceOverridePublic);
+      if (canEditPricing) {
+        if (overrideInhouse !== null && (!Number.isFinite(overrideInhouse) || overrideInhouse <= 0)) {
+          setFormError("Override harga in-house harus lebih besar dari nol atau dikosongkan.");
+          setChangingProgram(false);
+          return;
+        }
+        if (overridePublic !== null && (!Number.isFinite(overridePublic) || overridePublic <= 0)) {
+          setFormError("Override harga publik harus lebih besar dari nol atau dikosongkan.");
+          setChangingProgram(false);
+          return;
+        }
+      }
+
       const res = await fetch(`/api/admin/programs/${editing.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "UPDATE",
           titleId: editing.titleId,
+          titleEn: editing.titleEn.trim() || null,
           taglineId: editing.taglineId,
+          level: editing.level,
+          days: Number(editing.days),
           status: editing.status,
-          ...(canEditPricing ? { priceTierKey: editing.priceTierKey } : {}),
-          note: "Pembaruan dari Catalog Manager",
+          isFlagship: editing.isFlagship,
+          target: editing.target,
+          whyId: editing.whyId,
+          businessRelevance: editing.businessRelevance,
+          regulatoryRelevance: editing.regulatoryRelevance,
+          topics: splitNonEmptyLines(editing.topicsText),
+          deliverables: splitNonEmptyLines(editing.deliverablesText),
+          seoTitle: editing.seoTitle.trim() || null,
+          seoDescription: editing.seoDescription.trim() || null,
+          expectedUpdatedAt: editing.updatedAt,
+          ...(canEditPricing
+            ? {
+                priceTierKey: editing.priceTierKey,
+                priceOverrideInhouse: overrideInhouse,
+                priceOverridePublic: overridePublic,
+              }
+            : {}),
+          note: editing.changeNote.trim() || "Pembaruan dari Catalog Manager",
         }),
       });
       await readResponse(res);
@@ -182,7 +334,7 @@ export function CatalogManagerClient({
       const res = await fetch(`/api/admin/programs/${editing.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "ROLLBACK", versionNo }),
+        body: JSON.stringify({ action: "ROLLBACK", versionNo, expectedUpdatedAt: editing.updatedAt }),
       });
       await readResponse(res);
       setMessage(`Berhasil rollback ${editing.code} ke versi #${versionNo}.`);
@@ -205,9 +357,9 @@ export function CatalogManagerClient({
       fd.append("file", excelFile);
       fd.append("dryRun", String(dryRun));
       const res = await fetch("/api/admin/import/excel", { method: "POST", body: fd });
-      const data = await readResponse<ImportReport>(res);
+      const data = res.status === 422 ? await res.json() as ImportReport : await readResponse<ImportReport>(res);
       setImportReport(data);
-      if (!dryRun) router.refresh();
+      if (res.ok && !dryRun) router.refresh();
     } catch (error) {
       setMessage(`Import gagal. ${errorMessage(error)}`);
     } finally {
@@ -224,7 +376,7 @@ export function CatalogManagerClient({
       )}
 
       {/* Excel Importer Card */}
-      {canImportCatalog && <div className="rti-card p-5">
+      {canValidateCatalog && <div className="rti-card p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
           <div>
             <div className="flex items-center gap-2">
@@ -267,7 +419,7 @@ export function CatalogManagerClient({
           >
             Validasi (Dry Run)
           </button>
-          <button
+          {canImportCatalog && <button
             type="button"
             disabled={!excelFile || importing}
             onClick={() => runExcelImport(false)}
@@ -275,13 +427,13 @@ export function CatalogManagerClient({
           >
             <Upload className="h-3.5 w-3.5" />
             Import &amp; Publish
-          </button>
+          </button>}
         </div>
 
         {importReport && (
           <div className="mt-4 rounded-xl bg-[var(--surface-muted)] p-4 text-xs">
             <p className="font-bold text-[var(--text-primary)]">
-              Hasil {importReport.dryRun ? "Simulasi Dry Run" : "Import Selesai"}:
+              {importReport.dryRun ? "Hasil Validasi" : importReport.errors.length ? "Impor dibatalkan" : "Impor selesai"}
             </p>
             <pre className="mt-2 overflow-auto text-[11px]">
               {JSON.stringify(importReport.counts, null, 2)}
@@ -325,6 +477,7 @@ export function CatalogManagerClient({
                 <button
                   key={size}
                   type="button"
+                  aria-pressed={pageSize === size}
                   onClick={() => {
                     setPageSize(size);
                     setCurrentPage(1);
@@ -342,6 +495,7 @@ export function CatalogManagerClient({
 
             <input
               type="search"
+              aria-label="Filter program menurut kode, judul, atau academy"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -362,7 +516,7 @@ export function CatalogManagerClient({
                 <th className="py-2.5 pr-3">Judul Program</th>
                 <th className="py-2.5 pr-3">Tier &amp; In-House</th>
                 <th className="py-2.5 pr-3">Status</th>
-                {canEditCatalog && <th className="py-2.5 text-right">Aksi</th>}
+                <th className="py-2.5 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -380,7 +534,7 @@ export function CatalogManagerClient({
                       {p.status}
                     </span>
                   </td>
-                  {canEditCatalog && <td className="py-2.5 text-right">
+                  <td className="py-2.5 text-right">
                     <div className="inline-flex gap-1.5">
                       <Link
                         href={`/admin/perangkat-training?program=${p.id}`}
@@ -388,6 +542,7 @@ export function CatalogManagerClient({
                       >
                         <FolderKanban className="h-3.5 w-3.5" /> Silabus &amp; Materi
                       </Link>
+                      {canEditCatalog && <>
                       <button
                         type="button"
                         disabled={changingProgram}
@@ -406,8 +561,9 @@ export function CatalogManagerClient({
                       >
                         <Copy className="h-3.5 w-3.5" />
                       </button>
+                      </>}
                     </div>
-                  </td>}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -450,117 +606,416 @@ export function CatalogManagerClient({
         </div>
       </div>
 
-      {/* Edit & Version History Modal */}
+      {/* Full Tabbed Edit, Curriculum, SEO & Version History Modal */}
       {editing && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="catalog-edit-heading"
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && !changingProgram) closeEdit();
-            }}
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-[var(--card-bg)] p-6 shadow-2xl"
-          >
+        <Modal
+          label={`Edit Program ${editing.code}`}
+          className="flex items-center justify-center bg-black/50 p-4"
+          onClose={() => { if (!changingProgram) closeEdit(); }}
+        >
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-[var(--card-bg)] p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-              <h3 id="catalog-edit-heading" className="font-sans text-base font-bold">
-                Edit Program: {editing.code}
-              </h3>
+              <div>
+                <h3 id="catalog-edit-heading" className="font-sans text-base font-bold">
+                  Edit Program: {editing.code}
+                </h3>
+                <p className="text-[11px] text-[var(--text-secondary)]">
+                  URL: <code>/program/{editing.slug}</code>
+                </p>
+              </div>
               <button type="button" disabled={changingProgram} onClick={closeEdit} aria-label="Tutup">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={saveEdit} className="mt-4 space-y-4 text-xs">
-              {formError && <p role="alert" className="text-red-600">{formError}</p>}
-              <div>
-                <label htmlFor="catalog-title" className="block font-bold">Judul Program (redirect permanen jika judul berubah)</label>
-                <input
-                  id="catalog-title"
-                  type="text"
-                  required
-                  minLength={3}
-                  maxLength={200}
-                  disabled={changingProgram}
-                  value={editing.titleId}
-                  onChange={(e) => setEditing({ ...editing, titleId: e.target.value })}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
-                />
-              </div>
-              <div>
-                <label htmlFor="catalog-tagline" className="block font-bold">Tagline</label>
-                <textarea
-                  id="catalog-tagline"
-                  rows={2}
-                  required
-                  minLength={3}
-                  maxLength={320}
-                  disabled={changingProgram}
-                  value={editing.taglineId}
-                  onChange={(e) => setEditing({ ...editing, taglineId: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
-                />
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="catalog-status" className="block font-bold">Status Publikasi</label>
-                  <select
-                    id="catalog-status"
-                    disabled={changingProgram}
-                    value={editing.status}
-                    onChange={(e) => setEditing({ ...editing, status: e.target.value })}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+            {/* Modal Tabs */}
+            <div className="mt-3 flex flex-wrap gap-1.5 border-b border-[var(--border-subtle)] pb-3 text-xs">
+              {(
+                [
+                  { id: "basic", label: "Dasar & Harga", icon: Sliders },
+                  { id: "content", label: "Kurikulum & Konten", icon: BookOpen },
+                  { id: "seo", label: "SEO & SERP", icon: Globe },
+                  { id: "history", label: `Riwayat (${versions.length})`, icon: History },
+                ] as const
+              ).map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setEditTab(tab.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
+                      editTab === tab.id
+                        ? "bg-[var(--navy)] text-white"
+                        : "bg-[var(--surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
                   >
-                    <option value="DRAFT">DRAFT</option>
-                    <option value="IN_REVIEW">IN_REVIEW</option>
-                    <option value="PUBLISHED">PUBLISHED</option>
-                    <option value="ARCHIVED">ARCHIVED</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="catalog-tier" className="block font-bold">Tier Harga</label>
-                  {canEditPricing ? <select
-                    id="catalog-tier"
+                    <Icon className="h-3.5 w-3.5" />
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {historyLoading && (
+              <p role="status" className="mt-3 rounded-xl bg-[var(--surface-muted)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+                Memuat detail lengkap program &amp; riwayat versi…
+              </p>
+            )}
+            {historyError && (
+              <p role="alert" className="mt-3 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-600">
+                {historyError}
+              </p>
+            )}
+
+            {editTab !== "history" ? (
+              <form onSubmit={saveEdit} className="mt-4 space-y-4 text-xs">
+                {formError && (
+                  <p role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 font-semibold text-red-600">
+                    {formError}
+                  </p>
+                )}
+
+                {/* TAB: BASIC & PRICING */}
+                {editTab === "basic" && (
+                  <div className="space-y-4">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="catalog-title" className="block font-bold">
+                          Judul Program (ID — redirect 301 otomatis jika berubah)
+                        </label>
+                        <input
+                          id="catalog-title"
+                          type="text"
+                          required
+                          minLength={3}
+                          maxLength={200}
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.titleId}
+                          onChange={(e) => setEditing({ ...editing, titleId: e.target.value })}
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="catalog-title-en" className="block font-bold">Judul Bahasa Inggris (Opsional)</label>
+                        <input
+                          id="catalog-title-en"
+                          type="text"
+                          maxLength={200}
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.titleEn}
+                          onChange={(e) => setEditing({ ...editing, titleEn: e.target.value })}
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="catalog-tagline" className="block font-bold">Tagline Program</label>
+                      <textarea
+                        id="catalog-tagline"
+                        rows={2}
+                        required
+                        minLength={3}
+                        maxLength={320}
+                        disabled={changingProgram || !detailLoaded}
+                        value={editing.taglineId}
+                        onChange={(e) => setEditing({ ...editing, taglineId: e.target.value })}
+                        className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                      />
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      <div>
+                        <label htmlFor="catalog-level" className="block font-bold">Level Kompetensi</label>
+                        <select
+                          id="catalog-level"
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.level}
+                          onChange={(e) => setEditing({ ...editing, level: e.target.value })}
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                        >
+                          <option value="BASIC">BASIC</option>
+                          <option value="INTERMEDIATE">INTERMEDIATE</option>
+                          <option value="ADVANCED">ADVANCED</option>
+                          <option value="EXECUTIVE">EXECUTIVE</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="catalog-days" className="block font-bold">Durasi (Hari)</label>
+                        <input
+                          id="catalog-days"
+                          type="number"
+                          min="0.5"
+                          max="30"
+                          step="0.5"
+                          required
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.days}
+                          onChange={(e) => setEditing({ ...editing, days: Number(e.target.value) })}
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="catalog-status" className="block font-bold">Status Publikasi</label>
+                        <select
+                          id="catalog-status"
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.status}
+                          onChange={(e) => setEditing({ ...editing, status: e.target.value })}
+                          className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                        >
+                          <option value="DRAFT">DRAFT</option>
+                          <option value="IN_REVIEW">IN_REVIEW</option>
+                          <option value="PUBLISHED">PUBLISHED</option>
+                          <option value="ARCHIVED">ARCHIVED</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <label className="inline-flex items-center gap-2 font-semibold">
+                      <input
+                        type="checkbox"
+                        disabled={changingProgram || !detailLoaded}
+                        checked={editing.isFlagship}
+                        onChange={(e) => setEditing({ ...editing, isFlagship: e.target.checked })}
+                      />
+                      Tandai sebagai Program Unggulan / Flagship
+                    </label>
+
+                    <div className="grid gap-3 border-t border-[var(--border-subtle)] pt-3 sm:grid-cols-3">
+                      <div>
+                        <label htmlFor="catalog-tier" className="block font-bold">Tier Harga</label>
+                        {canEditPricing ? (
+                          <select
+                            id="catalog-tier"
+                            disabled={changingProgram || !detailLoaded}
+                            value={editing.priceTierKey}
+                            onChange={(e) => setEditing({ ...editing, priceTierKey: e.target.value })}
+                            className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 disabled:opacity-50"
+                          >
+                            {tiers.map((t) => (
+                              <option key={t.key} value={t.key}>
+                                {t.key} — {t.tierName} ({formatIDR(t.inhousePrice, { compact: true })})
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <p className="mt-2 font-mono">{editing.priceTierKey}</p>
+                        )}
+                      </div>
+                      {canEditPricing && (
+                        <>
+                          <div>
+                            <label htmlFor="catalog-override-inhouse" className="block font-bold">
+                              Override In-House (Rp, opsional)
+                            </label>
+                            <input
+                              id="catalog-override-inhouse"
+                              type="number"
+                              min="0"
+                              placeholder="Ikuti Tier"
+                              disabled={changingProgram || !detailLoaded}
+                              value={editing.priceOverrideInhouse}
+                              onChange={(e) => setEditing({ ...editing, priceOverrideInhouse: e.target.value })}
+                              className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="catalog-override-public" className="block font-bold">
+                              Override Publik / Org (Rp, opsional)
+                            </label>
+                            <input
+                              id="catalog-override-public"
+                              type="number"
+                              min="0"
+                              placeholder="Ikuti Tier"
+                              disabled={changingProgram || !detailLoaded}
+                              value={editing.priceOverridePublic}
+                              onChange={(e) => setEditing({ ...editing, priceOverridePublic: e.target.value })}
+                              className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                            />
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="catalog-note" className="block font-bold">Catatan Perubahan Versi (Opsional)</label>
+                      <input
+                        id="catalog-note"
+                        type="text"
+                        maxLength={240}
+                        placeholder="Misal: Pembaruan SEO & topik regulasi OJK 2027"
+                        disabled={changingProgram || !detailLoaded}
+                        value={editing.changeNote}
+                        onChange={(e) => setEditing({ ...editing, changeNote: e.target.value })}
+                        className="mt-1 min-h-[38px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB: CURRICULUM & CONTENT */}
+                {editTab === "content" && (
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block font-bold">Target Peserta</label>
+                      <textarea
+                        rows={2}
+                        disabled={changingProgram || !detailLoaded}
+                        value={editing.target}
+                        onChange={(e) => setEditing({ ...editing, target: e.target.value })}
+                        className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold">Mengapa Program Ini Penting (Why)</label>
+                      <textarea
+                        rows={3}
+                        disabled={changingProgram || !detailLoaded}
+                        value={editing.whyId}
+                        onChange={(e) => setEditing({ ...editing, whyId: e.target.value })}
+                        className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                      />
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="block font-bold">Relevansi Bisnis Bank</label>
+                        <textarea
+                          rows={3}
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.businessRelevance}
+                          onChange={(e) => setEditing({ ...editing, businessRelevance: e.target.value })}
+                          className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-bold">Relevansi Regulasi / POJK / PBI</label>
+                        <textarea
+                          rows={3}
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.regulatoryRelevance}
+                          onChange={(e) => setEditing({ ...editing, regulatoryRelevance: e.target.value })}
+                          className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="block font-bold">Pokok Bahasan / Topik (1 baris = 1 topik)</label>
+                        <textarea
+                          rows={5}
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.topicsText}
+                          onChange={(e) => setEditing({ ...editing, topicsText: e.target.value })}
+                          className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-bold">Deliverables &amp; Output (1 baris = 1 item)</label>
+                        <textarea
+                          rows={5}
+                          disabled={changingProgram || !detailLoaded}
+                          value={editing.deliverablesText}
+                          onChange={(e) => setEditing({ ...editing, deliverablesText: e.target.value })}
+                          className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB: SEO & SERP */}
+                {editTab === "seo" && (
+                  <div className="space-y-4">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <label htmlFor="catalog-seo-title" className="block font-bold">
+                          Custom SEO Title (kosong = gunakan judul program)
+                        </label>
+                        <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                          {editing.seoTitle.length} / 160 (ideal 50–60)
+                        </span>
+                      </div>
+                      <input
+                        id="catalog-seo-title"
+                        type="text"
+                        maxLength={160}
+                        placeholder={`${editing.titleId} — Pelatihan Perbankan | RTI Institute`}
+                        disabled={changingProgram || !detailLoaded}
+                        value={editing.seoTitle}
+                        onChange={(e) => setEditing({ ...editing, seoTitle: e.target.value })}
+                        className="mt-1 min-h-[40px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <label htmlFor="catalog-seo-desc" className="block font-bold">
+                          Custom Meta Description (kosong = gunakan tagline)
+                        </label>
+                        <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                          {editing.seoDescription.length} / 320 (ideal 140–160)
+                        </span>
+                      </div>
+                      <textarea
+                        id="catalog-seo-desc"
+                        rows={3}
+                        maxLength={320}
+                        placeholder={editing.taglineId}
+                        disabled={changingProgram || !detailLoaded}
+                        value={editing.seoDescription}
+                        onChange={(e) => setEditing({ ...editing, seoDescription: e.target.value })}
+                        className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+                      />
+                    </div>
+
+                    {/* Live Google SERP Preview */}
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                        Pratinjau Hasil Pencarian Google
+                      </p>
+                      <p className="mt-1 text-[11px] text-emerald-700 dark:text-emerald-400">
+                        https://rtiinstitute.id/program/{editing.slug}
+                      </p>
+                      <p className="mt-0.5 text-sm font-semibold text-blue-700 dark:text-blue-400">
+                        {editing.seoTitle.trim() || `${editing.titleId} | RTI Institute`}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {editing.seoDescription.trim() || editing.taglineId}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex justify-end gap-2 border-t border-[var(--border-subtle)] pt-3">
+                  <button
+                    type="button"
                     disabled={changingProgram}
-                    value={editing.priceTierKey}
-                    onChange={(e) => setEditing({ ...editing, priceTierKey: e.target.value })}
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 disabled:opacity-50"
+                    onClick={closeEdit}
+                    className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] px-4 font-bold"
                   >
-                    {tiers.map((t) => (
-                      <option key={t.key} value={t.key}>
-                        {t.key} — {t.tierName} ({formatIDR(t.inhousePrice, { compact: true })})
-                      </option>
-                    ))}
-                  </select> : <p className="mt-2 font-mono">{editing.priceTierKey}</p>}
+                    Batal
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={changingProgram || !detailLoaded}
+                    className="min-h-[40px] rounded-xl bg-[var(--navy)] px-5 font-bold text-white disabled:opacity-50"
+                  >
+                    {changingProgram ? "Memproses..." : !detailLoaded ? "Memuat..." : "Simpan & Revalidasi"}
+                  </button>
                 </div>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  disabled={changingProgram}
-                  onClick={closeEdit}
-                  className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] px-4 font-bold"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={changingProgram}
-                  className="min-h-[40px] rounded-xl bg-[var(--navy)] px-5 font-bold text-white"
-                >
-                  {changingProgram ? "Memproses..." : "Simpan & Revalidasi"}
-                </button>
-              </div>
-            </form>
-
-            {(historyLoading || historyError || versions.length > 0) && (
-              <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
+              </form>
+            ) : (
+              /* TAB: VERSION HISTORY */
+              <div className="mt-4">
                 <p className="inline-flex items-center gap-1.5 text-xs font-bold">
                   <History className="h-4 w-4 text-[var(--royal)]" /> Riwayat Versi &amp; Rollback
                 </p>
-                {historyLoading && <p role="status" className="mt-2 text-xs">Memuat riwayat…</p>}
-                {historyError && <p role="alert" className="mt-2 text-xs text-red-600">{historyError}</p>}
+                {versions.length === 0 && !historyLoading && (
+                  <p className="mt-2 text-xs text-[var(--text-secondary)]">Belum ada snapshot riwayat untuk program ini.</p>
+                )}
                 <ul className="mt-2 space-y-1.5 text-xs">
                   {versions.map((v) => (
                     <li key={v.versionNo} className="flex items-center justify-between rounded-lg bg-[var(--surface-muted)] px-3 py-2">
@@ -582,7 +1037,7 @@ export function CatalogManagerClient({
               </div>
             )}
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );
