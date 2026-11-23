@@ -27,6 +27,27 @@ Konsekuensinya: `visibilityMode`, `PRICE_ACCESS_SECRET`, `/api/pricing/unlock`, 
 
 Catatan tentang daemon `scripts/git-auto-sync.mjs`: berkas `.git/auto-sync.pid` menyimpan PID 23092 yang prosesnya sudah mati, sehingga `npm run git:autosync:status` melaporkan AKTIF secara keliru. Perlindungan terhadap rahasia pada daemon itu bergantung pada `.gitignore` (yang memadai, `.env*` tertutup), bukan pada daftar `IGNORED_SEGMENTS` di skrip — daftar itu hanya menyaring event pengawas, sedangkan isi commit ditentukan `git add -A`.
 
+### Keadaan per 23 November 2026
+
+Keputusan yang diambil: **jadikan repositori privat** (jalur 1 di bawah).
+
+Verifikasi ulang pada 23 November 2026:
+
+- Visibilitas **masih PUBLIK**. `HEAD https://api.github.com/repos/serayamg/RTIInstitute` tanpa kredensial menjawab HTTP 200, yang hanya mungkin untuk repositori publik.
+- Masih **nol remote branch**, tanpa upstream pada `main`. Sebelas commit lokal, belum ada yang terdorong.
+- Hook `.git/hooks/post-commit` sudah dinonaktifkan menjadi `post-commit.disabled`, sehingga commit tidak lagi memicu push otomatis.
+- Berkas PID basi `.git/auto-sync.pid` (PID 23092, prosesnya mati) dihapus agar `npm run git:autosync:status` tidak lagi melaporkan AKTIF secara keliru.
+
+Perubahan visibilitas sendiri **belum dilakukan dan harus dikerjakan operator**: `gh` tidak terpasang pada host ini dan konektor MCP GitHub gagal tersambung (`Authorization header is badly formatted`), sehingga tidak ada jalur terautentikasi dari sesi ini. Langkahnya:
+
+1. Buka `https://github.com/serayamg/RTIInstitute/settings`.
+2. Pada **Danger Zone** → **Change repository visibility** → **Change to private**, konfirmasi dengan mengetik nama repositori.
+3. Verifikasi dengan permintaan tanpa kredensial; jawaban HTTP 404 menandakan repositori sudah tidak terbaca publik.
+
+Bila `gh` dipasang nanti, satu perintah menggantikan langkah 1–2: `gh repo edit serayamg/RTIInstitute --visibility private --accept-visibility-change-consequences`.
+
+Sampai langkah itu selesai, jangan mengaktifkan kembali `post-commit.disabled` maupun `npm run git:autosync:bg`, dan jangan melakukan autentikasi GitHub pada mesin ini. Setelah repositori privat, keduanya aman dipulihkan (`Move-Item .git\hooks\post-commit.disabled .git\hooks\post-commit`).
+
 ### Dua jalur penyelesaian
 
 1. **Jadikan repositori privat** — direkomendasikan. Satu perubahan setelan, tidak ada kode atau riwayat yang perlu disentuh, dan jalur provisioning tetap utuh.
@@ -43,7 +64,7 @@ Cadangan seluruh riwayat sebelum keputusan ini tersedia sebagai git bundle 49 MB
 | B-3 Tidak ada repositori git | **Sebagian** — repositori diinisialisasi dan di-commit; workflow CI masih menunggu push ke GitHub |
 | B-4 Environment produksi belum dikonfigurasi | **Sebagian** — `.env` dibersihkan dari tiga kunci basi; nilai rahasia produksi tetap tindakan operator |
 | B-5 Migrasi belum diterapkan | **Selesai pada database lokal** — ketiga migrasi tercatat, tanpa drift; database produksi tetap tindakan operator |
-| B-6 Repositori publik membatalkan pagar harga | **BELUM SELESAI** — menunggu keputusan; lihat bagian di atas |
+| B-6 Repositori publik membatalkan pagar harga | **BELUM SELESAI** — keputusan diambil (jadikan privat); auto-push dinonaktifkan, perubahan visibilitas menunggu operator |
 | H-1 `/api/pricing/calculate` tanpa kontrol permintaan | **Selesai** |
 | H-2 Sembilan titik log mencatat galat mentah | **Selesai** |
 | H-3 Dokumen berpagar di `/dokumen` | **Dikoreksi** — temuan awal keliru; lihat catatan di bawah |
