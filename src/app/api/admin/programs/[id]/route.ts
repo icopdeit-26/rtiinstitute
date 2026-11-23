@@ -78,7 +78,7 @@ export async function GET(
     if (err instanceof Error && (err.message === "UNAUTHORIZED" || err.message === "FORBIDDEN")) {
       return NextResponse.json({ error: "Akses ditolak" }, { status: err.message === "FORBIDDEN" ? 403 : 401 });
     }
-    console.error("[API admin/programs GET]", err);
+    console.error("[API admin/programs GET]", err instanceof Error ? err.name : "UnknownError");
     return NextResponse.json({ error: "Gagal memuat riwayat program" }, { status: 500 });
   }
 }
@@ -274,7 +274,7 @@ export async function PATCH(
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
       return NextResponse.json({ error: "Program telah berubah. Muat ulang sebelum menyimpan." }, { status: 409 });
     }
-    console.error("[API admin/programs PATCH]", err);
+    console.error("[API admin/programs PATCH]", err instanceof Error ? err.name : "UnknownError");
     return NextResponse.json({ error: "Gagal memperbarui program" }, { status: 500 });
   }
 }

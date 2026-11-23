@@ -1,0 +1,13 @@
+[Unit]
+Description=Process RTI notification outbox
+After=network-online.target rti.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=rti
+Group=rti
+LoadCredential=relay.curl:/etc/rti/relay.curl
+ExecStart=/usr/bin/curl --disable --config ${CREDENTIALS_DIRECTORY}/relay.curl --request POST --fail --silent --show-error --max-time 45 --output /dev/null
+NoNewPrivileges=true
+PrivateTmp=true

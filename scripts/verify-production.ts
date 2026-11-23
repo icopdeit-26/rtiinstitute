@@ -121,7 +121,7 @@ async function main() {
     assert.equal(await prisma.adminSession.count({ where: { userId: admin.id, totpVerified: true } }), 1);
     assert.equal((await request("/api/health")).status, 200);
 
-    for (const route of ["/", "/program", "/tna", "/privasi"]) {
+    for (const route of ["/", "/program", "/tna", "/privasi", "/hrd-planner", "/insight", "/dokumen"]) {
       const page = await request(route);
       assert.equal(page.status, 200, route);
       assert.match(page.headers.get("content-security-policy") ?? "", /nonce-/i);

@@ -184,7 +184,7 @@ export async function PUT(
     if (err instanceof Error && (err.message === "UNAUTHORIZED" || err.message === "FORBIDDEN")) {
       return NextResponse.json({ error: "Akses ditolak" }, { status: err.message === "FORBIDDEN" ? 403 : 401 });
     }
-    console.error("[API training-kits PUT]", err);
+    console.error("[API training-kits PUT]", err instanceof Error ? err.name : "UnknownError");
     return NextResponse.json({ error: "Gagal menyimpan silabus & perangkat" }, { status: 500 });
   }
 }

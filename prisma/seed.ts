@@ -957,7 +957,15 @@ async function main() {
 
   await prisma.$transaction(async (database) => {
     // This also serializes concurrent initialization attempts on the same database.
-    if (initialize) await assertEmptyDatabase(database);
+    if (initialize) {
+      const [databaseEncoding] = await database.$queryRaw<{ encoding: string }[]>`
+        SELECT current_setting('server_encoding') AS encoding
+      `;
+      if (databaseEncoding?.encoding !== "UTF8") {
+        throw new SeedInputError("Gunakan database PostgreSQL dengan encoding UTF8 untuk katalog awal.");
+      }
+      await assertEmptyDatabase(database);
+    }
     await seedSettingsAndMenus(database);
     await seedRoles(database);
     await seedPricing(database);

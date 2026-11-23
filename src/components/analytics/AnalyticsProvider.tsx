@@ -9,6 +9,7 @@ import {
 
 declare global {
   interface Window {
+    [key: `ga-disable-${string}`]: boolean | undefined;
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
@@ -32,20 +33,26 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
   useEffect(() => {
     if (!isValidGaMeasurementId(GA_MEASUREMENT_ID)) return;
     const measurementId = GA_MEASUREMENT_ID;
+    const disableKey = `ga-disable-${measurementId}` as const;
 
     const ensureGtagLoaded = () => {
-      if (!hasAnalyticsConsent(policyVersion)) return false;
+      const consent = hasAnalyticsConsent(policyVersion);
+      window[disableKey] = !consent;
+      if (!consent) return false;
       if (document.getElementById("rti-ga4-script")) return true;
 
       window.dataLayer = window.dataLayer ?? [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
+      window.gtag = function gtag() {
+        // Match the queue format consumed by gtag.js.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments);
       };
       window.gtag("js", new Date());
       window.gtag("config", measurementId, {
         anonymize_ip: true,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
+        send_page_view: false,
       });
 
       const script = document.createElement("script");
@@ -68,16 +75,18 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
         params?: Record<string, unknown>;
       }>;
       if (!custom.detail?.name) return;
-      if (!hasAnalyticsConsent(policyVersion)) return;
       if (!ensureGtagLoaded() || typeof window.gtag !== "function") return;
       window.gtag("event", custom.detail.name, sanitizeAnalyticsParams(custom.detail.params));
     };
 
     window.addEventListener("rti-consent-updated", onConsentChanged);
+    window.addEventListener("storage", onConsentChanged);
     window.addEventListener("rti:analytics", onAnalyticsEvent);
     return () => {
       window.removeEventListener("rti-consent-updated", onConsentChanged);
+      window.removeEventListener("storage", onConsentChanged);
       window.removeEventListener("rti:analytics", onAnalyticsEvent);
+      window[disableKey] = true;
     };
   }, [policyVersion]);
 
