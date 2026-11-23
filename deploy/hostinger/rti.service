@@ -16,6 +16,13 @@ Restart=on-failure
 RestartSec=5s
 NoNewPrivileges=true
 PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/rti/current/.next/cache
+ProtectKernelTunables=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
 UMask=0077
 
 [Install]

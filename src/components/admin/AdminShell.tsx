@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   BookOpen,
   DollarSign,
@@ -46,7 +46,6 @@ export function AdminShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
@@ -58,8 +57,7 @@ export function AdminShell({
     try {
       const response = await fetch("/api/auth/logout", { method: "POST" });
       if (!response.ok) throw new Error("Logout failed");
-      router.replace("/admin/login");
-      router.refresh();
+      window.location.replace("/admin/login");
     } catch {
       setLogoutError("Gagal keluar dari panel admin. Coba lagi.");
     } finally {

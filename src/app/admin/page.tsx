@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { hasPermission } from "@/lib/auth/rbac";
-import { getAdminSession } from "@/lib/auth/session";
+import { requireAdminPagePermission } from "@/lib/auth/session";
 
 export default async function AdminDashboardPage() {
-  const session = await getAdminSession();
-  if (!session || !session.totpVerified) redirect("/admin/login");
+  const session = await requireAdminPagePermission("dashboard:read");
   const canReadPricing = hasPermission(session.roleCode, "pricing:read");
   const canReadAudit = hasPermission(session.roleCode, "audit:read");
   const canManageCrm = hasPermission(session.roleCode, "crm:manage");

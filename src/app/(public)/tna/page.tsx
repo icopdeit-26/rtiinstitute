@@ -22,14 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default async function TnaRfqPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
-  const initialTab = sp.tab === "rfq" ? "rfq" : "tna";
-
+export default async function TnaRfqPage() {
   const [programs, flagships, settings, requestHeaders] = await Promise.all([
     prisma.program.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
@@ -94,7 +87,7 @@ export default async function TnaRfqPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <TnaRfqClient catalogOptions={catalogOptions} initialTab={initialTab} />
+        <TnaRfqClient catalogOptions={catalogOptions} />
       </section>
     </div>
   );

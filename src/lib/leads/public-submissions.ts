@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 import { Prisma, type LeadSource, type LeadStage, type PublicLeadKind } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db/prisma";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
 import { getRateLimitClient, readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
 import { getAuthSecret } from "@/lib/auth/secrets";
+import { ATTRIBUTION_COOKIE, CONSENT_SESSION_COOKIE, getActiveAnalyticsConsent, sanitizeAttribution } from "@/lib/analytics/server-consent";
 
 export const FREE_EMAIL_DOMAINS = new Set(["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com"]);
 
@@ -15,7 +16,8 @@ const submissionSelection = {
   referenceCode: true,
   formRecordId: true,
   organization: true,
-  lead: { select: { code: true } },
+  lead: { select: { code: true, deletedAt: true } },
+  consent: { select: { revokedAt: true } },
 } satisfies Prisma.PublicLeadSubmissionSelect;
 
 class SubmissionConflict extends Error {}
@@ -36,10 +38,6 @@ export function publicConsentFingerprint(clientIp: string) {
   return digest("request-ip", clientIp).slice(0, 32);
 }
 
-export function preferencePolicyHash(policyVersion: string) {
-  return createHash("sha256").update(policyVersion).digest("hex");
-}
-
 export function formError(error: unknown, message: string, route: string) {
   if (error instanceof SubmissionConflict) {
     return NextResponse.json({ error: error.message }, { status: 409 });
@@ -52,18 +50,13 @@ export function formError(error: unknown, message: string, route: string) {
 
 async function readAttribution(policyVersion: string) {
   const cookieStore = await cookies();
-  if (cookieStore.get("rti_analytics_allowed")?.value !== preferencePolicyHash(policyVersion)) return undefined;
-  const raw = cookieStore.get("rti_utm")?.value;
+  const raw = cookieStore.get(ATTRIBUTION_COOKIE)?.value;
   if (!raw || raw.length > 2048) return undefined;
+  if (!await getActiveAnalyticsConsent(cookieStore.get(CONSENT_SESSION_COOKIE)?.value, policyVersion).catch(() => null)) return undefined;
   try {
     const input: unknown = JSON.parse(raw);
     if (typeof input !== "object" || input === null || Array.isArray(input)) return undefined;
-    const result: Record<string, string> = {};
-    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
-      const value = (input as Record<string, unknown>)[key];
-      if (typeof value === "string" && value.length <= 200) result[key] = value;
-    }
-    return Object.keys(result).length ? result : undefined;
+    return sanitizeAttribution((key) => (input as Record<string, unknown>)[key]);
   } catch {
     return undefined;
   }
@@ -96,6 +89,9 @@ export async function savePublicSubmission(input: SubmissionInput) {
   const verifyReplay = (submission: Prisma.PublicLeadSubmissionGetPayload<{ select: typeof submissionSelection }>) => {
     if (submission.payloadDigest !== payloadDigest) {
       throw new SubmissionConflict("Kunci pengajuan sudah digunakan untuk data berbeda.");
+    }
+    if (submission.consent.revokedAt || submission.lead.deletedAt) {
+      throw new SubmissionConflict("Pengajuan ini sudah ditutup. Muat ulang formulir untuk membuat pengajuan baru.");
     }
     return submission;
   };

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
   CheckCircle2,
@@ -46,6 +46,8 @@ interface ProgramDetailState {
   id: string;
   code: string;
   slug: string;
+  status: string;
+  updatedAt: string;
   titleId: string;
   level: string;
   days: number;
@@ -77,6 +79,16 @@ function formatBytes(bytes: number | null): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+async function readKitResponse<T>(response: Response, fallback: string): Promise<T> {
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data) throw new Error(typeof data?.error === "string" ? data.error : fallback);
+  return data as T;
+}
+
+function cleanLines(lines: string[]): string[] {
+  return lines.map((line) => line.trim()).filter(Boolean);
 }
 
 export function TrainingKitsManagerClient({
@@ -111,8 +123,9 @@ export function TrainingKitsManagerClient({
   const [syllabus, setSyllabus] = useState<SyllabusSession[]>([]);
   const [checklist, setChecklist] = useState<TrainingChecklist>(DEFAULT_TRAINING_CHECKLIST);
   const [assets, setAssets] = useState<TrainingAssetDTO[]>([]);
-  const [savingKit, setSavingKit] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [pending, setPending] = useState<"save" | "upload" | "delete" | "visibility" | null>(null);
 
   // Asset upload form
   const [chosenCategory, setAssetCategory] = useState<TrainingAssetCategory>("SLIDE_DECK");
@@ -123,8 +136,7 @@ export function TrainingKitsManagerClient({
   const [assetVersion, setAssetVersion] = useState("v1.0");
   const [assetVisibility, setAssetVisibility] = useState<AssetVisibility>("INTERNAL_ONLY");
   const [assetExternalUrl, setAssetExternalUrl] = useState("");
-  const [assetFile, setAssetFile] = useState<File | null>(null);
-  const [uploadingAsset, setUploadingAsset] = useState(false);
+  const assetFileInput = useRef<HTMLInputElement>(null);
   const visibilityChoices = (Object.keys(VISIBILITY_META) as AssetVisibility[]).filter((value) =>
     value !== "PUBLIC_PREVIEW" || canPublish,
   );
@@ -150,38 +162,43 @@ export function TrainingKitsManagerClient({
   // Load selected program kit detail
   useEffect(() => {
     if (!selectedId) return;
-    let active = true;
-    fetch(`/api/admin/training-kits/${selectedId}`)
-      .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Gagal memuat perangkat training.");
-        return data;
-      })
+    const controller = new AbortController();
+    fetch(`/api/admin/training-kits/${selectedId}`, { signal: controller.signal })
+      .then((response) => readKitResponse<{
+        program: ProgramDetailState;
+        syllabus: SyllabusSession[];
+        checklist: TrainingChecklist;
+        assets: TrainingAssetDTO[];
+      }>(response, "Gagal memuat perangkat training."))
       .then((data) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setDetail(data.program);
         setSyllabus(data.syllabus ?? []);
         setChecklist(data.checklist ?? DEFAULT_TRAINING_CHECKLIST);
         setAssets(data.assets ?? []);
       })
       .catch((error: unknown) => {
-        if (active) setStatusMsg(error instanceof Error ? error.message : "Gagal memuat perangkat training.");
+        if (!controller.signal.aborted) setErrorMsg(error instanceof Error ? error.message : "Gagal memuat perangkat training.");
       })
       .finally(() => {
-        if (active) setLoadingDetail(false);
+        if (!controller.signal.aborted) setLoadingDetail(false);
       });
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
   }, [selectedId, loadAttempt]);
 
   function selectProgram(id: string) {
-    if (selectedId === id && (loadingDetail || detail)) return;
+    if (pending || (selectedId === id && (loadingDetail || detail))) return;
     setSelectedId(id);
     setLoadAttempt((attempt) => attempt + 1);
     setDetail(null);
     setLoadingDetail(true);
     setStatusMsg(null);
+    setErrorMsg(null);
+    setAssetTitle("");
+    setAssetDescription("");
+    setAssetVersion("v1.0");
+    setAssetVisibility("INTERNAL_ONLY");
+    setAssetExternalUrl("");
   }
 
   function updateSession(idx: number, patch: Partial<SyllabusSession>) {
@@ -226,35 +243,39 @@ export function TrainingKitsManagerClient({
   }
 
   async function saveSyllabusAndChecklist() {
-    if (!detail) return;
-    setSavingKit(true);
+    if (!detail || pending) return;
+    setPending("save");
     setStatusMsg(null);
+    setErrorMsg(null);
     try {
       const res = await fetch(`/api/admin/training-kits/${detail.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ syllabus, checklist }),
+        body: JSON.stringify({
+          expectedUpdatedAt: detail.updatedAt,
+          syllabus: syllabus.map((session) => ({ ...session, subtopics: cleanLines(session.subtopics) })),
+          checklist: Object.fromEntries(Object.entries(checklist).map(([key, lines]) => [key, cleanLines(lines)])),
+        }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setStatusMsg(`Gagal menyimpan: ${data.error}`);
-        return;
-      }
-      setDetail({ ...detail, hasCustomSyllabus: true });
+      const data = await readKitResponse<Pick<ProgramDetailState, "updatedAt" | "hasCustomSyllabus">>(res, "Gagal menyimpan silabus & checklist.");
+      setDetail({ ...detail, updatedAt: data.updatedAt, hasCustomSyllabus: data.hasCustomSyllabus });
       setPrograms((prev) =>
-        prev.map((p) => (p.id === detail.id ? { ...p, hasCustomSyllabus: true } : p))
+        prev.map((p) => (p.id === detail.id ? { ...p, hasCustomSyllabus: data.hasCustomSyllabus } : p))
       );
       setStatusMsg(`Silabus & checklist perangkat untuk ${detail.code} berhasil disimpan!`);
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : "Gagal menyimpan silabus & checklist.");
     } finally {
-      setSavingKit(false);
+      setPending(null);
     }
   }
 
   async function handleAddAsset(e: React.FormEvent) {
     e.preventDefault();
-    if (!detail) return;
-    setUploadingAsset(true);
+    if (!detail || pending) return;
+    setPending("upload");
     setStatusMsg(null);
+    setErrorMsg(null);
     try {
       const fd = new FormData();
       fd.append("category", assetCategory);
@@ -263,17 +284,14 @@ export function TrainingKitsManagerClient({
       fd.append("versionLabel", assetVersion);
       fd.append("visibility", assetVisibility);
       if (assetExternalUrl.trim()) fd.append("externalUrl", assetExternalUrl.trim());
-      if (assetFile) fd.append("file", assetFile);
+      const file = assetFileInput.current?.files?.[0];
+      if (file) fd.append("file", file);
 
       const res = await fetch(`/api/admin/training-kits/${detail.id}/assets`, {
         method: "POST",
         body: fd,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setStatusMsg(`Gagal menambahkan aset: ${data.error}`);
-        return;
-      }
+      const data = await readKitResponse<{ asset: TrainingAssetDTO }>(res, "Gagal menambahkan aset.");
       setAssets((prev) => [data.asset, ...prev]);
       setPrograms((prev) =>
         prev.map((p) => (p.id === detail.id ? { ...p, assetCount: p.assetCount + 1 } : p))
@@ -281,19 +299,23 @@ export function TrainingKitsManagerClient({
       setAssetTitle("");
       setAssetDescription("");
       setAssetExternalUrl("");
-      setAssetFile(null);
+      if (assetFileInput.current) assetFileInput.current.value = "";
       setStatusMsg(`"${data.asset.title}" berhasil ditambahkan ke perangkat ${detail.code}.`);
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : "Gagal menambahkan aset.");
     } finally {
-      setUploadingAsset(false);
+      setPending(null);
     }
   }
 
   async function handleDeleteAsset(assetId: string) {
-    if (!detail) return;
-    const res = await fetch(`/api/admin/training-kits/${detail.id}/assets/${assetId}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
+    if (!detail || pending) return;
+    setPending("delete");
+    setStatusMsg(null);
+    setErrorMsg(null);
+    try {
+      const res = await fetch(`/api/admin/training-kits/${detail.id}/assets/${assetId}`, { method: "DELETE" });
+      await readKitResponse(res, "Gagal menghapus perangkat.");
       setAssets((prev) => prev.filter((a) => a.id !== assetId));
       setPrograms((prev) =>
         prev.map((p) =>
@@ -301,19 +323,31 @@ export function TrainingKitsManagerClient({
         )
       );
       setStatusMsg("Perangkat berhasil dihapus (tercatat di Audit Log).");
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : "Gagal menghapus perangkat.");
+    } finally {
+      setPending(null);
     }
   }
 
   async function handleVisibilityChange(assetId: string, visibility: AssetVisibility) {
-    if (!detail) return;
-    const res = await fetch(`/api/admin/training-kits/${detail.id}/assets/${assetId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ visibility }),
-    });
-    if (res.ok) {
+    if (!detail || pending) return;
+    setPending("visibility");
+    setStatusMsg(null);
+    setErrorMsg(null);
+    try {
+      const res = await fetch(`/api/admin/training-kits/${detail.id}/assets/${assetId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visibility }),
+      });
+      await readKitResponse(res, "Gagal mengubah visibilitas perangkat.");
       setAssets((prev) => prev.map((a) => (a.id === assetId ? { ...a, visibility } : a)));
       setStatusMsg("Visibilitas perangkat diperbarui.");
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : "Gagal mengubah visibilitas perangkat.");
+    } finally {
+      setPending(null);
     }
   }
 
@@ -333,6 +367,7 @@ export function TrainingKitsManagerClient({
               <button
                 key={sz}
                 type="button"
+                aria-pressed={pageSize === sz}
                 onClick={() => {
                   setPageSize(sz);
                   setCurrentPage(1);
@@ -352,6 +387,7 @@ export function TrainingKitsManagerClient({
         <div className="mt-3 space-y-2">
           <input
             type="search"
+            aria-label="Cari kode atau judul program"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -361,6 +397,7 @@ export function TrainingKitsManagerClient({
             className="min-h-[38px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-xs"
           />
           <select
+            aria-label="Filter academy"
             value={academyFilter}
             onChange={(e) => {
               setAcademyFilter(e.target.value);
@@ -384,6 +421,8 @@ export function TrainingKitsManagerClient({
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={active}
+                disabled={pending !== null}
                 onClick={() => selectProgram(p.id)}
                 className={`w-full rounded-xl border p-3 text-left transition ${
                   active
@@ -452,6 +491,9 @@ export function TrainingKitsManagerClient({
             {statusMsg}
           </div>
         )}
+        {errorMsg && (
+          <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-semibold text-red-700">{errorMsg}</p>
+        )}
 
         {loadingDetail ? (
           <div className="rti-card p-10 text-center text-xs text-[var(--text-secondary)]">
@@ -480,20 +522,21 @@ export function TrainingKitsManagerClient({
                     {detail.titleId}
                   </h2>
                 </div>
-                <a
+                {detail.status === "PUBLISHED" && <a
                   href={`/program/${detail.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] px-3.5 text-xs font-bold text-[var(--royal)] hover:bg-[var(--surface-muted)]"
                 >
                   Lihat Halaman Publik <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                </a>}
               </div>
 
               {/* 3 Workspace Tabs */}
               <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-4">
                 <button
                   type="button"
+                  aria-pressed={activeTab === "silabus"}
                   onClick={() => setActiveTab("silabus")}
                   className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold transition ${
                     activeTab === "silabus"
@@ -506,6 +549,7 @@ export function TrainingKitsManagerClient({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={activeTab === "materi"}
                   onClick={() => setActiveTab("materi")}
                   className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold transition ${
                     activeTab === "materi"
@@ -518,6 +562,7 @@ export function TrainingKitsManagerClient({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={activeTab === "tools"}
                   onClick={() => setActiveTab("tools")}
                   className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold transition ${
                     activeTab === "tools"
@@ -549,6 +594,7 @@ export function TrainingKitsManagerClient({
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
+                        disabled={pending !== null}
                         onClick={regenerateDraftSyllabus}
                         className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] px-3 text-xs font-bold hover:bg-[var(--surface-muted)]"
                       >
@@ -557,6 +603,7 @@ export function TrainingKitsManagerClient({
                       </button>
                       <button
                         type="button"
+                        disabled={pending !== null}
                         onClick={addSession}
                         className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--royal)] px-3 text-xs font-bold text-[var(--royal)]"
                       >
@@ -564,12 +611,12 @@ export function TrainingKitsManagerClient({
                       </button>
                       <button
                         type="button"
-                        disabled={savingKit}
+                        disabled={pending !== null}
                         onClick={saveSyllabusAndChecklist}
                         className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[var(--navy)] px-4 text-xs font-bold text-white"
                       >
                         <Save className="h-3.5 w-3.5" />
-                        {savingKit ? "Menyimpan..." : "Simpan Silabus"}
+                        {pending === "save" ? "Menyimpan…" : "Simpan Silabus"}
                       </button>
                     </div>
                   )}
@@ -583,29 +630,32 @@ export function TrainingKitsManagerClient({
                     >
                       <div className="grid gap-3 sm:grid-cols-12">
                         <div className="sm:col-span-3">
-                          <label className="block font-bold text-[var(--text-secondary)]">Hari</label>
+                          <label htmlFor={`syllabus-day-${idx}`} className="block font-bold text-[var(--text-secondary)]">Hari</label>
                           <input
-                            disabled={!canEdit}
+                            id={`syllabus-day-${idx}`}
+                            disabled={!canEdit || pending === "save"}
                             value={ses.day}
                             onChange={(e) => updateSession(idx, { day: e.target.value })}
                             className="mt-1 h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2.5 font-semibold"
                           />
                         </div>
                         <div className="sm:col-span-3">
-                          <label className="block font-bold text-[var(--text-secondary)]">Waktu</label>
+                          <label htmlFor={`syllabus-time-${idx}`} className="block font-bold text-[var(--text-secondary)]">Waktu</label>
                           <input
-                            disabled={!canEdit}
+                            id={`syllabus-time-${idx}`}
+                            disabled={!canEdit || pending === "save"}
                             value={ses.timeRange}
                             onChange={(e) => updateSession(idx, { timeRange: e.target.value })}
                             className="mt-1 h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2.5"
                           />
                         </div>
                         <div className="sm:col-span-5">
-                          <label className="block font-bold text-[var(--text-secondary)]">
+                          <label htmlFor={`syllabus-title-${idx}`} className="block font-bold text-[var(--text-secondary)]">
                             Judul Sesi #{ses.sessionNo}
                           </label>
                           <input
-                            disabled={!canEdit}
+                            id={`syllabus-title-${idx}`}
+                            disabled={!canEdit || pending === "save"}
                             value={ses.title}
                             onChange={(e) => updateSession(idx, { title: e.target.value })}
                             className="mt-1 h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2.5 font-bold"
@@ -615,6 +665,7 @@ export function TrainingKitsManagerClient({
                           {canEdit && (
                             <button
                               type="button"
+                              disabled={pending !== null}
                               onClick={() => removeSession(idx)}
                               aria-label="Hapus sesi"
                               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-red-600 hover:bg-red-50"
@@ -627,37 +678,37 @@ export function TrainingKitsManagerClient({
 
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
-                          <label className="block font-bold text-[var(--text-secondary)]">
+                          <label htmlFor={`syllabus-subtopics-${idx}`} className="block font-bold text-[var(--text-secondary)]">
                             Sub-Topik (pisahkan per baris)
                           </label>
                           <textarea
-                            disabled={!canEdit}
+                            id={`syllabus-subtopics-${idx}`}
+                            disabled={!canEdit || pending === "save"}
                             rows={2}
                             value={ses.subtopics.join("\n")}
                             onChange={(e) =>
                               updateSession(idx, {
-                                subtopics: e.target.value
-                                  .split("\n")
-                                  .map((line) => line.trim())
-                                  .filter(Boolean),
+                                subtopics: e.target.value.split("\n"),
                               })
                             }
                             className="mt-1 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] p-2.5"
                           />
                         </div>
                         <div>
-                          <label className="block font-bold text-[var(--text-secondary)]">
+                          <label htmlFor={`syllabus-method-${idx}`} className="block font-bold text-[var(--text-secondary)]">
                             Metode &amp; Catatan Trainer
                           </label>
                           <input
-                            disabled={!canEdit}
+                            id={`syllabus-method-${idx}`}
+                            disabled={!canEdit || pending === "save"}
                             value={ses.method}
                             onChange={(e) => updateSession(idx, { method: e.target.value })}
                             placeholder="Metode (mis. Simulasi, Roleplay, Workshop)"
                             className="mt-1 h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2.5"
                           />
                           <input
-                            disabled={!canEdit}
+                            aria-label={`Catatan internal trainer sesi ${ses.sessionNo}`}
+                            disabled={!canEdit || pending === "save"}
                             value={ses.facilitatorNote || ""}
                             onChange={(e) => updateSession(idx, { facilitatorNote: e.target.value })}
                             placeholder="Catatan internal trainer (tidak tampil di publik)"
@@ -675,7 +726,8 @@ export function TrainingKitsManagerClient({
             {(activeTab === "materi" || activeTab === "tools") && (
               <div className="space-y-4">
                 {canEdit && (
-                  <form onSubmit={handleAddAsset} className="rti-card p-5 space-y-4 text-xs">
+                  <form onSubmit={handleAddAsset} className="rti-card p-5 text-xs">
+                    <fieldset disabled={pending !== null} className="min-w-0 space-y-4">
                     <div className="flex items-center gap-2">
                       <FolderKanban className="h-4 w-4 text-[var(--royal)]" />
                       <h3 className="font-sans text-base font-bold text-[var(--text-primary)]">
@@ -687,8 +739,9 @@ export function TrainingKitsManagerClient({
 
                     <div className="grid gap-3 sm:grid-cols-3">
                       <div>
-                        <label className="block font-bold">Kategori</label>
+                        <label htmlFor="training-asset-category" className="block font-bold">Kategori</label>
                         <select
+                          id="training-asset-category"
                           value={assetCategory}
                           onChange={(e) => setAssetCategory(e.target.value as TrainingAssetCategory)}
                           className="mt-1 h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-semibold"
@@ -703,8 +756,9 @@ export function TrainingKitsManagerClient({
                         </select>
                       </div>
                       <div>
-                        <label className="block font-bold">Visibilitas Akses</label>
+                        <label htmlFor="training-asset-visibility" className="block font-bold">Visibilitas Akses</label>
                         <select
+                          id="training-asset-visibility"
                           value={assetVisibility}
                           onChange={(e) => setAssetVisibility(e.target.value as AssetVisibility)}
                           className="mt-1 h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-semibold"
@@ -717,8 +771,9 @@ export function TrainingKitsManagerClient({
                         </select>
                       </div>
                       <div>
-                        <label className="block font-bold">Versi</label>
+                        <label htmlFor="training-asset-version" className="block font-bold">Versi</label>
                         <input
+                          id="training-asset-version"
                           value={assetVersion}
                           onChange={(e) => setAssetVersion(e.target.value)}
                           placeholder="v1.0"
@@ -729,8 +784,9 @@ export function TrainingKitsManagerClient({
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block font-bold">Judul Materi / Tools *</label>
+                        <label htmlFor="training-asset-title" className="block font-bold">Judul Materi / Tools *</label>
                         <input
+                          id="training-asset-title"
                           required
                           value={assetTitle}
                           onChange={(e) => setAssetTitle(e.target.value)}
@@ -743,8 +799,9 @@ export function TrainingKitsManagerClient({
                         />
                       </div>
                       <div>
-                        <label className="block font-bold">Deskripsi Singkat</label>
+                        <label htmlFor="training-asset-description" className="block font-bold">Deskripsi Singkat</label>
                         <input
+                          id="training-asset-description"
                           value={assetDescription}
                           onChange={(e) => setAssetDescription(e.target.value)}
                           placeholder="Keterangan pemakaian atau isi file"
@@ -755,11 +812,12 @@ export function TrainingKitsManagerClient({
 
                     <div className="grid gap-3 rounded-xl bg-[var(--surface-muted)]/70 p-3.5 sm:grid-cols-2">
                       <div>
-                        <label className="block font-bold">Unggah File (PDF, PPTX, DOCX, XLSX, ZIP · maks 25MB)</label>
+                        <label htmlFor="training-asset-file" className="block font-bold">Unggah File (PDF, PPTX, DOCX, XLSX, ZIP · maks 25MB)</label>
                         <input
+                          ref={assetFileInput}
+                          id="training-asset-file"
                           type="file"
                           accept=".pdf,.pptx,.ppt,.docx,.doc,.xlsx,.xls,.csv,.zip,.png,.jpg,.jpeg"
-                          onChange={(e) => setAssetFile(e.target.files?.[0] ?? null)}
                           className="mt-1.5 block w-full text-xs"
                         />
                       </div>
@@ -779,12 +837,12 @@ export function TrainingKitsManagerClient({
 
                     <button
                       type="submit"
-                      disabled={uploadingAsset}
                       className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[var(--navy)] px-5 text-xs font-bold text-white hover:bg-[var(--royal)] disabled:opacity-50"
                     >
                       <Upload className="h-4 w-4" />
-                      {uploadingAsset ? "Mengunggah..." : "Simpan ke Perangkat Program"}
+                      {pending === "upload" ? "Mengunggah…" : "Simpan ke Perangkat Program"}
                     </button>
+                    </fieldset>
                   </form>
                 )}
 
@@ -798,7 +856,7 @@ export function TrainingKitsManagerClient({
 
                   {(activeTab === "materi" ? materiAssets : toolAssets).length === 0 ? (
                     <p className="mt-3 rounded-xl bg-[var(--surface-muted)] p-4 text-xs text-[var(--text-secondary)]">
-                      Belum ada file/tautan pada kategori ini untuk program <strong>{detail.code}</strong>. Gunakan formulir di atas untuk mengunggah atau menautkan perangkat.
+                      Belum ada file atau tautan pada kategori ini untuk program <strong>{detail.code}</strong>.
                     </p>
                   ) : (
                     <div className="mt-3 space-y-2.5">
@@ -835,18 +893,16 @@ export function TrainingKitsManagerClient({
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
-                              {canEdit && (
+                              {canEdit && (canPublish || asset.visibility !== "PUBLIC_PREVIEW") && (
                                 <select
                                   value={asset.visibility}
+                                  disabled={pending !== null}
                                   aria-label={`Visibilitas ${asset.title}`}
                                   onChange={(e) =>
                                     handleVisibilityChange(asset.id, e.target.value as AssetVisibility)
                                   }
                                   className="h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2 text-[11px] font-semibold"
                                 >
-                                  {!canPublish && asset.visibility === "PUBLIC_PREVIEW" && (
-                                    <option value="PUBLIC_PREVIEW" disabled>{VISIBILITY_META.PUBLIC_PREVIEW.label}</option>
-                                  )}
                                   {visibilityChoices.map((v) => (
                                     <option key={v} value={v}>
                                       {VISIBILITY_META[v].label}
@@ -865,9 +921,10 @@ export function TrainingKitsManagerClient({
                                   Buka / Unduh
                                 </a>
                               )}
-                              {canEdit && (
+                              {canEdit && (canPublish || asset.visibility !== "PUBLIC_PREVIEW") && (
                                 <button
                                   type="button"
+                                  disabled={pending !== null}
                                   onClick={() => handleDeleteAsset(asset.id)}
                                   aria-label={`Hapus ${asset.title}`}
                                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-red-600 hover:bg-red-50"
@@ -898,12 +955,12 @@ export function TrainingKitsManagerClient({
                       {canEdit && (
                         <button
                           type="button"
-                          disabled={savingKit}
+                          disabled={pending !== null}
                           onClick={saveSyllabusAndChecklist}
                           className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[var(--navy)] px-4 text-xs font-bold text-white"
                         >
                           <Save className="h-3.5 w-3.5" />
-                          Simpan Checklist
+                          {pending === "save" ? "Menyimpan…" : "Simpan Checklist"}
                         </button>
                       )}
                     </div>
@@ -918,20 +975,18 @@ export function TrainingKitsManagerClient({
                         ] as const
                       ).map(([fieldKey, label]) => (
                         <div key={fieldKey}>
-                          <label className="block font-bold text-[var(--text-primary)]">
+                          <label htmlFor={`training-checklist-${fieldKey}`} className="block font-bold text-[var(--text-primary)]">
                             {label} (1 item per baris)
                           </label>
                           <textarea
-                            disabled={!canEdit}
+                            id={`training-checklist-${fieldKey}`}
+                            disabled={!canEdit || pending === "save"}
                             rows={4}
                             value={(checklist[fieldKey] || []).join("\n")}
                             onChange={(e) =>
                               setChecklist({
                                 ...checklist,
-                                [fieldKey]: e.target.value
-                                  .split("\n")
-                                  .map((line) => line.trim())
-                                  .filter(Boolean),
+                                [fieldKey]: e.target.value.split("\n"),
                               })
                             }
                             className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3"

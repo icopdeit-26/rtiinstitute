@@ -34,6 +34,8 @@ import {
 } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
+import { TrainingRequirementBadge } from "@/components/catalog/TrainingRequirementBadge";
+import { TRAINING_REQUIREMENTS } from "@/lib/catalog/mandatory-training";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
 import {
   ProgramDetailActions,
@@ -121,6 +123,7 @@ export default async function ProgramDetailPage({
   const siteUrl = resolveSiteUrl(settings);
   const mode = await getPublicPriceMode(settings.pricing);
   const publicCard = publishProgramCard(card, mode, settings.pricing);
+  const requirement = publicCard.trainingRequirement;
   const isRange = mode === "range";
   const preferredFormat = program.formats.includes("INHOUSE") ? "INHOUSE" : program.formats[0] ?? "INHOUSE";
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
@@ -312,6 +315,17 @@ export default async function ProgramDetailPage({
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-200/95 sm:text-[15.5px]">
               {program.taglineId}
             </p>
+
+            {requirement && (
+              <aside className="mt-4 max-w-xl rounded-xl border border-white/20 bg-white/10 p-4 text-sm text-white">
+                <TrainingRequirementBadge requirement={requirement} />
+                <p className="mt-2 font-semibold">{TRAINING_REQUIREMENTS[requirement].frequency}</p>
+                <p className="mt-1 text-slate-200">{TRAINING_REQUIREMENTS[requirement].scope}</p>
+                <a className="mt-2 inline-block font-semibold underline underline-offset-2" href={TRAINING_REQUIREMENTS[requirement].url}>
+                  {TRAINING_REQUIREMENTS[requirement].reference}
+                </a>
+              </aside>
+            )}
 
             <div className="mt-7">
               <ProgramDetailActions

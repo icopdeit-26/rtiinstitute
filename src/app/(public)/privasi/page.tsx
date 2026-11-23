@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { ShieldCheck } from "lucide-react";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { getPublicFormRetentionDays } from "@/lib/config/runtime-environment";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PrivacyPreferencesButton } from "@/components/shared/PdpConsentBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -23,9 +24,7 @@ export default async function PrivacyPage() {
     { name: "Beranda", path: "/" },
     { name: "Kebijakan Privasi (UU PDP)", path: "/privasi" },
   ]);
-  const configuredRetention = Number(process.env.RTI_PUBLIC_FORM_RETENTION_DAYS);
-  const retentionDays = Number.isInteger(configuredRetention) && configuredRetention >= 1 && configuredRetention <= 3650
-    ? configuredRetention : null;
+  const retentionDays = getPublicFormRetentionDays();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">

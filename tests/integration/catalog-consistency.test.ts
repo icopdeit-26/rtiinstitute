@@ -4,12 +4,32 @@ import * as XLSX from "xlsx";
 import { afterAll, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import { calculatePricing, DEFAULT_PRICING_RULES } from "@/lib/pricing/engine";
-import { mapProgramToCardDTO } from "@/lib/catalog/queries";
+import { mapProgramToCardDTO, queryPrograms, publishProgramCard } from "@/lib/catalog/queries";
 import { CATALOG_DOWNLOADS_2027 } from "@/data/catalog-reference-2027";
 import { CATALOG_IMPORT_TEMPLATE, PRICING_DOCUMENTS, isPricingDocument } from "@/lib/catalog/documents";
 import { importCatalogWorkbook } from "../../prisma/importers/catalog-excel-importer";
 
 const prisma = new PrismaClient();
+
+it("filters curated training requirements before pagination and exposes the public badge", async () => {
+  const [annual, supporting, searched, combined] = await Promise.all([
+    queryPrograms({ mandatory: "annual" }),
+    queryPrograms({ mandatory: "supporting" }),
+    queryPrograms({ q: "mandatory training" }),
+    queryPrograms({ mandatory: "annual", q: "anti-fraud" }),
+  ]);
+
+  expect(annual.total).toBe(1);
+  expect(annual.items.map((program) => program.code)).toEqual(["GRC-C08"]);
+  expect(supporting.items.map((program) => program.code).sort()).toEqual(["GRC-C12", "OPX-13"]);
+  expect(searched.items.some((program) => program.code === "GRC-C08")).toBe(true);
+  expect(combined.total).toBe(0);
+  expect(publishProgramCard(annual.items[0], "locked", {
+    visibilityMode: "REQUEST_ONLY",
+    rangeLowPercent: 10,
+    rangeHighPercent: 15,
+  }).trainingRequirement).toBe("annual");
+});
 
 const EXPECTED_ACADEMY_COUNTS: Record<string, number> = {
   SBG: 44,

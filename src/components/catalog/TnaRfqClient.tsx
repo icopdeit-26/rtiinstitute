@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
   ClipboardList,
@@ -58,19 +59,27 @@ const ATTACHMENT_OPTIONS = [
   "Kebijakan / SOP terkait (bila diperlukan untuk kustomisasi)",
 ];
 
+const EMPTY_GAP: GapRow = {
+  competency: "", targetRole: "", currentLevel: 1, targetLevel: 2, priority: "T", evidence: "",
+};
+const EMPTY_PROGRAM: ProgramRow = {
+  code: "", title: "", targetRole: "", participants: 25, batches: 1, period: "", format: "In-house", priority: "T",
+};
+
 export function TnaRfqClient({
   catalogOptions,
-  initialTab = "tna",
 }: {
   catalogOptions: CatalogOptionItem[];
-  initialTab?: "tna" | "rfq";
 }) {
   const { settings } = useApp();
-  const [tab, setTab] = useState<"tna" | "rfq">(initialTab);
+  const searchParams = useSearchParams();
+  const tab = searchParams.get("tab") === "rfq" ? "rfq" : "tna";
   const [submitting, setSubmitting] = useState(false);
   const attempt = useRef<FormSubmissionAttempt | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ docCode: string; leadCode: string } | null>(null);
+  const [result, setResult] = useState<{
+    docCode: string; leadCode: string; tab: "tna" | "rfq"; organization: string; directorate: string;
+  } | null>(null);
 
   // Common Identity Fields
   const [organization, setOrganization] = useState("");
@@ -93,33 +102,10 @@ export function TnaRfqClient({
   const [plannedChanges, setPlannedChanges] = useState("");
 
   // TNA Gaps (Section C)
-  const [gaps, setGaps] = useState<GapRow[]>([
-    {
-      competency: "Analisis arus kas & DSCR",
-      targetRole: "Analis kredit",
-      currentLevel: 1,
-      targetLevel: 2,
-      priority: "T",
-      evidence: "",
-    },
-  ]);
+  const [gaps, setGaps] = useState<GapRow[]>([]);
 
   // Requested Programs (Section D / 2)
-  const [programs, setPrograms] = useState<ProgramRow[]>([
-    {
-      code: initialTab === "rfq" ? "FLG-02" : "SBG-L08",
-      title:
-        initialTab === "rfq"
-          ? "CASA & Funding Excellence Program"
-          : "Cash Flow-Based Lending",
-      targetRole: initialTab === "rfq" ? "Pemimpin cabang & Funding Officer" : "Analis kredit komersial",
-      participants: 25,
-      batches: 1,
-      period: "Mar 2027",
-      format: "In-house",
-      priority: "T",
-    },
-  ]);
+  const [programs, setPrograms] = useState<ProgramRow[]>([EMPTY_PROGRAM]);
 
   // Logistics, Commercial & Support
   const [formatPreference, setFormatPreference] = useState("In-house");
@@ -141,13 +127,24 @@ export function TnaRfqClient({
   };
 
   const handleProgramCodeChange = (idx: number, code: string) => {
-    const found = catalogOptions.find((o) => o.code.toLowerCase() === code.trim().toLowerCase());
+    const findOption = (value: string) => catalogOptions.find((option) => option.code.toLowerCase() === value.trim().toLowerCase());
+    const found = findOption(code);
     setPrograms((prev) =>
-      prev.map((row, i) =>
-        i === idx ? { ...row, code, title: found ? found.title : row.title } : row
-      )
+      prev.map((row, i) => {
+        if (i !== idx) return row;
+        const previousCatalogTitle = findOption(row.code)?.title;
+        return { ...row, code: found?.code ?? code, title: found?.title ?? (previousCatalogTitle === row.title ? "" : row.title) };
+      })
     );
   };
+
+  function selectTab(next: "tna" | "rfq") {
+    const url = new URL(window.location.href);
+    if (next === "rfq") url.searchParams.set("tab", next);
+    else url.searchParams.delete("tab");
+    window.history.replaceState(null, "", url);
+    setError(null);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -164,34 +161,19 @@ export function TnaRfqClient({
           submissionType: tab === "tna" ? "TNA" : "RFQ",
           organization,
           directorate,
-          unitName,
-          referenceNumber,
           picName,
           picTitle,
           email,
           whatsapp,
-          unitHeadcount,
-          expectedDeadline,
-          rbbGoals,
-          unitKpi,
-          challenges,
-          newRegulations,
-          auditFindings,
-          plannedChanges,
-          gaps: tab === "tna" ? gaps.filter((g) => g.competency.trim()) : [],
-          programs: programs.filter((p) => p.title.trim()),
+          ...(tab === "tna"
+            ? { unitName, unitHeadcount, rbbGoals, unitKpi, challenges, newRegulations, auditFindings, plannedChanges, gaps, scheduleConstraints, certificationNeeds }
+            : { referenceNumber, expectedDeadline, facilitiesByBank, trainerTravelNeed, commercialSchemes, indicativeBudget, attachmentsChecklist }),
+          programs: programs.map((program) => ({ ...program, format: formatPreference })),
           formatPreference,
           location,
-          facilitiesByBank,
-          trainerTravelNeed,
-          commercialSchemes,
           customizationNeeds,
           postClassSupport,
           evaluationNeeds,
-          scheduleConstraints,
-          certificationNeeds,
-          indicativeBudget,
-          attachmentsChecklist,
           pdpConsent: true,
       });
       attempt.current = formSubmissionAttempt(body, attempt.current);
@@ -206,10 +188,10 @@ export function TnaRfqClient({
         return;
       }
       attempt.current = null;
-      setResult({ docCode: json.docCode, leadCode: json.leadCode });
+      setResult({ docCode: json.docCode, leadCode: json.leadCode, tab, organization, directorate });
       dispatchAnalyticsEvent("submit_request_proposal", {
         submission_type: tab === "tna" ? "TNA" : "RFQ",
-        program_count: programs.filter((p) => p.title.trim()).length,
+        program_count: programs.length,
         format: formatPreference,
       });
     } catch {
@@ -220,7 +202,7 @@ export function TnaRfqClient({
   }
 
   if (result) {
-    const waText = `Halo Tim RTI Institute, kami telah mengisi ${tab === "tna" ? "TNA Form 2027" : "Formulir Permintaan Penawaran (RFQ)"} dengan nomor referensi ${result.docCode} untuk ${organization} (${directorate}). Mohon tindak lanjut penawaran resmi.`;
+    const waText = `Halo Tim ${settings.brand.name}, kami telah mengisi ${result.tab === "tna" ? "TNA Form 2027" : "Formulir Permintaan Penawaran (RFQ)"} dengan nomor referensi ${result.docCode} untuk ${result.organization} (${result.directorate}). Mohon tindak lanjut penawaran resmi.`;
     const waUrl = buildWhatsAppUrl(settings.contact.whatsappNumber, waText);
 
     return (
@@ -229,7 +211,7 @@ export function TnaRfqClient({
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h2 className="mt-4 text-2xl font-bold text-[var(--text-primary)]">
-          {tab === "tna" ? "TNA Form 2027 Berhasil Dikirim" : "Permintaan Penawaran (RFQ) Berhasil Diterima"}
+          {result.tab === "tna" ? "TNA Form 2027 Berhasil Dikirim" : "Permintaan Penawaran (RFQ) Berhasil Diterima"}
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
           Nomor referensi Anda:{" "}
@@ -252,7 +234,7 @@ export function TnaRfqClient({
           </a>
           <button
             type="button"
-            onClick={() => setResult(null)}
+            onClick={() => { setResult(null); setPdpConsent(false); setPrograms([EMPTY_PROGRAM]); setGaps([]); }}
             className="rounded-lg border border-[var(--border-strong)] px-5 py-2.5 text-xs font-bold text-[var(--text-primary)]"
           >
             Isi Formulir Lainnya
@@ -266,10 +248,12 @@ export function TnaRfqClient({
     <div className="space-y-6">
       {/* Mode switcher & Official DOCX downloads */}
       <div className="rti-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-1">
+        <div className="inline-flex flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-1">
           <button
             type="button"
-            onClick={() => setTab("tna")}
+            onClick={() => selectTab("tna")}
+            aria-pressed={tab === "tna"}
+            disabled={submitting}
             className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-bold transition ${
               tab === "tna"
                 ? "bg-[#0B1F3A] text-white dark:bg-[#D4B474] dark:text-[#071528]"
@@ -281,7 +265,9 @@ export function TnaRfqClient({
           </button>
           <button
             type="button"
-            onClick={() => setTab("rfq")}
+            onClick={() => selectTab("rfq")}
+            aria-pressed={tab === "rfq"}
+            disabled={submitting}
             className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-bold transition ${
               tab === "rfq"
                 ? "bg-[#0B1F3A] text-white dark:bg-[#D4B474] dark:text-[#071528]"
@@ -321,7 +307,7 @@ export function TnaRfqClient({
         ))}
       </datalist>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} aria-busy={submitting} className="space-y-6">
         {/* Section A / 1: Identity */}
         <div className="rti-card p-6">
           <h2 className="font-sans text-base font-bold text-[var(--text-primary)]">
@@ -329,11 +315,15 @@ export function TnaRfqClient({
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-organization" className="block text-xs font-bold text-[var(--text-primary)]">
                 Nama Bank / Institusi *
               </label>
               <input
+                id="tna-organization"
                 required
+                minLength={2}
+                maxLength={180}
+                autoComplete="organization"
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
                 placeholder="Contoh: PT Bank Pembangunan Daerah ..."
@@ -341,11 +331,14 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-directorate" className="block text-xs font-bold text-[var(--text-primary)]">
                 Direktorat / Divisi *
               </label>
               <input
+                id="tna-directorate"
                 required
+                minLength={2}
+                maxLength={160}
                 value={directorate}
                 onChange={(e) => setDirectorate(e.target.value)}
                 placeholder="Contoh: Divisi Sumber Daya Manusia / Divisi Kredit"
@@ -353,10 +346,12 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-unit-reference" className="block text-xs font-bold text-[var(--text-primary)]">
                 {tab === "tna" ? "Unit Kerja / Kantor Cabang" : "Nomor Referensi Internal"}
               </label>
               <input
+                id="tna-unit-reference"
+                maxLength={tab === "tna" ? 160 : 80}
                 value={tab === "tna" ? unitName : referenceNumber}
                 onChange={(e) =>
                   tab === "tna" ? setUnitName(e.target.value) : setReferenceNumber(e.target.value)
@@ -366,19 +361,22 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-headcount-deadline" className="block text-xs font-bold text-[var(--text-primary)]">
                 {tab === "tna" ? "Jumlah Pegawai Unit" : "Batas Waktu Penawaran Diharapkan"}
               </label>
               {tab === "tna" ? (
                 <input
+                  id="tna-headcount-deadline"
                   type="number"
                   min={0}
+                  max={50000}
                   value={unitHeadcount}
                   onChange={(e) => setUnitHeadcount(Number(e.target.value))}
                   className="mt-1 h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-xs"
                 />
               ) : (
                 <input
+                  id="tna-headcount-deadline"
                   type="date"
                   value={expectedDeadline}
                   onChange={(e) => setExpectedDeadline(e.target.value)}
@@ -387,11 +385,15 @@ export function TnaRfqClient({
               )}
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-pic-name" className="block text-xs font-bold text-[var(--text-primary)]">
                 Nama PIC *
               </label>
               <input
+                id="tna-pic-name"
                 required
+                minLength={2}
+                maxLength={140}
+                autoComplete="name"
                 value={picName}
                 onChange={(e) => setPicName(e.target.value)}
                 placeholder="Nama lengkap penanggung jawab"
@@ -399,11 +401,15 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-pic-title" className="block text-xs font-bold text-[var(--text-primary)]">
                 Jabatan PIC *
               </label>
               <input
+                id="tna-pic-title"
                 required
+                minLength={2}
+                maxLength={140}
+                autoComplete="organization-title"
                 value={picTitle}
                 onChange={(e) => setPicTitle(e.target.value)}
                 placeholder="Contoh: Kepala Bagian Learning & Development"
@@ -411,12 +417,15 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-email" className="block text-xs font-bold text-[var(--text-primary)]">
                 Email Resmi *
               </label>
               <input
+                id="tna-email"
                 required
                 type="email"
+                maxLength={254}
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@bankanda.co.id"
@@ -424,11 +433,16 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-whatsapp" className="block text-xs font-bold text-[var(--text-primary)]">
                 Telepon / WhatsApp PIC *
               </label>
               <input
+                id="tna-whatsapp"
                 required
+                type="tel"
+                minLength={9}
+                maxLength={28}
+                autoComplete="tel"
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
                 placeholder="0812xxxx"
@@ -447,10 +461,12 @@ export function TnaRfqClient({
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                  <label htmlFor="tna-rbb-goals" className="block text-xs font-bold text-[var(--text-primary)]">
                     Sasaran RBB 2027 yang Menjadi Tanggung Jawab Unit
                   </label>
                   <textarea
+                    id="tna-rbb-goals"
+                    maxLength={1200}
                     rows={2}
                     value={rbbGoals}
                     onChange={(e) => setRbbGoals(e.target.value)}
@@ -459,10 +475,12 @@ export function TnaRfqClient({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                  <label htmlFor="tna-unit-kpi" className="block text-xs font-bold text-[var(--text-primary)]">
                     KPI Utama Unit (3–5 Indikator)
                   </label>
                   <textarea
+                    id="tna-unit-kpi"
+                    maxLength={1200}
                     rows={2}
                     value={unitKpi}
                     onChange={(e) => setUnitKpi(e.target.value)}
@@ -471,10 +489,12 @@ export function TnaRfqClient({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                  <label htmlFor="tna-challenges" className="block text-xs font-bold text-[var(--text-primary)]">
                     Tantangan Kinerja Terbesar Saat Ini
                   </label>
                   <textarea
+                    id="tna-challenges"
+                    maxLength={1200}
                     rows={2}
                     value={challenges}
                     onChange={(e) => setChallenges(e.target.value)}
@@ -482,10 +502,12 @@ export function TnaRfqClient({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                  <label htmlFor="tna-regulations" className="block text-xs font-bold text-[var(--text-primary)]">
                     Regulasi Baru yang Berdampak pada Unit
                   </label>
                   <textarea
+                    id="tna-regulations"
+                    maxLength={800}
                     rows={2}
                     value={newRegulations}
                     onChange={(e) => setNewRegulations(e.target.value)}
@@ -494,20 +516,24 @@ export function TnaRfqClient({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                  <label htmlFor="tna-audit-findings" className="block text-xs font-bold text-[var(--text-primary)]">
                     Temuan Audit / Pengawasan yang Perlu Ditindaklanjuti
                   </label>
                   <input
+                    id="tna-audit-findings"
+                    maxLength={800}
                     value={auditFindings}
                     onChange={(e) => setAuditFindings(e.target.value)}
                     className="mt-1 h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                  <label htmlFor="tna-planned-changes" className="block text-xs font-bold text-[var(--text-primary)]">
                     Perubahan Proses / Sistem yang Direncanakan 2027
                   </label>
                   <input
+                    id="tna-planned-changes"
+                    maxLength={800}
                     value={plannedChanges}
                     onChange={(e) => setPlannedChanges(e.target.value)}
                     className="mt-1 h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-xs"
@@ -530,20 +556,9 @@ export function TnaRfqClient({
                 </div>
                 <button
                   type="button"
-                  onClick={() =>
-                    setGaps((prev) => [
-                      ...prev,
-                      {
-                        competency: "",
-                        targetRole: "",
-                        currentLevel: 1,
-                        targetLevel: 2,
-                        priority: "T",
-                        evidence: "",
-                      },
-                    ])
-                  }
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[#0B1F3A]"
+                  disabled={gaps.length >= 20}
+                  onClick={() => setGaps((current) => [...current, EMPTY_GAP])}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[#0B1F3A] disabled:opacity-60"
                 >
                   <Plus className="h-3.5 w-3.5" /> Tambah Baris Gap
                 </button>
@@ -558,6 +573,10 @@ export function TnaRfqClient({
                       className="grid gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3 sm:grid-cols-12"
                     >
                       <input
+                        required
+                        minLength={2}
+                        maxLength={160}
+                        aria-label={`Kompetensi, baris ${idx + 1}`}
                         value={row.competency}
                         onChange={(e) =>
                           setGaps((p) =>
@@ -568,6 +587,10 @@ export function TnaRfqClient({
                         className="h-9 rounded border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2.5 text-xs sm:col-span-3"
                       />
                       <input
+                        required
+                        minLength={2}
+                        maxLength={120}
+                        aria-label={`Jabatan sasaran, baris ${idx + 1}`}
                         value={row.targetRole}
                         onChange={(e) =>
                           setGaps((p) =>
@@ -635,6 +658,8 @@ export function TnaRfqClient({
                         <option value="R">Rendah</option>
                       </select>
                       <input
+                        maxLength={260}
+                        aria-label={`Bukti atau indikator, baris ${idx + 1}`}
                         value={row.evidence}
                         onChange={(e) =>
                           setGaps((p) =>
@@ -645,16 +670,14 @@ export function TnaRfqClient({
                         className="h-9 rounded border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2.5 text-xs sm:col-span-2"
                       />
                       <div className="flex items-center justify-end sm:col-span-1">
-                        {gaps.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => setGaps((p) => p.filter((_, i) => i !== idx))}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded border border-rose-200 text-rose-600 hover:bg-rose-50"
-                            aria-label="Hapus baris"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => setGaps((p) => p.filter((_, i) => i !== idx))}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded border border-rose-200 text-rose-600 hover:bg-rose-50"
+                          aria-label={`Hapus baris ${idx + 1}`}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
                       </div>
                     </div>
                   );
@@ -679,22 +702,9 @@ export function TnaRfqClient({
             </div>
             <button
               type="button"
-              onClick={() =>
-                setPrograms((p) => [
-                  ...p,
-                  {
-                    code: "",
-                    title: "",
-                    targetRole: "",
-                    participants: 25,
-                    batches: 1,
-                    period: "",
-                    format: "In-house",
-                    priority: "T",
-                  },
-                ])
-              }
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[#0B1F3A]"
+              disabled={programs.length >= 25}
+              onClick={() => setPrograms((current) => [...current, EMPTY_PROGRAM])}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[#0B1F3A] disabled:opacity-60"
             >
               <Plus className="h-3.5 w-3.5" /> Tambah Program
             </button>
@@ -708,6 +718,8 @@ export function TnaRfqClient({
               >
                 <input
                   list="rti-catalog-codes"
+                  maxLength={40}
+                  aria-label={`Kode program, baris ${idx + 1}`}
                   value={row.code}
                   onChange={(e) => handleProgramCodeChange(idx, e.target.value)}
                   placeholder="Kode (mis. FLG-02)"
@@ -715,6 +727,9 @@ export function TnaRfqClient({
                 />
                 <input
                   required
+                  minLength={2}
+                  maxLength={200}
+                  aria-label={`Judul program atau topik, baris ${idx + 1}`}
                   value={row.title}
                   onChange={(e) =>
                     setPrograms((p) =>
@@ -725,6 +740,8 @@ export function TnaRfqClient({
                   className="h-9 rounded border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2.5 text-xs sm:col-span-3"
                 />
                 <input
+                  maxLength={120}
+                  aria-label={`Jabatan peserta, baris ${idx + 1}`}
                   value={row.targetRole}
                   onChange={(e) =>
                     setPrograms((p) =>
@@ -737,6 +754,8 @@ export function TnaRfqClient({
                 <input
                   type="number"
                   min={1}
+                  max={2000}
+                  aria-label={`Jumlah peserta per batch, baris ${idx + 1}`}
                   value={row.participants}
                   onChange={(e) =>
                     setPrograms((p) =>
@@ -752,6 +771,8 @@ export function TnaRfqClient({
                 <input
                   type="number"
                   min={1}
+                  max={100}
+                  aria-label={`Jumlah batch, baris ${idx + 1}`}
                   value={row.batches}
                   onChange={(e) =>
                     setPrograms((p) =>
@@ -763,6 +784,8 @@ export function TnaRfqClient({
                   className="h-9 rounded border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2 text-xs sm:col-span-1"
                 />
                 <input
+                  maxLength={60}
+                  aria-label={`Periode, baris ${idx + 1}`}
                   value={row.period}
                   onChange={(e) =>
                     setPrograms((p) =>
@@ -778,7 +801,7 @@ export function TnaRfqClient({
                       type="button"
                       onClick={() => setPrograms((p) => p.filter((_, i) => i !== idx))}
                       className="inline-flex h-9 w-9 items-center justify-center rounded border border-rose-200 text-rose-600 hover:bg-rose-50"
-                      aria-label="Hapus program"
+                      aria-label={`Hapus program ${idx + 1}`}
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -799,10 +822,11 @@ export function TnaRfqClient({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-format" className="block text-xs font-bold text-[var(--text-primary)]">
                 Format Pelaksanaan
               </label>
               <select
+                id="tna-format"
                 value={formatPreference}
                 onChange={(e) => setFormatPreference(e.target.value)}
                 className="mt-1 h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-xs"
@@ -814,10 +838,12 @@ export function TnaRfqClient({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-location" className="block text-xs font-bold text-[var(--text-primary)]">
                 Lokasi Pelaksanaan
               </label>
               <input
+                id="tna-location"
+                maxLength={160}
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="Contoh: Jakarta / Semarang / Palangka Raya / Daring"
@@ -828,10 +854,12 @@ export function TnaRfqClient({
             {tab === "rfq" && (
               <>
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
+                  <label htmlFor="tna-facilities" className="block text-xs font-bold text-[var(--text-primary)]">
                     Fasilitas Disediakan Bank (Ruang, Konsumsi, Perangkat)
                   </label>
                   <input
+                    id="tna-facilities"
+                    maxLength={300}
                     value={facilitiesByBank}
                     onChange={(e) => setFacilitiesByBank(e.target.value)}
                     placeholder="Contoh: Ruang training kantor pusat & konsumsi disediakan bank"
@@ -839,13 +867,15 @@ export function TnaRfqClient({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[var(--text-primary)]">
-                    Kebutuhan Perjalanan Trainer &amp; Anggaran Indikatif (Opsional)
+                  <label htmlFor="tna-budget" className="block text-xs font-bold text-[var(--text-primary)]">
+                    Anggaran Indikatif (Opsional)
                   </label>
                   <input
+                    id="tna-budget"
+                    maxLength={120}
                     value={indicativeBudget}
                     onChange={(e) => setIndicativeBudget(e.target.value)}
-                    placeholder="Contoh: Di luar Jabodetabek; estimasi pagu Rp ..."
+                    placeholder="Contoh: estimasi pagu Rp ..."
                     className="mt-1 h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-xs"
                   />
                 </div>
@@ -853,10 +883,12 @@ export function TnaRfqClient({
             )}
 
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-customization" className="block text-xs font-bold text-[var(--text-primary)]">
                 Kebutuhan Kustomisasi Studi Kasus / Data Internal
               </label>
               <textarea
+                id="tna-customization"
+                maxLength={1000}
                 rows={2}
                 value={customizationNeeds}
                 onChange={(e) => setCustomizationNeeds(e.target.value)}
@@ -865,10 +897,12 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-support" className="block text-xs font-bold text-[var(--text-primary)]">
                 Kebutuhan Pendampingan Pascakelas (Coaching, SOP, Dashboard)
               </label>
               <textarea
+                id="tna-support"
+                maxLength={600}
                 rows={2}
                 value={postClassSupport}
                 onChange={(e) => setPostClassSupport(e.target.value)}
@@ -876,22 +910,26 @@ export function TnaRfqClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-evaluation" className="block text-xs font-bold text-[var(--text-primary)]">
                 Kebutuhan Evaluasi (Level 1–2 / Level 3–4 / 30–60–90 Hari)
               </label>
               <input
+                id="tna-evaluation"
+                maxLength={600}
                 value={evaluationNeeds}
                 onChange={(e) => setEvaluationNeeds(e.target.value)}
                 className="mt-1 h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-xs"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-constraints-travel" className="block text-xs font-bold text-[var(--text-primary)]">
                 {tab === "tna"
-                  ? "Kendala Jadwal (Tutup Buku / RBB) & Kebutuhan Sertifikasi"
+                  ? "Kendala Jadwal (Tutup Buku / RBB)"
                   : "Kebutuhan Perjalanan / Catatan Tambahan"}
               </label>
               <input
+                id="tna-constraints-travel"
+                maxLength={tab === "tna" ? 500 : 240}
                 value={tab === "tna" ? scheduleConstraints : trainerTravelNeed}
                 onChange={(e) =>
                   tab === "tna"
@@ -947,10 +985,12 @@ export function TnaRfqClient({
 
           {tab === "tna" && (
             <div>
-              <label className="block text-xs font-bold text-[var(--text-primary)]">
+              <label htmlFor="tna-certification" className="block text-xs font-bold text-[var(--text-primary)]">
                 Kebutuhan Sertifikasi Profesi (MR, Audit, Treasury, Kepatuhan, dll.)
               </label>
               <input
+                id="tna-certification"
+                maxLength={400}
                 value={certificationNeeds}
                 onChange={(e) => setCertificationNeeds(e.target.value)}
                 placeholder="Opsional — sebutkan skema/jenjang sertifikasi yang direncanakan"
@@ -983,7 +1023,7 @@ export function TnaRfqClient({
           </div>
 
           {error && (
-            <div className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">
+            <div role="alert" className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">
               {error}
             </div>
           )}

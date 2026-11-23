@@ -40,8 +40,8 @@ export async function POST(request: Request) {
   try {
     const { body, clientIp } = await readPublicForm(request, 8 * 1024);
     const settings = await getSiteSettings();
-    if (settings.pricing.visibilityMode === "REQUEST_ONLY") {
-      return NextResponse.json({ error: "Estimasi harga tersedia melalui penawaran resmi tim RTI." }, { status: 403 });
+    if (settings.pricing.visibilityMode !== "GATED") {
+      return NextResponse.json({ error: "Akses harga melalui formulir tidak tersedia dalam mode ini." }, { status: 403 });
     }
     const parsed = UnlockSchema.safeParse(body);
     if (!parsed.success) {
@@ -54,9 +54,7 @@ export async function POST(request: Request) {
       source: "FORM", stage: "NEW", segment: data.segment, score: computeInitialLeadScore(data),
       summary: () => data.contextLabel ? "Permintaan akses estimasi harga: " + data.contextLabel : "Permintaan akses estimasi harga",
     });
-    await issuePriceAccessCookie({
-      leadCode: submission.lead.code, organization: submission.organization, email: data.email.toLowerCase(),
-    }, request);
+    await issuePriceAccessCookie(submission.lead.code, request);
     return NextResponse.json({ ok: true, leadCode: submission.lead.code, organization: submission.organization });
   } catch (error) {
     return formError(error, "Gagal memproses permintaan akses estimasi harga", "pricing");

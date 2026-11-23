@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MotionConfig } from "framer-motion";
-import type { SiteSettings } from "@/lib/cms/settings";
+import type { ClientSiteSettings } from "@/lib/cms/settings";
 import type { PricingFormat } from "@/lib/pricing/engine";
 import type { PublishedPrice } from "@/lib/pricing/visibility";
 
@@ -34,8 +34,14 @@ export interface CompareProgramItem {
   topics: string[];
 }
 
+interface SavedProgram {
+  code: string;
+  title: string;
+  slug?: string;
+}
+
 interface AppContextValue {
-  settings: SiteSettings;
+  settings: ClientSiteSettings;
   locale: "id" | "en";
   setLocale: (loc: "id" | "en") => void;
   darkMode: boolean;
@@ -52,8 +58,8 @@ interface AppContextValue {
   compareList: CompareProgramItem[];
   toggleCompare: (item: CompareProgramItem) => void;
   clearCompare: () => void;
-  savedCodes: string[];
-  toggleSaved: (code: string) => void;
+  savedPrograms: SavedProgram[];
+  toggleSaved: (program: SavedProgram) => void;
   canViewPrices: boolean;
   priceMode: "range" | "exact";
   unlockedLeadCode: string | null;
@@ -74,7 +80,7 @@ export function AppProviders({
   initialPriceUnlocked = false,
   children,
 }: {
-  settings: SiteSettings;
+  settings: ClientSiteSettings;
   initialLocale?: "id" | "en";
   initialPriceUnlocked?: boolean;
   children: React.ReactNode;
@@ -86,7 +92,7 @@ export function AppProviders({
   const [cartItems, setCartItems] = useState<CartQuoteItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [compareList, setCompareList] = useState<CompareProgramItem[]>([]);
-  const [savedCodes, setSavedCodes] = useState<string[]>([]);
+  const [savedPrograms, setSavedPrograms] = useState<SavedProgram[]>([]);
   const [unlockedLeadCode, setUnlockedLeadCode] = useState<string | null>(null);
   const [priceModalOpen, setPriceModalOpen] = useState(false);
   const [priceModalContext, setPriceModalContext] = useState<string | null>(null);
@@ -109,7 +115,6 @@ export function AppProviders({
 
   const markPriceUnlocked = (leadCode: string) => {
     setUnlockedLeadCode(leadCode);
-    setCompareList([]);
     router.refresh();
   };
 
@@ -144,7 +149,21 @@ export function AppProviders({
         }
       }
       const savedRaw = localStorage.getItem("rti_saved_programs");
-      if (savedRaw) setSavedCodes(JSON.parse(savedRaw));
+      if (savedRaw) {
+        const saved: unknown = JSON.parse(savedRaw);
+        if (Array.isArray(saved)) {
+          const restored = new Map<string, SavedProgram>();
+          for (const item of saved) {
+            const code = typeof item === "string" ? item : item?.code;
+            const title = typeof item?.title === "string" ? item.title : code;
+            const slug = typeof item?.slug === "string" && /^[a-z0-9][a-z0-9_-]*$/i.test(item.slug) ? item.slug : undefined;
+            if (typeof code === "string" && code.length >= 3 && code.length <= 32) {
+              restored.set(code, { code, title, slug });
+            }
+          }
+          setSavedPrograms([...restored.values()]);
+        }
+      }
       const loc = localStorage.getItem("rti_locale");
       if ((loc === "id" || loc === "en") && loc !== initialLocale) {
         setLocaleState(loc);
@@ -253,17 +272,17 @@ export function AppProviders({
 
   const clearCompare = () => setCompareList([]);
 
-  const toggleSaved = (code: string) => {
-    setSavedCodes((prev) => {
-      const next = prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code];
-      try {
-        localStorage.setItem("rti_saved_programs", JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      showToast(prev.includes(code) ? `${code} dihapus dari tersimpan` : `${code} disimpan`);
-      return next;
-    });
+  const toggleSaved = (program: SavedProgram) => {
+    const { code } = program;
+    const wasSaved = savedPrograms.some((item) => item.code === code);
+    const next = wasSaved ? savedPrograms.filter((item) => item.code !== code) : [program, ...savedPrograms];
+    setSavedPrograms(next);
+    try {
+      localStorage.setItem("rti_saved_programs", JSON.stringify(next));
+    } catch {
+      // The current page can still use the saved list.
+    }
+    showToast(wasSaved ? `${code} dihapus dari tersimpan` : `${code} disimpan`);
   };
 
   return (
@@ -287,7 +306,7 @@ export function AppProviders({
           compareList,
           toggleCompare,
           clearCompare,
-          savedCodes,
+          savedPrograms,
           toggleSaved,
           canViewPrices,
           priceMode,

@@ -3,7 +3,8 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminPermission } from "@/lib/auth/session";
-import { recordAuditLog } from "@/lib/audit/logger";
+import { readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
+import { writeAuditEntry } from "@/lib/audit/logger";
 import { revalidateAllCatalogTags } from "@/lib/cms/settings";
 
 const TierPrice = z.union([z.number(), z.string()]).pipe(
@@ -12,7 +13,7 @@ const TierPrice = z.union([z.number(), z.string()]).pipe(
 );
 
 const UpdateTierSchema = z.object({
-  key: z.string().trim().min(1),
+  key: z.string().trim().min(1).max(32),
   inhousePrice: TierPrice,
   publicPrice: TierPrice.nullable().optional(),
   simulateOnly: z.boolean().default(false),
@@ -58,8 +59,9 @@ export async function GET() {
 
 export async function PUT(request: Request) {
   try {
+    requireSameOrigin(request);
     const session = await requireAdminPermission("pricing:write");
-    const body: unknown = await request.json().catch(() => null);
+    const body = await readJsonBody(request, 8 * 1024);
     const parsed = UpdateTierSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -123,28 +125,29 @@ export async function PUT(request: Request) {
       });
     }
 
-    const updated = await prisma.priceTier.update({
-      where: { key, deletedAt: null, updatedAt: existing.updatedAt },
-      data: {
-        inhousePrice,
-        ...(publicPrice !== undefined ? { publicPrice } : {}),
-      },
-    });
-
-    await recordAuditLog({
-      actorId: session.userId,
-      actorEmail: session.email,
-      action: "PRICE_TIER_UPDATED",
-      entityType: "PRICE_TIER",
-      entityId: updated.id,
-      before: { key: existing.key, inhousePrice: oldInhouse, publicPrice: oldPublic },
-      after: { key: updated.key, inhousePrice, publicPrice: newPublic, affectedPrograms: affectedPrograms.length },
-      userAgent: request.headers.get("user-agent"),
+    const updated = await prisma.$transaction(async (tx) => {
+      const tier = await tx.priceTier.update({
+        where: { key, deletedAt: null, updatedAt: existing.updatedAt },
+        data: { inhousePrice, publicPrice },
+      });
+      await writeAuditEntry(tx, {
+        actorId: session.userId,
+        actorEmail: session.email,
+        action: "PRICE_TIER_UPDATED",
+        entityType: "PRICE_TIER",
+        entityId: tier.id,
+        before: { key: existing.key, inhousePrice: oldInhouse, publicPrice: oldPublic },
+        after: { key: tier.key, inhousePrice, publicPrice: newPublic, affectedPrograms: affectedPrograms.length },
+        userAgent: request.headers.get("user-agent"),
+      });
+      return tier;
     });
 
     revalidateAllCatalogTags({ expire: 0 });
     return NextResponse.json({ ok: true, tier: updated, affectedPrograms: affectedPrograms.length });
   } catch (err) {
+    const rejected = requestSecurityResponse(err);
+    if (rejected) return rejected;
     if (err instanceof Error && (err.message === "UNAUTHORIZED" || err.message === "FORBIDDEN")) {
       return NextResponse.json({ error: "Akses ditolak" }, { status: err.message === "FORBIDDEN" ? 403 : 401 });
     }

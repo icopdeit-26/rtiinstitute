@@ -14,6 +14,7 @@ export async function GET(request: NextRequest) {
     const mode = await getPublicPriceMode(pricing);
     const data = await queryPublicPrograms({
         q: sp.get("q") || undefined,
+        mandatory: sp.get("mandatory") || undefined,
         category: sp.get("category") || undefined,
         academy: sp.get("academy") || undefined,
         cluster: sp.get("cluster") || undefined,

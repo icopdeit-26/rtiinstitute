@@ -3,6 +3,7 @@ import { Prisma, type CompetencyLevel, type DeliveryFormat } from "@prisma/clien
 import { prisma } from "@/lib/db/prisma";
 import { resolveProgramUnitPrices, type PriceTierInput } from "@/lib/pricing/engine";
 import { getAcademyCodesForCategories } from "@/lib/catalog/categories";
+import { getTrainingRequirement, trainingRequirementCodes, trainingRequirementSearchCodes, type TrainingRequirement } from "./mandatory-training";
 import { projectPrice, type PricingVisibility, type PublicPriceMode, type PublishedPrice } from "@/lib/pricing/visibility";
 
 export interface ProgramCardDTO {
@@ -34,7 +35,6 @@ export interface ProgramCardDTO {
   tierName: string;
   inhousePrice: number;
   publicPrice: number | null;
-  usesOverride: boolean;
   inhouseRangeLow: number | null;
   inhouseRangeHigh: number | null;
   segments: Array<{ slug: string; nameId: string }>;
@@ -43,8 +43,8 @@ export interface ProgramCardDTO {
 
 export type PublicProgramCardDTO = Omit<
   ProgramCardDTO,
-  "inhousePrice" | "publicPrice" | "inhouseRangeLow" | "inhouseRangeHigh" | "usesOverride"
-> & { inhousePrice: PublishedPrice; publicPrice: PublishedPrice | null };
+  "inhousePrice" | "publicPrice" | "inhouseRangeLow" | "inhouseRangeHigh"
+> & { inhousePrice: PublishedPrice; publicPrice: PublishedPrice | null; trainingRequirement: TrainingRequirement | null };
 
 export function publishProgramCard(
   card: ProgramCardDTO,
@@ -54,6 +54,7 @@ export function publishProgramCard(
   const { inhousePrice, publicPrice, inhouseRangeLow, inhouseRangeHigh, ...program } = card;
   return {
     ...program,
+    trainingRequirement: getTrainingRequirement(program.code),
     inhousePrice: projectPrice(inhousePrice, mode, pricing, { low: inhouseRangeLow, high: inhouseRangeHigh }),
     publicPrice: publicPrice === null ? null : projectPrice(publicPrice, mode, pricing),
   };
@@ -129,10 +130,9 @@ export function mapProgramToCardDTO(p: {
     tierName: p.priceTier.tierName,
     inhousePrice: resolved.inhousePrice,
     publicPrice: resolved.publicPrice,
-    usesOverride: resolved.usesOverride,
     // The tier's estimate range only describes the tier price, not a program-specific override.
-    inhouseRangeLow: !resolved.usesOverride && p.priceTier.rangeLow ? Number(p.priceTier.rangeLow) : null,
-    inhouseRangeHigh: !resolved.usesOverride && p.priceTier.rangeHigh ? Number(p.priceTier.rangeHigh) : null,
+    inhouseRangeLow: p.priceOverrideInhouse === null && p.priceTier.rangeLow ? Number(p.priceTier.rangeLow) : null,
+    inhouseRangeHigh: p.priceOverrideInhouse === null && p.priceTier.rangeHigh ? Number(p.priceTier.rangeHigh) : null,
     segments: p.segments.map((s) => s.segment),
     regulations: p.regulations.map((r) => r.regulation),
   };
@@ -232,6 +232,7 @@ export const getHomePageData = unstable_cache(
 
 export interface ProgramFilterParams {
   q?: string;
+  mandatory?: string;
   category?: string;
   academy?: string;
   cluster?: string;
@@ -256,12 +257,19 @@ export async function queryPrograms(params: ProgramFilterParams) {
   const where: Prisma.ProgramWhereInput = {
     status: "PUBLISHED",
     deletedAt: null,
+    academy: { status: "PUBLISHED", deletedAt: null },
+    priceTier: { deletedAt: null },
   };
+
+  const requirementCodes = trainingRequirementCodes(params.mandatory);
+  if (requirementCodes) andConditions.push({ code: { in: requirementCodes } });
 
   if (params.q && params.q.trim()) {
     const q = params.q.trim().slice(0, 120);
+    const searchCodes = trainingRequirementSearchCodes(q);
     andConditions.push({
       OR: [
+        ...(searchCodes ? [{ code: { in: searchCodes } }] : []),
         { code: { contains: q, mode: "insensitive" } },
         { titleId: { contains: q, mode: "insensitive" } },
         { taglineId: { contains: q, mode: "insensitive" } },
@@ -375,16 +383,12 @@ export async function queryPrograms(params: ProgramFilterParams) {
     }
   }
 
-  if (andConditions.length > 0) {
-    where.AND = andConditions;
-  }
-
   if (params.segment) {
-    where.segments = { some: { segment: { slug: params.segment } } };
+    where.segments = { some: { segment: { slug: params.segment, status: "PUBLISHED", deletedAt: null } } };
   }
 
   if (params.regulation) {
-    where.regulations = { some: { regulation: { code: params.regulation } } };
+    where.regulations = { some: { regulation: { code: params.regulation, deletedAt: null } } };
   }
 
   if (params.flagship === "true") {
@@ -395,9 +399,13 @@ export async function queryPrograms(params: ProgramFilterParams) {
     where.languages = { has: params.lang };
   }
 
-  if (params.priceMax && Number.isFinite(params.priceMax)) {
-    where.priceTier = { inhousePrice: { lte: params.priceMax } };
+  if (params.priceMax !== undefined && Number.isFinite(params.priceMax) && params.priceMax >= 0) {
+    andConditions.push({ OR: [
+      { priceOverrideInhouse: { lte: params.priceMax } },
+      { priceOverrideInhouse: null, priceTier: { inhousePrice: { lte: params.priceMax } } },
+    ] });
   }
+  if (andConditions.length > 0) where.AND = andConditions;
 
   let orderBy: Prisma.ProgramOrderByWithRelationInput[] = [
     { isFlagship: "desc" },
@@ -405,32 +413,59 @@ export async function queryPrograms(params: ProgramFilterParams) {
     { code: "asc" },
   ];
 
-  if (params.sort === "price_asc") {
-    orderBy = [{ priceTier: { inhousePrice: "asc" } }, { code: "asc" }];
-  } else if (params.sort === "price_desc") {
-    orderBy = [{ priceTier: { inhousePrice: "desc" } }, { code: "asc" }];
-  } else if (params.sort === "duration_asc") {
+  if (params.sort === "duration_asc") {
     orderBy = [{ days: "asc" }, { code: "asc" }];
   } else if (params.sort === "newest") {
-    orderBy = [{ isNew: "desc" }, { createdAt: "desc" }];
+    orderBy = [{ isNew: "desc" }, { createdAt: "desc" }, { code: "asc" }];
+  } else if (params.sort === "popular") {
+    orderBy = [{ popularityScore: "desc" }, { code: "asc" }];
+  }
+
+  const include = {
+    academy: { select: { code: true, slug: true, nameId: true, shortName: true, colorHex: true } },
+    cluster: { select: { key: true, nameId: true } },
+    priceTier: {
+      select: { key: true, tierName: true, days: true, inhousePrice: true, publicPrice: true, rangeLow: true, rangeHigh: true },
+    },
+    segments: {
+      where: { segment: { status: "PUBLISHED", deletedAt: null } },
+      include: { segment: { select: { slug: true, nameId: true } } },
+    },
+    regulations: {
+      where: { regulation: { deletedAt: null } },
+      include: { regulation: { select: { code: true, title: true } } },
+    },
+  } satisfies Prisma.ProgramInclude;
+  const skip = (page - 1) * pageSize;
+  if (params.sort === "price_asc" || params.sort === "price_desc") {
+    const direction = params.sort === "price_asc" ? 1 : -1;
+    // Rank the matching price index before loading a page of cards. Prisma cannot
+    // sort by the first non-null value across the program and its tier.
+    return prisma.$transaction(async (tx) => {
+      const priceIndex = await tx.program.findMany({
+        where,
+        orderBy: { code: "asc" },
+        select: { id: true, priceOverrideInhouse: true, priceTier: { select: { inhousePrice: true } } },
+      });
+      const sorted = priceIndex.map((item) => ({
+        id: item.id,
+        price: Number(item.priceOverrideInhouse ?? item.priceTier.inhousePrice),
+      })).sort((left, right) => direction * (left.price - right.price));
+      const ids = sorted.slice(skip, skip + pageSize).map((item) => item.id);
+      const rows = ids.length ? await tx.program.findMany({ where: { id: { in: ids } }, include }) : [];
+      const byId = new Map(rows.map((row) => [row.id, row]));
+      return {
+        total: sorted.length, page, pageSize,
+        totalPages: Math.max(1, Math.ceil(sorted.length / pageSize)),
+        items: ids.map((id) => mapProgramToCardDTO(byId.get(id)!)),
+      };
+    }, { isolationLevel: "RepeatableRead" });
   }
 
   const [total, items] = await Promise.all([
     prisma.program.count({ where }),
     prisma.program.findMany({
-      where,
-      orderBy,
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      include: {
-        academy: { select: { code: true, slug: true, nameId: true, shortName: true, colorHex: true } },
-        cluster: { select: { key: true, nameId: true } },
-        priceTier: {
-          select: { key: true, tierName: true, days: true, inhousePrice: true, publicPrice: true, rangeLow: true, rangeHigh: true },
-        },
-        segments: { include: { segment: { select: { slug: true, nameId: true } } } },
-        regulations: { include: { regulation: { select: { code: true, title: true } } } },
-      },
+      where, orderBy, skip, take: pageSize, include,
     }),
   ]);
 
@@ -477,12 +512,12 @@ export const getFilterFacets = unstable_cache(
         },
       }),
       prisma.cluster.findMany({
-        where: { deletedAt: null },
+        where: { deletedAt: null, academy: { status: "PUBLISHED", deletedAt: null } },
         orderBy: { sortOrder: "asc" },
         select: { key: true, nameId: true, academy: { select: { code: true } } },
       }),
       prisma.segment.findMany({
-        where: { deletedAt: null },
+        where: { status: "PUBLISHED", deletedAt: null },
         orderBy: { sortOrder: "asc" },
         select: { slug: true, nameId: true, status: true },
       }),
@@ -501,24 +536,28 @@ export const getFilterFacets = unstable_cache(
 
 export async function getProgramDetailBySlugOrCode(codeSlug: string) {
   const lower = codeSlug.toLowerCase();
+  const published = { status: "PUBLISHED", deletedAt: null } as const;
   const program = await prisma.program.findFirst({
     where: {
-      status: "PUBLISHED",
-      deletedAt: null,
+      ...published,
+      academy: published,
+      priceTier: { deletedAt: null },
       OR: [{ slug: lower }, { code: { equals: codeSlug, mode: "insensitive" } }],
     },
     include: {
       academy: true,
       cluster: true,
       priceTier: true,
-      nextProgram: { select: { code: true, slug: true, titleId: true, level: true } },
-      regulations: { include: { regulation: true } },
-      segments: { include: { segment: true } },
+      nextProgram: { select: { code: true, slug: true, titleId: true, level: true, status: true, deletedAt: true, academy: { select: { status: true, deletedAt: true } } } },
+      regulations: { where: { regulation: { deletedAt: null } }, include: { regulation: true } },
+      segments: { where: { segment: published }, include: { segment: true } },
       pathwaySteps: {
+        where: { pathway: published },
         include: {
           pathway: {
             include: {
               steps: {
+                where: { program: { ...published, academy: published } },
                 orderBy: { stepOrder: "asc" },
                 include: { program: { select: { code: true, slug: true, titleId: true, level: true } } },
               },
@@ -527,6 +566,7 @@ export async function getProgramDetailBySlugOrCode(codeSlug: string) {
         },
       },
       flagships: {
+        where: { flagship: published },
         include: {
           flagship: { select: { code: true, slug: true, titleId: true, basePrice: true } },
         },
@@ -540,12 +580,16 @@ export async function getProgramDetailBySlugOrCode(codeSlug: string) {
 
   if (!program) return null;
 
+  const next = program.nextProgram;
+  const nextProgram = next?.status === "PUBLISHED" && !next.deletedAt
+    && next.academy.status === "PUBLISHED" && !next.academy.deletedAt ? next : null;
+
   const related = await prisma.program.findMany({
     where: {
       academyId: program.academyId,
       id: { not: program.id },
-      status: "PUBLISHED",
-      deletedAt: null,
+      ...published,
+      priceTier: { deletedAt: null },
     },
     orderBy: { popularityScore: "desc" },
     take: 4,
@@ -559,7 +603,7 @@ export async function getProgramDetailBySlugOrCode(codeSlug: string) {
   });
 
   return {
-    program,
+    program: { ...program, nextProgram },
     card: mapProgramToCardDTO(program),
     related: related.map(mapProgramToCardDTO),
   };

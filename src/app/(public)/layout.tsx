@@ -42,7 +42,7 @@ export default async function PublicLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader settings={settings} menuItems={menuItems} academies={academyLinks} />
+      <SiteHeader menuItems={menuItems} academies={academyLinks} />
       <main id="main-content" className="flex-1">
         {children}
       </main>
@@ -50,7 +50,7 @@ export default async function PublicLayout({
       <MobileBottomBar />
       <QuoteCartDrawer />
       <CompareDrawer />
-      <PdpConsentBanner settings={settings} />
+      <PdpConsentBanner currentPolicyVersion={settings.pdp.policyVersion} />
       <AnalyticsProvider policyVersion={settings.pdp.policyVersion} />
     </div>
   );

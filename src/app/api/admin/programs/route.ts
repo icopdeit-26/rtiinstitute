@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminPermission } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/rbac";
+import { readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
 import { boundedInteger } from "@/lib/catalog/queries";
 import { createContentVersion, recordAuditLog } from "@/lib/audit/logger";
 import { revalidateAllCatalogTags } from "@/lib/cms/settings";
@@ -15,7 +17,7 @@ const CreateProgramSchema = z.object({
   titleId: z.string().min(3).max(200),
   taglineId: z.string().min(3).max(320),
   level: z.enum(["BASIC", "INTERMEDIATE", "ADVANCED", "EXECUTIVE"]),
-  days: z.coerce.number().positive(),
+  days: z.coerce.number().min(0.1).max(999.9),
   priceTierKey: z.string().min(1),
   whyId: z.string().min(5),
   businessRelevance: z.string().min(5),
@@ -103,8 +105,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: Request) {
   try {
+    requireSameOrigin(request);
     const session = await requireAdminPermission("catalog:write");
-    const body = await request.json();
+    const body = await readJsonBody(request, 512 * 1024);
     const parsed = CreateProgramSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -121,23 +124,25 @@ export async function POST(request: Request) {
     }
     const slug = `${data.code.toLowerCase()}-${slugify(data.titleId)}`;
 
-    const created = await prisma.program.create({
-      data: {
-        ...data,
-        slug,
-        formats: ["INHOUSE", "PUBLIC", "ONLINE"],
-        languages: ["id"],
-        tags: [data.level.toLowerCase()],
-        publishedAt: data.status === "PUBLISHED" ? new Date() : null,
-      },
-    });
-
-    await createContentVersion({
-      entityType: "PROGRAM",
-      entityId: created.id,
-      snapshot: created,
-      createdById: session.userId,
-      note: "Versi awal dibuat via panel admin",
+    const created = await prisma.$transaction(async (tx) => {
+      const program = await tx.program.create({
+        data: {
+          ...data,
+          slug,
+          formats: ["INHOUSE", "PUBLIC", "ONLINE"],
+          languages: ["id"],
+          tags: [data.level.toLowerCase()],
+          publishedAt: data.status === "PUBLISHED" ? new Date() : null,
+        },
+      });
+      await createContentVersion({
+        entityType: "PROGRAM",
+        entityId: program.id,
+        snapshot: program,
+        createdById: session.userId,
+        note: "Versi awal dibuat via panel admin",
+      }, tx);
+      return program;
     });
 
     await recordAuditLog({
@@ -153,8 +158,14 @@ export async function POST(request: Request) {
     revalidateAllCatalogTags({ expire: 0 });
     return NextResponse.json({ ok: true, program: created }, { status: 201 });
   } catch (err) {
+    const rejected = requestSecurityResponse(err);
+    if (rejected) return rejected;
     if (err instanceof Error && (err.message === "UNAUTHORIZED" || err.message === "FORBIDDEN")) {
       return NextResponse.json({ error: "Akses ditolak" }, { status: err.message === "FORBIDDEN" ? 403 : 401 });
+    }
+    if (err instanceof Prisma.PrismaClientKnownRequestError) {
+      if (err.code === "P2002") return NextResponse.json({ error: "Kode atau slug program sudah digunakan" }, { status: 409 });
+      if (err.code === "P2003") return NextResponse.json({ error: "Academy, klaster, atau tier harga tidak ditemukan" }, { status: 400 });
     }
     console.error("[API admin/programs POST]", err instanceof Error ? err.name : "Unknown");
     return NextResponse.json({ error: "Gagal membuat program baru" }, { status: 500 });

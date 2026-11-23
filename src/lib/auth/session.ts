@@ -1,9 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Prisma, RoleCode } from "@prisma/client";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "@/lib/db/prisma";
 import { hasPermission, type Permission } from "./rbac";
+import { verifiedIngressClientIp } from "./ingress";
 import { SESSION_COOKIE_NAME, isSecureRequest } from "./session-cookie";
 
 export { isSecureRequest } from "./session-cookie";
@@ -25,7 +27,9 @@ function tokenHash(token: string): string {
 
 async function currentTokenHash(): Promise<string | null> {
   const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
-  return token && /^[a-f0-9]{64}$/.test(token) ? tokenHash(token) : null;
+  if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
+  if (process.env.NODE_ENV === "production" && !verifiedIngressClientIp(await headers())) return null;
+  return tokenHash(token);
 }
 
 async function writeSessionCookie(token: string, maxAge: number, request: Request): Promise<void> {
@@ -157,5 +161,15 @@ export async function requireAdminPermission(permission: Permission): Promise<Ad
   const session = await getAdminSession();
   if (!session) throw new Error("UNAUTHORIZED");
   if (!hasPermission(session.roleCode, permission)) throw new Error("FORBIDDEN");
+  return session;
+}
+
+export async function requireAdminPagePermission(permission: Permission): Promise<AdminSessionPayload> {
+  const session = await getAdminSession();
+  if (!session) {
+    const requested = (await headers()).get("x-rti-admin-path");
+    redirect(requested ? `/admin/login?${new URLSearchParams({ next: requested })}` : "/admin/login");
+  }
+  if (!hasPermission(session.roleCode, permission)) redirect("/admin");
   return session;
 }

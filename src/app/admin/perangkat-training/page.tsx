@@ -1,6 +1,5 @@
-import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
-import { getAdminSession } from "@/lib/auth/session";
+import { requireAdminPagePermission } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/rbac";
 import { TrainingKitsManagerClient } from "@/components/admin/TrainingKitsManagerClient";
 
@@ -9,9 +8,7 @@ export default async function AdminTrainingKitsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const session = await getAdminSession();
-  if (!session || !session.totpVerified) redirect("/admin/login");
-  if (!hasPermission(session.roleCode, "catalog:read")) redirect("/admin");
+  const session = await requireAdminPagePermission("catalog:read");
 
   const sp = await searchParams;
   const initialProgramId = typeof sp.program === "string" ? sp.program : undefined;

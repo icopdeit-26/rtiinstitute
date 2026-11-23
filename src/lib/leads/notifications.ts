@@ -15,7 +15,7 @@ export function notificationWorkerAuthorized(header: string | null, token: strin
 export async function processLeadNotifications(config: { relay: URL; secret: string }) {
   const now = new Date();
   const claimToken = randomUUID();
-  await prisma.leadNotificationOutbox.updateMany({
+  const expired = await prisma.leadNotificationOutbox.updateMany({
     where: { status: "SENDING", leaseUntil: { lte: now }, attempts: { gte: maxAttempts } },
     data: { status: "DEAD", lastError: "lease_expired", claimToken: null, leaseUntil: null },
   });
@@ -35,10 +35,14 @@ export async function processLeadNotifications(config: { relay: URL; secret: str
     FROM ready WHERE job."leadId" = ready."leadId"
     RETURNING job."leadId", job."attempts"
   `;
-  const result = { claimed: jobs.length, sent: 0, retried: 0, dead: 0 };
+  const result = { claimed: jobs.length, sent: 0, retried: 0, dead: expired.count };
   await Promise.all(jobs.map(async (job) => {
     const submission = await prisma.publicLeadSubmission.findFirst({
-      where: { leadId: job.leadId, lead: { deletedAt: null }, consent: { revokedAt: null } },
+      where: {
+        leadId: job.leadId,
+        lead: { deletedAt: null, notification: { status: "SENDING", claimToken } },
+        consent: { revokedAt: null },
+      },
       select: { referenceCode: true, kind: true },
     });
     let failure: string | null = "submission_unavailable";

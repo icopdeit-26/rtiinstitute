@@ -3,22 +3,24 @@
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ShieldCheck, SlidersHorizontal, X } from "lucide-react";
-import type { SiteSettings } from "@/lib/cms/settings";
 import { useApp } from "@/components/providers/AppProviders";
+import { preferencesChanged, readBrowserPreferences, storeBrowserPreferences } from "@/lib/analytics/browser-preferences";
 
 const preferencesEvent = "rti-open-privacy-preferences";
 
 function savedPolicy() {
-  try {
-    return localStorage.getItem("rti_pdp_consent_v");
-  } catch {
-    return null;
-  }
+  return readBrowserPreferences()?.policyVersion ?? null;
 }
 
 function subscribeToPolicy(onChange: () => void) {
+  window.addEventListener(preferencesChanged, onChange);
   window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
+  window.addEventListener("focus", onChange);
+  return () => {
+    window.removeEventListener(preferencesChanged, onChange);
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener("focus", onChange);
+  };
 }
 
 export function PrivacyPreferencesButton() {
@@ -33,7 +35,7 @@ export function PrivacyPreferencesButton() {
   );
 }
 
-export function PdpConsentBanner({ settings }: { settings: SiteSettings }) {
+export function PdpConsentBanner({ currentPolicyVersion }: { currentPolicyVersion: string }) {
   const { locale } = useApp();
   const isEn = locale === "en";
   const policyVersion = useSyncExternalStore(subscribeToPolicy, savedPolicy, () => undefined);
@@ -48,25 +50,18 @@ export function PdpConsentBanner({ settings }: { settings: SiteSettings }) {
 
   useEffect(() => {
     function openPreferences() {
-      let prefs = { analytics: false, marketing: false };
-      try {
-        if (savedPolicy() === settings.pdp.policyVersion) {
-          const saved = JSON.parse(localStorage.getItem("rti_pdp_prefs") ?? "{}");
-          prefs = { analytics: saved?.analytics === true, marketing: saved?.marketing === true };
-        }
-      } catch {
-        // Defaults preserve the visitor's control when preferences cannot be read.
-      }
-      setAnalytics(prefs.analytics);
-      setMarketing(prefs.marketing);
+      const prefs = readBrowserPreferences();
+      const matches = prefs?.policyVersion === currentPolicyVersion;
+      setAnalytics(matches && prefs.analytics);
+      setMarketing(matches && prefs.marketing);
       setOpenedExplicitly(true);
       setCustomizeOpen(true);
     }
     window.addEventListener(preferencesEvent, openPreferences);
     return () => window.removeEventListener(preferencesEvent, openPreferences);
-  }, [settings.pdp.policyVersion]);
+  }, [currentPolicyVersion]);
   const visible = openedExplicitly || (
-    policyVersion !== undefined && policyVersion !== settings.pdp.policyVersion && savedHere !== settings.pdp.policyVersion
+    policyVersion !== undefined && policyVersion !== currentPolicyVersion && savedHere !== currentPolicyVersion
   );
 
   async function saveConsent(prefs: { analytics: boolean; marketing: boolean }) {
@@ -87,14 +82,14 @@ export function PdpConsentBanner({ settings }: { settings: SiteSettings }) {
         }),
       });
       if (!response.ok) throw new Error("Consent request failed");
+      const saved = await response.json() as { policyVersion: string; expiresAt: string };
+      const expiresAt = Date.parse(saved.expiresAt);
+      if (typeof saved.policyVersion !== "string" || !Number.isFinite(expiresAt)) throw new Error("Invalid consent response");
       try {
-        localStorage.setItem("rti_pdp_consent_v", settings.pdp.policyVersion);
-        localStorage.setItem("rti_pdp_prefs", JSON.stringify({ essential: true, ...prefs }));
-        window.dispatchEvent(new Event("rti-consent-updated"));
+        storeBrowserPreferences({ policyVersion: saved.policyVersion, expiresAt, ...prefs });
       } catch {
-        // The server has recorded the preference.
+        setSavedHere(saved.policyVersion);
       }
-      setSavedHere(settings.pdp.policyVersion);
       setOpenedExplicitly(false);
       setCustomizeOpen(false);
     } catch {

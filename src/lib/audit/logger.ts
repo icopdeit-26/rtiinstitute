@@ -15,27 +15,25 @@ export interface AuditInput {
   userAgent?: string | null;
 }
 
+export async function writeAuditEntry(db: Pick<Prisma.TransactionClient, "auditLog">, input: AuditInput): Promise<void> {
+  await db.auditLog.create({
+    data: {
+      actorId: input.actorId ?? null,
+      actorEmail: input.actorEmail ? maskEmail(input.actorEmail) : null,
+      action: input.action,
+      entityType: input.entityType,
+      entityId: input.entityId ?? null,
+      beforeJson: input.before == null ? Prisma.JsonNull : input.before as Prisma.InputJsonValue,
+      afterJson: input.after == null ? Prisma.JsonNull : input.after as Prisma.InputJsonValue,
+      ipAddress: input.ipAddress ?? null,
+      userAgent: input.userAgent?.slice(0, 250) ?? null,
+    },
+  });
+}
+
 export async function recordAuditLog(input: AuditInput): Promise<void> {
   try {
-    await prisma.auditLog.create({
-      data: {
-        actorId: input.actorId ?? null,
-        actorEmail: input.actorEmail ? maskEmail(input.actorEmail) : null,
-        action: input.action,
-        entityType: input.entityType,
-        entityId: input.entityId ?? null,
-        beforeJson:
-          input.before !== undefined
-            ? (input.before as Prisma.InputJsonValue)
-            : Prisma.JsonNull,
-        afterJson:
-          input.after !== undefined
-            ? (input.after as Prisma.InputJsonValue)
-            : Prisma.JsonNull,
-        ipAddress: input.ipAddress ?? null,
-        userAgent: input.userAgent?.slice(0, 250) ?? null,
-      },
-    });
+    await writeAuditEntry(prisma, input);
   } catch (err) {
     // Never log the raw error: Prisma attaches query text and argument values.
     console.error("[AuditLog] Failed to write audit entry:", err instanceof Error ? err.name : "Unknown");
@@ -64,7 +62,7 @@ export async function createContentVersion(params: {
   const inTransaction = db !== prisma;
 
   if (inTransaction) {
-    await db.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`content-version:${params.entityType}:${params.entityId}`}, 0))`;
+    await db.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`content-version:${params.entityType}:${params.entityId}`}, 0))::text`;
   }
 
   for (let attempt = 1; ; attempt++) {

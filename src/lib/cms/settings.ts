@@ -1,21 +1,11 @@
 import { unstable_cache, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { DEFAULT_PRICING_RULES, type PricingRulesConfig } from "@/lib/pricing/engine";
+import { isPublicHeaderHref, readStoredSiteSetting } from "./site-settings-schema";
 
 export type PriceVisibilityMode = "RANGE" | "GATED" | "REQUEST_ONLY" | "PUBLIC";
 
-export function normalizeThemeColor(value: unknown): string | undefined {
-  if (typeof value !== "string") return;
-  const color = value.trim();
-  if (/^#[\da-f]{6}$/i.test(color)) return color;
-  if (/^#[\da-f]{3}$/i.test(color)) return color.replace(/[\da-f]/gi, "$&$&");
-}
-
-function officialLogo(value: unknown, fallback: string): string {
-  return typeof value === "string" && /^\/brand\/[\w/-]+\.(png|webp|jpe?g)$/i.test(value)
-    ? value
-    : fallback;
-}
+export { isPublicHeaderHref, normalizeThemeColor } from "./site-settings-schema";
 
 export const PRICE_DISCLAIMER_TEXT =
   "Nilai harga merupakan estimasi awal dan berlaku untuk wilayah Jakarta dan sekitarnya. Pelaksanaan di luar wilayah tersebut dikenakan penyesuaian harga terkait transportasi dan akomodasi. Harga dapat berubah pasca pembahasan detail scope pelatihan, opsi trainer, dan deliverables yang dibutuhkan. Belum termasuk PPN.";
@@ -89,6 +79,30 @@ export interface SiteSettings {
     chatbotHandoffThresholdIdr: number;
   };
 }
+
+export function getClientSiteSettings(settings: SiteSettings) {
+  return {
+    brand: {
+      name: settings.brand.name,
+      brandPromise: settings.brand.brandPromise,
+      logoUrl: settings.brand.logoUrl,
+    },
+    contact: {
+      consultationPhoneDisplay: settings.contact.consultationPhoneDisplay,
+      whatsappNumber: settings.contact.whatsappNumber,
+    },
+    pricing: { visibilityMode: settings.pricing.visibilityMode },
+    promoBanner: {
+      active: settings.promoBanner.active,
+      textId: settings.promoBanner.textId,
+      textEn: settings.promoBanner.textEn,
+      ctaLabelId: settings.promoBanner.ctaLabelId,
+      ctaHref: settings.promoBanner.ctaHref,
+    },
+  };
+}
+
+export type ClientSiteSettings = ReturnType<typeof getClientSiteSettings>;
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brand: {
@@ -184,37 +198,21 @@ export const getSiteSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     try {
       const rows = await prisma.setting.findMany();
-      const map = new Map(rows.map((r) => [r.key, r.valueJson as Record<string, unknown>]));
-      const storedTheme = map.get("theme");
-      const theme = { ...DEFAULT_SITE_SETTINGS.theme };
-      for (const key of Object.keys(theme) as Array<keyof SiteSettings["theme"]>) {
-        theme[key] = normalizeThemeColor(storedTheme?.[key]) ?? theme[key];
-      }
-
-      const brand = { ...DEFAULT_SITE_SETTINGS.brand, ...(map.get("brand") as Partial<SiteSettings["brand"]>) };
-      const pricing = { ...DEFAULT_SITE_SETTINGS.pricing, ...(map.get("pricing") as Partial<SiteSettings["pricing"]>) };
-      if (process.env.NODE_ENV === "production" && !map.has("pricing")) pricing.visibilityMode = "REQUEST_ONLY";
+      const map = new Map(rows.map((row) => [row.key, row.valueJson]));
+      const storedPricing = readStoredSiteSetting("pricing", map.get("pricing"));
+      const pricing = {
+        ...DEFAULT_SITE_SETTINGS.pricing,
+        ...(process.env.NODE_ENV === "production" ? { visibilityMode: "REQUEST_ONLY" as const } : {}),
+        ...storedPricing,
+      };
       return {
-        brand: {
-          ...brand,
-          logoUrl: officialLogo(brand.logoUrl, DEFAULT_SITE_SETTINGS.brand.logoUrl),
-          logoFullUrl: officialLogo(brand.logoFullUrl, DEFAULT_SITE_SETTINGS.brand.logoFullUrl),
-        },
-        contact: {
-          ...DEFAULT_SITE_SETTINGS.contact,
-          ...(map.get("contact") as Partial<SiteSettings["contact"]>),
-        },
-        theme,
+        brand: { ...DEFAULT_SITE_SETTINGS.brand, ...readStoredSiteSetting("brand", map.get("brand")) },
+        contact: { ...DEFAULT_SITE_SETTINGS.contact, ...readStoredSiteSetting("contact", map.get("contact")) },
+        theme: { ...DEFAULT_SITE_SETTINGS.theme, ...readStoredSiteSetting("theme", map.get("theme")) },
         pricing,
-        pdp: { ...DEFAULT_SITE_SETTINGS.pdp, ...(map.get("pdp") as Partial<SiteSettings["pdp"]>) },
-        promoBanner: {
-          ...DEFAULT_SITE_SETTINGS.promoBanner,
-          ...(map.get("promoBanner") as Partial<SiteSettings["promoBanner"]>),
-        },
-        system: {
-          ...DEFAULT_SITE_SETTINGS.system,
-          ...(map.get("system") as Partial<SiteSettings["system"]>),
-        },
+        pdp: { ...DEFAULT_SITE_SETTINGS.pdp, ...readStoredSiteSetting("pdp", map.get("pdp")) },
+        promoBanner: { ...DEFAULT_SITE_SETTINGS.promoBanner, ...readStoredSiteSetting("promoBanner", map.get("promoBanner")) },
+        system: { ...DEFAULT_SITE_SETTINGS.system, ...readStoredSiteSetting("system", map.get("system")) },
       };
     } catch (error) {
       if (process.env.NODE_ENV === "production") throw error;
@@ -230,7 +228,19 @@ export const getHeaderMenu = unstable_cache(
     try {
       const menu = await prisma.menu.findUnique({ where: { location: "HEADER" } });
       if (menu && Array.isArray(menu.itemsJson)) {
-        return menu.itemsJson as unknown as NavMenuItem[];
+        const links = new Map<string, NavMenuItem>();
+        for (const entry of menu.itemsJson) {
+          if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+          const { href, labelId, labelEn, badge } = entry;
+          if (typeof href !== "string" || !isPublicHeaderHref(href) ||
+              typeof labelId !== "string" || !labelId.trim() ||
+              typeof labelEn !== "string" || !labelEn.trim() || links.has(href)) continue;
+          links.set(href, {
+            href, labelId: labelId.trim(), labelEn: labelEn.trim(),
+            ...(typeof badge === "string" && badge.trim() ? { badge: badge.trim() } : {}),
+          });
+        }
+        return [...links.values()];
       }
       return DEFAULT_HEADER_MENU;
     } catch {

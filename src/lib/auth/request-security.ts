@@ -31,11 +31,13 @@ export function requireSameOrigin(request: Request): void {
   const origin = request.headers.get("origin");
   const referrer = request.headers.get("referer");
   const fetchSite = request.headers.get("sec-fetch-site");
-  if (
-    (origin !== null && origin !== expected) ||
-    fetchSite === "cross-site" ||
-    (origin === null && (fetchSite === "same-site" || (referrer !== null && URL.parse(referrer)?.origin !== expected)))
-  ) {
+  // Subdomains and requests without evidence of their source are outside the browser trust boundary.
+  const sourceMatches = origin !== null
+    ? origin === expected
+    : referrer !== null
+      ? URL.parse(referrer)?.origin === expected
+      : fetchSite === "same-origin";
+  if (!sourceMatches || fetchSite === "same-site" || fetchSite === "cross-site") {
     throw new RequestSecurityError(403, "Asal permintaan tidak diizinkan.");
   }
 }

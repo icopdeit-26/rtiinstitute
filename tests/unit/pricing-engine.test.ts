@@ -177,6 +177,22 @@ describe("Single Source of Truth Pricing Engine", () => {
     expect(bHigh.savingsAmount).toBe(15 * 4_250_000 - 35_000_000);
   });
 
+  it("moves the break-even point above capacity when each extra attendee has a surcharge", () => {
+    const tier = { ...I2_TIER, inhousePrice: 50_000_000, publicPrice: 1_000_000 };
+    const before = calculateBreakeven(tier, 79);
+    const at = calculateBreakeven(tier, 80);
+    expect(before.breakevenParticipants).toBe(80);
+    expect(before.recommendedFormat).toBe("PUBLIC");
+    expect(at.inhouseTotal).toBe(at.publicTotal);
+    expect(at.recommendedFormat).toBe("INHOUSE");
+
+    const fullFeeRules = {
+      ...DEFAULT_PRICING_RULES,
+      extraParticipant: { standardCapacity: 30, extraPercentOfPublic: 1 },
+    };
+    expect(calculateBreakeven(tier, 80, fullFeeRules).breakevenParticipants).toBeNull();
+  });
+
   it("computes 6-21% Annual Learning Partnership savings vs Rp 18.25 jt baseline", () => {
     const essential = calculatePartnershipSavings(12, 205_000_000);
     const strategic = calculatePartnershipSavings(60, 860_000_000);

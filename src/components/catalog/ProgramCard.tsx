@@ -21,6 +21,7 @@ import {
 import type { PublicProgramCardDTO } from "@/lib/catalog/queries";
 import { resolveProgramCoverImage } from "@/lib/catalog/categories";
 import { useApp } from "@/components/providers/AppProviders";
+import { TrainingRequirementBadge } from "./TrainingRequirementBadge";
 
 const LEVEL_LABELS: Record<string, string> = {
   BASIC: "Basic",
@@ -60,12 +61,12 @@ export function ProgramCard({
     addToCart,
     toggleCompare,
     compareList,
-    savedCodes,
+    savedPrograms,
     toggleSaved,
   } = useApp();
 
   const isCompared = compareList.some((c) => c.code === program.code);
-  const isSaved = savedCodes.includes(program.code);
+  const isSaved = savedPrograms.some((item) => item.code === program.code);
   const coverSrc = resolveProgramCoverImage(
     program.academy.code,
     program.code,
@@ -170,6 +171,12 @@ export function ProgramCard({
           ) : null}
         </div>
 
+        {program.trainingRequirement && (
+          <div className="mb-2">
+            <TrainingRequirementBadge requirement={program.trainingRequirement} />
+          </div>
+        )}
+
         {/* Title */}
         <h3 className="font-sans text-[15px] font-extrabold leading-snug text-[#0F2342] line-clamp-2 dark:text-white">
           <Link
@@ -234,7 +241,7 @@ export function ProgramCard({
 
           <button
             type="button"
-            onClick={() => toggleSaved(program.code)}
+            onClick={() => toggleSaved({ code: program.code, title: program.titleId, slug: program.slug })}
             aria-pressed={isSaved}
             title="Simpan program"
             aria-label={`Simpan ${program.titleId}`}

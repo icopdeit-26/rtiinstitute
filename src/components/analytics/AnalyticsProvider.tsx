@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { preferencesChanged, readBrowserPreferences } from "@/lib/analytics/browser-preferences";
 import {
   isValidGaMeasurementId,
   sanitizeAnalyticsParams,
@@ -17,28 +18,22 @@ declare global {
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
-function hasAnalyticsConsent(policyVersion: string): boolean {
-  try {
-    if (localStorage.getItem("rti_pdp_consent_v") !== policyVersion) return false;
-    const prefs = JSON.parse(localStorage.getItem("rti_pdp_prefs") ?? "{}") as {
-      analytics?: boolean;
-    };
-    return prefs.analytics === true;
-  } catch {
-    return false;
-  }
-}
-
 export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) {
   useEffect(() => {
     if (!isValidGaMeasurementId(GA_MEASUREMENT_ID)) return;
     const measurementId = GA_MEASUREMENT_ID;
     const disableKey = `ga-disable-${measurementId}` as const;
+    const siteUrl = `${window.location.origin}/`;
+    const pageContext = { page_location: siteUrl, page_referrer: siteUrl, page_title: "RTI Institute" };
+    let expirationTimer: ReturnType<typeof setTimeout> | undefined;
 
     const ensureGtagLoaded = () => {
-      const consent = hasAnalyticsConsent(policyVersion);
+      clearTimeout(expirationTimer);
+      const prefs = readBrowserPreferences();
+      const consent = prefs?.policyVersion === policyVersion && prefs.analytics;
       window[disableKey] = !consent;
       if (!consent) return false;
+      expirationTimer = setTimeout(ensureGtagLoaded, Math.min(2_147_483_647, prefs.expiresAt - Date.now()));
       if (document.getElementById("rti-ga4-script")) return true;
 
       window.dataLayer = window.dataLayer ?? [];
@@ -49,6 +44,7 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
       };
       window.gtag("js", new Date());
       window.gtag("config", measurementId, {
+        ...pageContext,
         anonymize_ip: true,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
@@ -58,6 +54,7 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
       const script = document.createElement("script");
       script.id = "rti-ga4-script";
       script.async = true;
+      script.referrerPolicy = "no-referrer";
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
       document.head.appendChild(script);
       return true;
@@ -76,14 +73,15 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
       }>;
       if (!custom.detail?.name) return;
       if (!ensureGtagLoaded() || typeof window.gtag !== "function") return;
-      window.gtag("event", custom.detail.name, sanitizeAnalyticsParams(custom.detail.params));
+      window.gtag("event", custom.detail.name, { ...sanitizeAnalyticsParams(custom.detail.params), ...pageContext });
     };
 
-    window.addEventListener("rti-consent-updated", onConsentChanged);
+    window.addEventListener(preferencesChanged, onConsentChanged);
     window.addEventListener("storage", onConsentChanged);
     window.addEventListener("rti:analytics", onAnalyticsEvent);
     return () => {
-      window.removeEventListener("rti-consent-updated", onConsentChanged);
+      clearTimeout(expirationTimer);
+      window.removeEventListener(preferencesChanged, onConsentChanged);
       window.removeEventListener("storage", onConsentChanged);
       window.removeEventListener("rti:analytics", onAnalyticsEvent);
       window[disableKey] = true;

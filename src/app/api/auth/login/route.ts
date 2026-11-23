@@ -12,7 +12,7 @@ import { prisma } from "@/lib/db/prisma";
 
 const LoginSchema = z.object({
   email: z.string().trim().email().max(254).toLowerCase(),
-  password: z.string().min(8).max(256),
+  password: z.string().min(8).max(72).refine((password) => !bcrypt.truncates(password)),
 });
 
 const DUMMY_PASSWORD_HASH = "$2b$12$tFs..nsOd5.6vnnYGpMOHusPzms5fMi8qZy/RPp076H0ZB1xzIKf6";

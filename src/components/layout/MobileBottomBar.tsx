@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { BookOpen, MessageCircle, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { BookOpen, Headphones, MessageCircle, Search, ShoppingBag } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -20,7 +20,8 @@ export function MobileBottomBar() {
     >
       <div className="grid grid-cols-5">
         <Link
-          href="/program?focus=search"
+          href="/program?focus=search#catalog-search"
+          onClick={() => document.getElementById("catalog-search")?.focus()}
           className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--royal)]"
         >
           <Search className="h-4 w-4" />
@@ -50,8 +51,8 @@ export function MobileBottomBar() {
           href="/kontak#konsultasi"
           className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--royal)]"
         >
-          <Sparkles className="h-4 w-4" />
-          Chat AI
+          <Headphones className="h-4 w-4" />
+          Konsultasi
         </Link>
         <a
           href={waUrl}

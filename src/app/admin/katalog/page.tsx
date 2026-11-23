@@ -1,16 +1,14 @@
-import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
-import { getAdminSession } from "@/lib/auth/session";
+import { requireAdminPagePermission } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/rbac";
 import { CatalogManagerClient } from "@/components/admin/CatalogManagerClient";
 
 export default async function AdminCatalogPage() {
-  const session = await getAdminSession();
-  if (!session || !session.totpVerified) redirect("/admin/login");
-  if (!hasPermission(session.roleCode, "catalog:read")) redirect("/admin");
+  const session = await requireAdminPagePermission("catalog:read");
 
   const canReadPricing = hasPermission(session.roleCode, "pricing:read");
   const canEditPricing = hasPermission(session.roleCode, "pricing:write");
+  const canPublishCatalog = hasPermission(session.roleCode, "catalog:publish");
 
   const [programs, tiers] = await Promise.all([
     prisma.program.findMany({
@@ -46,6 +44,7 @@ export default async function AdminCatalogPage() {
           taglineId: p.taglineId,
           level: p.level,
           days: Number(p.days),
+          updatedAt: p.updatedAt.toISOString(),
           status: p.status,
           priceTierKey: p.priceTierKey,
           inhousePrice: canReadPricing ? Number(p.priceOverrideInhouse ?? p.priceTier.inhousePrice) : null,
@@ -59,7 +58,8 @@ export default async function AdminCatalogPage() {
         }))}
         canEditPricing={canEditPricing}
         canEditCatalog={hasPermission(session.roleCode, "catalog:write")}
-        canImportCatalog={hasPermission(session.roleCode, "catalog:publish") && hasPermission(session.roleCode, "pricing:publish")}
+        canValidateCatalog={canPublishCatalog && canReadPricing}
+        canImportCatalog={canPublishCatalog && canEditPricing && hasPermission(session.roleCode, "pricing:publish")}
       />
     </div>
   );

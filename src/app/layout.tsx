@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import { headers } from "next/headers";
 import type { CSSProperties } from "react";
 import "./globals.css";
-import { getSiteSettings } from "@/lib/cms/settings";
+import { getClientSiteSettings, getSiteSettings } from "@/lib/cms/settings";
 import { getPriceAccessSession } from "@/lib/auth/price-access";
 import { getServerLocale } from "@/lib/i18n/locale";
 import { buildRootMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
@@ -83,7 +83,7 @@ export default async function RootLayout({
           {locale === "en" ? "Skip to main content" : "Lewati ke konten utama"}
         </a>
         <AppProviders
-          settings={settings}
+          settings={getClientSiteSettings(settings)}
           initialLocale={locale}
           initialPriceUnlocked={Boolean(priceAccess)}
         >

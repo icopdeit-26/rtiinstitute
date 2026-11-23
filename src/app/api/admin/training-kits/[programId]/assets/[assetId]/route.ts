@@ -3,7 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminPermission } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/rbac";
-import { recordAuditLog } from "@/lib/audit/logger";
+import { maskEmail } from "@/lib/utils";
 import { revalidateAllCatalogTags } from "@/lib/cms/settings";
 import { readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
 
@@ -36,29 +36,34 @@ export async function PATCH(
     if (!parsed.success) {
       return NextResponse.json({ error: "Payload tidak valid" }, { status: 400 });
     }
-    if (parsed.data.visibility === "PUBLIC_PREVIEW" && !hasPermission(session.roleCode, "catalog:publish")) {
+    const canPublish = hasPermission(session.roleCode, "catalog:publish");
+    if (!canPublish && parsed.data.visibility === "PUBLIC_PREVIEW") {
       return NextResponse.json({ error: "Izin publikasi materi ditolak" }, { status: 403 });
     }
+    const target = { id: assetId, programId, deletedAt: null, program: { deletedAt: null } } as const;
 
-    const updated = await prisma.programTrainingAsset.updateMany({
-      where: { id: assetId, programId, deletedAt: null },
-      data: parsed.data,
+    const status = await prisma.$transaction(async (tx) => {
+      const { count } = await tx.programTrainingAsset.updateMany({
+        where: { ...target, ...(!canPublish && { visibility: { not: "PUBLIC_PREVIEW" } }) },
+        data: parsed.data,
+      });
+      if (!count) return !canPublish && await tx.programTrainingAsset.count({ where: { ...target, visibility: "PUBLIC_PREVIEW" } }) ? 403 : 404;
+      await tx.auditLog.create({ data: {
+        actorId: session.userId,
+        actorEmail: maskEmail(session.email),
+        action: "TRAINING_ASSET_UPDATED",
+        entityType: "PROGRAM_TRAINING_ASSET",
+        entityId: assetId,
+        afterJson: parsed.data,
+        userAgent: request.headers.get("user-agent")?.slice(0, 250),
+      } });
+      return 200;
     });
-    if (updated.count === 0) {
-      return NextResponse.json({ error: "Aset tidak ditemukan" }, { status: 404 });
+    if (status !== 200) {
+      return NextResponse.json({ error: status === 403 ? "Izin publikasi materi ditolak" : "Aset tidak ditemukan" }, { status });
     }
 
-    await recordAuditLog({
-      actorId: session.userId,
-      actorEmail: session.email,
-      action: "TRAINING_ASSET_UPDATED",
-      entityType: "PROGRAM_TRAINING_ASSET",
-      entityId: assetId,
-      after: parsed.data,
-      userAgent: request.headers.get("user-agent"),
-    });
-
-    revalidateAllCatalogTags();
+    revalidateAllCatalogTags({ expire: 0 });
     return NextResponse.json({ ok: true });
   } catch (err) {
     return assetError(err);
@@ -83,29 +88,31 @@ export async function DELETE(
     if (!z.string().uuid().safeParse(programId).success || !z.string().uuid().safeParse(assetId).success) {
       return NextResponse.json({ error: "Aset tidak ditemukan" }, { status: 404 });
     }
-    const existing = await prisma.programTrainingAsset.findFirst({
-      where: { id: assetId, programId, deletedAt: null },
+    const canPublish = hasPermission(session.roleCode, "catalog:publish");
+    const target = { id: assetId, programId, deletedAt: null, program: { deletedAt: null } } as const;
+    const status = await prisma.$transaction(async (tx) => {
+      const [asset] = await tx.programTrainingAsset.updateManyAndReturn({
+        where: { ...target, ...(!canPublish && { visibility: { not: "PUBLIC_PREVIEW" } }) },
+        data: { deletedAt: new Date() },
+        select: { title: true, category: true },
+      });
+      if (!asset) return !canPublish && await tx.programTrainingAsset.count({ where: { ...target, visibility: "PUBLIC_PREVIEW" } }) ? 403 : 404;
+      await tx.auditLog.create({ data: {
+        actorId: session.userId,
+        actorEmail: maskEmail(session.email),
+        action: "TRAINING_ASSET_DELETED",
+        entityType: "PROGRAM_TRAINING_ASSET",
+        entityId: assetId,
+        beforeJson: asset,
+        userAgent: request.headers.get("user-agent")?.slice(0, 250),
+      } });
+      return 200;
     });
-    if (!existing) {
-      return NextResponse.json({ error: "Aset tidak ditemukan" }, { status: 404 });
+    if (status !== 200) {
+      return NextResponse.json({ error: status === 403 ? "Izin publikasi materi ditolak" : "Aset tidak ditemukan" }, { status });
     }
 
-    await prisma.programTrainingAsset.update({
-      where: { id: assetId },
-      data: { deletedAt: new Date() },
-    });
-
-    await recordAuditLog({
-      actorId: session.userId,
-      actorEmail: session.email,
-      action: "TRAINING_ASSET_DELETED",
-      entityType: "PROGRAM_TRAINING_ASSET",
-      entityId: assetId,
-      before: { title: existing.title, category: existing.category },
-      userAgent: request.headers.get("user-agent"),
-    });
-
-    revalidateAllCatalogTags();
+    revalidateAllCatalogTags({ expire: 0 });
     return NextResponse.json({ ok: true });
   } catch (err) {
     return assetError(err);
@@ -117,5 +124,6 @@ function assetError(error: unknown) {
   if (security) return security;
   const status = error instanceof Error && error.message === "FORBIDDEN" ? 403
     : error instanceof Error && error.message === "UNAUTHORIZED" ? 401 : 500;
+  if (status === 500) console.error("[API training asset mutation]", error instanceof Error ? error.name : "UnknownError");
   return NextResponse.json({ error: status === 500 ? "Gagal mengubah aset" : "Akses ditolak" }, { status });
 }

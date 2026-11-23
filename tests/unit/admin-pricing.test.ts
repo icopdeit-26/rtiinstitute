@@ -8,16 +8,18 @@ const fixture = vi.hoisted(() => ({
   requirePermission: vi.fn(),
   audit: vi.fn(),
   revalidate: vi.fn(),
+  transaction: vi.fn(),
 }));
 
 vi.mock("@/lib/db/prisma", () => ({
   prisma: {
     priceTier: { findUnique: fixture.findTier, update: fixture.updateTier },
     program: { findMany: fixture.findPrograms },
+    $transaction: fixture.transaction,
   },
 }));
 vi.mock("@/lib/auth/session", () => ({ requireAdminPermission: fixture.requirePermission }));
-vi.mock("@/lib/audit/logger", () => ({ recordAuditLog: fixture.audit }));
+vi.mock("@/lib/audit/logger", () => ({ writeAuditEntry: fixture.audit }));
 vi.mock("@/lib/cms/settings", () => ({ revalidateAllCatalogTags: fixture.revalidate }));
 
 const currentTier = {
@@ -32,7 +34,7 @@ const currentTier = {
 function submit(changes: Record<string, unknown> = {}) {
   return PUT(new Request("http://127.0.0.1/api/admin/pricing", {
     method: "PUT",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", Origin: "http://127.0.0.1" },
     body: JSON.stringify({
       key: currentTier.key,
       inhousePrice: currentTier.inhousePrice,
@@ -50,6 +52,7 @@ describe("admin pricing simulator", () => {
     fixture.findTier.mockResolvedValue(currentTier);
     fixture.findPrograms.mockResolvedValue([{ id: "fixture-program", code: "TEST-1", titleId: "Test program" }]);
     fixture.updateTier.mockResolvedValue({ ...currentTier, publicPrice: null });
+    fixture.transaction.mockImplementation((work) => work({ priceTier: { update: fixture.updateTier } }));
   });
 
   it("reports public-only impact and never writes during simulation", async () => {
@@ -84,7 +87,7 @@ describe("admin pricing simulator", () => {
       where: { key: "I2", deletedAt: null, updatedAt: currentTier.updatedAt },
       data: { inhousePrice: 18_250_000, publicPrice: null },
     });
-    expect(fixture.audit).toHaveBeenCalledWith(expect.objectContaining({
+    expect(fixture.audit).toHaveBeenCalledWith({ priceTier: { update: fixture.updateTier } }, expect.objectContaining({
       action: "PRICE_TIER_UPDATED",
       after: { key: "I2", inhousePrice: 18_250_000, publicPrice: null, affectedPrograms: 1 },
     }));

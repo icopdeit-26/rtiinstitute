@@ -8,6 +8,7 @@ import { hasPermission } from "@/lib/auth/rbac";
 import { requestSecurityResponse, requireSameOrigin, readJsonBody } from "@/lib/auth/request-security";
 import { readMultipartForm } from "@/lib/http/multipart";
 import { revalidateAllCatalogTags } from "@/lib/cms/settings";
+import { maskEmail } from "@/lib/utils";
 import {
   inspectTrainingFile,
   MAX_TRAINING_ASSET_BYTES,
@@ -108,15 +109,17 @@ export async function POST(request: Request, context: { params: Promise<{ progra
       await tx.auditLog.create({
         data: {
           actorId: session.userId,
+          actorEmail: maskEmail(session.email),
           action: "TRAINING_ASSET_ADDED",
           entityType: "PROGRAM_TRAINING_ASSET",
           entityId: assetId,
           afterJson: { programCode: program.code, category: metadata.category, visibility },
+          userAgent: request.headers.get("user-agent")?.slice(0, 250),
         },
       });
       return created;
     });
-    revalidateAllCatalogTags();
+    revalidateAllCatalogTags({ expire: 0 });
     return NextResponse.json({ ok: true, asset }, { status: 201 });
   } catch (error) {
     if (error instanceof UploadTooLarge) {

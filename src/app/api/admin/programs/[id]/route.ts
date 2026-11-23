@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminPermission } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/rbac";
+import { readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
 import { createContentVersion, recordAuditLog } from "@/lib/audit/logger";
 import { revalidateAllCatalogTags } from "@/lib/cms/settings";
 import { recordProgramSlugChange } from "@/lib/seo/program-redirect";
@@ -35,6 +36,7 @@ const PatchProgramSchema = ProgramFieldsSchema.extend({
   action: z.enum(["UPDATE", "DUPLICATE", "ROLLBACK"]).default("UPDATE"),
   versionNo: z.number().int().positive().optional(),
   note: z.string().max(240).optional(),
+  expectedUpdatedAt: z.iso.datetime().optional(),
 }).refine((value) => value.action !== "ROLLBACK" || value.versionNo !== undefined, {
   path: ["versionNo"],
   message: "Pilih versi yang ingin dipulihkan",
@@ -48,6 +50,7 @@ export async function GET(
     const session = await requireAdminPermission("catalog:read");
     const canReadPricing = hasPermission(session.roleCode, "pricing:read");
     const { id } = await context.params;
+    if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Program tidak ditemukan" }, { status: 404 });
     const [program, versions] = await Promise.all([
       prisma.program.findUnique({
         where: { id, deletedAt: null },
@@ -88,9 +91,11 @@ export async function PATCH(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    requireSameOrigin(request);
     const session = await requireAdminPermission("catalog:write");
     const { id } = await context.params;
-    const body = await request.json().catch(() => null);
+    if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Program tidak ditemukan" }, { status: 404 });
+    const body = await readJsonBody(request, 512 * 1024);
     const parsed = PatchProgramSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -104,7 +109,10 @@ export async function PATCH(
       return NextResponse.json({ error: "Program tidak ditemukan" }, { status: 404 });
     }
 
-    const { action, versionNo, note, ...requestedFields } = parsed.data;
+    const { action, versionNo, note, expectedUpdatedAt, ...requestedFields } = parsed.data;
+    if (expectedUpdatedAt && Date.parse(expectedUpdatedAt) !== existing.updatedAt.getTime()) {
+      return NextResponse.json({ error: "Program telah berubah. Muat ulang sebelum menyimpan." }, { status: 409 });
+    }
 
     if (action === "DUPLICATE") {
       const copyCode = `${existing.code}-COPY-${randomUUID().slice(0, 8).toUpperCase()}`;
@@ -268,6 +276,8 @@ export async function PATCH(
       },
     });
   } catch (err) {
+    const rejected = requestSecurityResponse(err);
+    if (rejected) return rejected;
     if (err instanceof Error && (err.message === "UNAUTHORIZED" || err.message === "FORBIDDEN")) {
       return NextResponse.json({ error: "Akses ditolak" }, { status: err.message === "FORBIDDEN" ? 403 : 401 });
     }

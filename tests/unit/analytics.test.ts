@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { readBrowserPreferences } from "@/lib/analytics/browser-preferences";
 import {
   isValidGaMeasurementId,
   sanitizeAnalyticsParams,
@@ -32,5 +33,20 @@ describe("Consent-Gated PII-Free Analytics Utilities", () => {
       program_count: 3,
       safe_flag: true,
     });
+  });
+
+  it("honors optional browser preferences only while their recorded expiry is active", () => {
+    const preferences = { policyVersion: "v2", analytics: true, marketing: false, expiresAt: Date.now() + 60_000 };
+    const getItem = vi.fn().mockReturnValue(JSON.stringify(preferences));
+    vi.stubGlobal("localStorage", { getItem });
+    try {
+      expect(readBrowserPreferences()).toEqual(preferences);
+      getItem.mockReturnValue(JSON.stringify({ ...preferences, expiresAt: 0 }));
+      expect(readBrowserPreferences()).toBeNull();
+      getItem.mockReturnValue(JSON.stringify({ analytics: true }));
+      expect(readBrowserPreferences()).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

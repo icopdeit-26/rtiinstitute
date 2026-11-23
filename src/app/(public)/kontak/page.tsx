@@ -70,7 +70,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section id="konsultasi" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <section id="konsultasi" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="rti-card p-6 lg:col-span-7">
             <h2 className="font-sans text-xl font-bold text-[var(--text-primary)]">
@@ -83,9 +83,9 @@ export default async function ContactPage() {
                   <p className="font-bold text-[var(--text-primary)]">
                     Business &amp; Training Consultation
                   </p>
-                  <p className="text-[var(--text-secondary)]">
+                  <a href={`tel:${settings.contact.consultationPhoneDisplay.replace(/[^\d+]/g, "")}`} className="text-[var(--text-secondary)] hover:underline">
                     {settings.contact.consultationPhoneDisplay}
-                  </p>
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -110,7 +110,9 @@ export default async function ContactPage() {
                   <p className="font-bold text-[var(--text-primary)]">
                     {isEn ? "Official Email" : "Email Resmi"}
                   </p>
-                  <p className="text-[var(--text-secondary)]">{settings.contact.email}</p>
+                  <a href={`mailto:${settings.contact.email}`} className="text-[var(--text-secondary)] hover:underline">
+                    {settings.contact.email}
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">

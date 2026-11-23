@@ -20,7 +20,7 @@ import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured
 
 const FILTER_QUERY_KEYS = [
   "q", "category", "academy", "cluster", "level", "days", "duration",
-  "format", "segment", "regulation", "flagship", "lang", "sort", "page",
+  "format", "segment", "regulation", "flagship", "lang", "sort", "page", "mandatory",
 ] as const;
 
 export async function generateMetadata({
@@ -90,6 +90,7 @@ export default async function ProgramExplorerPage({
   const [results, facets] = await Promise.all([
     queryPublicPrograms({
       q: pick("q"),
+      mandatory: pick("mandatory"),
       category: pick("category"),
       academy: pick("academy"),
       cluster: pick("cluster"),

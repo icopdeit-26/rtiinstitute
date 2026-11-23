@@ -361,13 +361,11 @@ export function calculateBreakeven(
   const safeP = Math.max(1, Math.floor(participants || 1));
   const { inhousePrice, publicPrice } = resolveProgramUnitPrices(tier, overrides);
 
-  const extraParticipants =
-    safeP > rules.extraParticipant.standardCapacity
-      ? safeP - rules.extraParticipant.standardCapacity
-      : 0;
+  const { standardCapacity, extraPercentOfPublic } = rules.extraParticipant;
+  const extraParticipants = Math.max(0, safeP - standardCapacity);
   const extraFee =
     extraParticipants > 0 && publicPrice
-      ? Math.round(extraParticipants * publicPrice * rules.extraParticipant.extraPercentOfPublic)
+      ? extraParticipants * publicPrice * extraPercentOfPublic
       : 0;
 
   const inhouseTotal = inhousePrice + extraFee;
@@ -387,7 +385,14 @@ export function calculateBreakeven(
     };
   }
 
-  const breakevenParticipants = Math.ceil(inhousePrice / publicPrice);
+  const baseParticipants = inhousePrice / publicPrice;
+  // Beyond capacity, each added participant increases both prices and narrows
+  // the gap only by the share of the public price excluded from the surcharge.
+  const breakevenParticipants = baseParticipants <= standardCapacity
+    ? Math.ceil(baseParticipants)
+    : extraPercentOfPublic < 1
+      ? Math.ceil(standardCapacity + (baseParticipants - standardCapacity) / (1 - extraPercentOfPublic))
+      : null;
   const recommendedFormat = inhouseTotal <= publicTotal ? "INHOUSE" : "PUBLIC";
   const savingsAmount = Math.abs(publicTotal - inhouseTotal);
   const higher = Math.max(publicTotal, inhouseTotal);

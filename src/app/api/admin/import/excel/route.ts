@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     if (!hasPermission(session.roleCode, "pricing:read")) throw new Error("FORBIDDEN");
     const formData = await readMultipartForm(request, MAX_CATALOG_WORKBOOK_BYTES + 64 * 1024);
     const file = formData.get("file");
-    const dryRun = formData.get("dryRun") === "true";
+    const dryRun = formData.get("dryRun") !== "false";
     if (!dryRun && (!hasPermission(session.roleCode, "pricing:write") || !hasPermission(session.roleCode, "pricing:publish"))) {
       throw new Error("FORBIDDEN");
     }
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
         ...report, error: "Tidak ada perubahan katalog yang disimpan. Perbaiki baris yang bermasalah.",
       }, { status: 422 });
     }
-    if (!dryRun) revalidateAllCatalogTags();
+    if (!dryRun) revalidateAllCatalogTags({ expire: 0 });
     return NextResponse.json(report);
   } catch (err) {
     const rejected = requestSecurityResponse(err);

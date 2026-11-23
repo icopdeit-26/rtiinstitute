@@ -1,18 +1,53 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { GitCompareArrows, X } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 import { Modal } from "@/components/shared/Modal";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
 import { LevelBadge } from "@/components/shared/LevelBadge";
+import type { PublicProgramCardDTO } from "@/lib/catalog/queries";
+import type { PublishedPrice } from "@/lib/pricing/visibility";
 
 export function CompareDrawer() {
   const { compareList, toggleCompare, clearCompare, canViewPrices, priceMode } = useApp();
   const [modalOpen, setModalOpen] = useState(false);
+  const [refreshed, setRefreshed] = useState<{ key: string; items: PublicProgramCardDTO[] }>();
+  const missingPrices = useMemo(() => compareList
+    .filter((item) => item.inhousePrice.kind !== priceMode || (item.publicPrice && item.publicPrice.kind !== priceMode))
+    .map(({ id, code }) => ({ id, code })), [compareList, priceMode]);
+  const refreshKey = modalOpen && canViewPrices && missingPrices.length ? JSON.stringify([priceMode, missingPrices]) : null;
+
+  useEffect(() => {
+    if (!refreshKey) return;
+    const controller = new AbortController();
+    void Promise.allSettled(missingPrices.map(async ({ id, code }) => {
+      const query = new URLSearchParams({ q: code });
+      const response = await fetch(`/api/catalog/programs?${query}`, { signal: controller.signal });
+      if (!response.ok) return undefined;
+      const data = await response.json() as { items: PublicProgramCardDTO[] };
+      return data.items.find((item) => item.id === id);
+    })).then((results) => {
+      if (controller.signal.aborted) return;
+      const items = results.flatMap((result) => result.status === "fulfilled" && result.value ? [result.value] : []);
+      setRefreshed({ key: refreshKey, items });
+    });
+    return () => controller.abort();
+  }, [missingPrices, refreshKey]);
+
+  function renderPrice(price: PublishedPrice | null, code: string) {
+    if (price && canViewPrices && price.kind !== priceMode) {
+      return <span>{refreshed?.key === refreshKey ? "Estimasi belum tersedia" : "Memuat estimasi…"}</span>;
+    }
+    return <GatedPriceValue price={price && (canViewPrices ? price : { kind: "locked" })} contextLabel={`Perbandingan ${code}`} />;
+  }
 
   if (compareList.length === 0) return null;
+  const programs = compareList.map((item) => {
+    const current = refreshed?.key === refreshKey && refreshed.items.find((row) => row.id === item.id);
+    return current ? { ...item, inhousePrice: current.inhousePrice, publicPrice: current.publicPrice } : item;
+  });
 
   return (
     <>
@@ -129,21 +164,17 @@ export function CompareDrawer() {
                   </tr>
                   <tr>
                     <td className="py-3 pr-3 font-semibold text-[var(--text-secondary)]">Harga In-House</td>
-                    {compareList.map((p) => (
+                    {programs.map((p) => (
                       <td key={p.code} className="px-3 py-3 font-extrabold text-[var(--text-primary)]">
-                        <GatedPriceValue
-                          price={canViewPrices && p.inhousePrice.kind === priceMode ? p.inhousePrice : { kind: "locked" }}
-                          contextLabel={`Perbandingan ${p.code}`}
-                        />
+                        {renderPrice(p.inhousePrice, p.code)}
                       </td>
                     ))}
                   </tr>
                   <tr>
                     <td className="py-3 pr-3 font-semibold text-[var(--text-secondary)]">Harga Publik / Org</td>
-                    {compareList.map((p) => (
+                    {programs.map((p) => (
                       <td key={p.code} className="px-3 py-3">
-                        <GatedPriceValue price={p.publicPrice && (canViewPrices && p.publicPrice.kind === priceMode
-                          ? p.publicPrice : { kind: "locked" })} contextLabel={`Perbandingan ${p.code}`} />
+                        {renderPrice(p.publicPrice, p.code)}
                       </td>
                     ))}
                   </tr>

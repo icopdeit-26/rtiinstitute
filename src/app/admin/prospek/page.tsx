@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import type { LeadStage } from "@prisma/client";
-import { getAdminSession } from "@/lib/auth/session";
-import { hasPermission } from "@/lib/auth/rbac";
+import type { LeadStage, PublicLeadKind } from "@prisma/client";
+import { requireAdminPagePermission } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 
 const pageSize = 30;
@@ -23,9 +21,7 @@ export default async function PublicLeadsPage({
 }: {
   searchParams: Promise<{ after?: string; reference?: string; stage?: string }>;
 }) {
-  const session = await getAdminSession();
-  if (!session?.totpVerified) redirect("/admin/login");
-  if (!hasPermission(session.roleCode, "crm:manage")) redirect("/admin");
+  await requireAdminPagePermission("crm:manage");
 
   const { after, reference: rawReference, stage: rawStage } = await searchParams;
   const reference = typeof rawReference === "string" ? rawReference.trim().slice(0, 64).toUpperCase() : "";
@@ -38,7 +34,7 @@ export default async function PublicLeadsPage({
       ? after
       : undefined;
 
-  const [results, allSummaryRows] = await Promise.all([
+  const [results, summary, sources] = await Promise.all([
     prisma.publicLeadSubmission.findMany({
       where: {
         lead: {
@@ -66,44 +62,39 @@ export default async function PublicLeadsPage({
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       take: pageSize + 1,
     }),
-    prisma.publicLeadSubmission.findMany({
-      where: { lead: { deletedAt: null } },
-      select: {
-        kind: true,
-        lead: { select: { stage: true, utmJson: true } },
-      },
-    }),
+    prisma.$queryRaw<{ kind: PublicLeadKind; stage: LeadStage; total: bigint }[]>`
+      SELECT submission.kind::text, lead.stage::text, COUNT(*) AS total
+      FROM "PublicLeadSubmission" submission JOIN "Lead" lead ON lead.id = submission."leadId"
+      WHERE lead."deletedAt" IS NULL
+      GROUP BY submission.kind, lead.stage
+    `,
+    prisma.$queryRaw<{ source: string; total: bigint }[]>`
+      SELECT COALESCE(NULLIF(lower(left(btrim(lead."utmJson"->>'utm_source'), 80)), ''), 'direct / organic') AS source,
+        COUNT(*) AS total
+      FROM "PublicLeadSubmission" submission JOIN "Lead" lead ON lead.id = submission."leadId"
+      WHERE lead."deletedAt" IS NULL
+      GROUP BY 1
+      ORDER BY total DESC, source
+      LIMIT 5
+    `,
   ]);
 
   const visible = results.slice(0, pageSize);
   const nextCursor = results.length > pageSize ? visible.at(-1)?.id : undefined;
 
   // Funnel KPI Calculations
-  const totalLeads = allSummaryRows.length;
-  const activePipeline = allSummaryRows.filter((r) =>
-    ["QUALIFIED", "QUOTE_SENT", "NEGOTIATION"].includes(r.lead.stage)
-  ).length;
-  const wonCount = allSummaryRows.filter((r) =>
-    ["WON", "DELIVERED", "RENEWAL_UPSELL"].includes(r.lead.stage)
-  ).length;
+  const totalLeads = summary.reduce((sum, { total }) => sum + Number(total), 0);
+  const activePipeline = summary.reduce((sum, { stage, total }) =>
+    ["QUALIFIED", "QUOTE_SENT", "NEGOTIATION"].includes(stage) ? sum + Number(total) : sum, 0);
+  const wonCount = summary.reduce((sum, { stage, total }) =>
+    ["WON", "DELIVERED", "RENEWAL_UPSELL"].includes(stage) ? sum + Number(total) : sum, 0);
   const conversionRate = totalLeads > 0 ? Math.round((wonCount / totalLeads) * 100) : 0;
 
-  const kindCounts = allSummaryRows.reduce<Record<string, number>>((acc, row) => {
-    acc[row.kind] = (acc[row.kind] ?? 0) + 1;
+  const kindCounts = summary.reduce<Record<string, number>>((acc, { kind, total }) => {
+    acc[kind] = (acc[kind] ?? 0) + Number(total);
     return acc;
   }, {});
-
-  const utmCounts = allSummaryRows.reduce<Record<string, number>>((acc, row) => {
-    const utm = row.lead.utmJson as Record<string, unknown> | null;
-    const source = typeof utm?.utm_source === "string" && utm.utm_source.trim()
-      ? utm.utm_source.trim().toLowerCase()
-      : "direct / organic";
-    acc[source] = (acc[source] ?? 0) + 1;
-    return acc;
-  }, {});
-  const topSources = Object.entries(utmCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
+  const topSources = sources.map(({ source, total }) => [source, Number(total)] as const);
 
   return (
     <section className="space-y-6">

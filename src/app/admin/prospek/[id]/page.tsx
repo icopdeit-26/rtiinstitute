@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { z } from "zod";
-import { getAdminSession } from "@/lib/auth/session";
-import { hasPermission } from "@/lib/auth/rbac";
+import { requireAdminPagePermission } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 import { ProspectActions } from "@/components/admin/ProspectActions";
 
 export default async function PublicLeadDetails({ params }: { params: Promise<{ id: string }> }) {
-  const session = await getAdminSession();
-  if (!session?.totpVerified) redirect("/admin/login");
-  if (!hasPermission(session.roleCode, "crm:manage")) redirect("/admin");
+  const session = await requireAdminPagePermission("crm:manage");
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
   const submission = await prisma.publicLeadSubmission.findFirst({

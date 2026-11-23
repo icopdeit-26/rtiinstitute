@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+const activeDialogs = new Set<HTMLDialogElement>();
+let originalBodyOverflow = "";
+
 export function Modal({ label, className, onClose, children }: {
   label: string;
   className: string;
@@ -13,12 +16,16 @@ export function Modal({ label, className, onClose, children }: {
   useEffect(() => {
     const dialog = ref.current!;
     const opener = document.activeElement;
-    const originalOverflow = document.body.style.overflow;
     dialog.showModal();
-    document.body.style.overflow = "hidden";
+    if (activeDialogs.size === 0) {
+      originalBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+    }
+    activeDialogs.add(dialog);
     return () => {
       if (dialog.open) dialog.close();
-      document.body.style.overflow = originalOverflow;
+      activeDialogs.delete(dialog);
+      if (activeDialogs.size === 0) document.body.style.overflow = originalBodyOverflow;
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
   }, []);

@@ -18,7 +18,7 @@ const fixture = vi.hoisted(() => ({
 
 vi.mock("@/lib/db/prisma", () => ({ prisma: { ...fixture.db, $transaction: fixture.transaction } }));
 vi.mock("@/lib/auth/session", () => ({ requireAdminPermission: fixture.requirePermission }));
-vi.mock("@/lib/audit/logger", () => ({ recordAuditLog: fixture.audit }));
+vi.mock("@/lib/audit/logger", () => ({ writeAuditEntry: fixture.audit }));
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn, revalidateTag: fixture.revalidate }));
 
 const testId = "11111111-1111-4111-8111-111111111111";
@@ -26,7 +26,7 @@ const testId = "11111111-1111-4111-8111-111111111111";
 function payload(path: string, method: "PUT" | "PATCH", body: object) {
   return new Request(`http://127.0.0.1/api/admin/${path}`, {
     method,
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", Origin: "http://127.0.0.1" },
     body: JSON.stringify(body),
   });
 }
@@ -68,7 +68,7 @@ describe("admin content controls", () => {
     expect(fixture.db.segment.update).toHaveBeenCalledWith({
       where: { id: testId, deletedAt: null }, data: { status: "PUBLISHED", publishedAt: expect.any(Date) },
     });
-    expect(fixture.audit).toHaveBeenCalledWith(expect.objectContaining({
+    expect(fixture.audit).toHaveBeenCalledWith(fixture.db, expect.objectContaining({
       action: "SEGMENT_UPDATED", after: { slug: "segmen-uji", status: "PUBLISHED" },
     }));
   });

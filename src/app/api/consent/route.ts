@@ -1,14 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { getPublicFormRetentionDays } from "@/lib/config/runtime-environment";
 import { isSecureRequest } from "@/lib/auth/session-cookie";
-import { formError, preferencePolicyHash, publicConsentFingerprint, readPublicForm } from "@/lib/leads/public-submissions";
+import { formError, publicConsentFingerprint, readPublicForm } from "@/lib/leads/public-submissions";
+import { ATTRIBUTION_COOKIE, CONSENT_SESSION_COOKIE, issueBrowserConsent, verifyBrowserConsent } from "@/lib/analytics/server-consent";
 
 const ConsentSchema = z.object({
-  sessionId: z.string().min(6).max(128).optional(),
   categories: z.object({
     essential: z.literal(true),
     analytics: z.boolean(),
@@ -28,10 +30,9 @@ export async function POST(request: Request) {
 
     const settings = await getSiteSettings();
     const jar = await cookies();
-    const previous = jar.get("rti_consent_session")?.value;
-    const sessionId = previous && /^sid_[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(previous)
-      ? previous : `sid_${randomUUID()}`;
-    const saved = await prisma.$transaction(async tx => {
+    const previous = verifyBrowserConsent(jar.get(CONSENT_SESSION_COOKIE)?.value);
+    const sessionId = previous?.sessionId ?? `sid_${randomUUID()}`;
+    const savePreferences = () => prisma.$transaction(async tx => {
       await tx.consentRecord.updateMany({
         where: { sessionId, revokedAt: null, contactId: null, publicSubmission: null },
         data: { revokedAt: new Date() },
@@ -46,19 +47,25 @@ export async function POST(request: Request) {
         },
       });
     }, { isolationLevel: "Serializable" });
-    const cookieOptions = {
-      httpOnly: true, secure: isSecureRequest(request), sameSite: "lax" as const, path: "/", maxAge: 180 * 86_400,
-    };
-    jar.set("rti_consent_session", sessionId, cookieOptions);
-    jar.set("rti_analytics_allowed", parsed.data.categories.analytics ? preferencePolicyHash(settings.pdp.policyVersion) : "", {
-      ...cookieOptions, maxAge: parsed.data.categories.analytics ? cookieOptions.maxAge : 0,
+    const saved = await savePreferences().catch((error: unknown) => {
+      // Another tab may have just updated these preferences.
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") return savePreferences();
+      throw error;
     });
-    if (!parsed.data.categories.analytics) jar.set("rti_utm", "", { ...cookieOptions, maxAge: 0 });
+    const maxAge = Math.min(180, getPublicFormRetentionDays() ?? 180) * 86_400;
+    const expiresAt = new Date(saved.consentedAt.getTime() + maxAge * 1000);
+    const cookieOptions = {
+      httpOnly: true, secure: isSecureRequest(request), sameSite: "lax" as const, path: "/", maxAge,
+    };
+    jar.set(CONSENT_SESSION_COOKIE, issueBrowserConsent(sessionId, saved.policyVersion, expiresAt.getTime(),
+      parsed.data.categories.analytics), cookieOptions);
+    if (jar.has("rti_analytics_allowed")) jar.set("rti_analytics_allowed", "", { ...cookieOptions, maxAge: 0 });
+    jar.set(ATTRIBUTION_COOKIE, "", { ...cookieOptions, maxAge: 0 });
 
     return NextResponse.json({
-      id: saved.id,
       policyVersion: saved.policyVersion,
       consentedAt: saved.consentedAt,
+      expiresAt,
     });
   } catch (error) {
     return formError(error, "Gagal menyimpan preferensi privasi", "consent");

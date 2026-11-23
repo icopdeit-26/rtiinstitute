@@ -4,13 +4,13 @@ import { notificationWorkerAuthorized, processLeadNotifications } from "@/lib/le
 const headers = { "Cache-Control": "private, no-store" };
 
 export async function POST(request: Request) {
-  const token = process.env.RTI_NOTIFICATION_WORKER_TOKEN ?? "";
+  const token = process.env.RTI_NOTIFICATION_WORKER_TOKEN?.trim() ?? "";
   if (token.length < 32 || !notificationWorkerAuthorized(request.headers.get("authorization"), token)) {
     return NextResponse.json({ error: "Akses ditolak" }, { status: 401, headers });
   }
-  const relay = URL.parse(process.env.RTI_NOTIFICATION_WEBHOOK_URL ?? "");
-  const secret = process.env.RTI_NOTIFICATION_WEBHOOK_SECRET ?? "";
-  if (!relay || relay.protocol !== "https:" || relay.username || relay.password || secret.length < 32) {
+  const relay = URL.parse(process.env.RTI_NOTIFICATION_WEBHOOK_URL?.trim() ?? "");
+  const secret = process.env.RTI_NOTIFICATION_WEBHOOK_SECRET?.trim() ?? "";
+  if (!relay || relay.protocol !== "https:" || relay.username || relay.password || relay.hash || secret.length < 32) {
     return NextResponse.json({ error: "Relay belum siap" }, { status: 503, headers });
   }
   try {

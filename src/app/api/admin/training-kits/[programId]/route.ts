@@ -4,6 +4,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminPermission } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/rbac";
+import { readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
 import { createContentVersion, recordAuditLog } from "@/lib/audit/logger";
 import { revalidateAllCatalogTags } from "@/lib/cms/settings";
 import {
@@ -31,6 +32,7 @@ const ChecklistSchema = z.object({
 });
 
 const UpdateKitSchema = z.object({
+  expectedUpdatedAt: z.iso.datetime().optional(),
   syllabus: z.array(SessionSchema).optional(),
   checklist: ChecklistSchema.optional(),
   deliverables: z.array(z.string()).optional(),
@@ -46,9 +48,10 @@ export async function GET(
   try {
     await requireAdminPermission("catalog:read");
     const { programId } = await context.params;
+    if (!z.uuid().safeParse(programId).success) return NextResponse.json({ error: "Program tidak ditemukan" }, { status: 404 });
 
     const program = await prisma.program.findUnique({
-      where: { id: programId },
+      where: { id: programId, deletedAt: null },
       include: {
         academy: { select: { code: true, shortName: true, colorHex: true } },
         trainingAssets: {
@@ -86,6 +89,8 @@ export async function GET(
         id: program.id,
         code: program.code,
         slug: program.slug,
+        status: program.status,
+        updatedAt: program.updatedAt.toISOString(),
         titleId: program.titleId,
         level: program.level,
         days: Number(program.days),
@@ -105,8 +110,11 @@ export async function GET(
       })),
     });
   } catch (err) {
-    const code = err instanceof Error && err.message === "FORBIDDEN" ? 403 : 401;
-    return NextResponse.json({ error: "Akses ditolak" }, { status: code });
+    if (err instanceof Error && (err.message === "UNAUTHORIZED" || err.message === "FORBIDDEN")) {
+      return NextResponse.json({ error: "Akses ditolak" }, { status: err.message === "FORBIDDEN" ? 403 : 401 });
+    }
+    console.error("[API training-kits GET]", err instanceof Error ? err.name : "UnknownError");
+    return NextResponse.json({ error: "Gagal memuat silabus & perangkat" }, { status: 500 });
   }
 }
 
@@ -115,6 +123,7 @@ export async function PUT(
   context: { params: Promise<{ programId: string }> }
 ) {
   try {
+    requireSameOrigin(request);
     const session = await requireAdminPermission("catalog:read");
     if (
       !hasPermission(session.roleCode, "catalog:write") &&
@@ -124,7 +133,8 @@ export async function PUT(
     }
 
     const { programId } = await context.params;
-    const body = await request.json();
+    if (!z.uuid().safeParse(programId).success) return NextResponse.json({ error: "Program tidak ditemukan" }, { status: 404 });
+    const body = await readJsonBody(request, 512 * 1024);
     const parsed = UpdateKitSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -133,36 +143,38 @@ export async function PUT(
       );
     }
 
-    const existing = await prisma.program.findUnique({ where: { id: programId } });
+    const existing = await prisma.program.findUnique({
+      where: { id: programId, deletedAt: null },
+      select: { code: true, updatedAt: true },
+    });
     if (!existing) {
       return NextResponse.json({ error: "Program tidak ditemukan" }, { status: 404 });
     }
+    const { expectedUpdatedAt, syllabus, checklist, ...fields } = parsed.data;
+    if (expectedUpdatedAt && Date.parse(expectedUpdatedAt) !== existing.updatedAt.getTime()) {
+      return NextResponse.json({ error: "Silabus telah berubah. Muat ulang sebelum menyimpan." }, { status: 409 });
+    }
 
-    const updated = await prisma.program.update({
-      where: { id: programId },
-      data: {
-        ...(parsed.data.syllabus !== undefined
-          ? { syllabusJson: parsed.data.syllabus as unknown as Prisma.InputJsonValue }
-          : {}),
-        ...(parsed.data.checklist !== undefined
-          ? { trainingChecklistJson: parsed.data.checklist as unknown as Prisma.InputJsonValue }
-          : {}),
-        ...(parsed.data.deliverables !== undefined ? { deliverables: parsed.data.deliverables } : {}),
-        ...(parsed.data.method !== undefined ? { method: parsed.data.method } : {}),
-        ...(parsed.data.activities !== undefined ? { activities: parsed.data.activities } : {}),
-        ...(parsed.data.evaluation !== undefined ? { evaluation: parsed.data.evaluation } : {}),
-      },
-    });
-
-    await createContentVersion({
-      entityType: "PROGRAM_TRAINING_KIT",
-      entityId: programId,
-      snapshot: {
-        syllabusJson: updated.syllabusJson,
-        trainingChecklistJson: updated.trainingChecklistJson,
-      },
-      createdById: session.userId,
-      note: "Pembaruan silabus & checklist perangkat training",
+    const updated = await prisma.$transaction(async (tx) => {
+      const program = await tx.program.update({
+        where: { id: programId, deletedAt: null, updatedAt: existing.updatedAt },
+        data: {
+          ...fields,
+          syllabusJson: syllabus,
+          trainingChecklistJson: checklist,
+        },
+      });
+      await createContentVersion({
+        entityType: "PROGRAM_TRAINING_KIT",
+        entityId: programId,
+        snapshot: {
+          syllabusJson: program.syllabusJson,
+          trainingChecklistJson: program.trainingChecklistJson,
+        },
+        createdById: session.userId,
+        note: "Pembaruan silabus & checklist perangkat training",
+      }, tx);
+      return program;
     });
 
     await recordAuditLog({
@@ -178,11 +190,20 @@ export async function PUT(
       userAgent: request.headers.get("user-agent"),
     });
 
-    revalidateAllCatalogTags();
-    return NextResponse.json({ ok: true });
+    revalidateAllCatalogTags({ expire: 0 });
+    return NextResponse.json({
+      ok: true,
+      updatedAt: updated.updatedAt.toISOString(),
+      hasCustomSyllabus: Array.isArray(updated.syllabusJson) && updated.syllabusJson.length > 0,
+    });
   } catch (err) {
+    const rejected = requestSecurityResponse(err);
+    if (rejected) return rejected;
     if (err instanceof Error && (err.message === "UNAUTHORIZED" || err.message === "FORBIDDEN")) {
       return NextResponse.json({ error: "Akses ditolak" }, { status: err.message === "FORBIDDEN" ? 403 : 401 });
+    }
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+      return NextResponse.json({ error: "Silabus telah berubah. Muat ulang sebelum menyimpan." }, { status: 409 });
     }
     console.error("[API training-kits PUT]", err instanceof Error ? err.name : "UnknownError");
     return NextResponse.json({ error: "Gagal menyimpan silabus & perangkat" }, { status: 500 });

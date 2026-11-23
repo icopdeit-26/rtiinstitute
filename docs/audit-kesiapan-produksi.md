@@ -7,6 +7,18 @@ Lingkup: seluruh repositori di `C:\Users\THINKPAD\Downloads\RTIInstitute` (Next.
 
 ---
 
+## Verifikasi lanjutan 23 November 2026
+
+Staging lokal menggunakan Node.js 24.22.3 dan PostgreSQL 17.12. Ketiga migrasi diterapkan pada database kosong. `prisma migrate diff --exit-code` tidak menemukan perbedaan skema. Inisialisasi menghasilkan 306 program terbit. Cadangan PostgreSQL dipulihkan ke database terpisah dan menghasilkan jumlah program serta riwayat migrasi yang sama.
+
+Instalasi bersih dari lockfile, lint, typecheck, build, dan 36 tes unit serta integrasi lulus. Audit npm melaporkan nol kerentanan. Instalasi melaporkan deprekasi pada ESLint 9 dan sejumlah paket Otplib 12.
+
+Uji HTTP pada build produksi lulus untuk 27 jenis halaman publik dan akses panel tujuh peran. Alurnya meliputi login 2FA, pembatasan menu dan API, perubahan katalog dan rollback, harga dan unduhan berpagar, formulir dan pencabutan persetujuan, retry relay simulasi, serta unggah dan pembatasan akses aset perangkat training. Uji Chromium lulus untuk menu CMS di situs publik, navigasi desktop dan mobile, pencarian dan fokus, pengiriman RFQ, perbandingan, keranjang, dialog harga, penyimpanan program, serta login 2FA dengan tautan tujuan admin.
+
+Sesi audit belum terhubung ke VPS Hostinger. Domain `rtiinstitute.id` tidak terurai dari lingkungan audit. HTTP 404 dari GitHub tanpa kredensial menyatakan remote tidak dapat dibaca publik dari sesi ini, tetapi visibilitasnya masih perlu dikonfirmasi lewat akun pemilik. Persetujuan go-live tetap membutuhkan validasi HTTPS dan ingress VPS, runtime dan konfigurasi PostgreSQL produksi, akun Super Admin 2FA, relay notifikasi, serta uji beban. Ikuti [runbook Hostinger VPS](../deploy/hostinger/README.md).
+
+Pembayaran daring, chatbot AI, dan portal peserta belum memiliki alur aplikasi. Pengajuan komersial fase ini melalui formulir, tim prospek, dan WhatsApp.
+
 ## B-6 Repositori publik membatalkan seluruh pagar harga (23 November 2026)
 
 **Penghambat rilis baru, belum terselesaikan. Jangan jalankan push pertama sebelum ini diputuskan.**

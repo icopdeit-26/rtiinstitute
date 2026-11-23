@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   BarChart3,
+  Bookmark,
   ChevronLeft,
   ChevronRight,
   Cog,
@@ -23,6 +24,8 @@ import {
 } from "lucide-react";
 import type { PublicProgramCardDTO } from "@/lib/catalog/queries";
 import { CATALOG_CATEGORIES } from "@/lib/catalog/categories";
+import { useApp } from "@/components/providers/AppProviders";
+import { Modal } from "@/components/shared/Modal";
 import { ProgramCard } from "./ProgramCard";
 
 interface Facets {
@@ -128,10 +131,18 @@ export function ProgramExplorerClient({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { savedPrograms, toggleSaved } = useApp();
 
-  const [q, setQ] = useState(searchParams.get("q") || "");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const activeQuery = searchParams.get("q") ?? "";
+  const focusSearch = searchParams.get("focus") === "search";
+
+  useEffect(() => {
+    if (focusSearch) searchInput.current?.focus();
+  }, [focusSearch]);
 
   const selectedCategories = parseListParam(searchParams.get("category"));
   const selectedLevels = parseListParam(searchParams.get("level"));
@@ -141,6 +152,7 @@ export function ProgramExplorerClient({
   const activeSegment = searchParams.get("segment") || "";
   const activeRegulation = searchParams.get("regulation") || "";
   const activeFlagship = searchParams.get("flagship") || "";
+  const activeRequirement = searchParams.get("mandatory");
   const requestedSort = searchParams.get("sort");
   const activeSort = !allowPriceSort && requestedSort?.startsWith("price_") ? "relevance" : requestedSort || "relevance";
 
@@ -161,6 +173,7 @@ export function ProgramExplorerClient({
 
   function updateParam(updates: Record<string, string | null>) {
     const next = new URLSearchParams(searchParams.toString());
+    next.delete("focus");
     for (const [k, v] of Object.entries(updates)) {
       if (!v) next.delete(k);
       else next.set(k, v);
@@ -190,13 +203,15 @@ export function ProgramExplorerClient({
     });
   }
 
-  function handleSearch(e: React.FormEvent) {
+  function handleSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    updateParam({ q: q.trim() || null });
+    const query = searchInput.current?.value.trim() || "";
+    if (searchInput.current) searchInput.current.value = query;
+    updateParam({ q: query || null });
   }
 
   function clearAll() {
-    setQ("");
+    if (searchInput.current) searchInput.current.value = "";
     router.push("/program");
   }
 
@@ -209,7 +224,8 @@ export function ProgramExplorerClient({
       activeAcademy ||
       activeSegment ||
       activeRegulation ||
-      activeFlagship
+      activeFlagship ||
+      activeRequirement
   );
 
   const isAllTabActive = selectedCategories.length === 0 && !activeAcademy;
@@ -283,11 +299,14 @@ export function ProgramExplorerClient({
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
+              id="catalog-search"
+              key={activeQuery}
+              ref={searchInput}
+              defaultValue={activeQuery}
+              maxLength={120}
               aria-label="Cari program pelatihan"
               placeholder="Cari program (mis. LCR, Risk, APU PPT, Customer Experience...)"
-              className="h-12 w-full rounded-xl border border-slate-200/90 bg-white pl-11 pr-4 text-sm text-[#0F2342] shadow-xs placeholder:text-slate-400 focus:border-[#D4A039] focus:outline-none dark:border-white/10 dark:bg-[#102038] dark:text-white"
+              className="h-12 w-full scroll-mt-24 rounded-xl border border-slate-200/90 bg-white pl-11 pr-4 text-sm text-[#0F2342] shadow-xs placeholder:text-slate-400 focus:border-[#D4A039] focus:outline-none dark:border-white/10 dark:bg-[#102038] dark:text-white"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -300,6 +319,8 @@ export function ProgramExplorerClient({
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((v) => !v)}
+              aria-expanded={mobileFiltersOpen}
+              aria-controls="catalog-filters"
               className="inline-flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-[#0F2342] lg:hidden dark:border-white/15 dark:bg-[#102038] dark:text-white"
             >
               <SlidersHorizontal className="h-4 w-4" />
@@ -307,6 +328,24 @@ export function ProgramExplorerClient({
             </button>
           </div>
         </form>
+        <div role="group" aria-label="Filter kebutuhan pelatihan" className="mt-3 flex flex-wrap gap-2">
+          {[
+            { value: "annual", label: "Wajib Tahunan", color: "border-rose-800 bg-rose-800 text-white hover:bg-rose-900" },
+            { value: "supporting", label: "Pendukung Kepatuhan", color: "border-amber-300 bg-amber-100 text-amber-950 hover:bg-amber-200" },
+          ].map(({ value, label, color }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={activeRequirement === value}
+              onClick={() => updateParam({ mandatory: activeRequirement === value ? null : value })}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-xs font-bold ${color} ${activeRequirement === value ? "ring-2 ring-current ring-inset" : ""}`}
+            >
+              <ShieldCheck className="size-4" aria-hidden="true" />
+              {label}
+              {activeRequirement === value && <X className="size-3.5" aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* 3. Main Split: Left Filter Sidebar + Right Results Grid */}
@@ -314,6 +353,7 @@ export function ProgramExplorerClient({
         <div className="grid items-start gap-7 lg:grid-cols-12">
           {/* LEFT SIDEBAR */}
           <aside
+            id="catalog-filters"
             aria-label="Filter Program"
             className={`space-y-5 lg:col-span-3 ${
               mobileFiltersOpen ? "block" : "hidden lg:block"
@@ -508,6 +548,11 @@ export function ProgramExplorerClient({
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5">
+                <button type="button" aria-haspopup="dialog" onClick={() => setSavedOpen(true)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#0F2342] hover:border-[#D4A039] dark:border-white/15 dark:bg-[#102038] dark:text-white">
+                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                  Tersimpan ({savedPrograms.length})
+                </button>
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="sort-programs"
@@ -534,6 +579,7 @@ export function ProgramExplorerClient({
                     type="button"
                     onClick={() => setView("grid")}
                     aria-label="Tampilan grid"
+                    aria-pressed={view === "grid"}
                     className={`flex h-9 w-9 items-center justify-center transition ${
                       view === "grid"
                         ? "bg-[#102A52] text-white"
@@ -546,6 +592,7 @@ export function ProgramExplorerClient({
                     type="button"
                     onClick={() => setView("list")}
                     aria-label="Tampilan daftar"
+                    aria-pressed={view === "list"}
                     className={`flex h-9 w-9 items-center justify-center transition ${
                       view === "list"
                         ? "bg-[#102A52] text-white"
@@ -564,10 +611,7 @@ export function ProgramExplorerClient({
                 {searchParams.get("q") && (
                   <button
                     type="button"
-                    onClick={() => {
-                      setQ("");
-                      updateParam({ q: null });
-                    }}
+                    onClick={() => updateParam({ q: null })}
                     className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0F2342] hover:border-[#D4A039]"
                   >
                     Pencarian: &ldquo;{searchParams.get("q")}&rdquo;
@@ -695,6 +739,36 @@ export function ProgramExplorerClient({
           </div>
         </div>
       </div>
+      {savedOpen && (
+        <Modal label="Program Tersimpan" onClose={() => setSavedOpen(false)} className="grid place-items-center bg-[#071528]/55 p-4 backdrop-blur-xs">
+          <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[var(--card-bg)] p-5 shadow-2xl">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-lg font-bold">Program Tersimpan</h2>
+              <button type="button" aria-label="Tutup program tersimpan" onClick={() => setSavedOpen(false)} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-[var(--surface-muted)]">
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            {savedPrograms.length === 0 ? (
+              <p className="mt-4 text-sm text-[var(--text-secondary)]">Gunakan tombol Simpan pada kartu program untuk menambahkannya di sini.</p>
+            ) : (
+              <ul className="mt-3 divide-y divide-[var(--border-subtle)]">
+                {savedPrograms.map((program) => (
+                  <li key={program.code} className="flex items-center justify-between gap-3 py-3">
+                    <Link href={`/program/${encodeURIComponent(program.slug ?? program.code)}`} onClick={() => setSavedOpen(false)} className="min-w-0 break-words text-sm font-semibold hover:underline">
+                      {program.title}
+                      {program.title !== program.code && <span className="mt-0.5 block font-mono text-xs text-[var(--text-secondary)]">{program.code}</span>}
+                    </Link>
+                    <button type="button" aria-label={`Hapus ${program.title} dari tersimpan`} onClick={() => toggleSaved(program)}
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-lg hover:bg-[var(--surface-muted)]">
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }

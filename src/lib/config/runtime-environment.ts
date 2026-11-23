@@ -22,15 +22,28 @@ export function getMinimumPublishedPrograms(environment = process.env): number {
   return count;
 }
 
+export function getPublicFormRetentionDays(environment = process.env): number | null {
+  const days = Number(environment.RTI_PUBLIC_FORM_RETENTION_DAYS);
+  return Number.isInteger(days) && days >= 1 && days <= 3650 ? days : null;
+}
+
 export function assertProductionEnvironment(environment = process.env): void {
+  if (environment.NODE_TLS_REJECT_UNAUTHORIZED === "0") {
+    throw new Error("Verifikasi sertifikat TLS Node.js harus aktif pada produksi.");
+  }
   const [major, minor, patch] = process.versions.node.split(".").map(Number);
   const supported = (major === 24 && (minor > 22 || (minor === 22 && patch >= 3)))
     || (major === 26 && (minor > 13 || (minor === 13 && patch >= 1)));
   if (!supported) throw new Error("Gunakan Node.js 24.22.3+ pada seri 24 atau 26.13.1+ pada seri 26.");
 
   const database = getDatabaseUrl(environment);
+  const sslModes = database.searchParams.getAll("sslmode");
+  const sslAccept = database.searchParams.getAll("sslaccept");
+  if (sslModes.length > 1 || sslAccept.length > 1) {
+    throw new Error("DATABASE_URL memerlukan parameter sslmode dan sslaccept yang unik.");
+  }
   if (!isLocalDatabase(database) && (
-    database.searchParams.get("sslmode") !== "require" || database.searchParams.get("sslaccept") !== "strict"
+    sslModes[0] !== "require" || sslAccept[0] !== "strict"
   )) {
     throw new Error("DATABASE_URL jarak jauh memerlukan sslmode=require dan sslaccept=strict.");
   }

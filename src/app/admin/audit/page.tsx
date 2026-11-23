@@ -1,8 +1,6 @@
-import { redirect } from "next/navigation";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
-import { hasPermission } from "@/lib/auth/rbac";
-import { getAdminSession } from "@/lib/auth/session";
+import { requireAdminPagePermission } from "@/lib/auth/session";
 
 const consentLabels = {
   essential: "Esensial",
@@ -21,9 +19,7 @@ function summarizeConsent(categories: Prisma.JsonValue) {
 }
 
 export default async function AdminAuditPage() {
-  const session = await getAdminSession();
-  if (!session || !session.totpVerified) redirect("/admin/login");
-  if (!hasPermission(session.roleCode, "audit:read")) redirect("/admin");
+  await requireAdminPagePermission("audit:read");
 
   const [logs, consents] = await Promise.all([
     prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 100 }),

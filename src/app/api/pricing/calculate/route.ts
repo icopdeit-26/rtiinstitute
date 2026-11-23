@@ -23,6 +23,7 @@ const requestSchema = z.object({
 });
 
 type RequestedItem = z.output<typeof lineSchema>;
+type ResolvedLine = PricingLineInput & { customUnitRange?: { low: number | null; high: number | null } };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const published = { status: "PUBLISHED", deletedAt: null } as const;
 const headers = { "Cache-Control": "private, no-store" };
@@ -60,6 +61,7 @@ async function resolveLines(items: RequestedItem[]) {
     programs.ids.length || programs.keys.length ? prisma.program.findMany({
       where: {
         ...published,
+        academy: published,
         priceTier: { deletedAt: null },
         OR: [{ id: { in: programs.ids } }, { code: { in: programs.keys } }],
       },
@@ -74,7 +76,7 @@ async function resolveLines(items: RequestedItem[]) {
     tierKeys.length ? prisma.priceTier.findMany({ where: { key: { in: tierKeys }, deletedAt: null } }) : [],
   ]);
 
-  return items.map((item): PricingLineInput | null => {
+  return items.map((item): ResolvedLine | null => {
     const { refId, format, participants, batches } = item;
     if (item.refType === "program") {
       const row = programRows.find((program) => program.id === refId || program.code === refId);
@@ -98,7 +100,7 @@ async function resolveLines(items: RequestedItem[]) {
     }
     if (item.refType === "flagship") {
       const row = flagshipRows.find((flagship) => flagship.id === refId || flagship.code === refId);
-      if (!row) return null;
+      if (!row || format !== "INHOUSE") return null;
       const option = item.flagshipOption ?? "A";
       return {
         refType: "flagship", refId: row.id, code: row.code, title: `${row.titleId} (Opsi ${option})`,
@@ -108,10 +110,14 @@ async function resolveLines(items: RequestedItem[]) {
     }
 
     const row = packageRows.find((pkg) => pkg.id === refId || pkg.slug === refId);
-    if (!row?.price) return null;
+    if (format !== "INHOUSE" || !row?.price || Number(row.price) <= 0) return null;
     return {
       refType: "package", refId: row.id, code: row.slug.toUpperCase(), title: row.name,
       customUnitPrice: Number(row.price), format: "INHOUSE", participants: 30, batches,
+      customUnitRange: {
+        low: row.rangeLow === null ? null : Number(row.rangeLow),
+        high: row.rangeHigh === null ? null : Number(row.rangeHigh),
+      },
     };
   });
 }
@@ -143,14 +149,14 @@ export async function POST(request: Request) {
     const result = calculatePricing(validLines, rules, undefined, options);
     // A quote in RANGE mode aggregates approved rate bands. Recalculating with arbitrary
     // quantities never returns a rounded derivative of the original point price.
-    const rangeBound = (line: PricingLineInput, bound: "low" | "high"): PricingLineInput => {
+    const rangeBound = (line: ResolvedLine, bound: "low" | "high"): PricingLineInput => {
       const priceAtBound = (value: number, stored?: { low?: number | null; high?: number | null }) => {
         const price = projectPrice(value, "range", pricing, stored);
         return price.kind === "range" ? price.range[bound] : value;
       };
-      if (!line.tier) return { ...line, customUnitPrice: priceAtBound(line.customUnitPrice ?? 0) };
+      if (!line.tier) return { ...line, customUnitPrice: priceAtBound(line.customUnitPrice ?? 0, line.customUnitRange) };
       const tier = line.tier;
-      const { inhousePrice, publicPrice, usesOverride } = resolveProgramUnitPrices(tier, {
+      const { inhousePrice, publicPrice } = resolveProgramUnitPrices(tier, {
         inhouse: line.priceOverrideInhouse, public: line.priceOverridePublic,
       });
       return {
@@ -159,7 +165,7 @@ export async function POST(request: Request) {
         priceOverridePublic: null,
         tier: {
           ...tier,
-          inhousePrice: priceAtBound(inhousePrice, usesOverride ? undefined : { low: tier.rangeLow, high: tier.rangeHigh }),
+          inhousePrice: priceAtBound(inhousePrice, line.priceOverrideInhouse == null ? { low: tier.rangeLow, high: tier.rangeHigh } : undefined),
           publicPrice: publicPrice === null ? null : priceAtBound(publicPrice),
         },
       };
@@ -176,9 +182,11 @@ export async function POST(request: Request) {
       ? { kind: "range", range: { low: low.grandTotal, high: high.grandTotal } }
       : projectPrice(result.grandTotal, mode, pricing);
     const baseline = validLines[0];
+    const comparison = validLines[1];
     const compare = mode === "exact" && baseline?.tier
-      && validLines.length === 2 && validLines[1].refId === baseline.refId
-      && baseline.format === "INHOUSE" && validLines[1].format === "PUBLIC"
+      && validLines.length === 2 && comparison.refId === baseline.refId
+      && baseline.format === "INHOUSE" && comparison.format === "PUBLIC"
+      && baseline.batches === 1 && comparison.batches === 1 && baseline.participants === comparison.participants
       ? calculateBreakeven(baseline.tier, baseline.participants, rules, {
           inhouse: baseline.priceOverrideInhouse, public: baseline.priceOverridePublic,
         })
