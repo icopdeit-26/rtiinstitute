@@ -20,6 +20,7 @@ const SERVICE_LINKS = [
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
   { label: "Insight & Resource Center", href: "/insight" },
   { label: "Standar Associate Trainer", href: "/trainer" },
+  { label: "Trust Center & Due Diligence", href: "/trust-center" },
 ];
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
