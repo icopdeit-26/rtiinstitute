@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Fragment } from "react";
+import Link from "next/link";
 import { z } from "zod";
 import { AcademyCarousel } from "@/components/carousels/AcademyCarousel";
 import { FlagshipCarousel } from "@/components/carousels/FlagshipCarousel";
@@ -165,7 +166,25 @@ export default async function HomePage() {
     <>
       <JsonLd data={[academiesJsonLd, faqJsonLd]} nonce={nonce} />
       {order.map(({ id, blockType }) => (
-        <Fragment key={id}>{blocks[blockType as keyof typeof blocks]}</Fragment>
+        <Fragment key={id}>
+          {blocks[blockType as keyof typeof blocks]}
+          {blockType === "HERO_CAROUSEL" && (
+            <section aria-label="Informasi untuk HRD dan procurement" className="border-b border-[var(--border-subtle)] bg-[var(--surface-muted)]">
+              <div className="mx-auto grid max-w-7xl gap-4 px-4 py-5 sm:grid-cols-3 sm:px-6 lg:px-8">
+                {[
+                  { href: "/trainer", title: "Standar & kurasi trainer", desc: "Kriteria kompetensi dan persetujuan profil oleh klien." },
+                  { href: "/regulasi", title: "Pemetaan kebutuhan regulasi", desc: "Temukan program sesuai kebutuhan dan konteks institusi." },
+                  { href: "/hrd-planner", title: "Perencanaan training tahunan", desc: "Susun kebutuhan pembelajaran dan estimasi investasi." },
+                ].map((item) => (
+                  <Link key={item.href} href={item.href} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] p-4 focus-visible:outline-2 focus-visible:outline-[var(--royal)] hover:border-[var(--royal)]">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">{item.title}</p>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">{item.desc}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </Fragment>
       ))}
     </>
   );
