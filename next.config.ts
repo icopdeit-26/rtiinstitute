@@ -13,13 +13,16 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: ["127.0.0.1", "localhost"],
- experimental: {
-  cpus: 1,
-  workerThreads: false,
-  memoryBasedWorkersCount: false,
-  webpackMemoryOptimizations: true,
-  staticGenerationMaxConcurrency: 1,
-},
+  experimental: {
+    proxyClientMaxBodySize: "26mb",
+    cpus: 1,
+    workerThreads: false,
+    memoryBasedWorkersCount: false,
+    webpackBuildWorker: false,
+    webpackMemoryOptimizations: true,
+    staticGenerationMaxConcurrency: 1,
+    staticGenerationMinPagesPerWorker: 50,
+  },
   outputFileTracingIncludes: {
     "/downloads/\\[filename\\]": ["./storage/catalog-price-documents/*"],
   },
