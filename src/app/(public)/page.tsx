@@ -38,11 +38,12 @@ const ctaSchema = z.object({
 const journeySchema = z.array(z.object({ stage: z.string(), title: z.string(), description: z.string() }));
 const proofSchema = z.object({ category: z.string().optional(), summary: z.string().optional() });
 
-const HOME_B2B_FAQS: FaqSchemaItem[] = [
+function getHomeFaqs(stats: { academies: number; programs: number; flagships: number; pathways: number }): FaqSchemaItem[] {
+  return [
   {
     question: "Program pelatihan perbankan apa saja yang tersedia di RTI Institute?",
     answer:
-      "RTI Institute menyediakan 12 Academy spesialis, 306 program terstruktur 25 elemen, 15 Program Flagship 4 tahap, dan 15 Learning Pathway mencakup GRC, Kepatuhan OJK & BI (POJK 17/2026 RBB, CRMS, ICOFR, UU PDP), Digital Banking & AI, Cybersecurity, Credit, Treasury, Sharia Banking, Operations, CX, hingga Leadership.",
+      `RTI Institute menyediakan ${stats.academies} Academy spesialis, ${stats.programs} program terstruktur, ${stats.flagships} Program Flagship, dan ${stats.pathways} Learning Pathway mencakup GRC, Kepatuhan OJK & BI, Digital Banking & AI, Cybersecurity, Credit, Treasury, Sharia Banking, Operations, CX, hingga Leadership.`,
   },
   {
     question: "Apakah pelatihan bisa diselenggarakan secara In-House dan dikustomisasi sesuai studi kasus bank?",
@@ -70,16 +71,17 @@ const HOME_B2B_FAQS: FaqSchemaItem[] = [
       "Seluruh pengajuan konsultasi, TNA, dan permintaan penawaran dikelola sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) dengan pencatatan persetujuan eksplisit, kontrol akses berbasis peran, dan jalur kontak Pejabat Pelindungan Data Pribadi (DPO).",
   },
 ];
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const [home, settings] = await Promise.all([getHomePageData(), getSiteSettings()]);
   return buildPageMetadata({
     title:
-      home.seoTitle ||
-      "Pelatihan Perbankan & Jasa Keuangan 2027 — In-House, Sertifikasi & Kemitraan",
+      home.seoTitle?.replace(/\b306\b/g, String(home.stats.programs)) ||
+      "Training Perbankan & In-House Training Bank",
     description:
-      home.seoDescription ||
-      "Mitra strategis pelatihan SDM perbankan & LJK Indonesia. 12 Academy, 306 program berbasis regulasi OJK/BI (POJK 17/2026, CRMS, ICOFR, AI, Cyber), 15 Flagship, proposal < 24 jam.",
+      home.seoDescription?.replace(/\b306\b/g, String(home.stats.programs)) ||
+      `Training perbankan, in-house training bank dan pengembangan kompetensi berbasis regulasi OJK/BI. ${home.stats.programs} program dan Annual Learning Partnership.`,
     canonicalPath: "/",
     brandName: settings.brand.name,
   });
@@ -115,10 +117,11 @@ export default async function HomePage() {
     })),
   });
 
-  const faqJsonLd = buildFaqJsonLd(HOME_B2B_FAQS);
+  const homeFaqs = getHomeFaqs(home.stats);
+  const faqJsonLd = buildFaqJsonLd(homeFaqs);
 
   const blocks: Record<(typeof homeBlockTypes)[number], React.ReactNode> = {
-    HERO_CAROUSEL: slides.length ? <HeroCarousel slides={slides} /> : <HomeHeroBanner />,
+    HERO_CAROUSEL: slides.length ? <HeroCarousel slides={slides} stats={home.stats} academyCounts={Object.fromEntries(home.academies.map((a) => [a.code, a._count.programs]))} /> : <HomeHeroBanner />,
     SEGMENT_TILES: <SegmentTilesSection segments={home.segments.map(
       ({ slug, nameId, icon, examplesText, dominantNeeds, status }) => ({ slug, nameId, icon, examplesText, dominantNeeds, status }),
     )} />,
@@ -150,7 +153,7 @@ export default async function HomePage() {
         <SeoFaqSection
           title="Pertanyaan yang Sering Diajukan Tim HRD, L&D & Procurement Bank"
           subtitle="Ringkasan mekanisme in-house training, kustomisasi regulasi OJK/BI, estimasi waktu proposal, dan paket kemitraan tahunan RTI Institute."
-          items={HOME_B2B_FAQS}
+          items={homeFaqs}
         />
         <FinalCtaSection />
       </>
