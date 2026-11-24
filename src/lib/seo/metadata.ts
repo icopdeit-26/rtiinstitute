@@ -108,7 +108,7 @@ export function buildRootMetadata(settings: SiteSettings): Metadata {
   const siteUrl = resolveSiteUrl(settings);
   const defaultTitle = `${settings.brand.name} — Pelatihan Perbankan & Strategic Human Capital Partner`;
   const defaultDescription =
-    "Mitra strategis pelatihan in-house, kelas publik, sertifikasi, dan Annual Learning Partnership untuk bank & LJK Indonesia. 12 Academy, 306 program berbasis regulasi OJK & BI, proposal < 24 jam.";
+    "Mitra strategis pelatihan in-house, kelas publik, sertifikasi, dan Annual Learning Partnership untuk bank & LJK Indonesia. Academy spesialis, program berbasis regulasi OJK & BI, dan konsultasi kebutuhan pelatihan.";
 
   const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
   const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
