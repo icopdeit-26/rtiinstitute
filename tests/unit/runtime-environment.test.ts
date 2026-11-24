@@ -33,4 +33,16 @@ describe("production transport configuration", () => {
       NODE_TLS_REJECT_UNAUTHORIZED: "0",
     })).toThrow(/Verifikasi sertifikat TLS/);
   });
+
+  it("accepts managed hosting mode without custom nginx ingress secret or notification relay", () => {
+    expect(() => assertProductionEnvironment({
+      NODE_ENV: "production",
+      RTI_INGRESS_MODE: "managed",
+      DATABASE_URL: environment.DATABASE_URL,
+      NEXT_PUBLIC_SITE_URL: environment.NEXT_PUBLIC_SITE_URL,
+      TOTP_ENCRYPTION_KEY: environment.TOTP_ENCRYPTION_KEY,
+      PRICE_ACCESS_SECRET: environment.PRICE_ACCESS_SECRET,
+      AUTH_RATE_LIMIT_SECRET: environment.AUTH_RATE_LIMIT_SECRET,
+    })).not.toThrow();
+  });
 });

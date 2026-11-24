@@ -5,7 +5,7 @@
   "description": "RTI Institute — Learning Commerce & AI Sales Platform",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint src prisma scripts tests next.config.ts vitest.config.ts",
     "typecheck": "tsc --noEmit",
@@ -68,7 +68,7 @@
     "vitest": "4.1.12"
   },
   "engines": {
-    "node": "^24.22.3 || ^26.13.1"
+    "node": "^24.0.0 || ^26.0.0"
   },
   "overrides": {
     "@prisma/config": {

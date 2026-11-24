@@ -43,6 +43,17 @@ describe("Production request security", () => {
     expect(() => getRateLimitClient(request({ "X-RTI-Client-IP": "192.0.2.9" })))
       .toThrow(expect.objectContaining({ status: 503 }));
   });
+
+  it("supports standard reverse-proxy headers only when RTI_INGRESS_MODE=managed", () => {
+    vi.stubEnv("RTI_INGRESS_MODE", "managed");
+    expect(getRateLimitClient(request({
+      "X-Forwarded-For": "203.0.113.42, 10.0.0.1",
+    }))).toBe("203.0.113.42");
+    expect(getRateLimitClient(request({
+      "CF-Connecting-IP": "::ffff:198.51.100.7",
+    }))).toBe("198.51.100.7");
+    expect(getRateLimitClient(request())).toBe("127.0.0.1");
+  });
 });
 
 describe("Development request security", () => {
