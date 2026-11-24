@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
@@ -269,6 +270,22 @@ export default async function ProgramExplorerPage({
         facets={facets}
         allowPriceSort={mode === "exact"}
       />
+
+      {/* Crawlable catalogue pagination, preserving the current filters. */}
+      {results.totalPages > 1 && (
+        <nav aria-label="Halaman katalog" className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-4 pb-8 text-sm">
+          {[results.page - 1, results.page + 1].filter((page) => page >= 1 && page <= results.totalPages).map((page) => {
+            const params = new URLSearchParams();
+            for (const key of FILTER_QUERY_KEYS) {
+              const value = pick(key);
+              if (key !== "page" && value) params.set(key, value);
+            }
+            if (page > 1) params.set("page", String(page));
+            const query = params.toString();
+            return <Link key={page} href={query ? `/program?${query}` : "/program"} className="rounded-lg border border-[var(--border-strong)] px-4 py-2 font-semibold">{page < results.page ? "Halaman sebelumnya" : "Halaman berikutnya"}</Link>;
+          })}
+        </nav>
+      )}
 
       {/* Bottom 4-Step Process Strip */}
       <section
