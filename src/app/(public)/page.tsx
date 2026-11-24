@@ -172,7 +172,7 @@ export default async function HomePage() {
             <section aria-label="Informasi untuk HRD dan procurement" className="border-b border-[var(--border-subtle)] bg-[var(--surface-muted)]">
               <div className="mx-auto grid max-w-7xl gap-4 px-4 py-5 sm:grid-cols-3 sm:px-6 lg:px-8">
                 {[
-                  { href: "/trainer", title: "Standar & kurasi trainer", desc: "Kriteria kompetensi dan persetujuan profil oleh klien." },
+                  { href: "/trust-center", title: "Trust Center & kurasi trainer", desc: "Kriteria kompetensi, dokumen pengadaan dan privasi." },
                   { href: "/regulasi", title: "Pemetaan kebutuhan regulasi", desc: "Temukan program sesuai kebutuhan dan konteks institusi." },
                   { href: "/hrd-planner", title: "Perencanaan training tahunan", desc: "Susun kebutuhan pembelajaran dan estimasi investasi." },
                 ].map((item) => (
