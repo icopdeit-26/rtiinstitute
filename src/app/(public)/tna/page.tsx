@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { ClipboardCheck, Clock, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
@@ -87,6 +88,7 @@ export default async function TnaRfqPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mb-5 rounded-lg border border-[var(--border-subtle)] p-4 text-sm text-[var(--text-secondary)]">Baru ingin berdiskusi? <Link className="font-semibold text-[var(--royal)] underline" href="/kontak#quick-inquiry">Gunakan formulir konsultasi singkat</Link> sebelum mengisi RFQ lengkap.</div>
         <TnaRfqClient catalogOptions={catalogOptions} />
       </section>
     </div>

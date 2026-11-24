@@ -202,7 +202,7 @@ function subscribeToMotionPreference(onChange: () => void) {
   return () => mediaQuery.removeEventListener("change", onChange);
 }
 
-export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
+export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSlideDTO[]; stats?: { academies: number; programs: number; flagships: number; levels: number }; academyCounts?: Record<string, number> }) {
   const router = useRouter();
   const { locale } = useApp();
   const isEn = locale === "en";
@@ -211,14 +211,14 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
     () => window.matchMedia(reducedMotionQuery).matches,
     () => true,
   );
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [showSuggest, setShowSuggest] = useState(false);
 
   const [autoplay] = useState(() => Autoplay({
-    delay: 7000, stopOnInteraction: false, stopOnMouseEnter: true, stopOnFocusIn: true,
+    delay: 7000, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: true, stopOnFocusIn: true,
   }));
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
@@ -326,29 +326,29 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                     )}
 
                     <Heading className="mt-4 text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[44px] xl:text-[48px]">
-                      {renderInstitutionalHeadline(slide.titleId)}
+                      {idx === 0 ? (isEn ? "Banking Training & Workforce Competency Development" : "Training Perbankan & Pengembangan Kompetensi SDM Bank") : renderInstitutionalHeadline(slide.titleId)}
                     </Heading>
 
                     <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15.5px]">
                       {isEn && idx === 0
-                        ? "Strategic human capital development partner for financial institutions: 12 Academies, 306 structured programs, 15 Flagships, and Annual Learning Partnerships."
-                        : slide.subtitleId}
+                        ? "In-house training, regulatory readiness and annual learning partnerships for Indonesian banks and financial institutions."
+                        : idx === 0 ? "Solusi in-house training, pengembangan kompetensi berbasis kebutuhan bisnis dan regulasi, serta kemitraan pembelajaran tahunan untuk bank dan LJK." : slide.subtitleId.replace(/\b306\b/g, stats ? String(stats.programs) : "beragam")}
                     </p>
 
                     <div className="mt-7 flex flex-wrap items-center gap-3 [&>a]:max-w-full">
                       <Link
-                        href={slide.ctaPrimaryJson.href}
+                        href={idx === 0 ? "/kontak#quick-inquiry" : slide.ctaPrimaryJson.href}
                         className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0B1F3A] px-6 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528] dark:hover:bg-[#E2C78E]"
                       >
-                        {isEn && idx === 0 ? "Explore 306 Programs" : slide.ctaPrimaryJson.labelId}
+                        {idx === 0 ? (isEn ? "Request a Consultation" : "Ajukan Konsultasi") : slide.ctaPrimaryJson.labelId.replace(/\b306\b/g, stats ? String(stats.programs) : "beragam")}
                         <ArrowRight className="h-4 w-4 shrink-0" />
                       </Link>
-                      {slide.ctaSecondaryJson && (
+                      {(idx === 0 || slide.ctaSecondaryJson) && (
                         <Link
-                          href={slide.ctaSecondaryJson.href}
+                          href={idx === 0 ? "/program" : (slide.ctaSecondaryJson?.href ?? "/program")}
                           className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A] hover:bg-[var(--surface)]"
                         >
-                          {isEn && idx === 0 ? "Pricing & Partnerships" : slide.ctaSecondaryJson.labelId}
+                          {idx === 0 ? (isEn ? "Explore Programs" : "Cari Program") : slide.ctaSecondaryJson?.labelId}
                         </Link>
                       )}
                     </div>
@@ -373,7 +373,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                   {isEn ? "Curriculum Architecture" : "Arsitektur Kurikulum"}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
-                  {isEn ? "12 Academies · 306 Programs · 4 Levels" : "12 Academy · 306 Program · 4 Level"}
+                  {stats ? `${stats.academies} Academy · ${stats.programs} ${isEn ? "Programs" : "Program"} · ${stats.levels} Level` : (isEn ? "Specialist Academies · 4 Levels" : "Academy Spesialis · 4 Level")}
                 </p>
               </div>
               <div className="sm:pl-4">
@@ -381,7 +381,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                   {isEn ? "Bank Procurement Standard" : "Standar Pengadaan Bank"}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
-                  {isEn ? "Proposal < 24h · 25-Element Syllabus" : "Proposal < 24 Jam · Silabus 25 Elemen"}
+                  {isEn ? "Draft target: 24 working hours" : "Target draft: 24 jam kerja"}
                 </p>
               </div>
             </div>
@@ -483,7 +483,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                   {/* Structured Dossier Body */}
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2 pb-3 text-[11px] font-semibold text-[var(--text-secondary)]">
-                      <span>{activePreview.meta}</span>
+                      <span>{selectedIndex % SLIDE_PREVIEW_METRICS.length === 0 ? (stats ? `${stats.academies} Academy · ${stats.programs} Program · ${stats.flagships} Flagship` : "Academy · Program · Flagship") : activePreview.meta}</span>
                       <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--gold)]" />
                     </div>
 
@@ -505,7 +505,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                           </div>
                           <div className="flex shrink-0 items-center gap-1.5">
                             <span className="tabular-nums whitespace-nowrap text-xs font-bold text-[#1B4B8A] dark:text-[#D4B474]">
-                              {row.count}
+                              {selectedIndex % SLIDE_PREVIEW_METRICS.length === 0 ? (academyCounts?.[row.code] !== undefined ? `${academyCounts[row.code]} program` : "Lihat program") : row.count}
                             </span>
                             <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition group-hover:text-[var(--royal)]" />
                           </div>
