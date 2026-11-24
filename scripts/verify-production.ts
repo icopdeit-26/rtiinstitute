@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { authenticator } from "otplib";
+import masterData from "../prisma/data/master-catalog-2027.json";
 import { INSIGHT_ARTICLES_2027 } from "../src/data/insights-2027";
 import { verifyAdminRoles } from "./verify-production-roles";
 
@@ -89,7 +90,8 @@ async function main() {
       assert.match(cookie, /SameSite=Lax/i);
       return cookie.split(";", 1)[0];
     };
-    assert.equal((await prisma.program.count({ where: { deletedAt: null, status: "PUBLISHED" } })), 306);
+    const publishedProgramCodes = await prisma.program.findMany({ where: { deletedAt: null, status: "PUBLISHED" }, select: { code: true } });
+    assert.deepEqual(publishedProgramCodes.map((row) => row.code).sort(), masterData.programs.map((row) => row.code).sort(), "Published catalogue must match the authoritative seed catalogue");
     assert.equal((await originalFetch(loopback + "/api/health")).status, 503);
     assert.equal((await request("/api/health")).status, 503, "No provisioned staff");
     const password = randomBytes(24).toString("hex");
