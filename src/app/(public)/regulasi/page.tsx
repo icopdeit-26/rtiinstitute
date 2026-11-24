@@ -267,6 +267,14 @@ export default async function RegulatoryReferencePage() {
             </div>
           </div>
 
+          <div className="my-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-5">
+            <h3 className="text-lg font-bold text-[var(--text-primary)]">Checklist Training Regulasi 2027 untuk HRD</h3>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">Unduh matriks kerja CSV yang dapat dibuka di Excel. Kategori, cakupan dan tautan sumber mengikuti pemetaan di halaman ini; lengkapi PIC, peserta, jadwal dan bukti pelaksanaan. Validasi kewajiban, frekuensi dan perubahan regulasi bersama Compliance sebelum menetapkan rencana tahunan.</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a href="/api/resources/annual-training-checklist" download className="inline-flex min-h-11 items-center rounded-lg bg-[#0B1F3A] px-4 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Unduh checklist CSV</a>
+              <a href="/kontak#quick-inquiry" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--text-primary)]">Diskusikan rencana training</a>
+            </div>
+          </div>
           {/* Kerangka 3 Kategori Kewajiban (A, B, C) */}
           <div className="grid gap-4 md:grid-cols-3">
             {TRAINING_OBLIGATION_CATEGORIES.map((cat) => (
