@@ -29,9 +29,9 @@ async function getPublishedProgramCount(): Promise<number> {
     const count = await prisma.program.count({
       where: { status: "PUBLISHED", deletedAt: null },
     });
-    return count > 0 ? count : 306;
+    return count;
   } catch {
-    return 306;
+    return 0;
   }
 }
 
@@ -49,8 +49,8 @@ export async function generateMetadata({
   });
 
   return buildPageMetadata({
-    title: `Katalog ${totalPrograms} Program Pelatihan Perbankan 2027 (In-House, Online & Publik)`,
-    description: `Jelajahi ${totalPrograms} program pelatihan perbankan & LJK lintas 12 Academy—termasuk program Mandatory Annual Training & regulasi OJK/BI dari level Basic hingga Executive. Minta proposal < 24 jam.`,
+    title: `Katalog ${totalPrograms || ""} Program Pelatihan Perbankan 2027 (In-House, Online & Publik)`.replace(/\s+/g, " "),
+    description: `Jelajahi ${totalPrograms || "beragam"} program pelatihan perbankan & LJK, termasuk program terkait regulasi OJK/BI dari level Basic hingga Executive. Ajukan konsultasi dan penawaran.`,
     canonicalPath: "/program",
     noIndex: hasFacetParams,
     keywords: [
@@ -136,7 +136,7 @@ export default async function ProgramExplorerPage({
   const publishedCount = await getPublishedProgramCount();
   const itemListJsonLd = buildItemListJsonLd({
     siteUrl,
-    name: `Katalog ${publishedCount} Program Pelatihan Perbankan 2027`,
+    name: `Katalog ${publishedCount || ""} Program Pelatihan Perbankan 2027`.replace(/\s+/g, " "),
     description:
       "Daftar program pelatihan perbankan & jasa keuangan RTI Institute berbasis kebutuhan industri dan regulasi OJK/BI.",
     path: "/program",
