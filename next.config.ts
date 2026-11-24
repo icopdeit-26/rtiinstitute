@@ -17,9 +17,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   experimental: {
     proxyClientMaxBodySize: "26mb",
-    ...(process.env.RTI_INGRESS_MODE?.trim().toLowerCase() === "managed"
-      ? { cpus: 1, workerThreads: false }
-      : {}),
+    cpus: Math.max(1, Number.parseInt(process.env.NEXT_BUILD_CPUS ?? "1", 10) || 1),
+    workerThreads: false,
+    webpackBuildWorker: false,
+    webpackMemoryOptimizations: true,
+    staticGenerationMaxConcurrency: 2,
+    staticGenerationMinPagesPerWorker: 50,
   },
   outputFileTracingIncludes: {
     "/downloads/\\[filename\\]": ["./storage/catalog-price-documents/*"],
