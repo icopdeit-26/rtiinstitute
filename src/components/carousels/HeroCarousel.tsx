@@ -337,10 +337,10 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
 
                     <div className="mt-7 flex flex-wrap items-center gap-3 [&>a]:max-w-full">
                       <Link
-                        href={idx === 0 ? "/tna?tab=rfq" : slide.ctaPrimaryJson.href}
+                        href={idx === 0 ? "/kontak#quick-inquiry" : slide.ctaPrimaryJson.href}
                         className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0B1F3A] px-6 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528] dark:hover:bg-[#E2C78E]"
                       >
-                        {idx === 0 ? (isEn ? "Request a Proposal" : "Ajukan Proposal") : slide.ctaPrimaryJson.labelId.replace(/\b306\b/g, stats ? String(stats.programs) : "beragam")}
+                        {idx === 0 ? (isEn ? "Request a Consultation" : "Ajukan Konsultasi") : slide.ctaPrimaryJson.labelId.replace(/\b306\b/g, stats ? String(stats.programs) : "beragam")}
                         <ArrowRight className="h-4 w-4 shrink-0" />
                       </Link>
                       {(idx === 0 || slide.ctaSecondaryJson) && (
