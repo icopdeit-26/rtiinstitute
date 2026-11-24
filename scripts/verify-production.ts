@@ -324,6 +324,27 @@ async function main() {
     const logout = await request("/api/auth/logout", { method: "POST", headers: { Cookie: cookie, Origin: canonical } });
     assert.equal(logout.status, 200);
     assert.equal(await prisma.adminSession.count({ where: { userId: admin.id } }), 0);
+    // Growth release: run only against the disposable acceptance database.
+    assert.equal((await request("/trust-center")).status, 200);
+    const checklist = await request("/api/resources/annual-training-checklist");
+    assert.equal(checklist.status, 200);
+    assert.match(checklist.headers.get("content-type") ?? "", /text\/csv/);
+    assert.match(await checklist.text(), /Kategori.*Regulator.*Topik/);
+    const inquiry = { name: "Pemohon Uji", organization: "Bank Fixture", email: "fixture@example.invalid", topic: "Pelatihan manajemen risiko", pdpConsent: true };
+    assert.equal((await request("/api/requests/inquiry", json({ ...inquiry, pdpConsent: false }))).status, 400);
+    const inquiryKey = randomUUID();
+    const submitInquiry = () => request("/api/requests/inquiry", json(inquiry, { "Idempotency-Key": inquiryKey }));
+    const firstInquiry = await submitInquiry();
+    assert.equal(firstInquiry.status, 201);
+    const firstInquiryData = await firstInquiry.json();
+    const replayInquiry = await submitInquiry();
+    assert.equal(replayInquiry.status, 201);
+    assert.equal((await replayInquiry.json()).referenceCode, firstInquiryData.referenceCode);
+    const savedInquiry = await prisma.publicLeadSubmission.findUniqueOrThrow({ where: { referenceCode: firstInquiryData.referenceCode }, include: { lead: true, consent: true } });
+    assert.equal(savedInquiry.lead.stage, "NEW");
+    assert.equal(savedInquiry.email, inquiry.email);
+    assert.ok(savedInquiry.consent.policyVersion);
+    assert.equal((await request("/api/requests/inquiry", json({ ...inquiry, topic: "Topik berbeda" }, { "Idempotency-Key": inquiryKey }))).status, 409);
     console.log(`PASS — ${publicPages.length} public pages, PostgreSQL readiness, MFA, RBAC, form idempotency, consent, CRM, relay retry, and training attachments.`);
   } finally {
     globalThis.fetch = originalFetch;
