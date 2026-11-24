@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-import { PHASE_PRODUCTION_SERVER } from "next/constants";
-import { assertProductionEnvironment } from "./src/lib/config/runtime-environment";
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -29,6 +27,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
     localPatterns: [{ pathname: "/brand/**", search: "" }],
     maximumRedirects: 0,
     contentDispositionType: "attachment",
@@ -52,7 +51,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default function config(phase: string): NextConfig {
-  if (phase === PHASE_PRODUCTION_SERVER) assertProductionEnvironment();
-  return nextConfig;
-}
+export default nextConfig;

@@ -5,7 +5,8 @@
   "description": "RTI Institute — Learning Commerce & AI Sales Platform",
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build --webpack",
+    "build": "node scripts/build.mjs",
+    "build:hostinger": "node scripts/build.mjs",
     "start": "next start",
     "lint": "eslint src prisma scripts tests next.config.ts vitest.config.ts",
     "typecheck": "tsc --noEmit",
