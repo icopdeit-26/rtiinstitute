@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   experimental: {
     proxyClientMaxBodySize: "26mb",
+    ...(process.env.RTI_INGRESS_MODE?.trim().toLowerCase() === "managed"
+      ? { cpus: 1, workerThreads: false }
+      : {}),
   },
   outputFileTracingIncludes: {
     "/downloads/\\[filename\\]": ["./storage/catalog-price-documents/*"],
