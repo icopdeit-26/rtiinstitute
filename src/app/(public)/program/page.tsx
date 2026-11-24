@@ -10,6 +10,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import { prisma } from "@/lib/db/prisma";
 import { getFilterFacets, queryPublicPrograms } from "@/lib/catalog/queries";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
@@ -23,12 +24,23 @@ const FILTER_QUERY_KEYS = [
   "format", "segment", "regulation", "flagship", "lang", "sort", "page", "mandatory",
 ] as const;
 
+async function getPublishedProgramCount(): Promise<number> {
+  try {
+    const count = await prisma.program.count({
+      where: { status: "PUBLISHED", deletedAt: null },
+    });
+    return count > 0 ? count : 306;
+  } catch {
+    return 306;
+  }
+}
+
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
-  const sp = await searchParams;
+  const [sp, totalPrograms] = await Promise.all([searchParams, getPublishedProgramCount()]);
   const hasFacetParams = FILTER_QUERY_KEYS.some((key) => {
     const val = sp[key];
     if (typeof val !== "string" || !val.trim()) return false;
@@ -37,9 +49,8 @@ export async function generateMetadata({
   });
 
   return buildPageMetadata({
-    title: "Katalog 306 Program Pelatihan Perbankan 2027 (In-House, Online & Publik)",
-    description:
-      "Jelajahi 306 program pelatihan perbankan & LJK lintas 12 Academy dari level Basic hingga Executive. Filter berdasarkan regulasi OJK/BI, segmen bank, dan durasi — minta proposal < 24 jam.",
+    title: `Katalog ${totalPrograms} Program Pelatihan Perbankan 2027 (In-House, Online & Publik)`,
+    description: `Jelajahi ${totalPrograms} program pelatihan perbankan & LJK lintas 12 Academy—termasuk program Mandatory Annual Training & regulasi OJK/BI dari level Basic hingga Executive. Minta proposal < 24 jam.`,
     canonicalPath: "/program",
     noIndex: hasFacetParams,
     keywords: [
@@ -122,9 +133,10 @@ export default async function ProgramExplorerPage({
     { name: "Beranda", path: "/" },
     { name: "Katalog Program 2027", path: "/program" },
   ]);
+  const publishedCount = await getPublishedProgramCount();
   const itemListJsonLd = buildItemListJsonLd({
     siteUrl,
-    name: "Katalog 306 Program Pelatihan Perbankan 2027",
+    name: `Katalog ${publishedCount} Program Pelatihan Perbankan 2027`,
     description:
       "Daftar program pelatihan perbankan & jasa keuangan RTI Institute berbasis kebutuhan industri dan regulasi OJK/BI.",
     path: "/program",
