@@ -3,7 +3,12 @@ import { Prisma, type CompetencyLevel, type DeliveryFormat } from "@prisma/clien
 import { prisma } from "@/lib/db/prisma";
 import { resolveProgramUnitPrices, type PriceTierInput } from "@/lib/pricing/engine";
 import { getAcademyCodesForCategories } from "@/lib/catalog/categories";
-import { getTrainingRequirement, trainingRequirementCodes, trainingRequirementSearchCodes, type TrainingRequirement } from "./mandatory-training";
+import {
+  getProgramTrainingRequirement,
+  trainingRequirementCodes,
+  trainingRequirementSearchCodes,
+  type TrainingRequirement,
+} from "./mandatory-training";
 import { projectPrice, type PricingVisibility, type PublicPriceMode, type PublishedPrice } from "@/lib/pricing/visibility";
 
 export interface ProgramCardDTO {
@@ -44,7 +49,12 @@ export interface ProgramCardDTO {
 export type PublicProgramCardDTO = Omit<
   ProgramCardDTO,
   "inhousePrice" | "publicPrice" | "inhouseRangeLow" | "inhouseRangeHigh"
-> & { inhousePrice: PublishedPrice; publicPrice: PublishedPrice | null; trainingRequirement: TrainingRequirement | null };
+> & {
+  inhousePrice: PublishedPrice;
+  publicPrice: PublishedPrice | null;
+  trainingRequirement: TrainingRequirement | null;
+  trainingRequirementLabel: string | null;
+};
 
 export function publishProgramCard(
   card: ProgramCardDTO,
@@ -52,9 +62,11 @@ export function publishProgramCard(
   pricing: PricingVisibility,
 ): PublicProgramCardDTO {
   const { inhousePrice, publicPrice, inhouseRangeLow, inhouseRangeHigh, ...program } = card;
+  const requirementDetail = getProgramTrainingRequirement(program.code);
   return {
     ...program,
-    trainingRequirement: getTrainingRequirement(program.code),
+    trainingRequirement: requirementDetail?.requirement ?? null,
+    trainingRequirementLabel: requirementDetail?.badgeLabel ?? null,
     inhousePrice: projectPrice(inhousePrice, mode, pricing, { low: inhouseRangeLow, high: inhouseRangeHigh }),
     publicPrice: publicPrice === null ? null : projectPrice(publicPrice, mode, pricing),
   };

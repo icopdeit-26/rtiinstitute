@@ -173,7 +173,11 @@ export function ProgramCard({
 
         {program.trainingRequirement && (
           <div className="mb-2">
-            <TrainingRequirementBadge requirement={program.trainingRequirement} />
+            <TrainingRequirementBadge
+              requirement={program.trainingRequirement}
+              programCode={program.code}
+              label={program.trainingRequirementLabel ?? undefined}
+            />
           </div>
         )}
 

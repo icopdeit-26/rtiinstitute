@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { FIVE_PRIORITY_ANNUAL_PROGRAMS } from "@/lib/catalog/mandatory-training";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
@@ -87,7 +88,7 @@ const HRD_BUYING_ANSWERS = [
 ];
 
 export default async function TrainingPerbankanPage() {
-  const [academies, flagships, segments, programCount, settings, requestHeaders] = await Promise.all([
+  const [academies, flagships, segments, programCount, priorityPrograms, settings, requestHeaders] = await Promise.all([
     prisma.academy.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { sortOrder: "asc" },
@@ -105,9 +106,18 @@ export default async function TrainingPerbankanPage() {
       select: { slug: true, nameId: true, dominantNeeds: true },
     }),
     prisma.program.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+    prisma.program.findMany({
+      where: {
+        code: { in: Array.from(new Set(FIVE_PRIORITY_ANNUAL_PROGRAMS.flatMap((p) => p.programCodes))) },
+        status: "PUBLISHED",
+        deletedAt: null,
+      },
+      select: { code: true, slug: true, titleId: true },
+    }),
     getSiteSettings(),
     headers(),
   ]);
+  const priorityProgByCode = new Map(priorityPrograms.map((p) => [p.code, p]));
 
   const siteUrl = resolveSiteUrl(settings);
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
@@ -357,6 +367,80 @@ export default async function TrainingPerbankanPage() {
                   Detail silabus &amp; Opsi A/B/C <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 5 Prioritas Pelatihan Wajib Tahunan & Kepatuhan Regulasi OJK/BI */}
+        <div className="rti-card p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+                <ShieldCheck className="h-4 w-4" /> Annual Regulatory Training &amp; Compliance Partner
+              </span>
+              <h2 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">
+                5 Prioritas Program Pelatihan Tahunan Berbasis Regulasi OJK &amp; BI
+              </h2>
+              <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                Mitra pengembangan kompetensi SDM sektor jasa keuangan melalui program pelatihan
+                berbasis regulasi OJK dan Bank Indonesia, dilengkapi program pendukung Cybersecurity
+                Awareness, Personal Data Protection, BCM, dan GRC.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/program?mandatory=annual"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-rose-900"
+              >
+                Lihat Wajib Tahunan
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/regulasi#pelatihan-tahunan"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+              >
+                Matriks Regulasi &amp; Anggaran OJK
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {FIVE_PRIORITY_ANNUAL_PROGRAMS.map((item) => (
+              <div
+                key={item.priority}
+                className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4"
+              >
+                <div>
+                  <span className="inline-flex h-6 w-7 items-center justify-center rounded bg-[#0B1F3A] font-mono text-[11px] font-bold text-[#E2C78E]">
+                    0{item.priority}
+                  </span>
+                  <h3 className="mt-2.5 font-sans text-sm font-bold text-[var(--text-primary)]">
+                    {item.program}
+                  </h3>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                    {item.targetMarket}
+                  </p>
+                  <p className="mt-1.5 font-mono text-[10.5px] font-semibold text-[#A8843E]">
+                    {item.regulation}
+                  </p>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-2.5">
+                  {item.programCodes.map((code) => {
+                    const p = priorityProgByCode.get(code);
+                    if (!p) return null;
+                    return (
+                      <Link
+                        key={code}
+                        href={`/program/${p.slug}`}
+                        className="inline-flex items-center rounded border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2 py-0.5 font-mono text-[10.5px] font-bold text-[var(--royal)] transition hover:border-[var(--royal)]"
+                      >
+                        {p.code} →
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             ))}
           </div>
         </div>

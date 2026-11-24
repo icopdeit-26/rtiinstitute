@@ -331,7 +331,8 @@ export function ProgramExplorerClient({
         <div role="group" aria-label="Filter kebutuhan pelatihan" className="mt-3 flex flex-wrap gap-2">
           {[
             { value: "annual", label: "Wajib Tahunan", color: "border-rose-800 bg-rose-800 text-white hover:bg-rose-900" },
-            { value: "supporting", label: "Pendukung Kepatuhan", color: "border-amber-300 bg-amber-100 text-amber-950 hover:bg-amber-200" },
+            { value: "supporting", label: "Mendukung Program Tahunan", color: "border-amber-300 bg-amber-100 text-amber-950 hover:bg-amber-200" },
+            { value: "bi", label: "Ketentuan BI", color: "border-indigo-800 bg-indigo-800 text-white hover:bg-indigo-900" },
           ].map(({ value, label, color }) => (
             <button
               key={value}

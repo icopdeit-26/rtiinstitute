@@ -7,39 +7,132 @@ import { calculatePricing, DEFAULT_PRICING_RULES } from "@/lib/pricing/engine";
 import { mapProgramToCardDTO, queryPrograms, publishProgramCard } from "@/lib/catalog/queries";
 import { CATALOG_DOWNLOADS_2027 } from "@/data/catalog-reference-2027";
 import { CATALOG_IMPORT_TEMPLATE, PRICING_DOCUMENTS, isPricingDocument } from "@/lib/catalog/documents";
+import {
+  ANNUAL_REGULATORY_CALENDAR_12M,
+  ANNUAL_TRAINING_MATRIX,
+  BI_REGULATORY_TRAINING_SUMMARY,
+  FIVE_PRIORITY_ANNUAL_PROGRAMS,
+  REGULATORY_SUPPORTING_THEMES,
+} from "@/lib/catalog/mandatory-training";
 import { importCatalogWorkbook } from "../../prisma/importers/catalog-excel-importer";
 
 const prisma = new PrismaClient();
 
 it("filters curated training requirements before pagination and exposes the public badge", async () => {
-  const [annual, supporting, searched, combined] = await Promise.all([
+  const [annual, supporting, searched, combined, bi, biSearch, biKksSearch] = await Promise.all([
     queryPrograms({ mandatory: "annual" }),
     queryPrograms({ mandatory: "supporting" }),
     queryPrograms({ q: "mandatory training" }),
     queryPrograms({ mandatory: "annual", q: "anti-fraud" }),
+    queryPrograms({ mandatory: "bi" }),
+    queryPrograms({ mandatory: "bi", q: "sertifikasi tresuri" }),
+    queryPrograms({ mandatory: "bi", q: "PADG 24/2024" }),
   ]);
 
-  expect(annual.total).toBe(1);
-  expect(annual.items.map((program) => program.code)).toEqual(["GRC-C08"]);
-  expect(supporting.items.map((program) => program.code).sort()).toEqual(["GRC-C12", "OPX-13"]);
-  expect(searched.items.some((program) => program.code === "GRC-C08")).toBe(true);
+  expect(annual.total).toBe(8);
+  expect(annual.items.map((program) => program.code).sort()).toEqual([
+    "GRC-C08",
+    "GRC-C18",
+    "GRC-C19",
+    "GRC-C20",
+    "GRC-C22",
+    "GRC-C23",
+    "GRC-R24",
+    "GRC-R25",
+  ]);
+  expect(supporting.items.map((program) => program.code).sort()).toEqual([
+    "DTC-17",
+    "DTC-28",
+    "DTC-29",
+    "DTC-30",
+    "GRC-C12",
+    "GRC-C21",
+    "OPX-13",
+    "OPX-24",
+  ]);
+  expect(searched.items.map((program) => program.code)).toEqual(
+    expect.arrayContaining(["GRC-C08", "GRC-C18", "GRC-C19", "GRC-R24"])
+  );
   expect(combined.total).toBe(0);
-  expect(publishProgramCard(annual.items[0], "locked", {
+  expect(bi.items.map((program) => program.code).sort()).toEqual([
+    "DTC-17",
+    "DTC-28",
+    "DTC-29",
+    "DTC-30",
+    "GRC-C08",
+    "GRC-C19",
+    "GRC-C20",
+    "OPX-23",
+    "OPX-24",
+    "TFB-05",
+  ]);
+  expect(biSearch.items.map((program) => program.code)).toEqual(["TFB-05"]);
+  expect(biKksSearch.items.map((program) => program.code).sort()).toEqual([
+    "DTC-17",
+    "DTC-28",
+    "DTC-29",
+    "DTC-30",
+  ]);
+
+  const grcC08 = annual.items.find((program) => program.code === "GRC-C08");
+  const grcC18 = annual.items.find((program) => program.code === "GRC-C18");
+  const dtc17 = supporting.items.find((program) => program.code === "DTC-17");
+  expect(grcC08).toBeDefined();
+  expect(grcC18).toBeDefined();
+  expect(dtc17).toBeDefined();
+
+  const publishedC08 = publishProgramCard(grcC08!, "locked", {
     visibilityMode: "REQUEST_ONLY",
     rangeLowPercent: 10,
     rangeHighPercent: 15,
-  }).trainingRequirement).toBe("annual");
+  });
+  const publishedC18 = publishProgramCard(grcC18!, "locked", {
+    visibilityMode: "REQUEST_ONLY",
+    rangeLowPercent: 10,
+    rangeHighPercent: 15,
+  });
+  const publishedDtc17 = publishProgramCard(dtc17!, "locked", {
+    visibilityMode: "REQUEST_ONLY",
+    rangeLowPercent: 10,
+    rangeHighPercent: 15,
+  });
+
+  expect(publishedC08.trainingRequirement).toBe("annual");
+  expect(publishedC08.trainingRequirementLabel).toBe("Wajib Tahunan");
+  expect(publishedC18.trainingRequirement).toBe("annual");
+  expect(publishedC18.trainingRequirementLabel).toBe("Wajib Tahunan — Unit Pelindungan Konsumen");
+  expect(publishedDtc17.trainingRequirement).toBe("supporting");
+  expect(publishedDtc17.trainingRequirementLabel).toBe("Mendukung Program Tahunan");
+
+  const referencedCodes = Array.from(
+    new Set([
+      ...ANNUAL_TRAINING_MATRIX.flatMap((row) => [
+        ...row.programCodes,
+        ...(row.relatedCodes ?? []),
+        ...(row.complementaryCode ? [row.complementaryCode] : []),
+      ]),
+      ...BI_REGULATORY_TRAINING_SUMMARY.flatMap((row) => row.programCodes),
+      ...REGULATORY_SUPPORTING_THEMES.flatMap((row) => row.programCodes),
+      ...ANNUAL_REGULATORY_CALENDAR_12M.flatMap((row) => row.programCodes),
+      ...FIVE_PRIORITY_ANNUAL_PROGRAMS.flatMap((row) => row.programCodes),
+    ])
+  );
+  const matched = await prisma.program.findMany({
+    where: { code: { in: referencedCodes }, status: "PUBLISHED", deletedAt: null },
+    select: { code: true },
+  });
+  expect(matched.map((p) => p.code).sort()).toEqual(referencedCodes.sort());
 });
 
 const EXPECTED_ACADEMY_COUNTS: Record<string, number> = {
   SBG: 44,
-  GRC: 41,
-  DTC: 27,
+  GRC: 48,
+  DTC: 30,
   LHP: 27,
   TFB: 26,
   IAC: 24,
   CXS: 23,
-  OPX: 22,
+  OPX: 24,
   CSD: 21,
   SBC: 18,
   RDG: 18,
@@ -68,8 +161,8 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe("Catalog 2027 Database Integrity & 306-Program Pricing Consistency", () => {
-  it("contains exactly 12 academies matching Section 11 counts summing to 306 programs", async () => {
+describe("Catalog 2027 Database Integrity & 318-Program Pricing Consistency", () => {
+  it("contains exactly 12 academies summing to 318 programs including mandatory annual & regulatory themes", async () => {
     const academies = await prisma.academy.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       include: { _count: { select: { programs: { where: { status: "PUBLISHED", deletedAt: null } } } } },
@@ -81,7 +174,7 @@ describe("Catalog 2027 Database Integrity & 306-Program Pricing Consistency", ()
       expect(ac._count.programs).toBe(EXPECTED_ACADEMY_COUNTS[ac.code]);
       total += ac._count.programs;
     }
-    expect(total).toBe(306);
+    expect(total).toBe(318);
   });
 
   it("contains all 15 flagships with exact Option A prices from Section 11", async () => {
@@ -95,7 +188,7 @@ describe("Catalog 2027 Database Integrity & 306-Program Pricing Consistency", ()
     }
   });
 
-  it("verifies price consistency across all 306 programs between Card DTO and pricing.calculate()", async () => {
+  it("verifies price consistency across all 318 programs between Card DTO and pricing.calculate()", async () => {
     const programs = await prisma.program.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       include: {
@@ -109,7 +202,7 @@ describe("Catalog 2027 Database Integrity & 306-Program Pricing Consistency", ()
       },
     });
 
-    expect(programs.length).toBe(306);
+    expect(programs.length).toBe(318);
 
     for (const p of programs) {
       const card = mapProgramToCardDTO(p);

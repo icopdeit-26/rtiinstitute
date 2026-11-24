@@ -2,15 +2,34 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Building2, CalendarDays, Download, Filter } from "lucide-react";
+import { Building2, CalendarDays, Download, Filter, ShieldCheck } from "lucide-react";
 import type {
   CalendarProgramRef,
   MonthlyCalendarRow,
   SegmentCalendarRow,
 } from "@/data/catalog-reference-2027";
+import type { AnnualRegulatoryCalendarItem } from "@/lib/catalog/mandatory-training";
 
-type ViewMode = "monthly" | "segment";
+type ViewMode = "monthly" | "segment" | "regulatory";
 type LevelFilter = "ALL" | "basic" | "intermediate" | "advanced" | "executive";
+
+const OBLIGATION_BADGE: Record<
+  AnnualRegulatoryCalendarItem["obligationClass"],
+  { label: string; className: string }
+> = {
+  A: {
+    label: "Kategori A · Wajib / Pemeliharaan Tahunan",
+    className: "border-rose-700/25 bg-rose-700/12 text-rose-800 dark:text-rose-300",
+  },
+  B: {
+    label: "Kategori B · Berkala / Berkelanjutan",
+    className: "border-indigo-700/25 bg-indigo-700/12 text-indigo-800 dark:text-indigo-300",
+  },
+  C: {
+    label: "Kategori C · Pendukung Regulasi",
+    className: "border-[#A8843E]/30 bg-[#A8843E]/15 text-[#7A5E24] dark:text-[#E2C78E]",
+  },
+};
 
 const LEVEL_STYLES: Record<Exclude<LevelFilter, "ALL">, { label: string; badge: string }> = {
   basic: { label: "Basic", badge: "bg-[#0F766E]/12 text-[#0F766E] border-[#0F766E]/25" },
@@ -67,11 +86,15 @@ function ProgramLinkChips({
 export function AnnualCalendarClient({
   monthly,
   bySegment,
+  regulatoryCalendar,
   codeHrefMap,
+  codeTitleMap,
 }: {
   monthly: MonthlyCalendarRow[];
   bySegment: SegmentCalendarRow[];
+  regulatoryCalendar: AnnualRegulatoryCalendarItem[];
   codeHrefMap: Record<string, string>;
+  codeTitleMap: Record<string, string>;
 }) {
   const [view, setView] = useState<ViewMode>("monthly");
   const [levelFilter, setLevelFilter] = useState<LevelFilter>("ALL");
@@ -109,6 +132,18 @@ export function AnnualCalendarClient({
           >
             <Building2 className="h-3.5 w-3.5" />
             Kalender per Segmen (7 Unit)
+          </button>
+          <button
+            type="button"
+            onClick={() => setView("regulatory")}
+            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-bold transition ${
+              view === "regulatory"
+                ? "bg-[#0B1F3A] text-white dark:bg-[#D4B474] dark:text-[#071528]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Kalender Wajib &amp; Regulasi (12 Bulan)
           </button>
         </div>
 
@@ -187,7 +222,7 @@ export function AnnualCalendarClient({
             </article>
           ))}
         </div>
-      ) : (
+      ) : view === "segment" ? (
         <div className="rti-card overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-left text-xs">
             <thead className="bg-[#0B1F3A] text-white">
@@ -217,6 +252,77 @@ export function AnnualCalendarClient({
                   </td>
                 </tr>
               ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="rti-card overflow-x-auto">
+          <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-3.5 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                Rekomendasi Kalender Pelatihan Wajib &amp; Kepatuhan Regulasi (Januari–Desember)
+              </h2>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                Rancangan referensi penjadwalan program Kategori A, B, dan C sepanjang tahun.
+                Dapat disesuaikan dengan batas waktu pemenuhan kewajiban masing-masing institusi.
+              </p>
+            </div>
+            <Link
+              href="/regulasi#pelatihan-tahunan"
+              className="shrink-0 text-xs font-bold text-[var(--royal)] hover:underline dark:text-[#E2C78E]"
+            >
+              Lihat Dasar Regulasi OJK &amp; BI →
+            </Link>
+          </div>
+          <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+            <thead className="bg-[#0B1F3A] text-white">
+              <tr>
+                <th className="w-32 px-4 py-3 font-bold">Bulan</th>
+                <th className="w-56 px-4 py-3 font-bold">Program / Agenda</th>
+                <th className="w-56 px-4 py-3 font-bold">Kategori Kewajiban</th>
+                <th className="px-4 py-3 font-bold">Target Peserta</th>
+                <th className="w-72 px-4 py-3 font-bold">Padanan Katalog RTI</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {regulatoryCalendar.map((row) => {
+                const badge = OBLIGATION_BADGE[row.obligationClass];
+                return (
+                  <tr key={row.month} className="align-top hover:bg-[var(--surface)]/60">
+                    <td className="px-4 py-3 font-mono font-bold text-[#A8843E]">{row.month}</td>
+                    <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
+                      {row.program}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold ${badge.className}`}
+                      >
+                        {badge.label}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-[var(--text-secondary)]">{row.target}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {row.programCodes.map((code) => {
+                          const href = codeHrefMap[code];
+                          const title = codeTitleMap[code];
+                          if (!href) return null;
+                          return (
+                            <Link
+                              key={code}
+                              href={href}
+                              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--royal)] transition hover:border-[var(--royal)]"
+                            >
+                              <span className="font-mono text-[10.5px] font-bold">{code}</span>
+                              {title && <span>{title}</span>}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

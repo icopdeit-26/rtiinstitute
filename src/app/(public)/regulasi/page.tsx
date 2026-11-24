@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { ArrowRight, BarChart3, BookOpenCheck, Download, Flame, Radar, ShieldAlert } from "lucide-react";
+import { ArrowRight, BarChart3, BookOpenCheck, Download, Flame, Radar, ShieldAlert, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { RegulatoryReferenceFilter } from "@/components/catalog/RegulatoryRadarClient";
+import { TrainingRequirementBadge } from "@/components/catalog/TrainingRequirementBadge";
+import { SectoralBudgetCalculator } from "@/components/catalog/SectoralBudgetCalculator";
+import {
+  ANNUAL_TRAINING_MATRIX,
+  ANTI_FRAUD_FOUR_PILLARS,
+  BI_REGULATORY_TRAINING_SUMMARY,
+  CYBER_SCENARIO_EXERCISES,
+  CYBERSECURITY_PRACTICE_FREQUENCIES,
+  REGULATORY_SUPPORTING_THEMES,
+  SECTORAL_TRAINING_BUDGET_MANDATES,
+  TRAINING_OBLIGATION_CATEGORIES,
+} from "@/lib/catalog/mandatory-training";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
@@ -46,7 +58,7 @@ export default async function RegulatoryReferencePage() {
     }),
     prisma.program.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
-      select: { code: true, slug: true },
+      select: { code: true, slug: true, titleId: true },
     }),
     prisma.flagship.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
@@ -56,8 +68,11 @@ export default async function RegulatoryReferencePage() {
     headers(),
   ]);
 
+  const progByCode = new Map(programs.map((p) => [p.code, p]));
   const progSlugByCode = new Map(programs.map((p) => [p.code, p.slug]));
   const flgSlugByCode = new Map(flagships.map((f) => [f.code, f.slug]));
+  const annualMandatoryRows = ANNUAL_TRAINING_MATRIX.filter((row) => row.category === "annual");
+  const annualSupportingRows = ANNUAL_TRAINING_MATRIX.filter((row) => row.category === "supporting");
   const siteUrl = resolveSiteUrl(settings);
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
@@ -208,6 +223,580 @@ export default async function RegulatoryReferencePage() {
                 </article>
               );
             })}
+          </div>
+        </div>
+
+        {/* Pelatihan Wajib Tahunan & Program Tahunan OJK / BI */}
+        <div id="pelatihan-tahunan" className="scroll-mt-24 space-y-6">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+                <ShieldCheck className="h-4 w-4" /> Matriks Kepatuhan Pelatihan Tahunan OJK &amp; BI
+              </div>
+              <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
+                Kewajiban Pelatihan Tahunan &amp; Program Tahunan (OJK &amp; BI)
+              </h2>
+              <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                Pemetaan kewajiban pelatihan dan pengembangan kompetensi OJK &amp; Bank Indonesia
+                ke program katalog RTI Institute dengan pembedaan 3 kategori kewajiban agar
+                perencanaan HRD/L&amp;D memiliki landasan hukum yang presisi.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/program?mandatory=annual"
+                className="inline-flex items-center gap-1.5 rounded-full bg-rose-800 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-rose-900"
+              >
+                Filter Wajib Tahunan
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/program?mandatory=supporting"
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-200"
+              >
+                Filter Mendukung Program Tahunan
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/program?mandatory=bi"
+                className="inline-flex items-center gap-1.5 rounded-full bg-indigo-800 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-indigo-900"
+              >
+                Filter Ketentuan BI
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Kerangka 3 Kategori Kewajiban (A, B, C) */}
+          <div className="grid gap-4 md:grid-cols-3">
+            {TRAINING_OBLIGATION_CATEGORIES.map((cat) => (
+              <div key={cat.code} className="rti-card p-5">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0B1F3A] font-mono text-xs font-bold text-[#E2C78E]">
+                    {cat.code}
+                  </span>
+                  <div>
+                    <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                      Kategori {cat.code} — {cat.title}
+                    </h3>
+                    <p className="text-[11px] font-semibold text-[#A8843E]">{cat.subtitle}</p>
+                  </div>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {cat.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* 1. Pelatihan wajib minimal sekali setahun & pemeliharaan kompetensi tahunan */}
+          <div className="rti-card overflow-x-auto">
+            <div className="border-b border-[var(--border-subtle)] bg-rose-950/5 px-4 py-3 dark:bg-rose-900/20">
+              <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                1. Kategori A — Pelatihan Wajib Tahunan &amp; Pemeliharaan Kompetensi Tahunan (OJK)
+              </h3>
+            </div>
+            <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+              <thead className="bg-[#0B1F3A] text-white">
+                <tr>
+                  <th className="w-24 px-4 py-3 font-bold">Regulator</th>
+                  <th className="w-48 px-4 py-3 font-bold">Topik</th>
+                  <th className="px-4 py-3 font-bold">Lembaga &amp; Peserta</th>
+                  <th className="w-80 px-4 py-3 font-bold">Padanan Katalog RTI &amp; Rujukan</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {annualMandatoryRows.map((row) => {
+                  const compProg = row.complementaryCode
+                    ? progByCode.get(row.complementaryCode)
+                    : undefined;
+                  return (
+                    <tr key={row.topic} className="align-top hover:bg-[var(--surface)]/60">
+                      <td className="px-4 py-3 font-mono font-bold text-[var(--royal)] dark:text-[#E2C78E]">
+                        {row.regulator}
+                      </td>
+                      <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
+                        <div>{row.topic}</div>
+                        <div className="mt-2">
+                          <TrainingRequirementBadge requirement="annual" label={row.tagLabel} />
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 leading-relaxed text-[var(--text-secondary)]">
+                        <p>{row.scope}</p>
+                        {row.additionalNote && (
+                          <p className="mt-2 rounded-md bg-[var(--surface)] p-2 text-[11.5px]">
+                            {row.additionalNote.text}
+                            {row.additionalNote.references.length > 0 && " "}
+                            {row.additionalNote.references.map((ref) => (
+                              <a
+                                key={ref.url}
+                                href={ref.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
+                              >
+                                {ref.label}
+                              </a>
+                            ))}
+                          </p>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 space-y-2">
+                        <div className="flex flex-wrap gap-1.5">
+                          {row.programCodes.map((code) => {
+                            const p = progByCode.get(code);
+                            if (!p) return null;
+                            return (
+                              <Link
+                                key={code}
+                                href={`/program/${p.slug}`}
+                                className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--royal)] transition hover:border-[var(--royal)]"
+                              >
+                                <span className="font-mono text-[10.5px] font-bold">{p.code}</span>
+                                <span>{p.titleId}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        {row.relatedCodes && row.relatedCodes.length > 0 && (
+                          <p className="text-[11px] text-[var(--text-secondary)]">
+                            Modul pendalaman:{" "}
+                            {row.relatedCodes.map((code, idx) => {
+                              const p = progByCode.get(code);
+                              if (!p) return null;
+                              return (
+                                <span key={code}>
+                                  {idx > 0 && " · "}
+                                  <Link
+                                    href={`/program/${p.slug}`}
+                                    className="font-semibold text-[var(--royal)] hover:underline dark:text-[#E2C78E]"
+                                  >
+                                    {p.code}
+                                  </Link>
+                                </span>
+                              );
+                            })}
+                          </p>
+                        )}
+                        {compProg && (
+                          <p className="text-[11.5px] text-[var(--text-secondary)]">
+                            Pelengkap:{" "}
+                            <Link
+                              href={`/program/${compProg.slug}`}
+                              className="font-semibold text-[var(--royal)] hover:underline dark:text-[#E2C78E]"
+                            >
+                              {compProg.code} · {compProg.titleId}
+                            </Link>{" "}
+                            ({row.complementaryNote})
+                          </p>
+                        )}
+                        <div className="flex flex-wrap gap-x-2 gap-y-1">
+                          {row.references.map((ref) => (
+                            <a
+                              key={ref.url}
+                              href={ref.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                            >
+                              {ref.label}
+                            </a>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 2. Program tahunan yang dapat didukung dengan pelatihan */}
+          <div className="rti-card overflow-x-auto">
+            <div className="border-b border-[var(--border-subtle)] bg-amber-50/70 px-4 py-3 dark:bg-amber-900/15">
+              <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                2. Program Tahunan &amp; Pengujian yang Dapat Didukung dengan Pelatihan
+              </h3>
+            </div>
+            <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+              <thead className="bg-[#0B1F3A] text-white">
+                <tr>
+                  <th className="w-24 px-4 py-3 font-bold">Regulator</th>
+                  <th className="w-48 px-4 py-3 font-bold">Program</th>
+                  <th className="px-4 py-3 font-bold">Kewajiban &amp; Cakupan</th>
+                  <th className="w-80 px-4 py-3 font-bold">Padanan Katalog RTI &amp; Rujukan</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {annualSupportingRows.map((row) => (
+                  <tr key={row.topic} className="align-top hover:bg-[var(--surface)]/60">
+                    <td className="px-4 py-3 font-mono font-bold text-[var(--royal)] dark:text-[#E2C78E]">
+                      {row.regulator}
+                    </td>
+                    <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
+                      <div>{row.topic}</div>
+                      <div className="mt-2">
+                        <TrainingRequirementBadge requirement="supporting" label={row.tagLabel} />
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 leading-relaxed text-[var(--text-secondary)]">
+                      <p>{row.scope}</p>
+                      {row.additionalNote && (
+                        <p className="mt-2 rounded-md bg-[var(--surface)] p-2 text-[11.5px]">
+                          {row.additionalNote.text}
+                          {row.additionalNote.references.length > 0 && " "}
+                          {row.additionalNote.references.map((ref) => (
+                            <a
+                              key={ref.url}
+                              href={ref.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
+                            >
+                              {ref.label}
+                            </a>
+                          ))}
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 space-y-2">
+                      <div className="flex flex-wrap gap-1.5">
+                        {row.programCodes.map((code) => {
+                          const p = progByCode.get(code);
+                          if (!p) return null;
+                          return (
+                            <Link
+                              key={code}
+                              href={`/program/${p.slug}`}
+                              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--royal)] transition hover:border-[var(--royal)]"
+                            >
+                              <span className="font-mono text-[10.5px] font-bold">{p.code}</span>
+                              <span>{p.titleId}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                      {row.relatedCodes && row.relatedCodes.length > 0 && (
+                        <p className="text-[11px] text-[var(--text-secondary)]">
+                          Modul lanjutan / simulasi:{" "}
+                          {row.relatedCodes.map((code, idx) => {
+                            const p = progByCode.get(code);
+                            if (!p) return null;
+                            return (
+                              <span key={code}>
+                                {idx > 0 && " · "}
+                                <Link
+                                  href={`/program/${p.slug}`}
+                                  className="font-semibold text-[var(--royal)] hover:underline dark:text-[#E2C78E]"
+                                >
+                                  {p.code}
+                                </Link>
+                              </span>
+                            );
+                          })}
+                        </p>
+                      )}
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {row.references.map((ref, idx) => (
+                          <span key={ref.url} className="inline-flex items-center gap-2">
+                            {idx > 0 && <span className="text-slate-400">&middot;</span>}
+                            <a
+                              href={ref.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                            >
+                              {ref.label}
+                            </a>
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 2a. Kerangka 4 Pilar Strategi Anti-Fraud + Cybersecurity & Skenario Pengujian */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rti-card p-5">
+              <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                Kerangka Kurikulum 4 Pilar Strategi Anti-Fraud (POJK 12/2024)
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Dapat dijadikan struktur utama edukasi dan pengembangan kompetensi anti-fraud bagi
+                pihak internal (Direksi, manajemen, pegawai) maupun sosialisasi eksternal.
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {ANTI_FRAUD_FOUR_PILLARS.map((pillar) => (
+                  <div
+                    key={pillar.no}
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3.5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-6 w-7 items-center justify-center rounded bg-[#0B1F3A] font-mono text-[11px] font-bold text-[#E2C78E]">
+                        {pillar.no}
+                      </span>
+                      <span className="text-xs font-extrabold text-[var(--text-primary)]">
+                        {pillar.title}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                      {pillar.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3.5">
+                <h4 className="font-sans text-xs font-extrabold text-[var(--text-primary)]">
+                  Rekomendasi Praktik Frekuensi Cybersecurity (SEOJK 29/2022)
+                </h4>
+                <ul className="mt-2 divide-y divide-[var(--border-subtle)] text-[11.5px]">
+                  {CYBERSECURITY_PRACTICE_FREQUENCIES.map((item) => (
+                    <li
+                      key={item.program}
+                      className="flex items-center justify-between gap-3 py-1.5"
+                    >
+                      <span className="text-[var(--text-primary)]">{item.program}</span>
+                      <span className="shrink-0 font-mono font-bold text-[var(--royal)] dark:text-[#E2C78E]">
+                        {item.recommendedFrequency}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                  Catatan: SEOJK 29/SEOJK.03/2022 final tidak menetapkan angka minimum pelatihan 2
+                  kali setahun; frekuensi di atas merupakan rekomendasi praktik pengelolaan risiko.
+                </p>
+              </div>
+            </div>
+
+            <div className="rti-card p-5">
+              <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                Pengujian Keamanan Siber Berbasis Skenario &amp; Tabletop Exercise (POJK 11/2022)
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                POJK 11/POJK.03/2022 menetapkan pengujian keamanan siber berdasarkan skenario
+                minimal 1 kali dalam 1 tahun (bersama SEOJK 29/2022, PBI 2/2024, dan PADG 24/2024).
+              </p>
+              <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead className="bg-[#0B1F3A] text-white">
+                    <tr>
+                      <th className="px-3.5 py-2.5 font-bold">Bentuk Latihan / Simulasi</th>
+                      <th className="px-3.5 py-2.5 font-bold">Target Peserta</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {CYBER_SCENARIO_EXERCISES.map((ex) => (
+                      <tr key={ex.program} className="hover:bg-[var(--surface)]/60">
+                        <td className="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]">
+                          {ex.program}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-[var(--text-secondary)]">{ex.target}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 rounded-lg border border-amber-300/60 bg-amber-50/70 p-3 text-[11.5px] leading-relaxed text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-200">
+                <strong>Catatan Penting:</strong> Pelatihan kelas saja belum tentu memenuhi
+                kewajiban pengujian keamanan siber. Kegiatan perlu dirancang sebagai pengujian
+                berbasis skenario lengkap dengan dokumentasi, evaluasi, dan tindak lanjut.
+              </p>
+            </div>
+          </div>
+
+          {/* 3. Ketentuan Pelatihan & Kompetensi Bank Indonesia */}
+          <div id="ketentuan-bi" className="scroll-mt-24 rti-card overflow-x-auto">
+            <div className="border-b border-[var(--border-subtle)] bg-indigo-950/5 px-4 py-3 dark:bg-indigo-900/20">
+              <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                3. Kategori B — Ringkasan Ketentuan Pelatihan &amp; Kompetensi Bank Indonesia (Sistem Pembayaran, KKS &amp; PUVA)
+              </h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Relevan bagi penyelenggara sistem pembayaran, peserta BI-FAST &amp; BI-RTGS, PJP,
+                pelaku pasar uang/valuta asing (PUVA), dan penyelenggara KUPVA bukan bank.
+              </p>
+            </div>
+            <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+              <thead className="bg-[#0B1F3A] text-white">
+                <tr>
+                  <th className="w-12 px-4 py-3 font-bold">No</th>
+                  <th className="w-52 px-4 py-3 font-bold">Program / Topik</th>
+                  <th className="w-52 px-4 py-3 font-bold">Dasar Regulasi BI</th>
+                  <th className="px-4 py-3 font-bold">Ketentuan &amp; Catatan</th>
+                  <th className="w-60 px-4 py-3 font-bold">Padanan Katalog RTI</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {BI_REGULATORY_TRAINING_SUMMARY.map((item) => (
+                  <tr key={item.no} className="align-top hover:bg-[var(--surface)]/60">
+                    <td className="px-4 py-3 font-mono font-bold text-[#A8843E]">
+                      {String(item.no).padStart(2, "0")}
+                    </td>
+                    <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
+                      {item.program}
+                    </td>
+                    <td className="px-4 py-3 font-semibold text-[var(--text-primary)]">
+                      <div>{item.regulation}</div>
+                      {item.references.length > 0 && (
+                        <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1">
+                          {item.references.map((ref) => (
+                            <a
+                              key={ref.url}
+                              href={ref.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[11px] font-semibold text-[#A8843E] underline underline-offset-2 dark:text-[#E2C78E]"
+                            >
+                              {ref.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 leading-relaxed text-[var(--text-secondary)]">
+                      <p>{item.provision}</p>
+                      {item.note && (
+                        <p className="mt-1.5 rounded bg-[var(--surface)] px-2.5 py-1.5 text-[11px]">
+                          {item.note}
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.programCodes.map((code) => {
+                          const p = progByCode.get(code);
+                          if (!p) return null;
+                          return (
+                            <Link
+                              key={code}
+                              href={`/program/${p.slug}`}
+                              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--royal)] transition hover:border-[var(--royal)]"
+                            >
+                              <span className="font-mono text-[10.5px] font-bold">{p.code}</span>
+                              <span>{p.titleId}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 4. Program Pendukung Pemenuhan Regulasi (Kategori C) */}
+          <div className="rti-card overflow-x-auto">
+            <div className="border-b border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-3">
+              <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
+                4. Kategori C — 15 Tema Pendukung Pemenuhan Regulasi (Usulan Kalender Tahunan)
+              </h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Pemetaan tema pelatihan terhadap kewajiban substantif lembaga. Tidak seluruh
+                regulasi di bawah ini secara eksplisit mewajibkan pelatihan berfrekuensi 1 kali
+                setahun; frekuensi tahunan merupakan usulan kalender pengembangan kompetensi.
+              </p>
+            </div>
+            <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+              <thead className="bg-[#0B1F3A] text-white">
+                <tr>
+                  <th className="w-12 px-4 py-2.5 font-bold">No</th>
+                  <th className="px-4 py-2.5 font-bold">Tema Pelatihan</th>
+                  <th className="px-4 py-2.5 font-bold">Landasan Regulasi Utama</th>
+                  <th className="w-36 px-4 py-2.5 font-bold">Usulan Siklus</th>
+                  <th className="w-60 px-4 py-2.5 font-bold">Padanan Katalog RTI</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {REGULATORY_SUPPORTING_THEMES.map((item) => (
+                  <tr key={item.no} className="align-top hover:bg-[var(--surface)]/60">
+                    <td className="px-4 py-2.5 font-mono font-bold text-[#A8843E]">
+                      {String(item.no).padStart(2, "0")}
+                    </td>
+                    <td className="px-4 py-2.5 font-bold text-[var(--text-primary)]">
+                      {item.theme}
+                    </td>
+                    <td className="px-4 py-2.5 text-[var(--text-secondary)]">{item.regulation}</td>
+                    <td className="px-4 py-2.5 font-semibold text-[var(--text-secondary)]">
+                      {item.recommendedFrequency}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.programCodes.map((code) => {
+                          const p = progByCode.get(code);
+                          if (!p) return null;
+                          return (
+                            <Link
+                              key={code}
+                              href={`/program/${p.slug}`}
+                              className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--royal)] transition hover:border-[var(--royal)]"
+                            >
+                              <span className="font-mono font-bold">{p.code}</span>
+                              <span>{p.titleId}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 5. Kewajiban Minimum Anggaran Pengembangan SDM Bank & LJK */}
+          <div id="anggaran-sdm" className="scroll-mt-24 rti-card p-5 sm:p-6">
+            <h3 className="font-sans text-base font-extrabold text-[var(--text-primary)]">
+              5. Kewajiban Minimum Anggaran Pendidikan &amp; Pelatihan Bank dan LJK (OJK)
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+              Ketentuan sektoral OJK mengenai porsi minimum dana pengembangan kualitas SDM sebagai
+              acuan perencanaan anggaran pelatihan tahunan HRD &amp; Corporate University.
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {SECTORAL_TRAINING_BUDGET_MANDATES.map((item) => (
+                <div
+                  key={item.sector}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4"
+                >
+                  <div>
+                    <p className="font-editorial text-3xl font-bold text-[#0B1F3A] dark:text-[#E2C78E] tabular-nums">
+                      {item.percentage}
+                    </p>
+                    <p className="mt-1.5 text-xs font-bold text-[var(--text-primary)]">
+                      {item.sector}
+                    </p>
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+                      Basis: {item.basis}
+                    </p>
+                    {item.note && (
+                      <p className="mt-1.5 text-[11px] italic text-[var(--text-secondary)]">
+                        {item.note}
+                      </p>
+                    )}
+                  </div>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-xs font-bold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                  >
+                    {item.regulation}
+                  </a>
+                </div>
+              ))}
+            </div>
+            <SectoralBudgetCalculator />
+            <p className="mt-4 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+              <strong className="text-[var(--text-primary)]">Catatan Validasi:</strong> Pemetaan
+              kewajiban pelatihan dan anggaran SDM ini merupakan hasil penelusuran per 24 November
+              2026 dan bukan inventaris lengkap seluruh regulasi sektoral. Sebelum digunakan dalam
+              perencanaan atau proposal resmi, masing-masing kewajiban perlu divalidasi kembali
+              terhadap status regulasi terkini, jenis izin usaha klien, dan ketentuan pelaksanaannya.
+            </p>
           </div>
         </div>
 

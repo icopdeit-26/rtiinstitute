@@ -7,10 +7,13 @@ import {
   ClipboardCheck,
   Compass,
   FileSpreadsheet,
+  Scale,
   Target,
   Users,
 } from "lucide-react";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { SECTORAL_TRAINING_BUDGET_MANDATES } from "@/lib/catalog/mandatory-training";
+import { SectoralBudgetCalculator } from "@/components/catalog/SectoralBudgetCalculator";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
@@ -334,6 +337,72 @@ export default async function HrdSolutionCenterPage() {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Kewajiban Minimum Anggaran Pengembangan SDM Bank & LJK (OJK) */}
+        <div className="mt-12 rti-card p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--royal)]">
+                <Scale className="h-4 w-4 text-[#A8843E]" /> Acuan Regulasi Anggaran Pengembangan SDM OJK
+              </span>
+              <h2 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">
+                Kewajiban Minimum Dana Pendidikan &amp; Pelatihan Bank dan LJK
+              </h2>
+              <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                Selain kewajiban pelatihan tahunan dan berkala, OJK menetapkan porsi minimum
+                anggaran pengembangan kualitas SDM lintas sektor sebagai dasar penyusunan rencana
+                pembelajaran tahunan dan RBB.
+              </p>
+            </div>
+            <Link
+              href="/regulasi#pelatihan-tahunan"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+            >
+              Lihat Matriks Wajib Tahunan OJK &amp; BI
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SECTORAL_TRAINING_BUDGET_MANDATES.map((item) => (
+              <div
+                key={item.sector}
+                className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4"
+              >
+                <div>
+                  <p className="font-editorial text-3xl font-bold text-[#0B1F3A] dark:text-[#E2C78E] tabular-nums">
+                    {item.percentage}
+                  </p>
+                  <h3 className="mt-1.5 font-sans text-sm font-bold text-[var(--text-primary)]">
+                    {item.sector}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    Basis: {item.basis}
+                  </p>
+                  {item.note && (
+                    <p className="mt-1.5 text-[11px] italic text-[var(--text-secondary)]">
+                      {item.note}
+                    </p>
+                  )}
+                </div>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                >
+                  {item.regulation}
+                </a>
+              </div>
+            ))}
+          </div>
+          <SectoralBudgetCalculator />
+          <p className="mt-4 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
+            Catatan: Penelusuran regulasi per 24 November 2026 dan bukan inventaris lengkap seluruh
+            ketentuan sektoral. Sebelum digunakan dalam perencanaan resmi, validasikan kembali
+            terhadap izin usaha dan ketentuan pelaksanaan masing-masing institusi.
+          </p>
         </div>
 
         <ContextualLeadCta

@@ -15,6 +15,7 @@ import {
   ANNUAL_CALENDAR_BY_SEGMENT,
   ANNUAL_CALENDAR_MONTHLY,
 } from "@/data/catalog-reference-2027";
+import { ANNUAL_REGULATORY_CALENDAR_12M } from "@/lib/catalog/mandatory-training";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Annual Training Calendar Perbankan 2027 (Jadwal 12 Bulan & RBB)",
@@ -33,7 +34,7 @@ export default async function AnnualCalendarPage() {
   const [programs, flagships, settings, requestHeaders] = await Promise.all([
     prisma.program.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
-      select: { code: true, slug: true },
+      select: { code: true, slug: true, titleId: true },
     }),
     prisma.flagship.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
@@ -44,7 +45,11 @@ export default async function AnnualCalendarPage() {
   ]);
 
   const codeHrefMap: Record<string, string> = {};
-  for (const p of programs) codeHrefMap[p.code] = `/program/${p.slug}`;
+  const codeTitleMap: Record<string, string> = {};
+  for (const p of programs) {
+    codeHrefMap[p.code] = `/program/${p.slug}`;
+    codeTitleMap[p.code] = p.titleId;
+  }
   for (const f of flagships) codeHrefMap[f.code] = `/flagship/${f.slug}`;
   const siteUrl = resolveSiteUrl(settings);
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
@@ -97,7 +102,9 @@ export default async function AnnualCalendarPage() {
         <AnnualCalendarClient
           monthly={ANNUAL_CALENDAR_MONTHLY}
           bySegment={ANNUAL_CALENDAR_BY_SEGMENT}
+          regulatoryCalendar={ANNUAL_REGULATORY_CALENDAR_12M}
           codeHrefMap={codeHrefMap}
+          codeTitleMap={codeTitleMap}
         />
 
         <ContextualLeadCta

@@ -17638,6 +17638,682 @@
       ],
       "isFlagship": false,
       "learningCredit": 2
+    },
+    {
+      "code": "GRC-C19",
+      "slug": "grc-c19-apu-ppt-pppspm-annual-mandatory-awareness",
+      "academyCode": "GRC",
+      "clusterKey": "grc-governance-compliance",
+      "clusterName": "Governance & Compliance",
+      "titleId": "APU, PPT & PPPSPM Annual Mandatory Awareness",
+      "taglineId": "Pelatihan wajib tahunan APU, PPT & PPPSPM untuk seluruh pegawai dan pegawai baru",
+      "level": "BASIC",
+      "days": 1,
+      "priceTierKey": "B1",
+      "whyId": "POJK 8/2023 Pasal 8 dan 72 mewajibkan PJK menyelenggarakan pelatihan APU, PPT & PPPSPM minimal 1 kali dalam 1 tahun, termasuk bagi pegawai baru dan unit kerja terkait.",
+      "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Kepatuhan regulasi tahunan; Perlindungan reputasi bank",
+      "regulatoryRelevance": "POJK 8/2023 Pasal 8 dan 72; PBI 10/2024 Pasal 10 huruf c",
+      "target": "Seluruh pegawai, pegawai baru, frontliner, operasional, bisnis, dan kepatuhan",
+      "objectives": [
+        "Peserta mampu memahami kewajiban APU, PPT & PPPSPM sesuai POJK 8/2023, mengenali red flags transaksi mencurigakan, dan menerapkan prosedur CDD serta pelaporan internal."
+      ],
+      "competencies": [
+        "Kesadaran APU, PPT & PPPSPM",
+        "Identifikasi red flags & CDD dasar",
+        "Eskalasi transaksi keuangan mencurigakan (TKM)"
+      ],
+      "topics": [
+        "Kewajiban APU, PPT & PPPSPM (POJK 8/2023 & PBI 10/2024)",
+        "Tipologi pencucian uang, judi online, pendanaan terorisme & proliferasi",
+        "Prinsip CDD, EDD, Beneficial Ownership, PEP & Sanctions Screening",
+        "Red flags transaksi mencurigakan bagi frontliner & operasional",
+        "Alur eskalasi internal dan pelaporan STR/TKM"
+      ],
+      "activities": "Pre-test & post-test wajib, studi kasus transaksi mencurigakan, simulasi verifikasi CDD frontliner, diskusi kepatuhan.",
+      "caseStudy": "Deteksi rekening penampung dana hasil kejahatan siber dan judi online di cabang",
+      "deliverables": [
+        "APU PPT Annual Awareness Checklist & Red Flags Pocket Guide"
+      ],
+      "outcomes": [
+        "Peserta memahami kewajiban tahunan APU, PPT & PPPSPM, mampu mendeteksi indikasi transaksi mencurigakan sejak lini depan, dan memiliki bukti evaluasi pre/post-test."
+      ],
+      "impact": [
+        "Pemenuhan kewajiban pelatihan tahunan POJK 8/2023 terdokumentasi dan kualitas deteksi dini meningkat"
+      ],
+      "method": "In-house · Online/Virtual · Public",
+      "trainerQual": "Praktisi manajemen risiko/kepatuhan/anti-fraud minimal 15 tahun (kepala SKMR, SKK, atau anti-fraud); bersertifikat manajemen risiko, kepatuhan, CFE, atau CRMP.",
+      "prerequisite": "Tidak ada prasyarat khusus; wajib diikuti pegawai baru dan seluruh pegawai terkait secara tahunan.",
+      "evaluation": "Pre-test, post-test, studi kasus red flags, dan laporan kelulusan peserta untuk dokumentasi kepatuhan.",
+      "packageOptions": "In-house · Online/Hybrid · Publik · Learning credit · Annual Partnership · Durasi rekomendasi 4–8 jam (1 hari) · Program lanjutan: GRC-C08 APU, PPT & PPPSPM",
+      "nextProgramCode": "GRC-C08",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "PUBLIC",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 1
+    },
+    {
+      "code": "GRC-C20",
+      "slug": "grc-c20-apu-ppt-pppspm-for-directors-senior-management",
+      "academyCode": "GRC",
+      "clusterKey": "grc-governance-compliance",
+      "clusterName": "Governance & Compliance",
+      "titleId": "APU, PPT & PPPSPM for Directors & Senior Management",
+      "taglineId": "Pengawasan aktif Direksi & manajemen senior atas risiko TPPU, TPPT & PPSPM",
+      "level": "EXECUTIVE",
+      "days": 1,
+      "priceTierKey": "E1",
+      "whyId": "POJK 8/2023 menempatkan pengawasan aktif Direksi dan Dewan Komisaris sebagai pilar utama efektivitas program APU, PPT & PPPSPM serta mitigasi risiko kejahatan keuangan digital.",
+      "businessRelevance": "Mendukung: Penguatan tata kelola eksekutif; Pengawasan risiko berbasis risiko (RBA); Kepatuhan pemeriksaan OJK & PPATK",
+      "regulatoryRelevance": "POJK 8/2023 Pasal 8 dan 72; PBI 10/2024 Pasal 10 huruf c",
+      "target": "Direksi, Dewan Komisaris, Kepala Divisi, dan Senior Management",
+      "objectives": [
+        "Peserta mampu menjalankan fungsi pengawasan aktif atas kebijakan, risk appetite, sumber daya UKPN, dan efektivitas pelaporan APU, PPT & PPPSPM."
+      ],
+      "competencies": [
+        "Pengawasan aktif Direksi & Komisaris",
+        "Enterprise-Wide ML/TF Risk Assessment (EWRA)",
+        "Emerging financial crime & digital money laundering"
+      ],
+      "topics": [
+        "Tanggung jawab pengawasan aktif Direksi & Komisaris dalam POJK 8/2023",
+        "Review hasil NRA/SRA dan Enterprise-Wide Risk Assessment (EWRA)",
+        "Risiko emerging financial crime, aset kripto, dan digital money laundering",
+        "Pengambilan keputusan atas nasabah berisiko tinggi (PEP, BO, sanksi)",
+        "Kesiapan pemeriksaan OJK, BI, dan PPATK serta sanksi kepatuhan"
+      ],
+      "activities": "Executive briefing, board-level case discussion, review matriks EWRA dan eskalasi nasabah high-risk.",
+      "caseStudy": "Evaluasi eksposur risiko TPPU pada kanal digital dan layanan pembayaran lintas batas",
+      "deliverables": [
+        "Board APU PPT Oversight & Governance Checklist"
+      ],
+      "outcomes": [
+        "Direksi dan manajemen senior memiliki kerangka evaluasi berkala atas kecukupan kontrol, alokasi sumber daya, dan profil risiko APU PPT institusi."
+      ],
+      "impact": [
+        "Kualitas pengawasan aktif dan kesiapan audit regulator meningkat"
+      ],
+      "method": "In-house · Executive Briefing · Hybrid",
+      "trainerQual": "Praktisi manajemen risiko/kepatuhan/anti-fraud minimal 15 tahun (kepala SKMR, SKK, atau anti-fraud); bersertifikat manajemen risiko, kepatuhan, CFE, atau CRMP.",
+      "prerequisite": "Diperuntukkan bagi Direksi, Dewan Komisaris, dan pejabat eksekutif bank/LJK.",
+      "evaluation": "Diskusi kasus eksekutif, kuis pemahaman regulasi, dan ringkasan tindak lanjut pengawasan.",
+      "packageOptions": "In-house · Online/Hybrid · Annual Partnership · Program lanjutan: GRC-C08 APU, PPT & PPPSPM",
+      "nextProgramCode": "GRC-C08",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 2
+    },
+    {
+      "code": "GRC-C21",
+      "slug": "grc-c21-annual-anti-fraud-awareness-pojk-12-2024",
+      "academyCode": "GRC",
+      "clusterKey": "grc-governance-compliance",
+      "clusterName": "Governance & Compliance",
+      "titleId": "Annual Anti-Fraud Awareness (4 Pilar POJK 12/2024)",
+      "taglineId": "Edukasi tahunan kebijakan anti-fraud lintas 4 pilar bagi seluruh pihak internal LJK",
+      "level": "BASIC",
+      "days": 1,
+      "priceTierKey": "B1",
+      "whyId": "POJK 12/2024 Pasal 7 ayat (2) mewajibkan LJK melakukan edukasi dan pengembangan kompetensi pihak internal atas kebijakan anti-fraud minimal 1 kali setahun.",
+      "businessRelevance": "Mendukung: Pencegahan kerugian operasional & fraud; Integritas budaya kerja; Kepatuhan strategi anti-fraud LJK",
+      "regulatoryRelevance": "POJK 12/2024 Pasal 7 dan Lampiran I",
+      "target": "Seluruh pegawai, frontliner, operasional, bisnis, dan manajemen internal LJK",
+      "objectives": [
+        "Peserta mampu memahami kebijakan anti-fraud lembaga dalam kerangka 4 pilar POJK 12/2024, mengenali red flags fraud internal/eksternal, dan menggunakan kanal whistleblowing secara tepat."
+      ],
+      "competencies": [
+        "4 Pilar Strategi Anti-Fraud (POJK 12/2024)",
+        "Deteksi red flags & fraud digital/social engineering",
+        "Integritas, anti-suap & whistleblowing"
+      ],
+      "topics": [
+        "Pilar 1 Pencegahan: awareness, kerawanan proses & Know Your Employee (KYE)",
+        "Pilar 2 Deteksi: red flags perilaku/transaksi & mekanisme whistleblowing",
+        "Pilar 3 Investigasi: pelaporan indikasi fraud, perlindungan pelapor & sanksi",
+        "Pilar 4 Pemantauan: tindak lanjut & penguatan kontrol sehari-hari",
+        "Fraud perbankan digital, social engineering, anti-suap & benturan kepentingan"
+      ],
+      "activities": "Pre/post-test, bedah studi kasus fraud perbankan & digital, simulasi pelaporan whistleblowing, integrasi kebijakan anti-fraud internal.",
+      "caseStudy": "Skema fraud operasional internal dan rekayasa sosial terhadap pegawai cabang",
+      "deliverables": [
+        "Anti-Fraud Awareness Pocket Guide & Red Flags Checklist"
+      ],
+      "outcomes": [
+        "Seluruh pegawai memahami peran masing-masing dalam 4 pilar anti-fraud, mampu mengenali indikasi awal fraud, dan mengetahui prosedur pelaporan yang aman."
+      ],
+      "impact": [
+        "Mendukung pemenuhan program edukasi anti-fraud tahunan POJK 12/2024 dan menurunkan insiden fraud internal"
+      ],
+      "method": "In-house · Online/Virtual · Public",
+      "trainerQual": "Praktisi manajemen risiko/kepatuhan/anti-fraud minimal 15 tahun (kepala SKMR, SKK, atau anti-fraud); bersertifikat manajemen risiko, kepatuhan, CFE, atau CRMP.",
+      "prerequisite": "Tidak ada prasyarat khusus; dirancang untuk seluruh pegawai internal dan dikustomisasi dengan kebijakan anti-fraud lembaga.",
+      "evaluation": "Pre-test, post-test, uji pemahaman red flags & mekanisme pelaporan.",
+      "packageOptions": "In-house · Online/Hybrid · Publik · Learning credit · Annual Partnership · Durasi rekomendasi 4–8 jam (1 hari) · Program lanjutan: GRC-C12 Anti-Fraud Strategy",
+      "nextProgramCode": "GRC-C12",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "PUBLIC",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 1
+    },
+    {
+      "code": "GRC-C22",
+      "slug": "grc-c22-financial-consumer-protection-annual-training",
+      "academyCode": "GRC",
+      "clusterKey": "grc-governance-compliance",
+      "clusterName": "Governance & Compliance",
+      "titleId": "Financial Consumer Protection Annual Training (POJK 22/2023)",
+      "taglineId": "Pelatihan wajib tahunan unit Pelindungan Konsumen dan pegawai PUJK",
+      "level": "BASIC",
+      "days": 1,
+      "priceTierKey": "B1",
+      "whyId": "POJK 22/2023 Pasal 91 ayat (1)–(7) mewajibkan pelatihan minimal 1 kali setiap tahun bagi pegawai fungsi/unit Pelindungan Konsumen dan minimal 1 kali dalam masa kerja bagi pegawai lainnya, beserta evaluasi layanan pengaduan.",
+      "businessRelevance": "Mendukung: Kualitas layanan & kepercayaan nasabah; Pencegahan sanksi market conduct; Kepatuhan penanganan pengaduan",
+      "regulatoryRelevance": "POJK 22/2023 Pasal 91 ayat 1–7",
+      "target": "Pegawai fungsi/unit Pelindungan Konsumen (wajib tahunan) dan pegawai PUJK di luar fungsi tersebut (minimal 1x dalam masa kerja)",
+      "objectives": [
+        "Peserta mampu menerapkan prinsip pelindungan konsumen, prosedur penanganan pengaduan, transparansi produk/layanan, etika komunikasi, serta evaluasi layanan pengaduan sesuai POJK 22/2023."
+      ],
+      "competencies": [
+        "Kewajiban POJK 22/2023 & tugas fungsi Pelindungan Konsumen",
+        "Prosedur pengaduan & SLA penyelesaian",
+        "Transparansi produk, responsible selling & etika komunikasi"
+      ],
+      "topics": [
+        "Kerangka POJK 22/2023 dan tugas fungsi/unit Pelindungan Konsumen",
+        "Prosedur penerimaan, penanganan, SLA & dokumentasi pengaduan konsumen",
+        "Transparansi informasi produk, biaya, risiko & responsible selling",
+        "Etika komunikasi dan layanan bagi konsumen serta konsumen disabilitas/rentan",
+        "Evaluasi pelatihan layanan pengaduan & penyempurnaan materi/metode"
+      ],
+      "activities": "Simulasi penanganan pengaduan, role-play etika komunikasi, studi kasus transparansi produk digital, evaluasi pre/post-test.",
+      "caseStudy": "Penanganan sengketa transparansi fitur dan biaya pada produk kredit & layanan digital",
+      "deliverables": [
+        "Consumer Protection & Complaint SLA Compliance Checklist"
+      ],
+      "outcomes": [
+        "Pegawai memahami standar pelindungan konsumen, alur penanganan pengaduan sesuai SLA, serta menghasilkan bukti evaluasi pelatihan sesuai Pasal 91 POJK 22/2023."
+      ],
+      "impact": [
+        "Pemenuhan pelatihan tahunan unit Pelindungan Konsumen dan penurunan eskalasi pengaduan ke OJK/LAPS SJK"
+      ],
+      "method": "In-house · Online/Virtual · Public",
+      "trainerQual": "Praktisi manajemen risiko/kepatuhan/anti-fraud minimal 15 tahun (kepala SKMR, SKK, atau anti-fraud); bersertifikat manajemen risiko, kepatuhan, CFE, atau CRMP.",
+      "prerequisite": "Tidak ada prasyarat khusus; dapat dilengkapi CXS-07 Complaint Handling untuk pendalaman layanan pengaduan.",
+      "evaluation": "Pre-test, post-test, simulasi pengaduan, dan evaluasi pelatihan layanan pengaduan.",
+      "packageOptions": "In-house · Online/Hybrid · Publik · Learning credit · Annual Partnership · Program lanjutan: GRC-C18 Market Conduct & Consumer Protection",
+      "nextProgramCode": "GRC-C18",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "PUBLIC",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 1
+    },
+    {
+      "code": "GRC-C23",
+      "slug": "grc-c23-executive-competency-refreshment-ppdp",
+      "academyCode": "GRC",
+      "clusterKey": "grc-governance-compliance",
+      "clusterName": "Governance & Compliance",
+      "titleId": "Executive Competency Refreshment (Direksi, Komisaris & DPS PPDP)",
+      "taglineId": "Pemeliharaan kompetensi tahunan pengurus Asuransi, Penjaminan & Dana Pensiun",
+      "level": "EXECUTIVE",
+      "days": 1,
+      "priceTierKey": "E1",
+      "whyId": "POJK 34/2024 dan SEOJK 12/SEOJK.05/2025 mewajibkan Direksi, Dewan Komisaris, dan DPS pada industri PPDP memenuhi pemeliharaan kompetensi minimal 1 kali dalam 1 tahun.",
+      "businessRelevance": "Mendukung: Tata kelola pengurus industri PPDP; Pengawasan risiko aktuaria, investasi & solvabilitas; Kepatuhan pemeliharaan kompetensi OJK",
+      "regulatoryRelevance": "POJK 34/2024; SEOJK 12/SEOJK.05/2025; POJK 2/2024",
+      "target": "Direksi, Dewan Komisaris, dan Dewan Pengawas Syariah (Perusahaan Perasuransian, Lembaga Penjamin, Dana Pensiun & lembaga khusus PPDP)",
+      "objectives": [
+        "Peserta mampu memutakhirkan perspektif tata kelola, pengawasan risiko (ORSA, risiko asuransi & investasi), tata kelola syariah, serta keberlanjutan keuangan sesuai dinamika regulasi OJK."
+      ],
+      "competencies": [
+        "Executive Governance & Regulatory Update PPDP",
+        "Board Risk Oversight & ORSA",
+        "Insurance, Investment & Sharia Governance"
+      ],
+      "topics": [
+        "Pemutakhiran regulasi OJK PPDP, tata kelola pengurus & pelaporan keberlanjutan kompetensi",
+        "Board Risk Oversight & Own Risk and Solvency Assessment (ORSA)",
+        "Pengawasan risiko asuransi, risiko investasi & kecukupan solvabilitas",
+        "Sharia Governance & peran pengawasan Dewan Pengawas Syariah",
+        "Financial sustainability, emerging risk & strategic risk"
+      ],
+      "activities": "Executive roundtable, bedah studi kasus pengawasan dewan, regulatory briefing dan diskusi skenario strategis.",
+      "caseStudy": "Evaluasi risiko investasi, kesesuaian aset-liabilitas, dan tata kelola pengurus pada lembaga PPDP",
+      "deliverables": [
+        "Board Governance & Annual Competency Refreshment Summary"
+      ],
+      "outcomes": [
+        "Pengurus PPDP memperoleh pemutakhiran regulasi dan risiko strategis beserta sertifikat kegiatan pengembangan kompetensi yang relevan."
+      ],
+      "impact": [
+        "Mendukung pemenuhan kewajiban pemeliharaan kompetensi tahunan pengurus PPDP sesuai POJK 34/2024"
+      ],
+      "method": "In-house · Executive Seminar · Hybrid",
+      "trainerQual": "Praktisi manajemen risiko/kepatuhan/anti-fraud minimal 15 tahun (kepala SKMR, SKK, atau anti-fraud); bersertifikat manajemen risiko, kepatuhan, CFE, atau CRMP.",
+      "prerequisite": "Diperuntukkan bagi Direksi, Dewan Komisaris, dan DPS pada industri PPDP.",
+      "evaluation": "Partisipasi diskusi kasus eksekutif, kuis pemutakhiran regulasi, dan dokumentasi bukti kegiatan.",
+      "packageOptions": "In-house · Online/Hybrid · Annual Partnership · Program lanjutan: GRC-C02 Board & Committee Governance",
+      "nextProgramCode": "GRC-C02",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 2
+    },
+    {
+      "code": "GRC-R24",
+      "slug": "grc-r24-risk-management-certification-annual-refreshment",
+      "academyCode": "GRC",
+      "clusterKey": "grc-enterprise-risk-management",
+      "clusterName": "Enterprise Risk Management",
+      "titleId": "Risk Management Certification Annual Refreshment",
+      "taglineId": "Pemeliharaan tahunan kompetensi manajemen risiko bagi pemegang Sertifikat Manajemen Risiko Bank Umum",
+      "level": "ADVANCED",
+      "days": 1,
+      "priceTierKey": "A1",
+      "whyId": "POJK 24/2022 dan SEOJK 28/SEOJK.03/2022 menetapkan pemeliharaan sertifikasi manajemen risiko paling sedikit 1 kali dalam 1 tahun setelah sertifikat diterbitkan.",
+      "businessRelevance": "Mendukung: Pemeliharaan status Sertifikat Manajemen Risiko (SMR); Kesiapan menghadapi emerging risk, climate risk & cyber risk; Kepatuhan SDM Bank Umum",
+      "regulatoryRelevance": "POJK 24/2022; SEOJK 28/SEOJK.03/2022; POJK 18/POJK.03/2016",
+      "target": "Pemegang Sertifikat Manajemen Risiko Bank Umum (pejabat, manajer risiko, kepala unit & pegawai terkait)",
+      "objectives": [
+        "Peserta mampu memutakhirkan penguasaan regulasi manajemen risiko terkini, kerangka ERM, RCSA/KRI/LED, ICAAP/ILAAP & stress testing, serta emerging risk (cyber & climate risk)."
+      ],
+      "competencies": [
+        "Regulatory & risk outlook perbankan terkini",
+        "Penguatan kredit, pasar, likuiditas & operasional (RCSA/KRI/LED)",
+        "Emerging risk: climate risk (CRMS) & cyber risk"
+      ],
+      "topics": [
+        "Regulatory update manajemen risiko OJK & outlook risiko perbankan terkini",
+        "Review risiko kredit, pasar, likuiditas, operasional, dan risk appetite",
+        "Penguatan RCSA, KRI, Loss Event Database (LED) & risk culture",
+        "ICAAP, ILAAP, dan integrated stress testing",
+        "Emerging risk: climate risk (CRMS), cyber risk & AI risk"
+      ],
+      "activities": "Risk & regulatory update briefing, studi kasus profil risiko bank, latihan analisis skenario stress test.",
+      "caseStudy": "Penyesuaian Risk Appetite Statement dan skenario stress test menghadapi volatilitas suku bunga & risiko siber",
+      "deliverables": [
+        "Annual Risk Update & Action Plan Matrix"
+      ],
+      "outcomes": [
+        "Pemegang sertifikat memperoleh pemutakhiran substansi manajemen risiko dan regulasi terkini (koordinasi pengakuan pemeliharaan sertifikasi disesuaikan dengan ketentuan LSP/lembaga sertifikasi terkait)."
+      ],
+      "impact": [
+        "Mendukung kesinambungan kompetensi pemegang Sertifikat Manajemen Risiko Bank Umum"
+      ],
+      "method": "In-house · Online/Virtual · Public",
+      "trainerQual": "Praktisi manajemen risiko/kepatuhan/anti-fraud minimal 15 tahun (kepala SKMR, SKK, atau anti-fraud); bersertifikat manajemen risiko, kepatuhan, CFE, atau CRMP.",
+      "prerequisite": "Pemegang Sertifikat Manajemen Risiko atau praktisi fungsi manajemen risiko, kepatuhan, dan audit bank.",
+      "evaluation": "Pre/post-test, studi kasus profil risiko, dan dokumentasi bukti pemutakhiran kompetensi.",
+      "packageOptions": "In-house · Online/Hybrid · Publik · Learning credit · Annual Partnership · Catatan: pengakuan pemeliharaan SMR dikoordinasikan sesuai ketentuan LSP terkait · Program lanjutan: GRC-R02 Enterprise Risk Management",
+      "nextProgramCode": "GRC-R02",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "PUBLIC",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 1.5
+    },
+    {
+      "code": "GRC-R25",
+      "slug": "grc-r25-risk-governance-smr-refreshment-directors-commissioners",
+      "academyCode": "GRC",
+      "clusterKey": "grc-enterprise-risk-management",
+      "clusterName": "Enterprise Risk Management",
+      "titleId": "Risk Governance & SMR Refreshment for Directors & Commissioners",
+      "taglineId": "Pemeliharaan tahunan tata kelola risiko bagi Direksi dan Dewan Komisaris Bank Umum",
+      "level": "EXECUTIVE",
+      "days": 1,
+      "priceTierKey": "E1",
+      "whyId": "Direksi dan Dewan Komisaris pemegang Sertifikat Manajemen Risiko Bank Umum wajib menjalani pemeliharaan kompetensi tahunan sesuai POJK 24/2022 dan SEOJK 28/SEOJK.03/2022.",
+      "businessRelevance": "Mendukung: Pengawasan risiko strategis tingkat dewan; Penetapan Risk Appetite & RBB; Pemeliharaan kompetensi eksekutif",
+      "regulatoryRelevance": "POJK 24/2022; SEOJK 28/SEOJK.03/2022; POJK 17/2023",
+      "target": "Direksi, Dewan Komisaris, dan Anggota Komite Pemantau Risiko Bank Umum",
+      "objectives": [
+        "Peserta mampu memperkuat pengawasan dewan atas risk appetite, profil risiko terintegrasi, ketahanan permodalan/likuiditas, serta risiko strategis (cyber, AI, iklim)."
+      ],
+      "competencies": [
+        "Board Risk Governance & Risk Appetite Oversight",
+        "Strategic, Capital (ICAAP) & Recovery Oversight",
+        "Cyber, AI & Climate Risk Oversight"
+      ],
+      "topics": [
+        "Pemutakhiran ketentuan OJK tentang tata kelola, RBB, dan manajemen risiko bank",
+        "Penetapan & pengawasan Risk Appetite, Risk Tolerance, dan profil risiko",
+        "Pengawasan ketahanan modal (ICAAP), likuiditas (ILAAP), dan Recovery Plan",
+        "Pengawasan risiko siber, tata kelola AI, dan risiko iklim (CRMS)",
+        "Pembelajaran kasus krisis perbankan dan tata kelola komite dewan"
+      ],
+      "activities": "Executive risk roundtable, board-level crisis case review, diskusi risk appetite & oversight checklist.",
+      "caseStudy": "Pengawasan Direksi & Komisaris terhadap risiko likuiditas dan gangguan operasional siber",
+      "deliverables": [
+        "Board Risk Oversight & Annual Refreshment Briefing Pack"
+      ],
+      "outcomes": [
+        "Direksi dan Komisaris memperoleh pemutakhiran tata kelola risiko tingkat strategis (koordinasi pengakuan pemeliharaan sertifikasi mengikuti ketentuan LSP terkait)."
+      ],
+      "impact": [
+        "Kualitas pengawasan risiko dewan dan kesiapan pemeliharaan kompetensi eksekutif meningkat"
+      ],
+      "method": "In-house · Executive Roundtable · Hybrid",
+      "trainerQual": "Praktisi manajemen risiko/kepatuhan/anti-fraud minimal 15 tahun (kepala SKMR, SKK, atau anti-fraud); bersertifikat manajemen risiko, kepatuhan, CFE, atau CRMP.",
+      "prerequisite": "Diperuntukkan bagi Direksi, Dewan Komisaris, dan Komite Pemantau Risiko bank.",
+      "evaluation": "Diskusi studi kasus eksekutif dan dokumentasi kegiatan pemutakhiran kompetensi.",
+      "packageOptions": "In-house · Online/Hybrid · Annual Partnership · Catatan: pengakuan pemeliharaan SMR dikoordinasikan sesuai ketentuan LSP terkait · Program lanjutan: GRC-C02 Board & Committee Governance",
+      "nextProgramCode": "GRC-C02",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 2
+    },
+    {
+      "code": "DTC-28",
+      "slug": "dtc-28-cyber-crisis-tabletop-exercise-incident-simulation",
+      "academyCode": "DTC",
+      "clusterKey": "dtc-digital-data-ai-cybersecurity",
+      "clusterName": "Digital, Data, AI & Cybersecurity",
+      "titleId": "Cyber Crisis Tabletop Exercise & Incident Simulation",
+      "taglineId": "Simulasi dan latihan pengujian keamanan siber berbasis skenario (ransomware, data breach & recovery)",
+      "level": "ADVANCED",
+      "days": 1,
+      "priceTierKey": "A1",
+      "whyId": "POJK 11/POJK.03/2022 menetapkan pengujian keamanan siber berbasis skenario minimal 1 kali setahun, selaras SEOJK 29/2022, PBI 2/2024, dan PADG 24/2024.",
+      "businessRelevance": "Mendukung: Ketahanan operasional & layanan digital; Kecepatan respons krisis siber; Kesiapan dokumentasi pengujian skenario",
+      "regulatoryRelevance": "POJK 11/POJK.03/2022; SEOJK 29/SEOJK.03/2022; PBI 2/2024; PADG 24/2024",
+      "target": "Direksi, manajemen krisis, IT Security, SOC, CSIRT, DPO, Legal, Compliance, BCM, dan operasional",
+      "objectives": [
+        "Peserta mampu menjalankan simulasi pengujian respons insiden siber lintas fungsi (ransomware, data breach, gangguan layanan) beserta dokumentasi temuan, evaluasi, dan rencana tindak lanjut."
+      ],
+      "competencies": [
+        "Scenario-based cyber tabletop exercise",
+        "Ransomware & data breach response coordination",
+        "Notifikasi insiden OJK/BI/PDP & cyber recovery"
+      ],
+      "topics": [
+        "Perancangan skenario pengujian (ransomware, data breach, gangguan pembayaran)",
+        "Tabletop exercise: deteksi, eskalasi, komando krisis & keputusan eksekutif",
+        "Koordinasi lintas fungsi: IT Security/SOC/CSIRT, BCM, DPO, Legal, Compliance & Humas",
+        "Kewajiban pelaporan insiden siber ke OJK/BI dan notifikasi pelanggaran data pribadi (UU PDP)",
+        "After-Action Review (AAR), dokumentasi pengujian, gap analysis & rencana perbaikan"
+      ],
+      "activities": "Live scenario injection tabletop exercise, simulasi eskalasi krisis berbatas waktu, penyusunan After-Action Report.",
+      "caseStudy": "Skenario serangan ransomware dan eksfiltrasi data nasabah pada kanal transaksi utama bank",
+      "deliverables": [
+        "Cyber Tabletop Exercise Scenario Pack & After-Action Report (AAR) Template"
+      ],
+      "outcomes": [
+        "Tim lintas fungsi menguji alur keputusan dan respons krisis secara nyata serta menghasilkan dokumentasi evaluasi dan tindak lanjut pengujian."
+      ],
+      "impact": [
+        "Waktu deteksi, eskalasi, dan pemulihan insiden siber membaik serta mendukung dokumentasi pengujian berbasis skenario"
+      ],
+      "method": "In-house · Facilitated Tabletop Simulation · Hybrid",
+      "trainerQual": "Praktisi teknologi perbankan dan keamanan siber minimal 12 tahun; bersertifikat CISSP, CISM, CISA, ISO 27001 LA, PMP, atau sertifikasi cloud/data; praktisi AI dengan pengalaman implementasi di lembaga keuangan.",
+      "prerequisite": "Direkomendasikan bagi tim yang telah memiliki SOP respons insiden/BCM atau sebagai bagian pengujian skenario tahunan institusi.",
+      "evaluation": "Observasi simulasi skenario, penilaian keputusan lintas tim, dan dokumen After-Action Review.",
+      "packageOptions": "In-house · Hybrid · Annual Partnership · Dirancang sebagai pengujian berbasis skenario lengkap dokumentasi, evaluasi & tindak lanjut · Program lanjutan: DTC-22 Incident Response & Digital Forensics",
+      "nextProgramCode": "DTC-22",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 1.5
+    },
+    {
+      "code": "DTC-29",
+      "slug": "dtc-29-cybersecurity-governance-crisis-oversight-board",
+      "academyCode": "DTC",
+      "clusterKey": "dtc-digital-data-ai-cybersecurity",
+      "clusterName": "Digital, Data, AI & Cybersecurity",
+      "titleId": "Cybersecurity Governance & Crisis Oversight for Board of Directors",
+      "taglineId": "Penguatan kapasitas dan pengawasan ketahanan siber bagi Direksi dan Dewan Komisaris",
+      "level": "EXECUTIVE",
+      "days": 1,
+      "priceTierKey": "E1",
+      "whyId": "SEOJK 29/SEOJK.03/2022 Lampiran II bagian 3.2.f dan 3.2.g mengarahkan pengembangan kapasitas keamanan siber berkelanjutan termasuk bagi Direksi, Dewan Komisaris, dan manajemen.",
+      "businessRelevance": "Mendukung: Pengawasan risiko TI & siber tingkat dewan; Pengambilan keputusan saat krisis siber; Kepatuhan maturitas keamanan siber",
+      "regulatoryRelevance": "SEOJK 29/SEOJK.03/2022 Lampiran II 3.2.f–g; POJK 11/POJK.03/2022; PADG 24/2024",
+      "target": "Direksi, Dewan Komisaris, dan Pejabat Eksekutif Bank/LJK",
+      "objectives": [
+        "Peserta mampu mengevaluasi tingkat maturitas ketahanan siber bank, mengarahkan investasi keamanan informasi, dan memimpin keputusan strategis pada kondisi krisis siber."
+      ],
+      "competencies": [
+        "Board cyber risk governance & maturitas siber",
+        "Executive cyber crisis decision-making",
+        "Pengawasan risiko pihak ketiga & pelindungan data (UU PDP)"
+      ],
+      "topics": [
+        "Ekspektasi OJK (POJK 11/2022 & SEOJK 29/2022) dan BI (PBI 2/2024 & PADG 24/2024) bagi pengurus",
+        "Membaca laporan tingkat maturitas keamanan siber dan Key Cyber Risk Indicators",
+        "Keputusan eksekutif saat krisis siber: shutdown layanan, komunikasi publik & pelaporan regulator",
+        "Pengawasan risiko vendor/cloud dan tanggung jawab pelindungan data pribadi (UU 27/2022)",
+        "Mini-tabletop diskusi skenario krisis tingkat Direksi dan Komisaris"
+      ],
+      "activities": "Executive cyber briefing, bedah insiden siber industri keuangan, mini-tabletop keputusan direksi.",
+      "caseStudy": "Keputusan dewan saat gangguan layanan digital akibat serangan siber pada jam operasional puncak",
+      "deliverables": [
+        "Board Cybersecurity Oversight Dashboard Guide & Crisis Decision Checklist"
+      ],
+      "outcomes": [
+        "Direksi dan Komisaris memiliki kerangka pertanyaan pengawasan siber yang tajam serta kesiapan peran saat krisis."
+      ],
+      "impact": [
+        "Mendukung pemenuhan peningkatan kapasitas keamanan siber pengurus dan maturitas tata kelola siber bank"
+      ],
+      "method": "In-house · Executive Briefing · Hybrid",
+      "trainerQual": "Praktisi teknologi perbankan dan keamanan siber minimal 12 tahun; bersertifikat CISSP, CISM, CISA, ISO 27001 LA, PMP, atau sertifikasi cloud/data; praktisi AI dengan pengalaman implementasi di lembaga keuangan.",
+      "prerequisite": "Diperuntukkan bagi Direksi, Dewan Komisaris, dan manajemen eksekutif.",
+      "evaluation": "Diskusi skenario krisis eksekutif dan dokumentasi kegiatan peningkatan kapasitas.",
+      "packageOptions": "In-house · Online/Hybrid · Annual Partnership · Program lanjutan: DTC-28 Cyber Crisis Tabletop Exercise & Incident Simulation",
+      "nextProgramCode": "DTC-28",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 2
+    },
+    {
+      "code": "DTC-30",
+      "slug": "dtc-30-phishing-awareness-social-engineering-simulation",
+      "academyCode": "DTC",
+      "clusterKey": "dtc-digital-data-ai-cybersecurity",
+      "clusterName": "Digital, Data, AI & Cybersecurity",
+      "titleId": "Phishing Awareness & Social Engineering Simulation",
+      "taglineId": "Pelatihan praktis dan simulasi pencegahan phishing serta rekayasa sosial bagi seluruh pegawai",
+      "level": "BASIC",
+      "days": 1,
+      "priceTierKey": "B1",
+      "whyId": "Phishing dan rekayasa sosial merupakan pintu masuk utama insiden siber perbankan; simulasi berkala mendukung program budaya KKS (PADG 24/2024) dan peningkatan kapasitas SEOJK 29/2022.",
+      "businessRelevance": "Mendukung: Penurunan risiko kebocoran kredensial & malware; Perlindungan data nasabah; Budaya keamanan informasi menyeluruh",
+      "regulatoryRelevance": "SEOJK 29/SEOJK.03/2022; PADG 24/2024 Pasal 13; PADG 29/2026",
+      "target": "Seluruh pegawai, frontliner, operasional, back-office, dan unit pendukung",
+      "objectives": [
+        "Peserta mampu mengenali modus phishing, smishing, vishing, deepfake/AI social engineering, serta menerapkan langkah pelaporan cepat insiden."
+      ],
+      "competencies": [
+        "Identifikasi phishing, smishing & vishing",
+        "Mitigasi social engineering berbasis AI",
+        "Prosedur pelaporan cepat & cyber hygiene harian"
+      ],
+      "topics": [
+        "Anatomi email phishing, pesan instan berbahaya, dan rekayasa sosial di lingkungan bank",
+        "Ancaman terbaru: BEC (Business Email Compromise), QR phishing & voice/video deepfake",
+        "Latihan interaktif memilah pesan asli vs phishing secara real-time",
+        "Keamanan kredensial, MFA, perangkat kerja & penanganan data sensitif nasabah",
+        "Prosedur eskalasi cepat saat menemukan atau terlanjur mengeklik tautan mencurigakan"
+      ],
+      "activities": "Kuis identifikasi phishing berbasis studi kasus nyata, simulasi skenario social engineering, pre/post-test.",
+      "caseStudy": "Serangan Business Email Compromise dan phishing lampiran dokumen pada unit operasional cabang",
+      "deliverables": [
+        "Anti-Phishing Quick Verification & Incident Reporting Guide"
+      ],
+      "outcomes": [
+        "Pegawai terlatih memverifikasi permintaan mencurigakan sebelum bertindak dan segera melapor ke tim keamanan informasi."
+      ],
+      "impact": [
+        "Menurunkan tingkat kerentanan klik phishing dan memperkuat budaya keamanan siber internal"
+      ],
+      "method": "In-house · Online/Virtual · Hybrid",
+      "trainerQual": "Praktisi teknologi perbankan dan keamanan siber minimal 12 tahun; bersertifikat CISSP, CISM, CISA, ISO 27001 LA, PMP, atau sertifikasi cloud/data; praktisi AI dengan pengalaman implementasi di lembaga keuangan.",
+      "prerequisite": "Tidak ada prasyarat khusus; ideal dijadwalkan rutin sebagai bagian program budaya keamanan siber.",
+      "evaluation": "Pre-test, post-test, dan skor uji identifikasi simulasi phishing.",
+      "packageOptions": "In-house · Online/Hybrid · Learning credit · Annual Partnership · Program lanjutan: DTC-17 Cybersecurity Awareness",
+      "nextProgramCode": "DTC-17",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 1
+    },
+    {
+      "code": "OPX-23",
+      "slug": "opx-23-payment-system-competency-bi-pbk-readiness",
+      "academyCode": "OPX",
+      "clusterKey": "opx-operations-process-excellence",
+      "clusterName": "Operations & Process Excellence",
+      "titleId": "Payment System Competency & BI PBK Readiness (PBI 5/2024)",
+      "taglineId": "Penguatan kompetensi SDM sistem pembayaran selaras PBI 5/2024 & PADG 17/2024",
+      "level": "INTERMEDIATE",
+      "days": 2,
+      "priceTierKey": "I2",
+      "whyId": "PBI 5/2024 dan PADG 17/2024 menetapkan kewajiban standardisasi kompetensi SDM bidang sistem pembayaran dengan batas pemenuhan tertentu pada 31 Desember 2026.",
+      "businessRelevance": "Mendukung: Kesiapan SDM pelaku sistem pembayaran; Kualitas operasional & kepatuhan BI; Pengendalian risiko transaksi pembayaran",
+      "regulatoryRelevance": "PBI 5/2024; PADG 17/2024; Blueprint Sistem Pembayaran Indonesia 2030",
+      "target": "SDM penyelenggara sistem pembayaran, PJP, operasional settlement, produk pembayaran & treasury ops",
+      "objectives": [
+        "Peserta mampu memahami peta unit kompetensi bidang sistem pembayaran sesuai PBI 5/2024 & PADG 17/2024, mengelola proses operasional serta risiko sistem pembayaran, dan menyiapkan kesiapan asesmen."
+      ],
+      "competencies": [
+        "Kerangka PBI 5/2024, PADG 17/2024 & Pedoman PBK SP",
+        "Operasional, settlement, rekonsiliasi & manajemen risiko pembayaran",
+        "Kepatuhan, pelindungan konsumen & keamanan sistem pembayaran"
+      ],
+      "topics": [
+        "Kerangka Standardisasi Kompetensi Sistem Pembayaran (PBI 5/2024 & PADG 17/2024)",
+        "Pemetaan jabatan, jenjang kompetensi & batas pemenuhan sertifikat PBK/kompetensi",
+        "Pengelolaan operasional, likuiditas, settlement & rekonsiliasi transaksi pembayaran",
+        "Manajemen risiko, pencegahan fraud & keamanan sistem informasi pembayaran",
+        "Simulasi studi kasus & evaluasi kesiapan uji kompetensi"
+      ],
+      "activities": "Pemetaan unit kompetensi jabatan, studi kasus operasional & kepatuhan BI, simulasi uji pemahaman kompetensi.",
+      "caseStudy": "Pemetaan kesenjangan kompetensi tim operasional pembayaran menjelang tenggat pemenuhan PBI 5/2024",
+      "deliverables": [
+        "Payment System Competency Gap & Readiness Checklist"
+      ],
+      "outcomes": [
+        "Peserta dan HRD memahami persyaratan kompetensi bidang sistem pembayaran dan siap menindaklanjuti pemenuhan sertifikasi melalui lembaga penyelenggara PBK/LSP sesuai ketentuan BI."
+      ],
+      "impact": [
+        "Kesiapan SDM pelaku sistem pembayaran menghadapi pemenuhan ketentuan PBI 5/2024 meningkat"
+      ],
+      "method": "In-house · Online/Virtual · Public",
+      "trainerQual": "Praktisi operasional perbankan minimal 15 tahun (kepala operasional, kepala divisi operasional, atau QA); bersertifikat sistem pembayaran atau manajemen risiko operasional.",
+      "prerequisite": "Pengalaman operasional sistem pembayaran, settlement, atau manajemen produk pembayaran menjadi nilai tambah.",
+      "evaluation": "Pre-test, post-test, latihan pemetaan kompetensi, dan studi kasus operasional.",
+      "packageOptions": "In-house · Online/Hybrid · Publik · Learning credit · Annual Partnership · Catatan: sertifikasi PBK resmi dilaksanakan sesuai persyaratan lembaga penyelenggara BI · Program lanjutan: OPX-05 Payment Operations",
+      "nextProgramCode": "OPX-05",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "PUBLIC",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 2
+    },
+    {
+      "code": "OPX-24",
+      "slug": "opx-24-bi-fast-bi-rtgs-operational-security-resilience",
+      "academyCode": "OPX",
+      "clusterKey": "opx-operations-process-excellence",
+      "clusterName": "Operations & Process Excellence",
+      "titleId": "BI-FAST & BI-RTGS Operational Security & Resilience",
+      "taglineId": "Pelatihan berkala operasional, TI, dan keamanan bagi peserta BI-FAST & BI-RTGS",
+      "level": "INTERMEDIATE",
+      "days": 1,
+      "priceTierKey": "I1",
+      "whyId": "PADG 14/2025 mengatur pelatihan berkala peserta BI-FAST dan PADG 24/2025 mengatur pelatihan operasional, TI, serta keamanan peserta BI-RTGS untuk menjaga keandalan sistem pembayaran nasional.",
+      "businessRelevance": "Mendukung: Keandalan layanan 24/7 BI-FAST & settlement BI-RTGS; Pengendalian insiden operasional & keamanan TI; Kepatuhan Bank Indonesia",
+      "regulatoryRelevance": "PADG 14/2025 (BI-FAST); PADG 24/2025 (BI-RTGS); PBI 2/2024; Blueprint Sistem Pembayaran Indonesia 2030",
+      "target": "Tim operasional sistem pembayaran, settlement, TI, keamanan informasi, dan manajemen risiko peserta BI-FAST & BI-RTGS",
+      "objectives": [
+        "Peserta mampu menerapkan standar operasional, kontrol keamanan akses & infrastruktur TI, penanganan gangguan/dispute, serta keberlangsungan layanan BI-FAST dan BI-RTGS."
+      ],
+      "competencies": [
+        "Operasional & keamanan BI-FAST (PADG 14/2025)",
+        "Operasional, TI & keamanan BI-RTGS (PADG 24/2025)",
+        "Penanganan insiden, rekonsiliasi & kontinjensi 24/7"
+      ],
+      "topics": [
+        "Ketentuan operasional, tata kelola & pelatihan berkala BI-FAST (PADG 14/2025)",
+        "Ketentuan operasional, TI & keamanan informasi BI-RTGS (PADG 24/2025)",
+        "Pengamanan akses, segregasi tugas, monitoring fraud & anomali transaksi real-time",
+        "Penanganan transaksi gagal, timeout, rekonsiliasi & eskalasi gangguan ke BI",
+        "Prosedur kontinjensi, failover & pengujian ketahanan layanan sistem pembayaran"
+      ],
+      "activities": "Walk-through prosedur insiden BI-FAST/BI-RTGS, simulasi penanganan gangguan & rekonsiliasi, checklist kontrol keamanan.",
+      "caseStudy": "Penanganan lonjakan timeout BI-FAST dan anomali akses pada jam penyelesaian BI-RTGS",
+      "deliverables": [
+        "BI-FAST & BI-RTGS Operational Security & Incident Runbook Checklist"
+      ],
+      "outcomes": [
+        "Tim operasional dan TI menyelaraskan prosedur kontrol keamanan, eskalasi gangguan, dan ketahanan layanan sesuai ketentuan BI."
+      ],
+      "impact": [
+        "Menurunkan risiko kegagalan settlement, pelanggaran SLA, dan insiden keamanan pada kanal BI-FAST & BI-RTGS"
+      ],
+      "method": "In-house · Online/Virtual · Hybrid",
+      "trainerQual": "Praktisi operasional perbankan minimal 15 tahun (kepala operasional, kepala divisi operasional, atau QA); bersertifikat sistem pembayaran atau manajemen risiko operasional.",
+      "prerequisite": "Pengalaman dasar operasional transaksi pembayaran, settlement, atau dukungan TI perbankan.",
+      "evaluation": "Pre/post-test, simulasi penanganan gangguan, dan penilaian checklist kontrol.",
+      "packageOptions": "In-house · Online/Hybrid · Learning credit · Annual Partnership · Program lanjutan: OPX-08 BI-FAST, RTGS & SKNBI Operations",
+      "nextProgramCode": "OPX-08",
+      "flagshipCodes": [],
+      "formats": [
+        "INHOUSE",
+        "ONLINE",
+        "HYBRID"
+      ],
+      "isFlagship": false,
+      "learningCredit": 1
     }
   ],
   "flagships": [

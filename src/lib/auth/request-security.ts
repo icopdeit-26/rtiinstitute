@@ -20,10 +20,19 @@ export function requestSecurityResponse(error: unknown): NextResponse | null {
 
 export function getRequestSiteOrigin(request: Request): string {
   const environment = process.env;
-  const configuredOrigin = process.env.NODE_ENV === "production" ? environment.NEXT_PUBLIC_SITE_URL : request.url;
-  const expected = configuredOrigin && URL.parse(configuredOrigin)?.origin;
-  if (!expected) throw new RequestSecurityError(503, "Layanan belum tersedia.");
-  return expected;
+  if (process.env.NODE_ENV === "production") {
+    const expected = environment.NEXT_PUBLIC_SITE_URL && URL.parse(environment.NEXT_PUBLIC_SITE_URL)?.origin;
+    if (!expected) throw new RequestSecurityError(503, "Layanan belum tersedia.");
+    return expected;
+  }
+  const parsed = URL.parse(request.url);
+  if (!parsed) throw new RequestSecurityError(503, "Layanan belum tersedia.");
+  const host = request.headers.get("host")?.trim();
+  if (host && !/[\s/?#@\\]/.test(host)) {
+    const fromHost = URL.parse(`${parsed.protocol}//${host}`);
+    if (fromHost && fromHost.origin !== "null") return fromHost.origin;
+  }
+  return parsed.origin;
 }
 
 export function requireSameOrigin(request: Request): void {

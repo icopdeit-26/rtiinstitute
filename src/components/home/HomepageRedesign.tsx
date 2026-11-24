@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
@@ -185,12 +184,7 @@ export function HomeHeroBanner() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-[54px]">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           {/* Left Copy Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-6 xl:col-span-5"
-          >
+          <div className="lg:col-span-6 xl:col-span-5">
             <p className="font-sans text-xs font-semibold tracking-wide text-[#EBC266] sm:text-sm">
               Training &amp; Consulting for Financial Services
             </p>
@@ -221,18 +215,13 @@ export function HomeHeroBanner() {
                 Konsultasi Kebutuhan
               </Link>
             </div>
-          </motion.div>
+          </div>
 
           {/* Center Spacer (lets the editorial team photo breathe on desktop) */}
           <div className="hidden lg:col-span-4 xl:col-span-5 lg:block" />
 
           {/* Far-Right Vertical Stack of 4 Translucent Glass Cards */}
-          <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:col-span-2 lg:ml-auto lg:w-[152px] lg:grid-cols-1 lg:gap-2.5"
-          >
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:col-span-2 lg:ml-auto lg:w-[152px] lg:grid-cols-1 lg:gap-2.5">
             {HERO_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
@@ -248,7 +237,7 @@ export function HomeHeroBanner() {
                 </Link>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -373,17 +362,11 @@ export function HomeBankingFunctionsSection() {
         />
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-          {BANKING_FUNCTIONS.map((item, idx) => {
+          {BANKING_FUNCTIONS.map((item) => {
             const Icon = item.icon;
             const isGold = item.accent === "gold";
             return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.3, delay: idx * 0.04 }}
-              >
+              <div key={item.title}>
                 <Link
                   href={item.href}
                   className="group flex h-full flex-col items-center rounded-xl border border-slate-200/85 bg-white px-4 py-6 text-center shadow-[0_6px_22px_-10px_rgba(15,35,66,0.12)] transition duration-200 hover:-translate-y-1 hover:border-[#D4A64A]/70 hover:shadow-[0_14px_30px_-12px_rgba(15,35,66,0.18)] dark:border-white/10 dark:bg-[#102038]"
@@ -406,7 +389,7 @@ export function HomeBankingFunctionsSection() {
                     {item.desc}
                   </p>
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -451,15 +434,11 @@ export function HomeCredibilityStatsBar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0D2140] via-[#132E59] to-[#0D2140] px-6 py-6 text-white shadow-lg shadow-[#0D2140]/15 sm:px-8 sm:py-7">
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15">
-            {CREDIBILITY_STATS.map((stat, idx) => {
+            {CREDIBILITY_STATS.map((stat) => {
               const Icon = stat.icon;
               return (
-                <motion.div
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: idx * 0.05 }}
                   className="flex items-center justify-start gap-3.5 lg:justify-center lg:px-6"
                 >
                   <Icon className="h-9 w-9 shrink-0 stroke-[1.5] text-[#E8BC62]" />
@@ -471,7 +450,7 @@ export function HomeCredibilityStatsBar() {
                       {stat.label}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -690,15 +669,11 @@ export function HomeBankImpactSection() {
         />
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {BANK_IMPACTS.map((item, idx) => {
+          {BANK_IMPACTS.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.28, delay: idx * 0.05 }}
                 className="flex items-start gap-3.5 rounded-xl border border-slate-200/85 bg-white p-5 shadow-[0_6px_20px_-8px_rgba(15,35,66,0.1)] transition hover:border-[#D4A64A]/65 dark:border-white/10 dark:bg-[#102038]"
               >
                 <div className="relative flex h-11 w-11 shrink-0 items-center justify-center text-[#D4A039]">
@@ -713,7 +688,7 @@ export function HomeBankImpactSection() {
                     {item.desc}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

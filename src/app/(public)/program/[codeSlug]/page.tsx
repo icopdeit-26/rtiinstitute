@@ -35,7 +35,10 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { TrainingRequirementBadge } from "@/components/catalog/TrainingRequirementBadge";
-import { TRAINING_REQUIREMENTS } from "@/lib/catalog/mandatory-training";
+import {
+  getComplementaryTrainingNote,
+  getProgramTrainingRequirement,
+} from "@/lib/catalog/mandatory-training";
 import { GatedPriceValue } from "@/components/shared/GatedPriceValue";
 import {
   ProgramDetailActions,
@@ -123,7 +126,8 @@ export default async function ProgramDetailPage({
   const siteUrl = resolveSiteUrl(settings);
   const mode = await getPublicPriceMode(settings.pricing);
   const publicCard = publishProgramCard(card, mode, settings.pricing);
-  const requirement = publicCard.trainingRequirement;
+  const requirementDetail = getProgramTrainingRequirement(program.code);
+  const complementaryNote = requirementDetail ? null : getComplementaryTrainingNote(program.code);
   const isRange = mode === "range";
   const preferredFormat = program.formats.includes("INHOUSE") ? "INHOUSE" : program.formats[0] ?? "INHOUSE";
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
@@ -316,14 +320,96 @@ export default async function ProgramDetailPage({
               {program.taglineId}
             </p>
 
-            {requirement && (
+            {requirementDetail && (
               <aside className="mt-4 max-w-xl rounded-xl border border-white/20 bg-white/10 p-4 text-sm text-white">
-                <TrainingRequirementBadge requirement={requirement} />
-                <p className="mt-2 font-semibold">{TRAINING_REQUIREMENTS[requirement].frequency}</p>
-                <p className="mt-1 text-slate-200">{TRAINING_REQUIREMENTS[requirement].scope}</p>
-                <a className="mt-2 inline-block font-semibold underline underline-offset-2" href={TRAINING_REQUIREMENTS[requirement].url}>
-                  {TRAINING_REQUIREMENTS[requirement].reference}
-                </a>
+                <TrainingRequirementBadge
+                  requirement={requirementDetail.requirement}
+                  programCode={program.code}
+                  label={requirementDetail.badgeLabel}
+                />
+                {requirementDetail.notices.map((notice, idx) => (
+                  <div
+                    key={`${notice.regulator}-${idx}`}
+                    className={idx === 0 ? "mt-2" : "mt-3 border-t border-white/20 pt-3"}
+                  >
+                    <p className="font-semibold">
+                      {notice.regulator} · {notice.frequency}
+                    </p>
+                    <p className="mt-1 text-slate-200">{notice.scope}</p>
+                    {notice.caveat && (
+                      <p className="mt-1.5 rounded-lg bg-white/10 px-3 py-2 text-xs text-amber-100">
+                        {notice.caveat}
+                      </p>
+                    )}
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+                      {notice.references.map((ref, refIdx) => (
+                        <span key={ref.url} className="inline-flex items-center gap-2">
+                          {refIdx > 0 && <span className="text-white/50">&middot;</span>}
+                          <a
+                            className="font-semibold underline underline-offset-2 hover:text-[#F3CB6E]"
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {ref.label}
+                          </a>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                {requirementDetail.complementary && (
+                  <div className="mt-3 border-t border-white/20 pt-3 text-xs text-slate-200">
+                    <span>{requirementDetail.complementary.note} </span>
+                    <Link
+                      href={`/program/${requirementDetail.complementary.slug}`}
+                      className="font-semibold text-[#F3CB6E] underline underline-offset-2"
+                    >
+                      {requirementDetail.complementary.code} · {requirementDetail.complementary.title}
+                    </Link>
+                  </div>
+                )}
+              </aside>
+            )}
+
+            {complementaryNote && (
+              <aside className="mt-4 max-w-xl rounded-xl border border-white/20 bg-white/10 p-4 text-sm text-white">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-bold text-white">
+                  <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>{complementaryNote.badgeLabel}</span>
+                </span>
+                {complementaryNote.frequency && (
+                  <p className="mt-2 font-semibold">
+                    {complementaryNote.regulator} · {complementaryNote.frequency}
+                  </p>
+                )}
+                <p className="mt-1.5 text-slate-200">{complementaryNote.scope}</p>
+                {complementaryNote.caveat && (
+                  <p className="mt-2 rounded-lg bg-white/10 px-3 py-2 text-xs text-amber-100">
+                    {complementaryNote.caveat}
+                  </p>
+                )}
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                  {complementaryNote.primaryProgram && (
+                    <Link
+                      href={`/program/${complementaryNote.primaryProgram.slug}`}
+                      className="font-semibold text-[#F3CB6E] underline underline-offset-2"
+                    >
+                      Program utama: {complementaryNote.primaryProgram.code} · {complementaryNote.primaryProgram.title}
+                    </Link>
+                  )}
+                  {complementaryNote.references.map((ref) => (
+                    <a
+                      key={ref.url}
+                      className="font-semibold underline underline-offset-2 hover:text-[#F3CB6E]"
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {ref.label}
+                    </a>
+                  ))}
+                </div>
               </aside>
             )}
 

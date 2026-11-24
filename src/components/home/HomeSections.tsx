@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -114,7 +113,13 @@ export function SegmentTilesSection({ segments }: { segments: SegmentTileDTO[] }
               </span>
             </div>
             <h2 className="mt-3 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl lg:text-[34px]">
-              {isEn ? "Curated Programs for 10 Financial Services Segments" : "Kurasi Program untuk 10 Segmen Jasa Keuangan"}
+              {isEn
+                ? segments.length >= 10
+                  ? "Curated Programs for 10 Financial Services Segments"
+                  : "Curated Programs by Financial Services Segment"
+                : segments.length >= 10
+                  ? "Kurasi Program untuk 10 Segmen Jasa Keuangan"
+                  : "Kurasi Program Berdasarkan Segmen Jasa Keuangan"}
             </h2>
             <p className="mt-1.5 max-w-xl text-sm text-[var(--text-secondary)]">
               {isEn
@@ -133,18 +138,20 @@ export function SegmentTilesSection({ segments }: { segments: SegmentTileDTO[] }
           )}
         </div>
 
-        <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-          {segments.map((seg, idx) => {
+        <div
+          className={`mt-8 grid gap-3.5 ${
+            segments.length <= 2
+              ? "sm:grid-cols-2"
+              : segments.length <= 4
+                ? "sm:grid-cols-2 lg:grid-cols-4"
+                : "sm:grid-cols-2 lg:grid-cols-5"
+          }`}
+        >
+          {segments.map((seg) => {
             const Icon = ICON_MAP[seg.icon] ?? Landmark;
             const active = selectedSegment === seg.slug;
             return (
-              <motion.div
-                key={seg.slug}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.25, delay: idx * 0.025 }}
-              >
+              <div key={seg.slug}>
                 <Link
                   href={`/solusi/${seg.slug}`}
                   onClick={() => setSelectedSegment(seg.slug)}
@@ -184,7 +191,7 @@ export function SegmentTilesSection({ segments }: { segments: SegmentTileDTO[] }
                     </span>
                   )}
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -215,13 +222,9 @@ export function FactualStatsSection({
             className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#A8843E] via-[#E2C78E] to-[#A8843E]"
           />
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-white/12">
-            {items.map((item, idx) => (
-              <motion.div
+            {items.map((item) => (
+              <div
                 key={item.label}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.28, delay: idx * 0.04 }}
                 className="flex flex-col lg:px-6 lg:first:pl-0 lg:last:pr-0"
               >
                 <p className="font-editorial text-3xl font-semibold leading-none text-[#E2C78E] tabular-nums sm:text-[40px]">
@@ -233,7 +236,7 @@ export function FactualStatsSection({
                 <p className="mt-0.5 text-[11.5px] leading-snug text-slate-300/85">
                   {item.sub}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

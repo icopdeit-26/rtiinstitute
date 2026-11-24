@@ -44,3 +44,30 @@ describe("Production request security", () => {
       .toThrow(expect.objectContaining({ status: 503 }));
   });
 });
+
+describe("Development request security", () => {
+  beforeEach(() => {
+    vi.stubEnv("NODE_ENV", "development");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("matches loopback host aliases while still rejecting cross-origin requests", () => {
+    const devRequest = (headers?: HeadersInit) =>
+      new Request("http://localhost:3000/api/consent", { method: "POST", headers });
+
+    expect(() => requireSameOrigin(devRequest({
+      Host: "127.0.0.1:3000",
+      Origin: "http://127.0.0.1:3000",
+      "Sec-Fetch-Site": "same-origin",
+    }))).not.toThrow();
+
+    expect(() => requireSameOrigin(devRequest({
+      Host: "127.0.0.1:3000",
+      Origin: "https://evil.example.invalid",
+      "Sec-Fetch-Site": "cross-site",
+    }))).toThrow(expect.objectContaining({ status: 403 }));
+  });
+});
