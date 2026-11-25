@@ -22,6 +22,9 @@ import {
 } from "@/lib/planner/recommendations";
 import { formSubmissionAttempt, type FormSubmissionAttempt } from "@/lib/leads/submission-request";
 import { buildWhatsAppUrl } from "@/lib/utils";
+import { AnnualPlanWorkspace } from "./AnnualPlanWorkspace";
+import { annualPlanRows } from "@/lib/planner/annual-plan";
+import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 
 export interface PlannerAcademyOption {
   code: string;
@@ -58,6 +61,13 @@ export function HrdTrainingPlannerClient({
   // Step 2 — User-selected programs from catalog recommendations
   const [selectedCodes, setSelectedCodes] = useState<string[]>([]);
   const [customTopicTitle, setCustomTopicTitle] = useState<string>("");
+  const [planYear, setPlanYear] = useState(2027);
+  const [startMonth, setStartMonth] = useState(1);
+  const [institutionType, setInstitutionType] = useState("BPD");
+  const [branchCount, setBranchCount] = useState(1);
+  const [headcount, setHeadcount] = useState(0);
+  const selectedPrograms = catalog.filter((p) => selectedCodes.includes(p.code));
+  const annualRows = annualPlanRows(selectedPrograms, planYear, startMonth, participants, deliveryMode);
 
   // Step 3 — PIC & Institutional details (never stored in localStorage)
   const [organization, setOrganization] = useState<string>("");
@@ -168,6 +178,7 @@ export function HrdTrainingPlannerClient({
     if (selectedCodes.length === 0 && recommendation.recommendedPrograms.length > 0) {
       setSelectedCodes(recommendation.recommendedPrograms.slice(0, 2).map((p) => p.code));
     }
+    dispatchAnalyticsEvent("start_training_planner", { delivery_mode: deliveryMode, academy_count: academyCodes.length });
     setStep(2);
   };
 
@@ -177,6 +188,8 @@ export function HrdTrainingPlannerClient({
       setError("Pilih minimal 1 program rekomendasi atau tulis topik khusus terlebih dahulu.");
       return;
     }
+    dispatchAnalyticsEvent("planner_completed", { program_count: selectedPrograms.length });
+    dispatchAnalyticsEvent("start_request_proposal", { origin: "hrd_planner" });
     setStep(3);
   };
 
@@ -202,7 +215,7 @@ export function HrdTrainingPlannerClient({
         targetRole: `Level ${level === "ALL" ? p.level : level}`,
         participants,
         batches: recommendation.estimatedBatchesPerProgram,
-        period: targetTimeline,
+        period: annualRows.find((row) => row.code === p.code)?.period ?? targetTimeline,
         format: deliveryMode,
         priority: "T" as const,
       }));
@@ -227,6 +240,9 @@ export function HrdTrainingPlannerClient({
 
     const payload = {
       submissionType: "RFQ" as const,
+      requestOrigin: "HRD_PLANNER" as const,
+      institutionType,
+      branchCount,
       organization: organization.trim(),
       directorate: directorate.trim() || "Divisi Human Capital / L&D",
       unitName: `HRD Training Planner (${academyCodes.join(", ")})`,
@@ -234,14 +250,14 @@ export function HrdTrainingPlannerClient({
       picTitle: picTitle.trim(),
       email: email.trim(),
       whatsapp: whatsapp.trim(),
-      unitHeadcount: participants,
+      unitHeadcount: headcount || participants,
       expectedDeadline: targetTimeline,
       rbbGoals: goalText.trim(),
       challenges: [challengeText.trim(), notes.trim()].filter(Boolean).join("\n"),
       programs: chosenPrograms,
       formatPreference: deliveryMode,
       location: location.trim() || "Jakarta",
-      commercialSchemes: [recommendation.suggestedScheme],
+      commercialSchemes: [recommendation.suggestedScheme.split("(")[0].trim().slice(0, 80)],
       customizationNeeds: customizationNeeds.trim(),
       indicativeBudget: indicativeBudget.trim(),
       pdpConsent: true as const,
@@ -274,6 +290,7 @@ export function HrdTrainingPlannerClient({
         selectedCount: chosenPrograms.length,
       });
 
+      dispatchAnalyticsEvent("submit_request_proposal", { origin: "hrd_planner", program_count: chosenPrograms.length });
       // Notify analytics layer if active & consented (PII-free)
       if (typeof window !== "undefined") {
         window.dispatchEvent(
@@ -488,7 +505,7 @@ export function HrdTrainingPlannerClient({
                 min={1}
                 max={2000}
                 value={participants}
-                onChange={(e) => setParticipants(Math.max(1, Number(e.target.value) || 1))}
+                onChange={(e) => setParticipants(Math.min(2000, Math.max(1, Math.floor(Number(e.target.value) || 1))))}
                 className="rti-input text-xs"
               />
             </label>
@@ -522,6 +539,11 @@ export function HrdTrainingPlannerClient({
             </label>
           </div>
 
+          <div className="grid gap-3 sm:grid-cols-3">
+            <label className="grid gap-1 text-sm">Jenis institusi<select className="rti-input" value={institutionType} onChange={e => setInstitutionType(e.target.value)}>{["BPD","Bank Umum","Bank Syariah / UUS","BPR / BPRS","Multifinance","Asuransi","LJK lainnya","BUMN / BUMD"].map(v => <option key={v}>{v}</option>)}</select></label>
+            <label className="grid gap-1 text-sm">Jumlah cabang/unit<input className="rti-input" type="number" min={1} max={10000} value={branchCount} onChange={e => setBranchCount(Math.min(10000, Math.max(1, Math.floor(Number(e.target.value) || 1))))} /></label>
+            <label className="grid gap-1 text-sm">Jumlah pegawai (opsional)<input className="rti-input" type="number" min={0} max={50000} value={headcount} onChange={e => setHeadcount(Math.min(50000, Math.max(0, Math.floor(Number(e.target.value) || 0))))} /></label>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
               Estimasi Waktu Pelaksanaan
@@ -734,6 +756,7 @@ export function HrdTrainingPlannerClient({
               </div>
             </div>
           </aside>
+          <div className="lg:col-span-12"><AnnualPlanWorkspace programs={selectedPrograms} year={planYear} startMonth={startMonth} onYear={setPlanYear} onMonth={setStartMonth} participants={participants} deliveryMode={deliveryMode} institutionType={institutionType} headcount={headcount} onUseBudget={setIndicativeBudget} /></div>
         </div>
       )}
 
