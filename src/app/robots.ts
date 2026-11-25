@@ -11,7 +11,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   return {
     rules: [
       {
-        userAgent: "*",
+        userAgent: ["*", "Googlebot", "Bingbot", "OAI-SearchBot"],
         allow: "/",
         disallow: ["/admin", "/api", "/downloads", "/portal", "/katalog/"],
       },
