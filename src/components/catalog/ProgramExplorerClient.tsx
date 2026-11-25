@@ -131,13 +131,18 @@ export function ProgramExplorerClient({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { savedPrograms, toggleSaved } = useApp();
+  const { savedPrograms, toggleSaved, locale } = useApp();
+  const isEn = locale === "en";
 
   const [view, setView] = useState<"grid" | "list">("grid");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
   const activeQuery = searchParams.get("q") ?? "";
+  const requestedTopic = activeQuery.trim().slice(0, 220);
+  const customTopicHref = requestedTopic
+    ? `/request-tema?${new URLSearchParams({ topic: requestedTopic }).toString()}#custom-topic-form`
+    : "/request-tema#custom-topic-form";
   const focusSearch = searchParams.get("focus") === "search";
 
   useEffect(() => {
@@ -654,20 +659,39 @@ export function ProgramExplorerClient({
 
             {/* Program Cards Grid / Empty State */}
             {initialItems.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-12 text-center shadow-xs dark:border-white/10 dark:bg-[#102038]">
-                <p className="font-sans text-base font-extrabold text-[#0F2342] dark:text-white">
-                  Tidak ada program yang sesuai filter Anda
+              <div className="rounded-2xl border border-slate-200/90 bg-white px-5 py-8 text-center shadow-xs sm:px-10 sm:py-12 dark:border-white/10 dark:bg-[#102038]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#A8843E]/15 text-[#A8843E]">
+                  <Search aria-hidden="true" className="h-6 w-6" />
+                </div>
+                <h2 className="mt-4 font-sans text-lg font-extrabold text-[#0F2342] dark:text-white">
+                  {isEn ? "Haven't found the right training program?" : "Belum menemukan pelatihan yang sesuai?"}
+                </h2>
+                <p className="mx-auto mt-2 max-w-md break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {requestedTopic
+                    ? (isEn ? <>No programs match &ldquo;{requestedTopic}&rdquo; with your current filters.</> : <>Belum ada program yang sesuai dengan &ldquo;{requestedTopic}&rdquo; pada filter saat ini.</>)
+                    : (isEn ? "No programs match your current filters." : "Tidak ada program yang sesuai dengan filter saat ini.")}
                 </p>
-                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-300">
-                  Coba gunakan kata kunci lebih umum atau reset filter untuk melihat seluruh program pelatihan.
+                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {isEn
+                    ? "RTI Institute can design a custom syllabus, recommend trainers, and prepare an initial proposal for your institution."
+                    : "RTI Institute siap merancang silabus, merekomendasikan trainer, dan menyiapkan penawaran awal sesuai kebutuhan institusi Anda."}
                 </p>
-                <button
-                  type="button"
-                  onClick={clearAll}
-                  className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-[#102A52] px-5 text-xs font-bold text-white transition hover:bg-[#1B4B8A]"
-                >
-                  Reset Semua Filter
-                </button>
+                <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
+                  <Link
+                    href={customTopicHref}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#D4A039] px-5 py-2.5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#EBC266] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8843E]"
+                  >
+                    {isEn ? "Request a Custom Training Topic" : "Ajukan Tema Pelatihan Khusus"}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-[#0F2342] transition hover:border-[#A8843E] dark:border-white/20 dark:text-white"
+                  >
+                    {isEn ? "Reset All Filters" : "Reset Semua Filter"}
+                  </button>
+                </div>
               </div>
             ) : (
               <>

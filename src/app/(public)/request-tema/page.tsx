@@ -26,7 +26,13 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default async function CustomTopicRequestPage() {
+export default async function CustomTopicRequestPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { topic } = await searchParams;
+  const initialTopic = typeof topic === "string" ? topic.trim().slice(0, 220) : "";
   const [academies, settings, locale, requestHeaders] = await Promise.all([
     prisma.academy.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
@@ -117,8 +123,8 @@ export default async function CustomTopicRequestPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <CustomTopicRequestForm academies={academies} />
+          <div id="custom-topic-form" className="scroll-mt-28 lg:col-span-8">
+            <CustomTopicRequestForm key={initialTopic} academies={academies} initialTopic={initialTopic} />
           </div>
 
           <aside className="space-y-5 lg:col-span-4">

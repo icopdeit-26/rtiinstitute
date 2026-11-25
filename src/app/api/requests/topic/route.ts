@@ -7,7 +7,7 @@ const CustomTopicSchema = z.object({
   topicTitle: z
     .string()
     .trim()
-    .min(5, "Judul atau tema pelatihan minimal 5 karakter")
+    .min(3, "Judul atau tema pelatihan minimal 3 karakter")
     .max(220),
   academyCode: z.string().trim().max(40).default("CUSTOM"),
   level: z.string().trim().max(40).default("INTERMEDIATE"),
