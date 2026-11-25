@@ -359,7 +359,7 @@ export function HrdTrainingPlannerClient({
             href="/program"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] px-5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
           >
-            Kembali ke Katalog 306 Program
+            Kembali ke Katalog {catalog.length} Program
           </Link>
         </div>
       </div>
@@ -570,7 +570,7 @@ export function HrdTrainingPlannerClient({
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
             <p className="text-[11px] text-[var(--text-secondary)]">
-              Rekomendasi awal dihasilkan langsung dari Katalog Resmi 306 Program RTI Institute.
+              Rekomendasi awal dihasilkan langsung dari katalog resmi {catalog.length} program RTI Institute.
             </p>
             <button
               type="button"

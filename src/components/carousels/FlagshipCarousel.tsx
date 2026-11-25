@@ -182,7 +182,7 @@ export function FlagshipCarousel({
                       <div className="flex items-end justify-between border-t border-[var(--border-subtle)] pt-4">
                         <div>
                           <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                            Investasi · Opsi A / B / C
+                            Investasi indikatif · Opsi A
                           </span>
                           <GatedPriceValue price={flg.basePrice} compact contextLabel={flg.titleId}
                             className="font-editorial text-xl font-semibold text-[var(--text-primary)] tabular-nums" />

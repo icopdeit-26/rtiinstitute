@@ -33,7 +33,7 @@ interface HeaderLink {
 const SERVICE_LINKS: HeaderLink[] = [
   {
     label: "HRD Training Planner (Interaktif)",
-    desc: "Petakan kebutuhan & dapatkan rekomendasi dari 306 program",
+    desc: "Petakan kebutuhan & dapatkan rekomendasi dari katalog program",
     href: "/hrd-planner",
   },
   {

@@ -12,7 +12,7 @@ import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/structured-
 export const metadata: Metadata = buildPageMetadata({
   title: "HRD Training Planner — Susun Rencana Pelatihan & Rekomendasi Program Bank",
   description:
-    "Alat interaktif untuk HRD, L&D & Corporate University bank: petakan kebutuhan kompetensi, dapatkan rekomendasi dari 306 program Katalog 2027, estimasi format/skema, dan ajukan proposal resmi.",
+    "Alat interaktif untuk HRD, L&D & Corporate University bank: petakan kebutuhan kompetensi, dapatkan rekomendasi dari katalog program 2027, estimasi format/skema, dan ajukan proposal resmi.",
   canonicalPath: "/hrd-planner",
   keywords: [
     "HRD training planner bank",
@@ -92,7 +92,7 @@ export default async function HrdTrainingPlannerPage() {
       siteUrl,
       name: "HRD Training Planner — Perencanaan Pelatihan Perbankan 2027",
       description:
-        "Alat perencanaan pelatihan interaktif untuk memilih program dari katalog 306 program RTI Institute dan mengajukan permintaan proposal resmi.",
+        `Alat perencanaan pelatihan interaktif untuk memilih program dari ${catalogItems.length} program RTI Institute dan mengajukan permintaan proposal resmi.`,
       path: "/hrd-planner",
       serviceType: "Interactive Banking Training Needs Planner",
       providerName: settings.brand.name,
