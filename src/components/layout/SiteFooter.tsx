@@ -25,7 +25,7 @@ const SERVICE_LINKS = [
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
   const phoneDisplay = settings.contact.consultationPhoneDisplay || "0811 1143 989";
-  const emailDisplay = settings.contact.email || "consultation@rtiinstitute.id";
+  const emailDisplay = settings.contact.email || "learning@rtiinstitute.id";
   const addressDisplay =
     settings.contact.address &&
     settings.contact.address.trim() !== "" &&

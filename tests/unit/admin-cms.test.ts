@@ -101,6 +101,17 @@ describe("admin content controls", () => {
     }));
   });
 
+  it("normalizes the legacy consultation email while preserving other contact addresses", async () => {
+    fixture.db.setting.findUnique.mockResolvedValue({ valueJson: { email: "consultation@rtiinstitute.id", dpoEmail: "privacy@rtiinstitute.id" } });
+    const response = await saveSettings(payload("settings", "PUT", {
+      key: "contact", value: { whatsappNumber: "+62 811-000-0000" },
+    }));
+    expect(response.status).toBe(200);
+    expect(fixture.db.setting.upsert).toHaveBeenCalledWith(expect.objectContaining({
+      update: { valueJson: expect.objectContaining({ email: "learning@rtiinstitute.id", dpoEmail: "privacy@rtiinstitute.id" }) },
+    }));
+  });
+
   it("validates theme colors and refuses an empty active banner", async () => {
     const theme = await saveSettings(payload("settings", "PUT", { key: "theme", value: { navy: "green" } }));
     const banner = await saveSettings(payload("settings", "PUT", { key: "promoBanner", value: { active: true, textId: " " } }));
