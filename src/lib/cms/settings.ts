@@ -163,9 +163,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   promoBanner: {
     active: true,
     textId:
-      "Katalog Pelatihan Jasa Keuangan 2027 kini tersedia — 12 Academy, 306 Program, dan 15 Flagship siap untuk perencanaan RBB & kompetensi tahunan.",
+      "Katalog Pelatihan Jasa Keuangan 2027 kini tersedia — Academy spesialis, program pelatihan, dan flagship siap untuk perencanaan RBB & kompetensi tahunan.",
     textEn:
-      "2027 Financial Services Learning Catalog is live — 12 Academies, 306 Programs, and 15 Flagships ready for your annual competency plan.",
+      "2027 Financial Services Learning Catalog is live — specialist academies, training programs, and flagships ready for your annual competency plan.",
     ctaLabelId: "Lihat Harga & Kemitraan",
     ctaHref: "/harga",
   },
@@ -205,13 +205,22 @@ export const getSiteSettings = unstable_cache(
         ...(process.env.NODE_ENV === "production" ? { visibilityMode: "REQUEST_ONLY" as const } : {}),
         ...storedPricing,
       };
+      const storedBanner = readStoredSiteSetting("promoBanner", map.get("promoBanner"));
+      // Retire the legacy hard-coded portfolio count without overwriting other CMS content.
+      const promoBanner = { ...DEFAULT_SITE_SETTINGS.promoBanner, ...storedBanner };
+      if (promoBanner.textId === "Katalog Pelatihan Jasa Keuangan 2027 kini tersedia — 12 Academy, 306 Program, dan 15 Flagship siap untuk perencanaan RBB & kompetensi tahunan.") {
+        promoBanner.textId = DEFAULT_SITE_SETTINGS.promoBanner.textId;
+      }
+      if (promoBanner.textEn === "2027 Financial Services Learning Catalog is live — 12 Academies, 306 Programs, and 15 Flagships ready for your annual competency plan.") {
+        promoBanner.textEn = DEFAULT_SITE_SETTINGS.promoBanner.textEn;
+      }
       return {
         brand: { ...DEFAULT_SITE_SETTINGS.brand, ...readStoredSiteSetting("brand", map.get("brand")) },
         contact: { ...DEFAULT_SITE_SETTINGS.contact, ...readStoredSiteSetting("contact", map.get("contact")) },
         theme: { ...DEFAULT_SITE_SETTINGS.theme, ...readStoredSiteSetting("theme", map.get("theme")) },
         pricing,
         pdp: { ...DEFAULT_SITE_SETTINGS.pdp, ...readStoredSiteSetting("pdp", map.get("pdp")) },
-        promoBanner: { ...DEFAULT_SITE_SETTINGS.promoBanner, ...readStoredSiteSetting("promoBanner", map.get("promoBanner")) },
+        promoBanner,
         system: { ...DEFAULT_SITE_SETTINGS.system, ...readStoredSiteSetting("system", map.get("system")) },
       };
     } catch (error) {

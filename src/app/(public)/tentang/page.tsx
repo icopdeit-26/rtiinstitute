@@ -13,6 +13,7 @@ import {
   Target,
 } from "lucide-react";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { getCatalogStats } from "@/lib/catalog/queries";
 import { getServerLocale } from "@/lib/i18n/locale";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -45,10 +46,11 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function AboutPage() {
-  const [settings, locale, requestHeaders] = await Promise.all([
+  const [settings, locale, requestHeaders, stats] = await Promise.all([
     getSiteSettings(),
     getServerLocale(),
     headers(),
+    getCatalogStats(),
   ]);
   const isEn = locale === "en";
   const siteUrl = resolveSiteUrl(settings);
@@ -85,16 +87,16 @@ export default async function AboutPage() {
 
               <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-6">
                 {[
-                  { v: "12", l: "Academy" },
-                  { v: "306", l: "Program" },
-                  { v: "4", l: "Level" },
-                  { v: "15", l: "Pathway" },
-                  { v: "15", l: "Flagship" },
-                  { v: "8", l: "Hot Topics" },
+                  { v: stats.academies, l: "Academy" },
+                  { v: stats.programs, l: "Program" },
+                  { v: stats.levels, l: "Level" },
+                  { v: stats.pathways, l: "Pathway" },
+                  { v: stats.flagships, l: "Flagship" },
+                  { v: stats.hotTopics, l: "Hot Topics" },
                 ].map((s) => (
                   <div key={s.l}>
                     <p className="font-editorial text-2xl font-semibold text-[#0B1F3A] dark:text-[#E2C78E]">
-                      {s.v}
+                      {s.v.toLocaleString(isEn ? "en-US" : "id-ID")}
                     </p>
                     <p className="text-[11px] font-semibold text-[var(--text-secondary)]">{s.l}</p>
                   </div>

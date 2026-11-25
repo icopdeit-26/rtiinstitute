@@ -60,7 +60,7 @@ const SLIDE_PREVIEW_METRICS: Array<{
     kicker: "Learning Architecture 2027",
     docRef: "KATALOG RESMI HRD & L&D",
     headline: "Dari In-House Tunggal ke Corporate Partnership",
-    meta: "12 Academy · 306 Program · 15 Flagship",
+    meta: "Academy · Program · Flagship",
     highlightValue: "6–21%",
     highlightLabel: "Efisiensi Anggaran Annual Learning Partnership",
     governanceNote: "Silabus 25 elemen terstandar · Laporan evaluasi & sertifikat",
@@ -539,7 +539,7 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
                         href="/program"
                         className="shrink-0 whitespace-nowrap font-bold text-[#0B1F3A] transition hover:text-[#1B4B8A] dark:text-[#E2C78E]"
                       >
-                        306 Program →
+                        {stats ? `${stats.programs} ${isEn ? "Programs" : "Program"}` : (isEn ? "Browse Programs" : "Lihat Program")} →
                       </Link>
                     </div>
                   </div>
