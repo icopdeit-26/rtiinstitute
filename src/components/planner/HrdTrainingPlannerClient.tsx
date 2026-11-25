@@ -62,11 +62,11 @@ export function HrdTrainingPlannerClient({
   const [selectedCodes, setSelectedCodes] = useState<string[]>([]);
   const [customTopicTitle, setCustomTopicTitle] = useState<string>("");
   const [planYear, setPlanYear] = useState(2027);
-  const [startMonth, setStartMonth] = useState(1);
+  const [startMonth, setStartMonth] = useState(4);
   const [institutionType, setInstitutionType] = useState("BPD");
   const [branchCount, setBranchCount] = useState(1);
   const [headcount, setHeadcount] = useState(0);
-  const selectedPrograms = catalog.filter((p) => selectedCodes.includes(p.code));
+  const selectedPrograms = selectedCodes.map(code => catalog.find(p => p.code === code)).filter((p): p is PlannerProgramInput => Boolean(p));
   const annualRows = annualPlanRows(selectedPrograms, planYear, startMonth, participants, deliveryMode);
 
   // Step 3 — PIC & Institutional details (never stored in localStorage)

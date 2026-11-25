@@ -23,7 +23,9 @@ export function annualBudget(rows: AnnualRow[], unitCost: number, extras: number
 }
 export function csvCell(value: string | number): string {
   const raw = String(value);
-  const safe = typeof value === "string" && /^[\s\u0000-\u001f]*[=+@-]/.test(raw) ? "'" + raw : raw;
+  const trimmed = Array.from(raw).findIndex(c => c.charCodeAt(0) > 32 && c.trim() !== "");
+  const first = trimmed < 0 ? "" : Array.from(raw)[trimmed];
+  const safe = typeof value === "string" && (["=", "+", "@", "-"].includes(first) || raw.startsWith("\t") || raw.startsWith("\r") || raw.startsWith("\n")) ? "'" + raw : raw;
   return '"' + safe.replace(/"/g, '""') + '"';
 }
 export function escapeHtml(value: string): string {
