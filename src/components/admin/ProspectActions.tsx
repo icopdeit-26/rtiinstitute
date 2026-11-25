@@ -16,11 +16,12 @@ const stages: Record<LeadStage, string> = {
   RENEWAL_UPSELL: "Perpanjangan",
 };
 
-export function ProspectActions({ id, stage, showRetry, allowWithdrawal }: {
+export function ProspectActions({ id, stage, showRetry, allowWithdrawal, canClaim = false }: {
   id: string;
   stage: LeadStage;
   showRetry: boolean;
   allowWithdrawal: boolean;
+  canClaim?: boolean;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -66,6 +67,7 @@ export function ProspectActions({ id, stage, showRetry, allowWithdrawal }: {
         </label>
         <button type="submit" className={button} disabled={busy}>Simpan tahap</button>
       </form>
+      {canClaim && <button type="button" className={button} disabled={busy} onClick={() => void submit({ action: "claim" }, "Anda menjadi PIC prospek.")}>Ambil sebagai PIC</button>}
       {showRetry && (
         <button type="button" className={button} disabled={busy}
           onClick={() => void submit({ action: "requeue" }, "Notifikasi dimasukkan kembali ke antrean.")}>

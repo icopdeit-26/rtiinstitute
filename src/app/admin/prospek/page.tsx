@@ -14,6 +14,7 @@ const VALID_STAGES: LeadStage[] = [
   "WON",
   "LOST",
   "DELIVERED",
+  "RENEWAL_UPSELL",
 ];
 
 export default async function PublicLeadsPage({
@@ -34,7 +35,7 @@ export default async function PublicLeadsPage({
       ? after
       : undefined;
 
-  const [results, summary, sources] = await Promise.all([
+  const [results, summary, sources, plannerCount, unassignedCount] = await Promise.all([
     prisma.publicLeadSubmission.findMany({
       where: {
         lead: {
@@ -53,6 +54,8 @@ export default async function PublicLeadsPage({
           select: {
             code: true,
             stage: true,
+            score: true,
+            ownerId: true,
             utmJson: true,
             notification: { select: { status: true } },
           },
@@ -77,6 +80,8 @@ export default async function PublicLeadsPage({
       ORDER BY total DESC, source
       LIMIT 5
     `,
+    prisma.tnaSubmission.count({ where: { lead: { deletedAt: null, publicSubmission: { isNot: null } }, gapsJson: { path: ["requestOrigin"], equals: "HRD_PLANNER" } } }),
+    prisma.lead.count({ where: { deletedAt: null, ownerId: null, publicSubmission: { isNot: null }, stage: { in: ["NEW", "CONTACTED", "QUALIFIED", "QUOTE_SENT", "NEGOTIATION"] } } }),
   ]);
 
   const visible = results.slice(0, pageSize);
@@ -154,6 +159,12 @@ export default async function PublicLeadsPage({
         </div>
       </div>
 
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rti-card p-4"><p className="text-sm">RFQ dari HRD Planner 2.0</p><p className="text-2xl font-bold">{plannerCount}</p></div>
+        <div className="rti-card p-4"><p className="text-sm">Prospek aktif tanpa PIC</p><p className="text-2xl font-bold">{unassignedCount}</p></div>
+        <div className="rti-card p-4"><p className="text-sm">Prospek baru (perlu review)</p><p className="text-2xl font-bold">{summary.reduce((n, item) => n + (item.stage === "NEW" ? Number(item.total) : 0), 0)}</p></div>
+      </div>
+      <p className="text-xs text-[var(--text-secondary)]">Atribusi hanya berasal dari pengajuan tercatat. Klik, draft proposal dan simulasi anggaran bukan lead atau kontrak. Data GA4 dan Search Console belum ditampilkan di sini.</p>
       {/* Stage Filter Pills */}
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <Link
@@ -212,7 +223,7 @@ export default async function PublicLeadsPage({
                 </p>
               </div>
               <p className="text-xs font-semibold">
-                {submission.lead.stage} · Notifikasi {submission.lead.notification?.status ?? "—"}
+                {submission.lead.stage} · Skor {submission.lead.score} · {submission.lead.ownerId ? "PIC tersedia" : "Belum ada PIC"} · Notifikasi {submission.lead.notification?.status ?? "—"}
               </p>
             </li>
           );

@@ -16,7 +16,7 @@ export default async function PublicLeadDetails({ params }: { params: Promise<{ 
       consent: { select: { policyVersion: true, consentedAt: true, revokedAt: true } },
       lead: {
         select: {
-          id: true, needSummary: true, stage: true, notification: { select: { status: true } },
+          id: true, needSummary: true, stage: true, score: true, ownerId: true, notification: { select: { status: true } },
           tnaSubmissions: { select: { kpiText: true, gapsJson: true, requestedPrograms: true } },
         },
       },
@@ -47,7 +47,8 @@ export default async function PublicLeadDetails({ params }: { params: Promise<{ 
           </div>
         ))}
       </dl>
-      <ProspectActions id={id} stage={lead.stage}
+      <p className="text-sm">Skor: {lead.score} · PIC: {lead.ownerId === session.userId ? "Anda" : lead.ownerId ? "Staf lain" : "Belum ditugaskan"}</p>
+      <ProspectActions id={id} stage={lead.stage} canClaim={!lead.ownerId && !consent.revokedAt}
         showRetry={lead.notification?.status === "DEAD" && !consent.revokedAt}
         allowWithdrawal={!consent.revokedAt}
       />

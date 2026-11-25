@@ -25,6 +25,9 @@ const RequestedProgramSchema = z.object({
 
 const TnaOrRfqSchema = z.object({
   submissionType: z.enum(["TNA", "RFQ"]).default("TNA"),
+  requestOrigin: z.enum(["HRD_PLANNER"]).optional(),
+  institutionType: z.string().trim().max(80).optional(),
+  branchCount: z.number().int().min(1).max(10000).optional(),
   // Section A / 1: Identity
   organization: z.string().trim().min(2, "Nama bank / institusi wajib diisi").max(180),
   directorate: z.string().trim().min(2, "Direktorat / divisi wajib diisi").max(160),
@@ -86,7 +89,7 @@ export async function POST(request: Request) {
       request, clientIp, kind: data.submissionType, payload: data, policyVersion: settings.pdp.policyVersion,
       contact: { name: data.picName, email: data.email, title: data.picTitle, organization: data.organization, whatsapp: data.whatsapp },
       source: data.submissionType === "TNA" ? "TNA" : "FORM",
-      stage: "QUALIFIED", segment: "bank-umum-bpd", score,
+      stage: data.requestOrigin === "HRD_PLANNER" ? "NEW" : "QUALIFIED", segment: "bank-umum-bpd", score,
       summary: (docCode) => "[" + docCode + "] " + data.submissionType + " — " + unit + " (" + data.programs.length + " program, " + totalBatches + " batch)",
       formRecord: (docCode) => ({
         organizationName: data.organization,
@@ -95,6 +98,7 @@ export async function POST(request: Request) {
         gapsJson: {
           docCode,
           submissionType: data.submissionType,
+          ...(data.requestOrigin ? { requestOrigin: data.requestOrigin, institutionType: data.institutionType ?? "", branchCount: data.branchCount ?? 1 } : {}),
           referenceNumber: data.referenceNumber,
           unitHeadcount: data.unitHeadcount,
           expectedDeadline: data.expectedDeadline,
