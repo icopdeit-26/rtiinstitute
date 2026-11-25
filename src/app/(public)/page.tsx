@@ -61,12 +61,8 @@ function getHomeFaqs(stats: { academies: number; programs: number; flagships: nu
 export async function generateMetadata(): Promise<Metadata> {
   const [home, settings] = await Promise.all([getHomePageData(), getSiteSettings()]);
   return buildPageMetadata({
-    title:
-      home.seoTitle?.replace(/\b306\b/g, String(home.stats.programs)) ||
-      "Training Perbankan & In-House Training Bank",
-    description:
-      home.seoDescription?.replace(/\b306\b/g, String(home.stats.programs)) ||
-      `Training perbankan, in-house training bank dan pengembangan kompetensi berbasis regulasi OJK/BI. ${home.stats.programs} program dan Annual Learning Partnership.`,
+    title: "Training Perbankan & LJK Indonesia",
+    description: `RTI Institute menyediakan ${home.stats.programs} program training perbankan dan LJK, in-house training, GRC, audit, cybersecurity, serta pengembangan kompetensi SDM.`,
     canonicalPath: "/",
     brandName: settings.brand.name,
   });
@@ -116,8 +112,8 @@ export default async function HomePage() {
       <section className="bg-[#211537] text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C78E]">Strategic Learning &amp; Human Capital Partner</p>
-            <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Membangun Kompetensi Perbankan. Mendorong Kinerja Institusi.</h1>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C78E]">RTI Institute — Strategic Learning &amp; Human Capital Partner</p>
+            <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Membangun Kompetensi Perbankan &amp; LJK. Mendorong Kinerja Institusi.</h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">Pelatihan perbankan dan jasa keuangan berbasis kebutuhan bisnis, regulasi, studi kasus praktis, dan pendampingan implementasi.</p>
             {hero?.badgeId && <p className="mt-3 text-sm text-[#E2C78E]">{hero.badgeId}</p>}
             <div className="mt-7 flex flex-wrap gap-3">

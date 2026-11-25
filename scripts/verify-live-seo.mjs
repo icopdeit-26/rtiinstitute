@@ -20,32 +20,32 @@ async function get(path, agent) {
   return { response, body: await response.text() };
 }
 function checkIndexable(response, html) {
-  requireCondition(!/\\b(noindex|none)\\b/i.test(response.headers.get("x-robots-tag") ?? ""), "X-Robots-Tag blocks indexing");
-  const tags = html.match(/<meta\\b[^>]*>/gi) ?? [];
+  requireCondition(!/\b(noindex|none)\b/i.test(response.headers.get("x-robots-tag") ?? ""), "X-Robots-Tag blocks indexing");
+  const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
   for (const tag of tags) {
-    if (/name\\s*=\\s*["'](?:robots|googlebot|bingbot)["']/i.test(tag)) {
-      requireCondition(!/\\b(noindex|none)\\b/i.test(tag), "Meta robots blocks indexing");
+    if (/name\s*=\s*["'](?:robots|googlebot|bingbot)["']/i.test(tag)) {
+      requireCondition(!/\b(noindex|none)\b/i.test(tag), "Meta robots blocks indexing");
     }
   }
 }
 for (const agent of agents) {
   await check(agent + " /robots.txt", async () => {
     const { body } = await get("/robots.txt", agent);
-    requireCondition(!/^disallow:\\s*\\/\\s*$/im.test(body), "Entire site disallowed");
+    requireCondition(!/^disallow:\s*\/\s*$/im.test(body), "Entire site disallowed");
     requireCondition(body.includes(origin + "/sitemap.xml"), "Canonical sitemap missing");
   });
   await check(agent + " /sitemap.xml", async () => {
     const { body } = await get("/sitemap.xml", agent);
-    requireCondition(/<urlset\\b/i.test(body), "Not a sitemap URL set");
+    requireCondition(/<urlset\b/i.test(body), "Not a sitemap URL set");
     requireCondition(body.includes("<loc>" + origin + "/program</loc>"), "Catalogue missing");
-    requireCondition(!/<loc>https?:\\/\\/(?!rtiinstitute\\.id(?:\\/|<))/i.test(body), "Noncanonical sitemap URL");
+    requireCondition(!/<loc>https?:\/\/(?!rtiinstitute\.id(?:\/|<))/i.test(body), "Noncanonical sitemap URL");
   });
   for (const path of ["/", "/program", "/tentang", "/kontak"]) {
     await check(agent + " " + path, async () => {
       const { response, body } = await get(path, agent);
       checkIndexable(response, body);
-      const canonical = (body.match(/<link\\b[^>]*>/gi) ?? []).find(tag => /rel\\s*=\\s*["']canonical["']/i.test(tag));
-      const href = canonical?.match(/href\\s*=\\s*["']([^"']+)["']/i)?.[1];
+      const canonical = (body.match(/<link\b[^>]*>/gi) ?? []).find(tag => /rel\s*=\s*["']canonical["']/i.test(tag));
+      const href = canonical?.match(/href\s*=\s*["']([^"']+)["']/i)?.[1];
       requireCondition(href && new URL(href).origin === origin && new URL(href).pathname === path, "Missing or incorrect canonical");
       requireCondition(/RTI Institute/i.test(body), "Brand missing in public HTML");
     });

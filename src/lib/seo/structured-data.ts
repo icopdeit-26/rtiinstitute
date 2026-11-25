@@ -35,6 +35,7 @@ export function buildOrganizationJsonLd(settings: SiteSettings, explicitSiteUrl?
     "@type": ["Organization", "EducationalOrganization"],
     "@id": `${siteUrl}/#organization`,
     name: settings.brand.name,
+    alternateName: ["RTIInstitute", "RTI Institute Indonesia"],
     legalName: settings.brand.legalName,
     url: siteUrl,
     logo: {
@@ -99,7 +100,8 @@ export function buildWebSiteJsonLd(settings: SiteSettings, explicitSiteUrl?: str
     "@id": `${siteUrl}/#website`,
     url: siteUrl,
     name: settings.brand.name,
-    description: `${settings.brand.tagline} — Katalog 12 Academy, 306 Program & 15 Flagship Pelatihan Perbankan 2027.`,
+    alternateName: ["RTIInstitute", "RTIInstitute.id"],
+    description: `${settings.brand.tagline} — Katalog pelatihan perbankan dan lembaga jasa keuangan Indonesia.`,
     inLanguage: ["id-ID", "en-US"],
     publisher: {
       "@id": `${siteUrl}/#organization`,
