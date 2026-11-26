@@ -1,4 +1,44 @@
+import os from "node:os";
+
 import type { NextConfig } from "next";
+
+// Hostinger membangun pada host dengan puluhan CPU tetapi batas proses/thread (NPROC/LVE) rendah.
+// Tanpa batas ini Next memakai `os.cpus().length - 1` worker (63 pada host build) dan runtime
+// Rust/Tokio panik dengan "OS can't spawn worker thread: Resource temporarily unavailable".
+// Batas dipasang di konfigurasi agar tetap berlaku walau build dipanggil langsung dengan
+// `next build`, tanpa melalui `scripts/build.mjs`.
+const buildThreadLimitDefaults: Record<string, string> = {
+  NEXT_BUILD_CPUS: "1",
+  TOKIO_WORKER_THREADS: "1",
+  RAYON_NUM_THREADS: "1",
+  UV_THREADPOOL_SIZE: "2",
+};
+
+for (const [key, value] of Object.entries(buildThreadLimitDefaults)) {
+  if (!process.env[key]) {
+    process.env[key] = value;
+  }
+}
+
+const buildCpus = Math.max(1, Number.parseInt(process.env.NEXT_BUILD_CPUS ?? "1", 10) || 1);
+
+// Hanya pada fase build: turunkan jumlah CPU yang dilaporkan Node sehingga setiap pustaka yang
+// menghitung paralelisme sendiri (jest-worker, webpack, SWC) ikut terbatas. Runtime `next start`
+// tidak disentuh.
+if (process.argv.includes("build")) {
+  const originalCpus = os.cpus.bind(os);
+  os.cpus = function limitedCpus() {
+    const cpus = originalCpus();
+    return cpus.length > buildCpus ? cpus.slice(0, buildCpus) : cpus;
+  };
+
+  if (typeof os.availableParallelism === "function") {
+    const originalAvailableParallelism = os.availableParallelism.bind(os);
+    os.availableParallelism = function limitedAvailableParallelism() {
+      return Math.min(originalAvailableParallelism(), buildCpus);
+    };
+  }
+}
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -15,10 +55,9 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   experimental: {
     proxyClientMaxBodySize: "26mb",
-    cpus: 1,
+    cpus: buildCpus,
     workerThreads: false,
     memoryBasedWorkersCount: false,
-    webpackBuildWorker: false,
     webpackMemoryOptimizations: true,
     staticGenerationMaxConcurrency: 1,
     staticGenerationMinPagesPerWorker: 50,
