@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
@@ -29,9 +30,9 @@ async function getPublishedProgramCount(): Promise<number> {
     const count = await prisma.program.count({
       where: { status: "PUBLISHED", deletedAt: null },
     });
-    return count > 0 ? count : 306;
+    return count;
   } catch {
-    return 306;
+    return 0;
   }
 }
 
@@ -49,8 +50,8 @@ export async function generateMetadata({
   });
 
   return buildPageMetadata({
-    title: `Katalog ${totalPrograms} Program Pelatihan Perbankan 2027 (In-House, Online & Publik)`,
-    description: `Jelajahi ${totalPrograms} program pelatihan perbankan & LJK lintas 12 Academy—termasuk program Mandatory Annual Training & regulasi OJK/BI dari level Basic hingga Executive. Minta proposal < 24 jam.`,
+    title: `Katalog ${totalPrograms || ""} Program Pelatihan Perbankan 2027 (In-House, Online & Publik)`.replace(/\s+/g, " "),
+    description: `Jelajahi ${totalPrograms || "beragam"} program pelatihan perbankan & LJK, termasuk program terkait regulasi OJK/BI dari level Basic hingga Executive. Ajukan konsultasi dan penawaran.`,
     canonicalPath: "/program",
     noIndex: hasFacetParams,
     keywords: [
@@ -136,7 +137,7 @@ export default async function ProgramExplorerPage({
   const publishedCount = await getPublishedProgramCount();
   const itemListJsonLd = buildItemListJsonLd({
     siteUrl,
-    name: `Katalog ${publishedCount} Program Pelatihan Perbankan 2027`,
+    name: `Katalog ${publishedCount || ""} Program Pelatihan Perbankan 2027`.replace(/\s+/g, " "),
     description:
       "Daftar program pelatihan perbankan & jasa keuangan RTI Institute berbasis kebutuhan industri dan regulasi OJK/BI.",
     path: "/program",
@@ -269,6 +270,22 @@ export default async function ProgramExplorerPage({
         facets={facets}
         allowPriceSort={mode === "exact"}
       />
+
+      {/* Crawlable catalogue pagination, preserving the current filters. */}
+      {results.totalPages > 1 && (
+        <nav aria-label="Halaman katalog" className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-4 pb-8 text-sm">
+          {[results.page - 1, results.page + 1].filter((page) => page >= 1 && page <= results.totalPages).map((page) => {
+            const params = new URLSearchParams();
+            for (const key of FILTER_QUERY_KEYS) {
+              const value = pick(key);
+              if (key !== "page" && value) params.set(key, value);
+            }
+            if (page > 1) params.set("page", String(page));
+            const query = params.toString();
+            return <Link key={page} href={query ? `/program?${query}` : "/program"} className="rounded-lg border border-[var(--border-strong)] px-4 py-2 font-semibold">{page < results.page ? "Halaman sebelumnya" : "Halaman berikutnya"}</Link>;
+          })}
+        </nav>
+      )}
 
       {/* Bottom 4-Step Process Strip */}
       <section

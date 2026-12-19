@@ -35,7 +35,7 @@ const groupFields = {
     whatsappNumber: z.string().trim().max(30).regex(/^\+?[\d ()-]+$/)
       .transform((value) => value.replace(/\D/g, ""))
       .pipe(z.string().regex(/^62[1-9]\d{5,12}$/, "Gunakan nomor WhatsApp yang dimulai dengan 62.")),
-    whatsappDisplay: shortText, email, address: longText, operatingHours: shortText,
+    whatsappDisplay: shortText, email: email.transform((value) => value.toLowerCase() === "consultation@rtiinstitute.id" ? "learning@rtiinstitute.id" : value), address: longText, operatingHours: shortText,
     mapEmbedUrl: z.string().trim().max(300).refine((value) => !value || URL.parse(value)?.protocol === "https:"),
     dpoEmail: email, dpoName: shortText,
   },

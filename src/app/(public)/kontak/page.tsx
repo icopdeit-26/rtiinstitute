@@ -5,6 +5,7 @@ import { Clock, ClipboardList, Download, Mail, MapPin, MessageCircle, Phone } fr
 import { getSiteSettings } from "@/lib/cms/settings";
 import { getServerLocale } from "@/lib/i18n/locale";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { QuickInquiry } from "@/components/shared/QuickInquiry";
 import { QrCodeSvg } from "@/components/shared/QrCodeSvg";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
@@ -12,7 +13,7 @@ import { buildBreadcrumbJsonLd, buildContactPageJsonLd } from "@/lib/seo/structu
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Kontak & Konsultasi Pelatihan Perbankan (SLA < 15 Menit)",
+  title: "Kontak & Konsultasi Pelatihan Perbankan",
   description:
     "Hubungi tim Business & Training Consultation RTI Institute di Jakarta Selatan melalui WhatsApp resmi, email, atau jadwalkan diskusi TNA & proposal in-house training bank.",
   canonicalPath: "/kontak",
@@ -70,6 +71,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
+      <QuickInquiry isEn={isEn} />
       <section id="konsultasi" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="rti-card p-6 lg:col-span-7">

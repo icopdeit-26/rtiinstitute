@@ -9,6 +9,7 @@ const action = z.discriminatedUnion("action", [
     "NEW", "CONTACTED", "QUALIFIED", "QUOTE_SENT", "NEGOTIATION", "WON", "LOST", "DELIVERED", "RENEWAL_UPSELL",
   ]) }),
   z.object({ action: z.literal("requeue") }),
+  z.object({ action: z.literal("claim") }),
   z.object({ action: z.literal("withdraw") }),
 ]);
 
@@ -27,7 +28,11 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         select: { leadId: true, consentRecordId: true, consent: { select: { revokedAt: true } } },
       });
       if (!submission) return 404;
-      if (fields.action === "stage") {
+      if (fields.action === "claim") {
+        if (submission.consent.revokedAt) return 409;
+        const claimed = await tx.lead.updateMany({ where: { id: submission.leadId, ownerId: null, deletedAt: null }, data: { ownerId: staff.userId } });
+        if (!claimed.count) return 409;
+      } else if (fields.action === "stage") {
         await tx.lead.update({ where: { id: submission.leadId }, data: { stage: fields.stage } });
       } else if (fields.action === "withdraw") {
         const changed = await tx.consentRecord.updateMany({
@@ -50,7 +55,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       await tx.auditLog.create({
         data: {
           actorId: staff.userId,
-          action: fields.action === "stage" ? "PROSPECT_STAGE_CHANGED"
+          action: fields.action === "claim" ? "PROSPECT_CLAIMED" : fields.action === "stage" ? "PROSPECT_STAGE_CHANGED"
             : fields.action === "withdraw" ? "PROSPECT_CONSENT_WITHDRAWN" : "PROSPECT_NOTIFICATION_REQUEUED",
           entityType: "LEAD",
           entityId: submission.leadId,

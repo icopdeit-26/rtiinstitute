@@ -7,10 +7,10 @@ import { buildWhatsAppUrl } from "@/lib/utils";
 const CATALOG_LINKS = [
   { label: "Training Perbankan", href: "/training-perbankan" },
   { label: "In-House Training Bank", href: "/in-house-training-perbankan" },
-  { label: "Katalog 306 Program 2027", href: "/program" },
-  { label: "15 Program Flagship", href: "/flagship" },
+  { label: "Katalog Program 2027", href: "/program" },
+  { label: "Program Flagship", href: "/flagship" },
   { label: "Kalender Pelatihan 2027", href: "/kalender" },
-  { label: "15 Learning Pathway & Matriks", href: "/pathway" },
+  { label: "Learning Pathway & Matriks", href: "/pathway" },
 ];
 
 const SERVICE_LINKS = [
@@ -20,11 +20,12 @@ const SERVICE_LINKS = [
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
   { label: "Insight & Resource Center", href: "/insight" },
   { label: "Standar Associate Trainer", href: "/trainer" },
+  { label: "Trust Center & Due Diligence", href: "/trust-center" },
 ];
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
   const phoneDisplay = settings.contact.consultationPhoneDisplay || "0811 1143 989";
-  const emailDisplay = settings.contact.email || "consultation@rtiinstitute.id";
+  const emailDisplay = settings.contact.email || "learning@rtiinstitute.id";
   const addressDisplay =
     settings.contact.address &&
     settings.contact.address.trim() !== "" &&
@@ -62,7 +63,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             </Link>
 
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#4B5B73] dark:text-slate-300">
-              {settings.brand.positioning} ({settings.brand.legalName}). 12 Academy, 306 program
+              {settings.brand.positioning} ({settings.brand.legalName}). Academy spesialis dan program
               berbasis regulasi OJK &amp; BI, serta Annual Learning Partnership untuk perbankan &amp; LJK Indonesia.
             </p>
 

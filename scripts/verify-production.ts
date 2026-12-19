@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { authenticator } from "otplib";
+import masterData from "../prisma/data/master-catalog-2027.json";
 import { INSIGHT_ARTICLES_2027 } from "../src/data/insights-2027";
 import { verifyAdminRoles } from "./verify-production-roles";
 
@@ -89,7 +90,8 @@ async function main() {
       assert.match(cookie, /SameSite=Lax/i);
       return cookie.split(";", 1)[0];
     };
-    assert.equal((await prisma.program.count({ where: { deletedAt: null, status: "PUBLISHED" } })), 306);
+    const publishedProgramCodes = await prisma.program.findMany({ where: { deletedAt: null, status: "PUBLISHED" }, select: { code: true } });
+    assert.deepEqual(publishedProgramCodes.map((row) => row.code).sort(), masterData.programs.map((row) => row.code).sort(), "Published catalogue must match the authoritative seed catalogue");
     assert.equal((await originalFetch(loopback + "/api/health")).status, 503);
     assert.equal((await request("/api/health")).status, 503, "No provisioned staff");
     const password = randomBytes(24).toString("hex");
@@ -324,6 +326,27 @@ async function main() {
     const logout = await request("/api/auth/logout", { method: "POST", headers: { Cookie: cookie, Origin: canonical } });
     assert.equal(logout.status, 200);
     assert.equal(await prisma.adminSession.count({ where: { userId: admin.id } }), 0);
+    // Growth release: run only against the disposable acceptance database.
+    assert.equal((await request("/trust-center")).status, 200);
+    const checklist = await request("/api/resources/annual-training-checklist");
+    assert.equal(checklist.status, 200);
+    assert.match(checklist.headers.get("content-type") ?? "", /text\/csv/);
+    assert.match(await checklist.text(), /Kategori.*Regulator.*Topik/);
+    const inquiry = { name: "Pemohon Uji", organization: "Bank Fixture", email: "fixture@example.invalid", topic: "Pelatihan manajemen risiko", pdpConsent: true };
+    assert.equal((await request("/api/requests/inquiry", json({ ...inquiry, pdpConsent: false }))).status, 400);
+    const inquiryKey = randomUUID();
+    const submitInquiry = () => request("/api/requests/inquiry", json(inquiry, { "Idempotency-Key": inquiryKey }));
+    const firstInquiry = await submitInquiry();
+    assert.equal(firstInquiry.status, 201);
+    const firstInquiryData = await firstInquiry.json();
+    const replayInquiry = await submitInquiry();
+    assert.equal(replayInquiry.status, 201);
+    assert.equal((await replayInquiry.json()).referenceCode, firstInquiryData.referenceCode);
+    const savedInquiry = await prisma.publicLeadSubmission.findUniqueOrThrow({ where: { referenceCode: firstInquiryData.referenceCode }, include: { lead: true, consent: true } });
+    assert.equal(savedInquiry.lead.stage, "NEW");
+    assert.equal(savedInquiry.email, inquiry.email);
+    assert.ok(savedInquiry.consent.policyVersion);
+    assert.equal((await request("/api/requests/inquiry", json({ ...inquiry, topic: "Topik berbeda" }, { "Idempotency-Key": inquiryKey }))).status, 409);
     console.log(`PASS — ${publicPages.length} public pages, PostgreSQL readiness, MFA, RBAC, form idempotency, consent, CRM, relay retry, and training attachments.`);
   } finally {
     globalThis.fetch = originalFetch;

@@ -26,7 +26,13 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default async function CustomTopicRequestPage() {
+export default async function CustomTopicRequestPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { topic } = await searchParams;
+  const initialTopic = typeof topic === "string" ? topic.trim().slice(0, 220) : "";
   const [academies, settings, locale, requestHeaders] = await Promise.all([
     prisma.academy.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
@@ -94,8 +100,8 @@ export default async function CustomTopicRequestPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {isEn
-              ? "Looking for a tailored syllabus outside our 306-program catalog or combining multiple RBB compliance themes? Share your team's objectives and we will craft a custom curriculum."
-              : "Belum menemukan judul yang persis sama di Katalog 306 Program, atau ingin menggabungkan beberapa topik khusus RBB? Sampaikan kebutuhan tim Anda untuk kami rancangkan silabus kustom."}
+              ? "Looking for a tailored syllabus outside our training catalog or combining multiple RBB compliance themes? Share your team's objectives and we will craft a custom curriculum."
+              : "Belum menemukan judul yang persis sama di katalog pelatihan, atau ingin menggabungkan beberapa topik khusus RBB? Sampaikan kebutuhan tim Anda untuk kami rancangkan silabus kustom."}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-[var(--text-primary)]">
@@ -117,8 +123,8 @@ export default async function CustomTopicRequestPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <CustomTopicRequestForm academies={academies} />
+          <div id="custom-topic-form" className="scroll-mt-28 lg:col-span-8">
+            <CustomTopicRequestForm key={initialTopic} academies={academies} initialTopic={initialTopic} />
           </div>
 
           <aside className="space-y-5 lg:col-span-4">
@@ -211,7 +217,7 @@ export default async function CustomTopicRequestPage() {
                   href="/program"
                   className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] px-4 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
                 >
-                  {isEn ? "Browse 306 Reference Programs" : "Lihat Referensi 306 Program"}
+                  {isEn ? "Browse Training Programs" : "Lihat Katalog Program"}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

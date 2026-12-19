@@ -190,7 +190,7 @@ export function HomeHeroBanner() {
             </p>
 
             <h1 className="mt-3 max-w-[500px] font-sans text-[30px] font-extrabold leading-[1.16] tracking-tight text-white sm:text-[36px] lg:text-[40px]">
-              Pengembangan Kompetensi SDM LJK yang{" "}
+              Training Perbankan & Pengembangan Kompetensi SDM yang{" "}
               <span className="text-[#F3CB6E]">Berdampak Nyata</span>
             </h1>
 
@@ -209,7 +209,7 @@ export function HomeHeroBanner() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/kontak"
+                href="/kontak#quick-inquiry"
                 className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/55 bg-[#0E2240]/45 px-5.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/12"
               >
                 Konsultasi Kebutuhan

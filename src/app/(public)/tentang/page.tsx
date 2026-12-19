@@ -7,12 +7,24 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
+  Briefcase,
+  Building2,
+  GraduationCap,
+  Monitor,
+  Network,
+  Presentation,
+  Users,
+  BookOpen,
+  ClipboardList,
+  MessageCircle,
+  Zap,
   Download,
   Layers,
   ShieldCheck,
   Target,
 } from "lucide-react";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { getCatalogStats } from "@/lib/catalog/queries";
 import { getServerLocale } from "@/lib/i18n/locale";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -31,6 +43,15 @@ import {
   WHY_RTI_12,
 } from "@/data/catalog-reference-2027";
 
+const deliveryIcons = [
+  Building2, Users, Monitor, Network, ClipboardList, GraduationCap,
+  Target, Presentation, MessageCircle, Zap, Briefcase, BookOpen,
+] as const;
+
+const deliveryLevelNames: Record<string, string> = {
+  B: "Basic", I: "Intermediate", A: "Advanced", E: "Executive",
+};
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Tentang Kami — Strategic Learning & Human Capital Partner Perbankan",
   description:
@@ -45,10 +66,11 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function AboutPage() {
-  const [settings, locale, requestHeaders] = await Promise.all([
+  const [settings, locale, requestHeaders, stats] = await Promise.all([
     getSiteSettings(),
     getServerLocale(),
     headers(),
+    getCatalogStats(),
   ]);
   const isEn = locale === "en";
   const siteUrl = resolveSiteUrl(settings);
@@ -60,13 +82,13 @@ export default async function AboutPage() {
   const aboutJsonLd = buildAboutPageJsonLd(settings, siteUrl);
 
   return (
-    <div>
+    <div className="w-full min-w-0 max-w-full">
       <JsonLd data={[breadcrumbJsonLd, aboutJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: isEn ? "About Us" : "Tentang Kami" }]} />
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid min-w-0 grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="min-w-0 lg:col-span-7">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-[2px] w-6 bg-[#A8843E]" aria-hidden="true" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1B4B8A] dark:text-[#D4B474]">
@@ -85,16 +107,16 @@ export default async function AboutPage() {
 
               <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-6">
                 {[
-                  { v: "12", l: "Academy" },
-                  { v: "306", l: "Program" },
-                  { v: "4", l: "Level" },
-                  { v: "15", l: "Pathway" },
-                  { v: "15", l: "Flagship" },
-                  { v: "8", l: "Hot Topics" },
+                  { v: stats.academies, l: "Academy" },
+                  { v: stats.programs, l: "Program" },
+                  { v: stats.levels, l: "Level" },
+                  { v: stats.pathways, l: "Pathway" },
+                  { v: stats.flagships, l: "Flagship" },
+                  { v: stats.hotTopics, l: "Hot Topics" },
                 ].map((s) => (
                   <div key={s.l}>
                     <p className="font-editorial text-2xl font-semibold text-[#0B1F3A] dark:text-[#E2C78E]">
-                      {s.v}
+                      {s.v.toLocaleString(isEn ? "en-US" : "id-ID")}
                     </p>
                     <p className="text-[11px] font-semibold text-[var(--text-secondary)]">{s.l}</p>
                   </div>
@@ -102,7 +124,7 @@ export default async function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-3">
+            <div className="min-w-0 space-y-3 lg:col-span-5">
               <div className="overflow-hidden rounded-xl border border-[var(--border-strong)] shadow-md">
                 <div className="relative aspect-[16/10] w-full bg-[#0B1F3A]">
                   <Image
@@ -131,7 +153,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full min-w-0 max-w-7xl space-y-8 px-4 py-8 sm:space-y-12 sm:px-6 sm:py-12 lg:px-8">
         {/* 4 Peran RTI Institute */}
         <div>
           <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
@@ -158,7 +180,7 @@ export default async function AboutPage() {
         </div>
 
         {/* Strategic Partnership Model & Governance */}
-        <div className="rti-card p-6 sm:p-8">
+        <div className="rti-card min-w-0 p-4 sm:p-8">
           <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
             STRATEGIC PARTNERSHIP MODEL
           </span>
@@ -215,7 +237,7 @@ export default async function AboutPage() {
         </div>
 
         {/* RTI Capability Development Model (6 Steps) + 5 Principles */}
-        <div className="rti-card p-6 sm:p-8">
+        <div className="rti-card min-w-0 p-4 sm:p-8">
           <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
@@ -269,60 +291,75 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        {/* 12 Delivery Methods & Kirkpatrick Quality Assurance */}
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rti-card p-6 lg:col-span-7">
-            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
-              DELIVERY METHODOLOGY
-            </span>
-            <h2 className="mt-1 font-sans text-xl font-bold text-[var(--text-primary)]">
-              12 Metode Pelaksanaan Pembelajaran
-            </h2>
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[520px] border-collapse text-left text-xs">
-                <thead className="bg-[var(--surface-muted)] text-[var(--text-secondary)]">
-                  <tr>
-                    <th className="px-3 py-2 font-bold">Metode</th>
-                    <th className="px-3 py-2 font-bold">Paling Sesuai Untuk</th>
-                    <th className="px-3 py-2 text-center font-bold">Level</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-subtle)]">
-                  {DELIVERY_METHODS_12.map((dm) => (
-                    <tr key={dm.method}>
-                      <td className="px-3 py-2">
-                        <p className="font-bold text-[var(--text-primary)]">{dm.method}</p>
-                        <p className="text-[11px] text-[var(--text-secondary)]">{dm.desc}</p>
-                      </td>
-                      <td className="px-3 py-2 text-[var(--text-secondary)]">{dm.bestFor}</td>
-                      <td className="px-3 py-2 text-center font-mono text-[11px] font-bold text-[var(--royal)]">
-                        {dm.levels}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+        {/* Responsive delivery methodology — no fixed-width tables on mobile. */}
+        <section aria-labelledby="delivery-methods-title" className="rti-card min-w-0 p-4 sm:p-6 lg:p-8">
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
+            DELIVERY METHODOLOGY
+          </span>
+          <h2 id="delivery-methods-title" className="mt-2 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+            {DELIVERY_METHODS_12.length} Metode Pelaksanaan Pembelajaran
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Pilih metode sesuai tujuan pembelajaran, profil peserta, dan kebutuhan institusi Anda.
+          </p>
+          <div className="mt-5 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 sm:gap-4">
+            {DELIVERY_METHODS_12.map((dm, index) => {
+              const Icon = deliveryIcons[index] ?? BookOpen;
+              return (
+                <article key={dm.method} className="flex min-w-0 flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 sm:p-5">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#A8843E]/12 text-[#98712E] dark:text-[#E2C78E]">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="break-words text-[15px] font-bold leading-snug text-[var(--text-primary)]">{dm.method}</h3>
+                      <p className="mt-1 break-words text-sm leading-relaxed text-[var(--text-secondary)]">{dm.desc}</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 flex-1 border-t border-[var(--border-subtle)] pt-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Paling sesuai untuk</p>
+                    <p className="mt-1 break-words text-sm font-medium leading-relaxed text-[var(--text-primary)]">{dm.bestFor}</p>
+                  </div>
+                  <div aria-label="Level kompetensi" className="mt-3 flex flex-wrap gap-1.5">
+                    {dm.levels.split("·").map((level) => {
+                      const name = deliveryLevelNames[level.trim()] ?? level.trim();
+                      return <span key={name} className="rounded-md border border-[var(--border-subtle)] bg-[var(--card-bg)] px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)]">{name}</span>;
+                    })}
+                  </div>
+                </article>
+              );
+            })}
           </div>
+          <div className="mt-5 flex flex-col gap-3 rounded-xl bg-[#0B1F3A] p-4 text-white sm:flex-row sm:items-center sm:justify-between sm:p-5">
+            <div className="min-w-0">
+              <p className="text-sm font-bold">Butuh metode yang tepat untuk tim Anda?</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-200">Diskusikan format, durasi, dan target kompetensi bersama RTI Institute.</p>
+            </div>
+            <Link href="/request-tema" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#E2C78E] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#F0D9AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Konsultasi Pelatihan <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
+          </div>
+        </section>
 
-          <div className="rti-card p-6 lg:col-span-5">
+        {/* Quality assurance has its own full-width layout. */}
+        <section aria-label="Quality assurance and measurement" className="rti-card min-w-0 p-4 sm:p-6 lg:p-8">
             <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0F766E]">
               QUALITY ASSURANCE &amp; MEASUREMENT
             </span>
             <h2 className="mt-1 font-sans text-xl font-bold text-[var(--text-primary)]">
               Evaluasi Kirkpatrick Level 1–4
             </h2>
-            <div className="mt-4 space-y-2.5">
+            <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {KIRKPATRICK_LEVELS.map((k) => (
                 <div
                   key={k.level}
                   className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-xs"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-start gap-1.5">
                     <span className="font-bold text-[var(--text-primary)]">
                       {k.level} · {k.focus}
                     </span>
-                    <span className="font-mono text-[10px] text-[var(--royal)]">{k.instrument}</span>
+                    <span className="w-full break-words text-xs text-[var(--text-secondary)]">{k.instrument}</span>
                   </div>
                   <p className="mt-1 text-[var(--text-secondary)]">{k.description}</p>
                 </div>
@@ -333,7 +370,7 @@ export default async function AboutPage() {
               <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                 6 Target Mutu Pembelajaran
               </h3>
-              <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+              <div className="mt-2.5 grid min-w-0 grid-cols-2 gap-2 text-xs sm:grid-cols-3 lg:grid-cols-6">
                 {QUALITY_TARGETS_6.map((q) => (
                   <div
                     key={q.metric}
@@ -350,8 +387,7 @@ export default async function AboutPage() {
                 kinerja.
               </p>
             </div>
-          </div>
-        </div>
+        </section>
 
         {/* 12 Why RTI Institute */}
         <div>
@@ -377,8 +413,8 @@ export default async function AboutPage() {
         </div>
 
         {/* 6-Step Request & Registration Process + Integrity & CTA */}
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rti-card p-6 lg:col-span-8">
+        <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="rti-card min-w-0 p-4 sm:p-6 lg:col-span-8">
             <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--royal)]">
               REQUEST &amp; REGISTRATION PROCESS
             </span>
@@ -427,7 +463,7 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          <aside className="rti-card flex h-fit flex-col justify-between p-6 lg:col-span-4">
+          <aside className="rti-card flex h-fit min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-4">
             <div>
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
                 <Layers className="h-3.5 w-3.5" /> LANGKAH BERIKUTNYA

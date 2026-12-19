@@ -8,7 +8,11 @@ export type AnalyticsEventName =
   | "start_request_proposal"
   | "submit_request_proposal"
   | "click_whatsapp"
-  | "submit_contact_form";
+  | "submit_contact_form"
+  | "planner_completed"
+  | "calculator_completed"
+  | "proposal_generated"
+  | "plan_exported";
 
 export type AnalyticsPrimitive = string | number | boolean;
 
@@ -54,4 +58,12 @@ export function dispatchAnalyticsEvent(
       detail: { name, params: sanitizeAnalyticsParams(params) },
     })
   );
+}
+
+// Normalize public routes to avoid leaking arbitrary URL segments or query strings to analytics.
+export function analyticsPagePath(path: string): string | null {
+  const publicPaths = new Set(["/", "/program", "/flagship", "/hrd-planner", "/harga", "/tna", "/regulasi", "/kalender", "/insight", "/kontak", "/trust-center", "/tentang", "/trainer", "/dokumen", "/pathway", "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/request-tema", "/privasi", "/terms"]);
+  if (publicPaths.has(path)) return path;
+  const match = /^\/(program|flagship|academy|pathway|insight|solusi|topik)\/[^/?#]+\/?$/.exec(path);
+  return match ? "/" + match[1] + "/detail" : null;
 }

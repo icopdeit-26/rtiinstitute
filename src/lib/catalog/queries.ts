@@ -150,6 +150,23 @@ export function mapProgramToCardDTO(p: {
   };
 }
 
+// Public portfolio metrics: exclude drafts and soft-deleted catalogue records.
+export const getCatalogStats = unstable_cache(
+  async () => {
+    const [academies, programs, levels, pathways, flagships, hotTopics] = await Promise.all([
+      prisma.academy.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.program.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.program.groupBy({ by: ["level"], where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.pathway.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.flagship.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+      prisma.hotTopic.count({ where: { status: "PUBLISHED", deletedAt: null } }),
+    ]);
+    return { academies, programs, levels: levels.length, pathways, flagships, hotTopics };
+  },
+  ["public-catalog-stats"],
+  { tags: ["catalog"], revalidate: 300 }
+);
+
 export const getHomePageData = unstable_cache(
   async () => {
     const [

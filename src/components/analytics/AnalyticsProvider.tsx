@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { preferencesChanged, readBrowserPreferences } from "@/lib/analytics/browser-preferences";
 import {
+  analyticsPagePath,
   isValidGaMeasurementId,
   sanitizeAnalyticsParams,
   type AnalyticsEventName,
@@ -19,12 +21,16 @@ declare global {
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
 export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) {
+  const pathname = usePathname();
+  const lastPage = useRef<string | null>(null);
   useEffect(() => {
     if (!isValidGaMeasurementId(GA_MEASUREMENT_ID)) return;
     const measurementId = GA_MEASUREMENT_ID;
     const disableKey = `ga-disable-${measurementId}` as const;
+    const safePath = analyticsPagePath(pathname ?? "");
+    if (!safePath) { window[disableKey] = true; lastPage.current = null; return; }
     const siteUrl = `${window.location.origin}/`;
-    const pageContext = { page_location: siteUrl, page_referrer: siteUrl, page_title: "RTI Institute" };
+    const pageContext = { page_location: new URL(safePath, siteUrl).href, page_referrer: siteUrl, page_title: "RTI Institute" };
     let expirationTimer: ReturnType<typeof setTimeout> | undefined;
 
     const ensureGtagLoaded = () => {
@@ -60,11 +66,16 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
       return true;
     };
 
-    ensureGtagLoaded();
-
-    const onConsentChanged = () => {
-      ensureGtagLoaded();
+    const trackPage = () => {
+      if (!ensureGtagLoaded()) { lastPage.current = null; return; }
+      if (lastPage.current !== pathname && typeof window.gtag === "function") {
+        window.gtag("event", "page_view", pageContext);
+        lastPage.current = pathname;
+      }
     };
+    trackPage();
+
+    const onConsentChanged = trackPage;
 
     const onAnalyticsEvent = (evt: Event) => {
       const custom = evt as CustomEvent<{
@@ -86,7 +97,7 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
       window.removeEventListener("rti:analytics", onAnalyticsEvent);
       window[disableKey] = true;
     };
-  }, [policyVersion]);
+  }, [policyVersion, pathname]);
 
   return null;
 }

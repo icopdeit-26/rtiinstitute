@@ -52,13 +52,15 @@ interface SubmittedResult {
 
 export function CustomTopicRequestForm({
   academies,
+  initialTopic = "",
 }: {
   academies: AcademyOptionDTO[];
+  initialTopic?: string;
 }) {
   const { settings, showToast, locale } = useApp();
   const isEn = locale === "en";
 
-  const [topicTitle, setTopicTitle] = useState("");
+  const [topicTitle, setTopicTitle] = useState(initialTopic);
   const [academyCode, setAcademyCode] = useState("CUSTOM");
   const [level, setLevel] = useState("INTERMEDIATE");
   const [format, setFormat] = useState("INHOUSE");
@@ -263,6 +265,8 @@ export function CustomTopicRequestForm({
               id="req-topic-title"
               type="text"
               required
+              minLength={3}
+              maxLength={220}
               value={topicTitle}
               onChange={(e) => setTopicTitle(e.target.value)}
               placeholder="Contoh: Implementasi Stress Testing & Penyusunan RBB 2027 sesuai POJK 17/2026"
