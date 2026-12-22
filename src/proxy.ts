@@ -36,7 +36,8 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  if (isAdmin && decodedPath !== "/admin/login" && !/^[a-f0-9]{64}$/.test(request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "")) {
+  const isPublicAdminAuth = ["/admin/login", "/admin/forgot-password", "/admin/reset-password"].includes(decodedPath);
+  if (isAdmin && !isPublicAdminAuth && !/^[a-f0-9]{64}$/.test(request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "")) {
     const loginUrl = new URL("/admin/login", getRequestSiteOrigin(request));
     loginUrl.searchParams.set("next", pathname + search);
     return NextResponse.redirect(loginUrl, { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
