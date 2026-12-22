@@ -704,6 +704,7 @@ model User {
   auditLogs           AuditLog[]
   ownedLeads          Lead[]
   adminSessions       AdminSession[]
+  passwordResets      AdminPasswordReset[]
 }
 
 model AdminSession {
@@ -713,6 +714,18 @@ model AdminSession {
   expiresAt    DateTime
   createdAt    DateTime @default(now())
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AdminPasswordReset {
+  tokenHash String   @id @db.VarChar(64)
+  userId    String   @db.Uuid
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([expiresAt])
