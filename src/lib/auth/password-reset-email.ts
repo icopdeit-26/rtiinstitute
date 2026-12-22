@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-function smtpConfig() {
+export function assertSmtpConfigured() {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT);
   const secure = process.env.SMTP_SECURE === "true";
@@ -25,7 +25,7 @@ function smtpConfig() {
 
 export async function sendAdminPasswordResetEmail(to: string, resetUrl: string): Promise<void> {
   const transporter = nodemailer.createTransport({
-    ...smtpConfig(),
+    ...assertSmtpConfigured(),
     connectionTimeout: 10_000,
     greetingTimeout: 10_000,
     socketTimeout: 15_000,
