@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Eye, EyeOff, KeyRound, Lock } from "lucide-react";
 
 export function AdminLoginClient({ returnPath }: { returnPath: string }) {
@@ -151,6 +152,9 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
               <Lock className="h-4 w-4 text-[var(--gold)]" />
               {loading ? "Memverifikasi..." : "Lanjut ke 2FA"}
             </button>
+            <Link href="/admin/forgot-password" className="block text-center text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--royal)]">
+              Lupa kata sandi?
+            </Link>
           </form>
         ) : (
           <form onSubmit={handleVerifyTotp} className="mt-5 space-y-4">
