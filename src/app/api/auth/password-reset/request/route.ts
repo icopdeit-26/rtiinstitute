@@ -9,7 +9,7 @@ import {
   requestSecurityResponse,
   requireSameOrigin,
 } from "@/lib/auth/request-security";
-import { sendAdminPasswordResetEmail } from "@/lib/auth/password-reset-email";
+import { assertSmtpConfigured, sendAdminPasswordResetEmail } from "@/lib/auth/password-reset-email";
 import { prisma } from "@/lib/db/prisma";
 
 export const runtime = "nodejs";
@@ -30,6 +30,7 @@ export async function POST(request: Request) {
     const parsed = RequestSchema.safeParse(await readJsonBody(request, 2048));
     if (!parsed.success) return NextResponse.json({ error: "Alamat email tidak valid." }, { status: 400 });
 
+    assertSmtpConfigured();
     const email = parsed.data.email;
     await checkRateLimit("admin-password-reset-source", [source], { limit: 10, windowSeconds: 3600 });
     await checkRateLimit("admin-password-reset-email", [email, source], { limit: 3, windowSeconds: 3600 });
