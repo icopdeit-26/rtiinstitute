@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { KeyRound, Lock } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Lock } from "lucide-react";
 
 export function AdminLoginClient({ returnPath }: { returnPath: string }) {
   const [step, setStep] = useState<"credentials" | "totp">("credentials");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [manualSecret, setManualSecret] = useState<string | null>(null);
   const [totpCode, setTotpCode] = useState("");
@@ -121,15 +122,26 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
               <label htmlFor="admin-pass" className="block text-xs font-bold text-[var(--text-primary)]">
                 Kata Sandi
               </label>
-              <input
-                id="admin-pass"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 text-sm"
-              />
+              <div className="relative mt-1.5">
+                <input
+                  id="admin-pass"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] py-2 pl-3.5 pr-12 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                  aria-pressed={showPassword}
+                  className="absolute inset-y-0 right-0 flex min-h-[44px] w-11 items-center justify-center rounded-r-xl text-[var(--text-secondary)] hover:text-[var(--royal)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--royal)]"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
             <button
               type="submit"
