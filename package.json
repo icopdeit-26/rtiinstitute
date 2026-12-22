@@ -50,7 +50,8 @@
     "react-dom": "^19.1.0",
     "tailwind-merge": "^3.3.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "nodemailer": "10.6.10"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.17",
