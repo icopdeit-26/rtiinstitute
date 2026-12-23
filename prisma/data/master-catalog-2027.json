@@ -18339,25 +18339,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Potensi wilayah & baseline kinerja cabang",
-          "outputs": []
+          "outputs": [
+            "Peta potensi wilayah & segmen prioritas"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: growth levers, ekosistem, pipeline",
-          "outputs": []
+          "outputs": [
+            "Branch Growth Plan per peserta (draft)"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Sprint 60 hari, coaching dua mingguan",
-          "outputs": []
+          "outputs": [
+            "Pipeline tracker & sales cadence"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review hasil & replikasi praktik terbaik",
-          "outputs": []
+          "outputs": [
+            "Laporan sprint 60 hari"
+          ]
         }
       ],
       "agendaJson": [
@@ -18445,25 +18453,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Analisis struktur DPK & churn per cabang",
-          "outputs": []
+          "outputs": [
+            "Baseline struktur DPK, churn dan konsentrasi deposan"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: ekosistem, pricing, retensi",
-          "outputs": []
+          "outputs": [
+            "Deposit concentration & pricing matrix"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "CASA Action Plan & funding clinic",
-          "outputs": []
+          "outputs": [
+            "CASA Action Plan per cabang/unit dan retention playbook"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review 90 hari bersama bisnis dana",
-          "outputs": []
+          "outputs": [
+            "CASA scorecard 90 hari"
+          ]
         }
       ],
       "agendaJson": [
@@ -18551,25 +18567,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Pre-test & review sampel memorandum kredit",
-          "outputs": []
+          "outputs": [
+            "Hasil pre-test dan daftar gap memorandum kredit"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: industri, arus kas, struktur, EWS",
-          "outputs": []
+          "outputs": [
+            "Credit analysis workbook (Excel) dan credit structuring matrix"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Credit paper clinic & peer review",
-          "outputs": []
+          "outputs": [
+            "Contoh memorandum kredit terstandar dan EWS indicator checklist"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review kualitas memorandum 60 hari",
-          "outputs": []
+          "outputs": [
+            "Laporan review kualitas memorandum 60 hari"
+          ]
         }
       ],
       "agendaJson": [
@@ -18656,25 +18680,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Review sampel berkas agunan",
-          "outputs": []
+          "outputs": [
+            "Daftar gap berkas dan peta risiko hukum agunan"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "2 hari: penilaian, pengikatan, eksekusi",
-          "outputs": []
+          "outputs": [
+            "Haircut table per jenis agunan"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Simulasi penilaian & checklist",
-          "outputs": []
+          "outputs": [
+            "Collateral checklist dan template monitoring agunan"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review kualitas berkas 60 hari",
-          "outputs": []
+          "outputs": [
+            "Laporan review kualitas berkas 60 hari"
+          ]
         }
       ],
       "agendaJson": [
@@ -18753,25 +18785,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "360 feedback & profil kinerja cabang",
-          "outputs": []
+          "outputs": [
+            "Profil kinerja cabang dan hasil 360 feedback"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "Modul 1 (3 hari) + Modul 2 (2 hari)",
-          "outputs": []
+          "outputs": [
+            "Branch Strategic Plan dan branch control self-assessment"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Branch action project 6 minggu",
-          "outputs": []
+          "outputs": [
+            "Individual Development Plan dan laporan action project (draft)"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Presentasi hasil di hadapan manajemen",
-          "outputs": []
+          "outputs": [
+            "Laporan action project final dan rekomendasi manajemen"
+          ]
         }
       ],
       "agendaJson": [
@@ -18851,25 +18891,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Review profil neraca & laporan ALCO",
-          "outputs": []
+          "outputs": [
+            "Baseline profil neraca dan gap laporan ALCO"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: NIM, likuiditas, IRRBB, FTP",
-          "outputs": []
+          "outputs": [
+            "NIM driver tree dan ALCO simulation workbook"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "ALCO simulation & action items",
-          "outputs": []
+          "outputs": [
+            "Kerangka paket rapat ALCO dan daftar rekomendasi kebijakan"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review kualitas paket ALCO",
-          "outputs": []
+          "outputs": [
+            "Catatan review paket ALCO dan tindak lanjut"
+          ]
         }
       ],
       "agendaJson": [
@@ -18957,25 +19005,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Pemetaan kerangka GRC saat ini",
-          "outputs": []
+          "outputs": [
+            "Peta kerangka GRC dan daftar gap"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: appetite, taksonomi, kepatuhan, assurance",
-          "outputs": []
+          "outputs": [
+            "Risk appetite statement (draft) dan combined assurance map"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "GRC design lab & roadmap",
-          "outputs": []
+          "outputs": [
+            "GRC roadmap 12 bulan dan template integrated GRC report"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review roadmap bersama Satuan Kerja MR",
-          "outputs": []
+          "outputs": [
+            "Catatan review roadmap dan prioritas tindak lanjut"
+          ]
         }
       ],
       "agendaJson": [
@@ -19062,25 +19118,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Gap assessment audit & ICOFR",
-          "outputs": []
+          "outputs": [
+            "Matriks gap audit dan ICOFR"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: GIAS, RBIA, ICOFR, ToD/ToE",
-          "outputs": []
+          "outputs": [
+            "Audit universe & risk-based plan dan lembar kerja ToD/ToE"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Walkthrough lab & RCM",
-          "outputs": []
+          "outputs": [
+            "Risk & Control Matrix (template) dan deficiency evaluation matrix"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review kualitas kertas kerja",
-          "outputs": []
+          "outputs": [
+            "Catatan quality review kertas kerja dan rencana remediasi"
+          ]
         }
       ],
       "agendaJson": [
@@ -19167,25 +19231,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Readiness check CRMS & PSPK",
-          "outputs": []
+          "outputs": [
+            "CRMS readiness checklist"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: risiko iklim, PCAF, skenario, TKBI",
-          "outputs": []
+          "outputs": [
+            "Kalkulator financed emissions (Excel)"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Scenario lab portofolio sampel",
-          "outputs": []
+          "outputs": [
+            "Scenario analysis template terisi untuk portofolio sampel"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Roadmap implementasi 12 bulan",
-          "outputs": []
+          "outputs": [
+            "Roadmap CRMS & PSPK 12 bulan"
+          ]
         }
       ],
       "agendaJson": [
@@ -19273,25 +19345,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Survei literasi AI & peta tugas berulang",
-          "outputs": []
+          "outputs": [
+            "Baseline literasi AI dan inventaris tugas berulang"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "2 hari lab + briefing eksekutif",
-          "outputs": []
+          "outputs": [
+            "Prompt library perbankan dan checklist risiko AI"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Use case sprint per unit",
-          "outputs": []
+          "outputs": [
+            "Use case portfolio per unit"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Showcase & kebijakan pemakaian AI",
-          "outputs": []
+          "outputs": [
+            "Draft kebijakan penggunaan AI dan catatan showcase"
+          ]
         }
       ],
       "agendaJson": [
@@ -19378,25 +19458,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Review profil risiko & maturitas siber",
-          "outputs": []
+          "outputs": [
+            "Cyber risk register dan baseline maturitas"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "2 hari: risiko siber, fraud, IR, resiliensi",
-          "outputs": []
+          "outputs": [
+            "Incident response playbook (draft)"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Tabletop exercise lintas fungsi",
-          "outputs": []
+          "outputs": [
+            "Tabletop exercise report"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Action plan & retest",
-          "outputs": []
+          "outputs": [
+            "Rencana peningkatan maturitas dan hasil retest"
+          ]
         }
       ],
       "agendaJson": [
@@ -19476,25 +19564,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Mystery shopping baseline",
-          "outputs": []
+          "outputs": [
+            "Laporan mystery shopping baseline"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "2 hari: trust, komunikasi, pengaduan",
-          "outputs": []
+          "outputs": [
+            "Service standard card dan complaint handling flow"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Challenge 60 hari antarcabang",
-          "outputs": []
+          "outputs": [
+            "Challenge scorecard cabang"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Mystery shopping ulang & apresiasi",
-          "outputs": []
+          "outputs": [
+            "Laporan mystery shopping ulang dan perbandingan baseline"
+          ]
         }
       ],
       "agendaJson": [
@@ -19574,25 +19670,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Peta relasi & transaksi per pemda",
-          "outputs": []
+          "outputs": [
+            "Peta ekosistem transaksi pemda"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "2 hari: RKUD, digitalisasi, KKPD, BUMD",
-          "outputs": []
+          "outputs": [
+            "Proposisi nilai digitalisasi"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Solution clinic per wilayah",
-          "outputs": []
+          "outputs": [
+            "Government account plan dan pipeline solusi pemda"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review pipeline pemda 90 hari",
-          "outputs": []
+          "outputs": [
+            "Laporan review pipeline pemda 90 hari"
+          ]
         }
       ],
       "agendaJson": [
@@ -19671,25 +19775,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Review RBB berjalan & gap POJK 17/2026",
-          "outputs": []
+          "outputs": [
+            "RBB gap checklist POJK 17/2026"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "3 hari: strategi, proyeksi, pendanaan, eksekusi",
-          "outputs": []
+          "outputs": [
+            "Strategy map & KPI cascade"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "RBB lab dengan template terintegrasi",
-          "outputs": []
+          "outputs": [
+            "Model proyeksi RBB (Excel) dan template laporan realisasi RBB"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Review draft RBB unit",
-          "outputs": []
+          "outputs": [
+            "Catatan review draft RBB unit dan tindak lanjut"
+          ]
         }
       ],
       "agendaJson": [
@@ -19777,25 +19889,33 @@
           "stage": "Diagnose",
           "title": "Diagnosis Konteks & Baseline",
           "description": "Assessment kepemimpinan & 360",
-          "outputs": []
+          "outputs": [
+            "Leadership assessment report"
+          ]
         },
         {
           "stage": "Learn",
           "title": "Pembelajaran Intensif & Studi Kasus",
           "description": "4 modul eksekutif (1 hari per modul)",
-          "outputs": []
+          "outputs": [
+            "Individual Development Plan (draft)"
+          ]
         },
         {
           "stage": "Apply",
           "title": "Penerapan & Penyusunan Deliverable",
           "description": "Strategic project & executive coaching",
-          "outputs": []
+          "outputs": [
+            "Strategic project paper"
+          ]
         },
         {
           "stage": "Review",
           "title": "Review Hasil & Tindak Lanjut",
           "description": "Presentasi ke direksi",
-          "outputs": []
+          "outputs": [
+            "Individual Development Plan final dan rekomendasi talent pool"
+          ]
         }
       ],
       "agendaJson": [
