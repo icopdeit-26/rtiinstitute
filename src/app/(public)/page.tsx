@@ -82,7 +82,7 @@ export default async function HomePage() {
   const featuredAcademies = home.academies.slice(0, 6);
   const featuredFlagships = home.flagships.slice(0, 6);
   const section = "mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8";
-  const card = "block rounded-xl border border-[var(--border-subtle)] bg-[var(--card-bg)] p-4 transition hover:border-[#A8843E] focus-visible:outline-2 focus-visible:outline-[#A8843E] sm:p-5";
+  const card = "block rounded-none border-b border-[var(--border-subtle)] p-4 transition hover:border-[#A8843E] focus-visible:outline-2 focus-visible:outline-[#A8843E] sm:p-5";
   const link = "inline-flex min-h-11 items-center font-semibold text-[#1B4B8A] dark:text-[#E2C78E] hover:underline";
   const heading = "text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl";
   const description = "mt-2 text-sm leading-relaxed text-[var(--text-secondary)]";
@@ -109,20 +109,20 @@ export default async function HomePage() {
 
   const blocks: Record<(typeof homeBlockTypes)[number], React.ReactNode> = {
     HERO_CAROUSEL: (
-      <section className="bg-[#211537] text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
+      <section className="rti-hex-grid rti-home-hero relative isolate overflow-hidden bg-[#211537] text-white rounded-br-[3rem] sm:rounded-br-[6rem] lg:rounded-br-[9rem]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-2 lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C78E]">RTI Institute — Strategic Learning &amp; Human Capital Partner</p>
             <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Membangun Kompetensi Perbankan &amp; LJK. Mendorong Kinerja Institusi.</h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">Pelatihan perbankan dan jasa keuangan berbasis kebutuhan bisnis, regulasi, studi kasus praktis, dan pendampingan implementasi.</p>
             {hero?.badgeId && <p className="mt-3 text-sm text-[#E2C78E]">{hero.badgeId}</p>}
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/kontak#quick-inquiry" className="inline-flex min-h-12 items-center rounded-lg bg-[#E2C78E] px-5 font-bold text-[#211537] hover:bg-white">Konsultasi Kebutuhan Pelatihan</Link>
-              <Link href="/program" className="inline-flex min-h-12 items-center rounded-lg border border-white/50 px-5 font-semibold hover:bg-white/10">Eksplorasi Program</Link>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/kontak#quick-inquiry" className="inline-flex min-h-12 items-center rounded-full bg-[#E2C78E] px-5 font-bold text-[#211537] hover:bg-white">Konsultasi Kebutuhan Pelatihan</Link>
+              <Link href="/program" className="inline-flex min-h-12 items-center rounded-full border border-white/50 px-5 font-semibold hover:bg-white/10">Eksplorasi Program</Link>
             </div>
           </div>
-          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl lg:block">
-            <Image src="/brand/hero-banking-team.jpg" alt="Ilustrasi tim profesional perbankan berdiskusi" fill priority sizes="(min-width: 1024px) 48vw, 0px" className="object-cover" />
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] rounded-tr-[5rem] md:aspect-[4/5] lg:aspect-[4/3]">
+            <Image src="/brand/hero-banking-team.jpg" alt="Ilustrasi tim profesional perbankan berdiskusi" fill priority sizes="(min-width: 768px) 48vw, 92vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -183,7 +183,7 @@ export default async function HomePage() {
     ),
     PARTNERSHIP_LADDER: (
       <section className={section}>
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-6 sm:p-8">
+        <div className="rounded-[2rem] rounded-tr-[5rem] bg-[var(--surface-muted)] p-6 sm:p-10">
           <h2 className={heading}>Annual Learning Partnership</h2>
           <p className={description}>Susun kalender kompetensi, rencanakan investasi, dan koordinasikan pelatihan lintas unit dalam satu rencana tahunan.</p>
           <Link href="/harga#kemitraan" className={link}>Pelajari skema kemitraan →</Link>
@@ -219,11 +219,11 @@ export default async function HomePage() {
             {homeFaqs.map((faq) => <details key={faq.question} className="py-3"><summary className="cursor-pointer font-semibold text-[var(--text-primary)]">{faq.question}</summary><p className={description}>{faq.answer}</p></details>)}
           </div>
         </section>
-        <section className="bg-[#211537] text-white">
+        <section className="rti-hex-grid text-white">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-semibold sm:text-4xl">Rancang Program Pengembangan Kompetensi Institusi Anda.</h2>
             <p className="mt-3 max-w-2xl text-slate-200">Diskusikan kebutuhan, kalender, dan anggaran bersama konsultan RTI Institute.</p>
-            <div className="mt-6 flex flex-wrap gap-3"><Link href="/tna?tab=rfq" className="inline-flex min-h-12 items-center rounded-lg bg-[#E2C78E] px-5 font-bold text-[#211537] hover:bg-white">Dapatkan Proposal Pelatihan</Link><Link href="/kontak#quick-inquiry" className="inline-flex min-h-12 items-center rounded-lg border border-white/50 px-5 font-semibold hover:bg-white/10">Hubungi Konsultan Kami</Link></div>
+            <div className="mt-6 flex flex-wrap gap-3"><Link href="/tna?tab=rfq" className="inline-flex min-h-12 items-center rounded-full bg-[#E2C78E] px-5 font-bold text-[#211537] hover:bg-white">Dapatkan Proposal Pelatihan</Link><Link href="/kontak#quick-inquiry" className="inline-flex min-h-12 items-center rounded-full border border-white/50 px-5 font-semibold hover:bg-white/10">Hubungi Konsultan Kami</Link></div>
           </div>
         </section>
       </>
@@ -239,6 +239,10 @@ export default async function HomePage() {
           {blocks[blockType as keyof typeof blocks]}
         </Fragment>
       ))}
+      <nav aria-label="Akses cepat program dan konsultasi" className="sticky bottom-0 z-30 flex gap-2 border-t border-[var(--border-subtle)] bg-[var(--card-bg)] p-3 md:hidden" style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
+        <Link href="/program" className="flex min-h-12 flex-1 items-center justify-center rounded-full border border-[var(--border-strong)] px-3 text-center text-sm font-semibold">Cari Program</Link>
+        <Link href="/kontak#quick-inquiry" className="flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#211537] px-3 text-center text-sm font-bold text-white">Hubungi RTI</Link>
+      </nav>
     </>
   );
 }
