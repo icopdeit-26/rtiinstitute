@@ -34,6 +34,9 @@ export async function POST(request: Request) {
     const email = parsed.data.email;
     await checkRateLimit("admin-password-reset-source", [source], { limit: 10, windowSeconds: 3600 });
     await checkRateLimit("admin-password-reset-email", [email, source], { limit: 3, windowSeconds: 3600 });
+    // Bound recovery requests per mailbox independently of the client IP.
+    // Apply the same limit before any account lookup, including unknown mailboxes.
+    await checkRateLimit("admin-password-reset-account", [email], { limit: 8, windowSeconds: 3600 });
 
     // Validate SMTP configuration before checking account existence so configuration
     // failures cannot become an account-enumeration signal.
