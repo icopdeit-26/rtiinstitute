@@ -44,7 +44,7 @@ describe("Password recovery rate-limit isolation", () => {
     mocks.checkRateLimit.mockResolvedValue(undefined);
   });
 
-  afterEach(() => vi.unstubAllEnvs());
+  afterEach(() => { vi.unstubAllEnvs(); });
 
   it("uses the same normalized mailbox budget for different verified clients", async () => {
     for (const [email, ip] of [
