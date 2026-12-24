@@ -1,0 +1,23 @@
+name: Generate security lockfile (isolated branch)
+on:
+  push:
+    branches: [security/lockfile-regeneration-20261224]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24"
+      - run: npm install --package-lock-only --ignore-scripts --engine-strict --no-audit --no-fund
+      - name: Emit generated public lockfile and checksum
+        shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"),zlib=require("node:zlib"),crypto=require("node:crypto");const buf=fs.readFileSync("package-lock.json");console.log("RTI_LOCK_SHA256 "+crypto.createHash("sha256").update(buf).digest("hex"));const data=zlib.gzipSync(buf).toString("base64");for(let i=0;i<data.length;i+=1024)console.log("RTI_LOCK_B64 "+data.slice(i,i+1024));'
+      - run: npm audit --audit-level=high
