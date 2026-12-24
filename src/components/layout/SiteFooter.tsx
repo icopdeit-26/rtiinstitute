@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/cms/settings";
+import { LEARNING_PORTAL_URL } from "@/lib/site-links";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 const CATALOG_LINKS = [
@@ -39,7 +40,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
   );
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white pb-24 text-[#0F2342] lg:pb-8 dark:border-white/10 dark:bg-[#091527] dark:text-white">
+    <footer className="bg-white pb-28 text-[#0F2342] lg:pb-8 dark:border-white/10 dark:bg-[#091527] dark:text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand Identity + Direct Lead CTA */}
@@ -92,12 +93,12 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-white">
               Katalog 2027
             </h3>
-            <ul className="mt-3.5 space-y-2 text-[13px] font-medium text-[#334663] dark:text-slate-300">
+            <ul className="mt-3 space-y-0.5 text-[13px] font-medium text-[#334663] dark:text-slate-300">
               {CATALOG_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-2 transition hover:text-[#C89635]"
+                    className="inline-flex min-h-9 items-center gap-2 transition hover:text-[var(--gold-ink)]"
                   >
                     <span aria-hidden="true" className="text-[10px] text-[#0F2342] dark:text-[#D4A039]">
                       &#9656;
@@ -114,12 +115,12 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-white">
               Layanan &amp; Kemitraan
             </h3>
-            <ul className="mt-3.5 space-y-2 text-[13px] font-medium text-[#334663] dark:text-slate-300">
+            <ul className="mt-3 space-y-0.5 text-[13px] font-medium text-[#334663] dark:text-slate-300">
               {SERVICE_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-2 transition hover:text-[#C89635]"
+                    className="inline-flex min-h-9 items-center gap-2 transition hover:text-[var(--gold-ink)]"
                   >
                     <span aria-hidden="true" className="text-[10px] text-[#0F2342] dark:text-[#D4A039]">
                       &#9656;
@@ -146,7 +147,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                   <Mail className="h-4 w-4 shrink-0 text-[#0F2342] dark:text-[#E5B853]" />
                   <a
                     href={`mailto:${emailDisplay}`}
-                    className="transition hover:text-[#C89635]"
+                    className="transition hover:text-[var(--gold-ink)]"
                   >
                     {emailDisplay}
                   </a>
@@ -157,7 +158,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-[#0F2342] transition hover:text-[#C89635] dark:text-white"
+                    className="font-bold text-[#0F2342] transition hover:text-[var(--gold-ink)] dark:text-white"
                   >
                     {phoneDisplay}
                   </a>
@@ -176,7 +177,10 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
           <p>
             &copy; {new Date().getFullYear()} {settings.brand.name} ({settings.brand.legalName}). Seluruh hak cipta dilindungi.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center">
+            <a href={LEARNING_PORTAL_URL} className="hover:text-[#0F2342] dark:hover:text-white">
+              Portal Belajar
+            </a>
             <Link href="/dokumen" className="hover:text-[#0F2342] dark:hover:text-white">
               Unduh Katalog
             </Link>

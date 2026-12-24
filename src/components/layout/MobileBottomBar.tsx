@@ -1,66 +1,70 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BookOpen, Headphones, MessageCircle, Search, ShoppingBag } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { buildInterestMessage, buildWhatsAppUrl } from "@/lib/utils";
+
+const ITEM_CLASS =
+  "flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-[var(--text-secondary)] aria-[current=page]:text-[var(--text-primary)]";
+
+/** Halaman dengan judul spesifik yang layak dibawa ke pesan WhatsApp. */
+const SUBJECT_PAGES = /^\/(program|flagship|pathway|academy|topik)\/./;
 
 export function MobileBottomBar() {
   const { settings, cartItems, setCartOpen } = useApp();
-  const waUrl = buildWhatsAppUrl(
-    settings.contact.whatsappNumber,
-    `Halo Tim ${settings.brand.name}, saya membutuhkan rekomendasi program pelatihan.`
-  );
+  const pathname = usePathname();
+  const whatsappUrl = (subject?: string | null) =>
+    buildWhatsAppUrl(settings.contact.whatsappNumber, buildInterestMessage(settings.brand.name, subject));
 
   return (
     <nav
       aria-label="Navigasi cepat mobile"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--border-subtle)] bg-[var(--card-bg)]/95 backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-subtle)] bg-[var(--card-bg)] pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <div className="grid grid-cols-5">
+      <div className="mx-auto grid max-w-xl grid-cols-5">
         <Link
           href="/program?focus=search#catalog-search"
           onClick={() => document.getElementById("catalog-search")?.focus()}
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--royal)]"
+          className={ITEM_CLASS}
         >
-          <Search className="h-4 w-4" />
+          <Search className="h-5 w-5" aria-hidden="true" />
           Cari
         </Link>
-        <Link
-          href="/program"
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--royal)]"
-        >
-          <BookOpen className="h-4 w-4" />
+        <Link href="/program" aria-current={pathname === "/program" ? "page" : undefined} className={ITEM_CLASS}>
+          <BookOpen className="h-5 w-5" aria-hidden="true" />
           Program
         </Link>
-        <button
-          type="button"
-          onClick={() => setCartOpen(true)}
-          className="relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[var(--navy)] dark:text-[var(--gold)]"
-        >
-          <ShoppingBag className="h-4 w-4" />
+        <button type="button" onClick={() => setCartOpen(true)} className={`relative ${ITEM_CLASS}`}>
+          <ShoppingBag className="h-5 w-5" aria-hidden="true" />
           Penawaran
           {cartItems.length > 0 && (
-            <span className="absolute right-3 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--gold)] px-1 text-[10px] font-extrabold text-[#10243D]">
+            <span className="absolute right-3 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D4B474] px-1 text-[10px] font-extrabold text-[#10243D]">
               {cartItems.length}
             </span>
           )}
         </button>
         <Link
-          href="/kontak#konsultasi"
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--royal)]"
+          href="/kontak#quick-inquiry"
+          aria-current={pathname === "/kontak" ? "page" : undefined}
+          className={ITEM_CLASS}
         >
-          <Headphones className="h-4 w-4" />
+          <Headphones className="h-5 w-5" aria-hidden="true" />
           Konsultasi
         </Link>
         <a
-          href={waUrl}
+          href={whatsappUrl()}
+          onClick={(event) => {
+            if (SUBJECT_PAGES.test(pathname)) {
+              event.currentTarget.href = whatsappUrl(document.querySelector("main h1")?.textContent);
+            }
+          }}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[var(--teal)]"
+          className={`${ITEM_CLASS} !text-[var(--teal)]`}
         >
-          <MessageCircle className="h-4 w-4" />
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
           WhatsApp
         </a>
       </div>

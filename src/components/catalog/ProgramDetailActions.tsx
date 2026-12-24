@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, GitCompareArrows, Heart, MessageCircle, Monitor } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { buildInterestMessage, buildWhatsAppUrl } from "@/lib/utils";
 import type { PublicProgramCardDTO } from "@/lib/catalog/queries";
 import { resolveProgramCoverImage } from "@/lib/catalog/categories";
 import { formatPublishedPrice, type PublishedPrice } from "@/lib/pricing/visibility";
@@ -49,9 +49,7 @@ export function ProgramDetailActions({
 
   const waUrl = buildWhatsAppUrl(
     settings.contact.whatsappNumber,
-    `Halo Tim ${settings.brand.name}, saya tertarik dengan [${code}] ${title}${
-      inhousePrice.kind !== "locked" ? ` (estimasi awal ${formatPublishedPrice(inhousePrice)})` : ""
-    }. Mohon informasi jadwal & penawaran resminya.`
+    buildInterestMessage(settings.brand.name, `${title} (${code})`)
   );
 
   const handleRequestQuote = () => {
@@ -152,7 +150,7 @@ export function SidebarQuoteButton({
         });
         setCartOpen(true);
       }}
-      className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-5 text-sm font-extrabold text-white shadow-sm transition hover:brightness-105"
+      className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-5 text-sm font-extrabold text-[#0E2240] shadow-sm transition hover:brightness-105"
     >
       <span>Minta Penawaran Program</span>
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
