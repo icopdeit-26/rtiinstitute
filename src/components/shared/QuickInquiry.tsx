@@ -5,7 +5,15 @@ import Link from "next/link";
 import { formSubmissionAttempt, type FormSubmissionAttempt } from "@/lib/leads/submission-request";
 import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 
-export function QuickInquiry({ isEn = false }: { isEn?: boolean }) {
+export function QuickInquiry({
+  isEn = false,
+  defaultTopic = "",
+  source = "quick_inquiry",
+}: {
+  isEn?: boolean;
+  defaultTopic?: string;
+  source?: string;
+}) {
   const attempt = useRef<FormSubmissionAttempt | null>(null);
   const busy = useRef(false);
   const [pending, setPending] = useState(false);
@@ -41,7 +49,7 @@ export function QuickInquiry({ isEn = false }: { isEn?: boolean }) {
       }
       setReference(data.referenceCode);
       attempt.current = null;
-      dispatchAnalyticsEvent("submit_contact_form", { source: "quick_inquiry" });
+      dispatchAnalyticsEvent("submit_contact_form", { source });
     } catch {
       setError(isEn ? "Connection error. Please try again." : "Koneksi gagal. Silakan coba kembali.");
     } finally {
@@ -71,10 +79,10 @@ export function QuickInquiry({ isEn = false }: { isEn?: boolean }) {
               <label className="text-sm font-semibold">{isEn ? "Name" : "Nama"}<input className={fieldClass} name="name" autoComplete="name" required minLength={2} maxLength={120} /></label>
               <label className="text-sm font-semibold">{isEn ? "Institution" : "Institusi"}<input className={fieldClass} name="organization" autoComplete="organization" required minLength={2} maxLength={160} /></label>
               <label className="text-sm font-semibold sm:col-span-2">{isEn ? "Email" : "Email aktif"}<input className={fieldClass} name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-              <label className="text-sm font-semibold sm:col-span-2">{isEn ? "Training topic" : "Topik training"}<input className={fieldClass} name="topic" required minLength={5} maxLength={220} /></label>
+              <label className="text-sm font-semibold sm:col-span-2">{isEn ? "Training topic" : "Topik training"}<input className={fieldClass} name="topic" defaultValue={defaultTopic} required minLength={5} maxLength={220} /></label>
               <label className="flex items-start gap-2 text-xs leading-relaxed sm:col-span-2"><input className="mt-1" type="checkbox" name="consent" required /><span>{isEn ? "I consent to processing my data to respond to this inquiry, as described in the " : "Saya menyetujui pemrosesan data untuk menindaklanjuti permintaan ini sesuai "}<Link className="underline" href="/privasi">{isEn ? "privacy policy." : "kebijakan privasi."}</Link></span></label>
               {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400 sm:col-span-2">{error}</p>}
-              <button type="submit" disabled={pending} className="min-h-12 rounded-lg bg-[#0B1F3A] px-5 text-sm font-bold text-white disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528] sm:col-span-2">{pending ? (isEn ? "Sending..." : "Mengirim...") : (isEn ? "Request consultation" : "Ajukan konsultasi")}</button>
+              <button type="submit" disabled={pending} className="min-h-12 rounded-full bg-[#0B1F3A] px-5 text-sm font-bold text-white disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528] sm:col-span-2">{pending ? (isEn ? "Sending..." : "Mengirim...") : (isEn ? "Request consultation" : "Ajukan konsultasi")}</button>
             </form>
           )}
         </div>

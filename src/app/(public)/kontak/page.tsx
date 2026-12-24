@@ -25,7 +25,13 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { topic } = await searchParams;
+  const initialTopic = typeof topic === "string" ? topic.trim().slice(0, 220) : "";
   const [settings, locale, requestHeaders] = await Promise.all([
     getSiteSettings(),
     getServerLocale(),
@@ -71,7 +77,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <QuickInquiry isEn={isEn} />
+      <QuickInquiry isEn={isEn} defaultTopic={initialTopic} />
       <section id="konsultasi" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="rti-card p-6 lg:col-span-7">
