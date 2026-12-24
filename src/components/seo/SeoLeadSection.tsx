@@ -28,7 +28,7 @@ export function SeoFaqSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
               <HelpCircle className="h-3.5 w-3.5" /> {eyebrow}
             </span>
             <h2 className="mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">

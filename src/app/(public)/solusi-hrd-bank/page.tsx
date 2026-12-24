@@ -316,7 +316,7 @@ export default async function HrdSolutionCenterPage() {
                       </p>
                     </div>
                     <div>
-                      <p className="inline-flex items-center gap-1 font-bold text-[#A8843E]">
+                      <p className="inline-flex items-center gap-1 font-bold text-[var(--gold-ink)]">
                         <Target className="h-3.5 w-3.5" /> Nilai Bisnis
                       </p>
                       <p className="mt-1 text-[11.5px] text-[var(--text-secondary)]">
@@ -344,7 +344,7 @@ export default async function HrdSolutionCenterPage() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--royal)]">
-                <Scale className="h-4 w-4 text-[#A8843E]" /> Acuan Regulasi Anggaran Pengembangan SDM OJK
+                <Scale className="h-4 w-4 text-[var(--gold-ink)]" /> Acuan Regulasi Anggaran Pengembangan SDM OJK
               </span>
               <h2 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">
                 Kewajiban Minimum Dana Pendidikan &amp; Pelatihan Bank dan LJK
@@ -390,7 +390,7 @@ export default async function HrdSolutionCenterPage() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                 >
                   {item.regulation}
                 </a>

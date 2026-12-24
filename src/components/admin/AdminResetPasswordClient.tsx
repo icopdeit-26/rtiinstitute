@@ -41,7 +41,7 @@ export function AdminResetPasswordClient({ token }: { token: string }) {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[var(--navy)] p-4 rti-hex-grid">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--navy)] p-4 rti-hex-grid !rounded-none">
       <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[var(--card-bg)] p-7 shadow-2xl">
         <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--royal)]">RTI Institute · Admin Panel</p>
         <h1 className="mt-3 text-2xl font-bold text-[var(--text-primary)]">Buat kata sandi baru</h1>

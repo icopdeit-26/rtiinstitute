@@ -69,7 +69,7 @@ export function CatalogReleaseNotice() {
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+                  <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                     {isEn ? "CATALOG RELEASE · 2027 EDITION" : "PEMBARUAN KATALOG · EDISI 2027"}
                   </span>
                   <span className="hidden h-3 w-px bg-[var(--border-strong)] sm:inline-block" />
@@ -441,7 +441,7 @@ export function PartnershipLadderSection() {
                 />
               )}
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-[#A8843E]">
+                <span className="font-mono text-xs font-bold text-[var(--gold-ink)]">
                   TAHAP {st.step}
                 </span>
                 <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--text-primary)]">
@@ -517,7 +517,7 @@ export function VerifiedProofSection({
               <div className="mb-5 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)]">
                 <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--card-bg)] px-3.5 py-2 text-[10px] font-bold">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[#0B1F3A] dark:text-[#E2C78E]">
-                    <FileCheck2 className="h-3.5 w-3.5 text-[#A8843E]" />
+                    <FileCheck2 className="h-3.5 w-3.5 text-[var(--gold-ink)]" />
                     {docRefs[idx] ?? `DOC-RTI-0${idx + 1}`}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[var(--teal)]">
@@ -584,7 +584,7 @@ export function VerifiedProofSection({
                 </div>
               </div>
 
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 {item.contentJson.category || "Deliverable"}
               </span>
               <h3 className="mt-2 font-sans text-[15.5px] font-bold text-[var(--text-primary)]">

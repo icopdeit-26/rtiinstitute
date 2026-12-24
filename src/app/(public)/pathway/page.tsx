@@ -196,7 +196,7 @@ export default async function PathwayMatrixIndexPage() {
         <div>
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 CAREER PROGRESSION TRACKS
               </span>
               <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -319,7 +319,7 @@ export default async function PathwayMatrixIndexPage() {
                   className="rti-card rti-card-hover flex items-start justify-between gap-3 p-4"
                 >
                   <div>
-                    <span className="font-mono text-[10.5px] font-bold uppercase text-[#A8843E]">
+                    <span className="font-mono text-[10.5px] font-bold uppercase text-[var(--gold-ink)]">
                       CORE 0{idx + 1}
                     </span>
                     <h3 className="mt-1 font-sans text-sm font-bold text-[var(--text-primary)]">
@@ -339,7 +339,7 @@ export default async function PathwayMatrixIndexPage() {
 
         {/* 13 Strategic Goals x 12 Academies Matrix */}
         <div id="sasaran-strategis" className="scroll-mt-24">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A8843E]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--gold-ink)]">
             <Target className="h-4 w-4" /> Alignment ke RBB &amp; KPI Institusi
           </div>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">

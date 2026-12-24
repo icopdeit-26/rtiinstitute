@@ -97,7 +97,7 @@ export default async function AcademyDetailPage({
     <div>
       <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section
-        className="py-12 text-white"
+        className="rti-fluid-hero py-12 text-white sm:py-16"
         style={{
           background: `linear-gradient(135deg, #10243D 0%, ${academy.colorHex} 100%)`,
         }}

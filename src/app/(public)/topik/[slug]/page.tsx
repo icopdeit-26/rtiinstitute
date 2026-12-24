@@ -164,7 +164,7 @@ export default async function HotTopicDetailPage({
               )}
               {topic.impact.length > 0 && (
                 <div className="rti-card p-5">
-                  <h2 className="font-sans text-sm font-bold text-[#A8843E]">
+                  <h2 className="font-sans text-sm font-bold text-[var(--gold-ink)]">
                     Indikator Dampak Bisnis
                   </h2>
                   <ul className="mt-2 space-y-1 text-xs text-[var(--text-secondary)]">
@@ -203,7 +203,7 @@ export default async function HotTopicDetailPage({
                         const coreSlug = coreSlugByCode.get(fp.coreProgramCode);
                         return (
                           <tr key={fp.code} className="hover:bg-[var(--surface)]/60">
-                            <td className="px-4 py-2.5 font-mono font-bold text-[#A8843E]">
+                            <td className="px-4 py-2.5 font-mono font-bold text-[var(--gold-ink)]">
                               {fp.code}
                             </td>
                             <td className="px-4 py-2.5 font-semibold text-[var(--text-primary)]">

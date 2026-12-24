@@ -214,7 +214,7 @@ export default async function RegulatoryReferencePage() {
                     {flgSlug && (
                       <Link
                         href={`/flagship/${flgSlug}`}
-                        className="shrink-0 font-mono text-[11px] font-bold text-[#A8843E] hover:underline"
+                        className="shrink-0 font-mono text-[11px] font-bold text-[var(--gold-ink)] hover:underline"
                       >
                         {d.flagshipCode} →
                       </Link>
@@ -271,8 +271,8 @@ export default async function RegulatoryReferencePage() {
             <h3 className="text-lg font-bold text-[var(--text-primary)]">Checklist Training Regulasi 2027 untuk HRD</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Unduh matriks kerja CSV yang dapat dibuka di Excel. Kategori, cakupan dan tautan sumber mengikuti pemetaan di halaman ini; lengkapi PIC, peserta, jadwal dan bukti pelaksanaan. Validasi kewajiban, frekuensi dan perubahan regulasi bersama Compliance sebelum menetapkan rencana tahunan.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href="/api/resources/annual-training-checklist" download className="inline-flex min-h-11 items-center rounded-lg bg-[#0B1F3A] px-4 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Unduh checklist CSV</a>
-              <a href="/kontak#quick-inquiry" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--text-primary)]">Diskusikan rencana training</a>
+              <a href="/api/resources/annual-training-checklist" download className="inline-flex min-h-11 items-center rounded-full bg-[#0B1F3A] px-4 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Unduh checklist CSV</a>
+              <a href="/kontak#quick-inquiry" className="inline-flex min-h-11 items-center rounded-full border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--text-primary)]">Diskusikan rencana training</a>
             </div>
           </div>
           {/* Kerangka 3 Kategori Kewajiban (A, B, C) */}
@@ -287,7 +287,7 @@ export default async function RegulatoryReferencePage() {
                     <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                       Kategori {cat.code} — {cat.title}
                     </h3>
-                    <p className="text-[11px] font-semibold text-[#A8843E]">{cat.subtitle}</p>
+                    <p className="text-[11px] font-semibold text-[var(--gold-ink)]">{cat.subtitle}</p>
                   </div>
                 </div>
                 <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -405,7 +405,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                              className="font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -512,7 +512,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                              className="font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -640,7 +640,7 @@ export default async function RegulatoryReferencePage() {
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 {BI_REGULATORY_TRAINING_SUMMARY.map((item) => (
                   <tr key={item.no} className="align-top hover:bg-[var(--surface)]/60">
-                    <td className="px-4 py-3 font-mono font-bold text-[#A8843E]">
+                    <td className="px-4 py-3 font-mono font-bold text-[var(--gold-ink)]">
                       {String(item.no).padStart(2, "0")}
                     </td>
                     <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
@@ -656,7 +656,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] font-semibold text-[#A8843E] underline underline-offset-2 dark:text-[#E2C78E]"
+                              className="text-[11px] font-semibold text-[var(--gold-ink)] underline underline-offset-2 dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -721,7 +721,7 @@ export default async function RegulatoryReferencePage() {
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 {REGULATORY_SUPPORTING_THEMES.map((item) => (
                   <tr key={item.no} className="align-top hover:bg-[var(--surface)]/60">
-                    <td className="px-4 py-2.5 font-mono font-bold text-[#A8843E]">
+                    <td className="px-4 py-2.5 font-mono font-bold text-[var(--gold-ink)]">
                       {String(item.no).padStart(2, "0")}
                     </td>
                     <td className="px-4 py-2.5 font-bold text-[var(--text-primary)]">
@@ -790,7 +790,7 @@ export default async function RegulatoryReferencePage() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-block text-xs font-bold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                    className="mt-3 inline-block text-xs font-bold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                   >
                     {item.regulation}
                   </a>
@@ -810,7 +810,7 @@ export default async function RegulatoryReferencePage() {
 
         {/* C. Radar Regulasi 2027 */}
         <div id="radar" className="scroll-mt-24">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A8843E]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--gold-ink)]">
             <ShieldAlert className="h-4 w-4" /> Perkembangan Terbaru s.d. November 2026
           </div>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -834,7 +834,7 @@ export default async function RegulatoryReferencePage() {
                       <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
                         {item.title}
                       </td>
-                      <td className="px-4 py-3 font-mono font-semibold text-[#A8843E]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[var(--gold-ink)]">
                         {item.date}
                       </td>
                       <td className="px-4 py-3 text-[var(--text-secondary)]">{item.implication}</td>
@@ -864,7 +864,7 @@ export default async function RegulatoryReferencePage() {
         {/* D. 8 Hot Topics 2027 */}
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--royal)]">
-            <Flame className="h-4 w-4 text-[#A8843E]" /> Future-Ready Banking 2027
+            <Flame className="h-4 w-4 text-[var(--gold-ink)]" /> Future-Ready Banking 2027
           </div>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
             D. 8 Prioritas Strategis &amp; Hot Topics 2027 (79 Program Prioritas)
@@ -931,7 +931,7 @@ export default async function RegulatoryReferencePage() {
           <ol className="mt-4 grid gap-2 text-xs text-[var(--text-secondary)] md:grid-cols-2">
             {RESEARCH_SOURCES_2027.map((src, i) => (
               <li key={i} className="flex gap-2 leading-relaxed">
-                <span className="font-mono font-bold text-[#A8843E]">
+                <span className="font-mono font-bold text-[var(--gold-ink)]">
                   {String(i + 1).padStart(2, "0")}.
                 </span>
                 <span>{src}</span>

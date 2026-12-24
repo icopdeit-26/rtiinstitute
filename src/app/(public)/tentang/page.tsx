@@ -156,7 +156,7 @@ export default async function AboutPage() {
       <section className="mx-auto w-full min-w-0 max-w-7xl space-y-8 px-4 py-8 sm:space-y-12 sm:px-6 sm:py-12 lg:px-8">
         {/* 4 Peran RTI Institute */}
         <div>
-          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
             STRATEGIC POSITIONING
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -181,7 +181,7 @@ export default async function AboutPage() {
 
         {/* Strategic Partnership Model & Governance */}
         <div className="rti-card min-w-0 p-4 sm:p-8">
-          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
             STRATEGIC PARTNERSHIP MODEL
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -199,7 +199,7 @@ export default async function AboutPage() {
                 className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4"
               >
                 <div>
-                  <span className="font-mono text-xs font-extrabold text-[#A8843E]">
+                  <span className="font-mono text-xs font-extrabold text-[var(--gold-ink)]">
                     TAHAP {st.stage}
                   </span>
                   <h3 className="mt-1 font-sans text-sm font-bold text-[var(--text-primary)]">
@@ -240,7 +240,7 @@ export default async function AboutPage() {
         <div className="rti-card min-w-0 p-4 sm:p-8">
           <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                 LEARNING PHILOSOPHY
               </span>
               <h2 className="mt-1.5 text-2xl font-semibold text-[var(--text-primary)]">
@@ -335,7 +335,7 @@ export default async function AboutPage() {
               <p className="text-sm font-bold">Butuh metode yang tepat untuk tim Anda?</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-200">Diskusikan format, durasi, dan target kompetensi bersama RTI Institute.</p>
             </div>
-            <Link href="/request-tema" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#E2C78E] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#F0D9AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <Link href="/request-tema" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#E2C78E] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#F0D9AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Konsultasi Pelatihan <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
             </Link>
           </div>
@@ -391,7 +391,7 @@ export default async function AboutPage() {
 
         {/* 12 Why RTI Institute */}
         <div>
-          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+          <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
             WHY RTI INSTITUTE
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -400,7 +400,7 @@ export default async function AboutPage() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_RTI_12.map((w) => (
               <div key={w.no} className="rti-card p-5">
-                <span className="font-mono text-xs font-extrabold text-[#A8843E]">{w.no}</span>
+                <span className="font-mono text-xs font-extrabold text-[var(--gold-ink)]">{w.no}</span>
                 <h3 className="mt-1.5 font-sans text-sm font-bold text-[var(--text-primary)]">
                   {w.title}
                 </h3>
@@ -447,7 +447,7 @@ export default async function AboutPage() {
                 </span>
               </div>
               <div className="flex items-start gap-2">
-                <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#A8843E]" />
+                <Award className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold-ink)]" />
                 <span className="text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-primary)]">Integritas Terverifikasi:</strong>{" "}
                   rujukan klien/trainer hanya dengan persetujuan tertulis.
@@ -465,7 +465,7 @@ export default async function AboutPage() {
 
           <aside className="rti-card flex h-fit min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                 <Layers className="h-3.5 w-3.5" /> LANGKAH BERIKUTNYA
               </span>
               <h2 className="mt-2 font-sans text-lg font-bold text-[var(--text-primary)]">

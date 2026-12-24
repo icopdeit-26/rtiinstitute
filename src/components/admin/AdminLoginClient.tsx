@@ -74,7 +74,7 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
   }
 
   return (
-    <main id="main-content" className="flex min-h-screen items-center justify-center bg-[var(--navy)] p-4 rti-hex-grid">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-[var(--navy)] p-4 rti-hex-grid !rounded-none">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[var(--card-bg)] p-7 shadow-2xl">
         <div className="flex items-center gap-2.5 text-[var(--royal)]">
           <Image

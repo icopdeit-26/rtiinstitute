@@ -529,7 +529,7 @@ export function ProgramExplorerClient({
               </p>
               <Link
                 href="/kontak"
-                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-4 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105"
+                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-4 text-xs font-extrabold text-[#0E2240] shadow-sm transition hover:brightness-105"
               >
                 Konsultasi Sekarang
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -660,7 +660,7 @@ export function ProgramExplorerClient({
             {/* Program Cards Grid / Empty State */}
             {initialItems.length === 0 ? (
               <div className="rounded-2xl border border-slate-200/90 bg-white px-5 py-8 text-center shadow-xs sm:px-10 sm:py-12 dark:border-white/10 dark:bg-[#102038]">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#A8843E]/15 text-[#A8843E]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#A8843E]/15 text-[var(--gold-ink)]">
                   <Search aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <h2 className="mt-4 font-sans text-lg font-extrabold text-[#0F2342] dark:text-white">

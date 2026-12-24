@@ -199,7 +199,7 @@ export default async function PricingPage() {
               </p>
             </div>
             <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--card-bg)] px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0B1F3A] dark:text-[#E2C78E]">
-              <MapPin className="h-3.5 w-3.5 text-[#A8843E]" />
+              <MapPin className="h-3.5 w-3.5 text-[var(--gold-ink)]" />
               Basis Wilayah: Jakarta &amp; Sekitarnya
             </span>
           </div>
@@ -509,7 +509,7 @@ export default async function PricingPage() {
         {mode === "exact" && <div className="mt-10 rti-card p-6">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 CONTOH ALOKASI 1 TAHUN ANGGARAN
               </span>
               <h3 className="mt-1 font-sans text-lg font-bold text-[var(--text-primary)]">

@@ -113,7 +113,7 @@ export default async function TrainerStandardsPage() {
       <section className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* 4-Step Vetting Process */}
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
             PROSES KURASI FASILITATOR
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">

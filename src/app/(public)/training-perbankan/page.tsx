@@ -216,7 +216,7 @@ export default async function TrainingPerbankanPage() {
         <div>
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 ARSITEKTUR KURIKULUM 2027
               </span>
               <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -307,7 +307,7 @@ export default async function TrainingPerbankanPage() {
 
           <div className="rti-card flex flex-col justify-between p-6">
             <div>
-              <Award className="h-6 w-6 text-[#A8843E]" />
+              <Award className="h-6 w-6 text-[var(--gold-ink)]" />
               <h2 className="mt-3 font-sans text-lg font-bold text-[var(--text-primary)]">
                 Annual Learning Partnership (6–21%)
               </h2>
@@ -329,7 +329,7 @@ export default async function TrainingPerbankanPage() {
         <div>
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 PROGRAM PRIORITAS 2027
               </span>
               <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -421,7 +421,7 @@ export default async function TrainingPerbankanPage() {
                   <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
                     {item.targetMarket}
                   </p>
-                  <p className="mt-1.5 font-mono text-[10.5px] font-semibold text-[#A8843E]">
+                  <p className="mt-1.5 font-mono text-[10.5px] font-semibold text-[var(--gold-ink)]">
                     {item.regulation}
                   </p>
                 </div>
@@ -490,7 +490,7 @@ export default async function TrainingPerbankanPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#A8843E]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold-ink)]" />
               <div>
                 <h3 className="text-sm font-bold text-[var(--text-primary)]">Kualifikasi Trainer Terverifikasi</h3>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
