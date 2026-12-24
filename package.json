@@ -43,7 +43,7 @@
     "framer-motion": "^12.15.0",
     "jose": "^6.0.11",
     "lucide-react": "^0.511.0",
-    "next": "16.4.6",
+    "next": "16.5.2",
     "nodemailer": "10.6.11",
     "otplib": "^12.0.1",
     "qrcode": "^1.5.4",
@@ -63,7 +63,7 @@
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "eslint": "^9.28.0",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.2",
     "prisma": "6.19.3",
     "tailwindcss": "^4.1.8",
     "tsx": "^4.19.4",
@@ -77,6 +77,8 @@
     "@prisma/config": {
       "deepmerge-ts": "8.0.2",
       "effect": "3.22.5"
-    }
+    },
+    "flatted": "3.6.1",
+    "js-yaml": "4.3.3"
   }
 }
