@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildInterestMessage, buildWhatsAppUrl } from "@/lib/utils";
+import { buildInterestMessage, buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/utils";
 
 describe("buildInterestMessage", () => {
   it("names the program or service being viewed", () => {
@@ -17,5 +17,12 @@ describe("buildInterestMessage", () => {
     const url = new URL(buildWhatsAppUrl("0811 1143 989", buildInterestMessage("RTI Institute", "CASA & Funding")));
     expect(url.pathname).toBe("/628111143989");
     expect(url.searchParams.get("text")).toContain("CASA & Funding");
+  });
+});
+
+describe("formatWhatsAppNumber", () => {
+  it("shows the same number the link uses", () => {
+    expect(formatWhatsAppNumber("6287883336017")).toBe("+62 878 8333 6017");
+    expect(formatWhatsAppNumber("0811 1143 989")).toBe("+62 811 1143 989");
   });
 });

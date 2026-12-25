@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { Lock, MessageCircle, ShieldCheck, Unlock, X } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/utils";
 import { Modal } from "@/components/shared/Modal";
 
 const SEGMENTS = [
@@ -132,7 +132,7 @@ export function PriceUnlockModal() {
               className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--teal)] px-5 text-sm font-bold text-white shadow-sm hover:brightness-110"
             >
               <MessageCircle className="h-4 w-4" />
-              Minta Penawaran via WhatsApp ({settings.contact.consultationPhoneDisplay})
+              Minta Penawaran via WhatsApp ({formatWhatsAppNumber(settings.contact.whatsappNumber)})
             </a>
           </div>
         ) : (

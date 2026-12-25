@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/cms/settings";
 import { LEARNING_PORTAL_URL } from "@/lib/site-links";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/utils";
 
 const CATALOG_LINKS = [
   { label: "Training Perbankan", href: "/training-perbankan" },
@@ -25,7 +25,7 @@ const SERVICE_LINKS = [
 ];
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
-  const phoneDisplay = settings.contact.consultationPhoneDisplay || "0811 1143 989";
+  const phoneDisplay = formatWhatsAppNumber(settings.contact.whatsappNumber);
   const emailDisplay = settings.contact.email || "learning@rtiinstitute.id";
   const addressDisplay =
     settings.contact.address &&
