@@ -64,7 +64,7 @@ export function HomeHero({ badge }: { badge?: string | null }) {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <PillLink href="/program" tone="gold">Eksplorasi Program</PillLink>
-            <PillLink href="#quick-inquiry" tone="outlineLight">Konsultasi Kebutuhan</PillLink>
+            <PillLink href="/kontak#quick-inquiry" tone="outlineLight">Konsultasi Kebutuhan</PillLink>
             <Link href="/kontak" className="inline-flex min-h-12 items-center justify-center gap-2 px-3 text-sm font-semibold text-white underline-offset-4 hover:underline">
               Hubungi RTI <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -76,7 +76,7 @@ export function HomeHero({ badge }: { badge?: string | null }) {
           <div className="fx-photo aspect-[4/3] md:aspect-[4/5] lg:aspect-[5/4]">
             <Image
               src="/brand/hero-banking-team.jpg"
-              alt="Tim profesional perbankan berdiskusi di ruang kerja"
+              alt="Ilustrasi tim profesional perbankan berdiskusi di ruang kerja"
               fill
               priority
               sizes="(min-width: 1280px) 600px, (min-width: 768px) 48vw, 94vw"
@@ -206,7 +206,8 @@ export function LearningJourneyFinder({
         </div>
       </form>
 
-      <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+      <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <LinkColumn title="Menurut industri" links={segments.slice(0, 5).map((s) => ({ href: `/solusi/${s.slug}`, label: s.nameId }))} />
         <LinkColumn title="Menurut jabatan dan karier" links={pathways.slice(0, 5).map((p) => ({ href: `/pathway/${p.slug}`, label: p.nameId }))} />
         <LinkColumn title="Menurut topik" links={topics.slice(0, 5).map((t) => ({ href: `/topik/${t.slug}`, label: t.titleId }))} />
         <LinkColumn title="Menurut regulasi" links={regulations.slice(0, 5).map((r) => ({ href: `/program?${new URLSearchParams({ regulation: r.code })}`, label: r.title }))} />
@@ -301,7 +302,7 @@ export function FeaturedPrograms({ flagships, total }: { flagships: FeaturedFlag
 
       <article className="mt-8 grid items-center gap-8 md:grid-cols-2 lg:gap-14">
         <div className="fx-photo fx-photo-alt aspect-[16/11]">
-          <Image src="/brand/executive-workshop.jpg" alt="Fasilitator memandu lokakarya eksekutif perbankan" fill sizes="(min-width: 768px) 48vw, 94vw" className="object-cover" />
+          <Image src="/brand/executive-workshop.jpg" alt="Ilustrasi fasilitator memandu lokakarya eksekutif perbankan" fill sizes="(min-width: 768px) 48vw, 94vw" className="object-cover" />
         </div>
         <div>
           <h3 className="font-editorial text-2xl font-semibold leading-tight text-[var(--text-primary)] sm:text-3xl">{lead.titleId}</h3>
@@ -367,6 +368,15 @@ export function CorporateSolutions() {
 
 const DATE_FORMAT = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 
+/** Tema bulanan 2027 mulai bulan berjalan, agar bulan yang sudah lewat tidak ditawarkan. */
+function upcomingThemes(now = new Date()) {
+  const [year, month] = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Jakarta" })
+    .format(now).split("-").map(Number);
+  if (year > 2027) return [];
+  const start = year < 2027 ? 0 : month - 1;
+  return ANNUAL_CALENDAR_MONTHLY.slice(start, start + 4);
+}
+
 export function UpcomingTraining({
   sessions,
 }: {
@@ -395,7 +405,7 @@ export function UpcomingTraining({
         <>
           <p className={LEAD}>Belum ada kelas publik yang dibuka. Berikut tema bulanan yang dapat dijadwalkan sebagai kelas in-house.</p>
           <ol className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-            {ANNUAL_CALENDAR_MONTHLY.slice(0, 4).map((row) => (
+            {upcomingThemes().map((row) => (
               <li key={row.month} className="fx-row py-5">
                 <p className="font-editorial text-xl font-semibold text-[var(--gold-ink)]">{row.month} 2027</p>
                 <p className="mt-2 font-semibold leading-snug text-[var(--text-primary)]">{row.theme}</p>
@@ -463,7 +473,7 @@ export function TrustSection({ deliverables }: { deliverables: Array<{ id: strin
       </div>
       <div className="lg:col-span-7">
         <div className="fx-photo aspect-[16/9]">
-          <Image src="/brand/banking-advisory.jpg" alt="Workbook dan materi kerja pelatihan" fill sizes="(min-width: 1024px) 56vw, 94vw" className="object-cover" />
+          <Image src="/brand/banking-advisory.jpg" alt="Ilustrasi materi kerja di atas meja" fill sizes="(min-width: 1024px) 56vw, 94vw" className="object-cover" />
         </div>
         {deliverables.length > 0 && (
           <>

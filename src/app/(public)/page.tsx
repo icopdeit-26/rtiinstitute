@@ -113,6 +113,9 @@ export default async function HomePage() {
     .toSorted((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 3);
 
+  const order = home.blocks ?? homeBlockTypes.map((blockType) => ({ id: blockType, blockType }));
+  const isActive = (type: (typeof homeBlockTypes)[number]) => order.some(({ blockType }) => blockType === type);
+
   // CMS tetap menentukan urutan dan aktivasi blok. Setiap blok memetakan satu atau lebih seksi editorial.
   const blocks: Record<(typeof homeBlockTypes)[number], ReactNode> = {
     HERO_CAROUSEL: <HomeHero badge={home.slides[0]?.badgeId} />,
@@ -121,7 +124,7 @@ export default async function HomePage() {
       <LearningJourneyFinder
         segments={home.segments}
         pathways={discovery.pathways}
-        topics={home.hotTopics}
+        topics={isActive("HOT_TOPICS") ? home.hotTopics : []}
         regulations={discovery.regulations}
       />
     ),
@@ -132,13 +135,13 @@ export default async function HomePage() {
         }))}
       />
     ),
-    FLAGSHIP_CAROUSEL: <FeaturedPrograms flagships={home.flagships.slice(0, 5)} total={home.stats.flagships} />,
-    HOT_TOPICS: (
+    FLAGSHIP_CAROUSEL: (
       <>
+        <FeaturedPrograms flagships={home.flagships.slice(0, 5)} total={home.stats.flagships} />
         <UpcomingTraining sessions={discovery.sessions} />
-        <KnowledgeCenter articles={latestInsights} />
       </>
     ),
+    HOT_TOPICS: <KnowledgeCenter articles={latestInsights} />,
     PARTNERSHIP_LADDER: <CorporateSolutions />,
     VERIFIED_PROOF: <TrustSection deliverables={deliverables} />,
     FINAL_CTA: (
@@ -151,7 +154,6 @@ export default async function HomePage() {
       </>
     ),
   };
-  const order = home.blocks ?? homeBlockTypes.map((blockType) => ({ id: blockType, blockType }));
 
   return (
     <>

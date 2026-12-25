@@ -56,9 +56,10 @@ export function MobileBottomBar() {
         <a
           href={whatsappUrl()}
           onClick={(event) => {
-            if (SUBJECT_PAGES.test(pathname)) {
-              event.currentTarget.href = whatsappUrl(document.querySelector("main h1")?.textContent);
-            }
+            // Selalu ditetapkan ulang: bilah ini bertahan saat berpindah halaman, sehingga judul lama tidak boleh tersisa.
+            event.currentTarget.href = whatsappUrl(
+              SUBJECT_PAGES.test(pathname) ? document.querySelector("main h1")?.textContent : null,
+            );
           }}
           target="_blank"
           rel="noopener noreferrer"

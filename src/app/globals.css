@@ -214,7 +214,8 @@
   border-end-end-radius: clamp(48px, 10vw, 160px);
 }
 
-.rti-hex-grid {
+/* Hanya seksi selebar halaman; kartu kecil mempertahankan radius kartunya. */
+section.rti-hex-grid {
   border-start-start-radius: clamp(36px, 8vw, 128px);
   border-start-end-radius: clamp(16px, 2vw, 32px);
 }
@@ -229,7 +230,7 @@
 
 .rti-page-aura h1,
 .rti-fluid-hero h1 {
-  max-width: 22ch;
+  max-width: 28ch;
   font-size: clamp(1.75rem, 1.25rem + 2vw, 2.85rem);
   line-height: 1.12;
   text-wrap: balance;
@@ -328,11 +329,11 @@
 }
 
 /* Item grid boleh menyusut di bawah lebar isinya; tabel dan teks panjang menggulir di wadahnya sendiri. */
-main .grid > * { min-width: 0; }
+#main-content .grid > * { min-width: 0; }
 
 /* WCAG 2.2 — ukuran target minimal 24 × 24 px. */
-main input[type="checkbox"],
-main input[type="radio"] {
+#main-content input[type="checkbox"],
+#main-content input[type="radio"] {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
@@ -340,10 +341,8 @@ main input[type="radio"] {
 
 /* Bidang isian pada layar sentuh: minimal 16px agar iOS tidak melakukan zoom otomatis. */
 @media (pointer: coarse) {
-  main input:not([type="checkbox"]):not([type="radio"]),
+  main input:not([type="checkbox"]):not([type="radio"]):not([inputmode="numeric"]),
   main select,
   main textarea { font-size: 16px; }
 }
 
-/* Layar akun memakai permukaan yang sama setinggi viewport, sehingga sudutnya tidak dilengkungkan. */
-main.rti-hex-grid { border-radius: 0; }

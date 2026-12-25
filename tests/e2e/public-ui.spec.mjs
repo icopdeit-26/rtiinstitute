@@ -107,9 +107,11 @@ test("beranda memuat 12 seksi inti dan CTA yang benar @cross", async ({ page }, 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Building Capabilities\.\s*Transforming Organizations\./);
   for (const name of [
     "Temukan perjalanan belajar yang tepat", "Bidang keahlian", "Program unggulan",
+    /^(Pelatihan mendatang|Rencana pelatihan 2027)$/, "Konsultasikan kebutuhan training Anda",
     "Solusi korporat untuk seluruh siklus pengembangan SDM", "Insight dan pembaruan regulasi",
     "Dapat diperiksa sebelum Anda memilih", "Pertanyaan umum", /Next Capability/,
   ]) await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Cakupan katalog" })).toBeVisible();
   await dismissConsent(page);
   await page.screenshot({ path: `shots/${info.project.name}-home-top.jpg`, type: "jpeg", quality: 70 });
   // Gulir bertahap agar gambar lazy termuat sebelum tangkapan penuh.
@@ -160,8 +162,38 @@ test("WhatsApp memakai nomor CMS dan pesan sesuai program", async ({ page, reque
   const link = page.locator("main").getByRole("link", { name: "Konsultasi via WhatsApp" }).first();
   const url = new URL(await link.getAttribute("href"));
   expect(url.origin).toBe("https://wa.me");
-  expect(url.pathname).toMatch(/^\/62\d{8,13}$/);
+  // Nomor di pesan harus sama dengan nomor yang ditampilkan CMS pada halaman kontak.
+  const contact = await (await request.get("/kontak")).text();
+  expect(contact).toContain(`wa.me${url.pathname}`);
   expect(url.searchParams.get("text")).toMatch(/^Halo RTI Institute, saya tertarik .+ mengenai .+\. Mohon informasi silabus, jadwal dan penawaran pelatihannya\.$/);
+});
+
+test("bilah mobile mengganti dan mengembalikan topik WhatsApp saat berpindah halaman", async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("https://wa.me/**", (route) => route.abort());
+  await page.goto((await detailPaths(request)).find((item) => item.startsWith("/program/")));
+  await dismissConsent(page);
+  const title = (await page.locator("main h1").innerText()).replace(/\s+/g, " ").trim();
+  const bar = page.getByRole("navigation", { name: "Navigasi cepat mobile" });
+  const link = bar.getByRole("link", { name: "WhatsApp" });
+  const message = async () => new URL(await link.getAttribute("href")).searchParams.get("text");
+  await link.click();
+  expect(await message()).toContain(title);
+  await bar.getByRole("link", { name: "Konsultasi" }).click();
+  await expect(page).toHaveURL(/\/kontak/);
+  await link.click();
+  expect(await message()).not.toContain(title);
+});
+
+test("jangkar pada tautan beranda tersedia di halaman tujuan", async ({ page }) => {
+  await page.goto("/");
+  const targets = await page.locator("a[href*='#']").evaluateAll((links) => [...new Set(links
+    .map((link) => new URL(link.href)).filter((url) => url.origin === location.origin && url.hash.length > 1).map((url) => url.pathname + url.search + url.hash))]);
+  expect(targets.length).toBeGreaterThan(2);
+  for (const target of targets) {
+    await page.goto(target);
+    await expect(page.locator(`[id="${target.split("#")[1]}"]`), target).toHaveCount(1);
+  }
 });
 
 test("konsultasi singkat tervalidasi dan tersimpan", async ({ page }) => {
