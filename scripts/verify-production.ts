@@ -156,6 +156,7 @@ async function main() {
       "/", "/program", "/tna", "/privasi", "/hrd-planner", "/insight", "/dokumen", "/flagship", "/harga",
       "/in-house-training-perbankan", "/kalender", "/kontak", "/pathway", "/regulasi", "/request-tema",
       "/solusi-hrd-bank", "/tentang", "/terms", "/trainer", "/training-perbankan",
+      "/pelatihan/icofr", "/layanan/annual-learning-partnership", "/layanan/consulting-advisory",
       `/academy/${academy.slug}`, `/program/${program.slug}`, `/flagship/${flagship.slug}`, `/pathway/${pathway.slug}`,
       `/topik/${topicPage.slug}`, `/solusi/${segment.slug}`, `/insight/${article.slug}`,
     ];
@@ -346,6 +347,15 @@ async function main() {
     assert.equal(savedInquiry.lead.stage, "NEW");
     assert.equal(savedInquiry.email, inquiry.email);
     assert.ok(savedInquiry.consent.policyVersion);
+    // WhatsApp-only contact, need type, and rejection of unusable contacts or bot submissions.
+    const whatsappInquiry = { name: "Pemohon WA", organization: "Bank Fixture", contact: "0812-0000-0000", need: "INHOUSE", message: "Kelas 25 orang", source: "landing_icofr", pdpConsent: true };
+    const whatsappResponse = await request("/api/requests/inquiry", json(whatsappInquiry, { "Idempotency-Key": randomUUID() }));
+    assert.equal(whatsappResponse.status, 201);
+    const savedWhatsapp = await prisma.publicLeadSubmission.findUniqueOrThrow({ where: { referenceCode: (await whatsappResponse.json()).referenceCode } });
+    assert.equal(savedWhatsapp.whatsapp, "+6281200000000");
+    assert.equal(savedWhatsapp.email, "");
+    assert.equal((await request("/api/requests/inquiry", json({ ...whatsappInquiry, contact: "bukan kontak" }))).status, 400);
+    assert.equal((await request("/api/requests/inquiry", json({ ...whatsappInquiry, website: "https://spam.example" }))).status, 400);
     assert.equal((await request("/api/requests/inquiry", json({ ...inquiry, topic: "Topik berbeda" }, { "Idempotency-Key": inquiryKey }))).status, 409);
     console.log(`PASS — ${publicPages.length} public pages, PostgreSQL readiness, MFA, RBAC, form idempotency, consent, CRM, relay retry, and training attachments.`);
   } finally {

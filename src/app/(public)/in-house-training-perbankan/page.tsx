@@ -26,7 +26,7 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "In-House Training Perbankan — Kurikulum Custom & Studi Kasus Bank",
+  title: "In-House Training Perbankan sesuai Studi Kasus Bank",
   description:
     "Layanan in-house training perbankan untuk 25–30 peserta/batch (on-site, online, hybrid). Kustomisasi studi kasus & regulasi OJK, diskon multi-batch 5–8%, proposal < 24 jam.",
   canonicalPath: "/in-house-training-perbankan",

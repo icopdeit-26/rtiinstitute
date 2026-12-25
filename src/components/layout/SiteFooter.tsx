@@ -17,7 +17,9 @@ const CATALOG_LINKS = [
 const SERVICE_LINKS = [
   { label: "HRD Training Planner", href: "/hrd-planner" },
   { label: "Solusi HRD & CorpU Bank", href: "/solusi-hrd-bank" },
-  { label: "Harga & Annual Partnership", href: "/harga" },
+  { label: "Annual Learning Partnership", href: "/layanan/annual-learning-partnership" },
+  { label: "Consulting & Advisory", href: "/layanan/consulting-advisory" },
+  { label: "Harga & Paket", href: "/harga" },
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
   { label: "Insight & Resource Center", href: "/insight" },
   { label: "Standar Associate Trainer", href: "/trainer" },
@@ -196,6 +198,9 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             <Link href="/privasi" className="hover:text-[#0F2342] dark:hover:text-white">
               Kebijakan Privasi (UU PDP)
             </Link>
+            <a href="/sitemap.xml" className="hover:text-[#0F2342] dark:hover:text-white">
+              Sitemap
+            </a>
             <Link href="/terms" className="hover:text-[#0F2342] dark:hover:text-white">
               Syarat &amp; Ketentuan
             </Link>
