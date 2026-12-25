@@ -26,7 +26,7 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Solusi HRD, Human Capital & Corporate University Bank — 10 Layanan",
+  title: "Solusi HRD dan Corporate University Bank",
   description:
     "Pusat solusi HRD & L&D bank: Training Needs Analysis (TNA), Competency Gap Assessment, Annual Training Plan, Optimasi Budget, Learning Path, In-House Custom & Evaluasi Kirkpatrick.",
   canonicalPath: "/solusi-hrd-bank",

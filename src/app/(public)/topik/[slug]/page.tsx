@@ -31,7 +31,7 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `Hot Topic Perbankan 2027: ${ht.titleId}`,
+    title: `${ht.titleId}`,
     description: `${ht.whyNowId} Lihat program pelatihan prioritas, regulasi OJK/BI terkait, dan deliverable praktis untuk bank Anda.`,
     canonicalPath: `/topik/${ht.slug}`,
     keywords: [

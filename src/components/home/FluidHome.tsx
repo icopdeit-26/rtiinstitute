@@ -5,6 +5,7 @@ import { ArrowRight, MessageCircle, Search } from "lucide-react";
 import { CATALOG_CATEGORIES } from "@/lib/catalog/categories";
 import { ANNUAL_CALENDAR_MONTHLY } from "@/data/catalog-reference-2027";
 import type { InsightArticle } from "@/data/insights-2027";
+import { getStrategicPageBySlug, strategicPath } from "@/data/strategic-pages";
 import { cn } from "@/lib/utils";
 
 const CONTAINER = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -52,22 +53,17 @@ export function HomeHero({ badge }: { badge?: string | null }) {
     <section className="fx-hero text-white">
       <div className={`${CONTAINER} grid items-center gap-10 pb-16 pt-10 sm:pb-20 sm:pt-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-14 lg:pb-24`}>
         <div className="lg:col-span-6">
-          <h1 lang="en" className="text-[clamp(2.1rem,1.35rem+3vw,3.9rem)] font-semibold leading-[1.06]">
-            Building Capabilities.{" "}
-            <span className="block text-[#E2C78E]">Transforming Organizations.</span>
+          <h1 className="text-[clamp(2.1rem,1.35rem+3vw,3.9rem)] font-semibold leading-[1.08]">
+            <span className="block">Membangun Kompetensi.</span>{" "}
+            <span className="block">Memperkuat Institusi.</span>{" "}
+            <span className="block text-[#E2C78E]">Mendorong Transformasi.</span>
           </h1>
-          <p lang="en" className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white sm:text-lg">
-            Professional Learning, Advisory &amp; Capability Development for Sustainable Business Excellence.
-          </p>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">
-            Pelatihan perbankan dan lembaga jasa keuangan yang disusun dari kebutuhan bisnis, regulasi, dan studi kasus institusi Anda.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            RTI Institute membantu perbankan dan lembaga jasa keuangan mengembangkan kompetensi, memperkuat tata kelola, mengelola risiko, dan menghadapi transformasi digital melalui pelatihan serta pendampingan profesional.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <PillLink href="/program" tone="gold">Eksplorasi Program</PillLink>
-            <PillLink href="/kontak#quick-inquiry" tone="outlineLight">Konsultasi Kebutuhan</PillLink>
-            <Link href="/kontak" className="inline-flex min-h-12 items-center justify-center gap-2 px-3 text-sm font-semibold text-white underline-offset-4 hover:underline">
-              Hubungi RTI <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <PillLink href="/kontak#quick-inquiry" tone="gold">Diskusikan Kebutuhan Anda</PillLink>
+            <PillLink href="/program" tone="outlineLight">Jelajahi Program Pelatihan</PillLink>
           </div>
           {badge && <p className="mt-7 text-sm text-slate-300">{badge}</p>}
         </div>
@@ -206,7 +202,7 @@ export function LearningJourneyFinder({
         </div>
       </form>
 
-      <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 hidden gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-4">
         <LinkColumn title="Menurut industri" links={segments.slice(0, 5).map((s) => ({ href: `/solusi/${s.slug}`, label: s.nameId }))} />
         <LinkColumn title="Menurut jabatan dan karier" links={pathways.slice(0, 5).map((p) => ({ href: `/pathway/${p.slug}`, label: p.nameId }))} />
         <LinkColumn title="Menurut topik" links={topics.slice(0, 5).map((t) => ({ href: `/topik/${t.slug}`, label: t.titleId }))} />
@@ -219,39 +215,62 @@ export function LearningJourneyFinder({
   );
 }
 
+/** Kebutuhan bisnis pelanggan, bukan nama produk internal. Setiap baris menuju satu halaman yang menjawabnya. */
+const BUSINESS_NEEDS = [
+  { title: "Business & Banking Development", text: "Pertumbuhan dana, kredit, dan produktivitas cabang.", href: "/academy/banking-sales-business-growth" },
+  { title: "Leadership & Human Capital", text: "Pemimpin cabang dan talenta yang siap naik peran.", href: "/pelatihan/branch-manager-development-program" },
+  { title: "Risk Management", text: "Selera risiko, RCSA, KRI, dan stress test yang dipakai.", href: "/pelatihan/manajemen-risiko-bank" },
+  { title: "Governance & Compliance", text: "Tata kelola, kepatuhan, APU PPT, dan anti-fraud.", href: "/academy/governance-risk-compliance" },
+  { title: "Internal Audit & Assurance", text: "Audit berbasis risiko dan temuan yang ditindaklanjuti.", href: "/pelatihan/audit-internal-bank" },
+  { title: "Finance & Accounting", text: "Kontrol pelaporan keuangan yang terdokumentasi dan teruji.", href: "/pelatihan/icofr" },
+  { title: "Digital Transformation & AI", text: "Produktivitas AI yang aman dan bisa diaudit.", href: "/pelatihan/ai-untuk-perbankan" },
+  { title: "Cybersecurity & Digital Trust", text: "Kesadaran pegawai sampai simulasi krisis direksi.", href: "/pelatihan/cybersecurity-perbankan" },
+  { title: "Operational Resilience", text: "BCM dan pemulihan yang diuji sebelum dibutuhkan.", href: "/pelatihan/iso-22301" },
+  { title: "Sustainability & Climate Risk", text: "Risiko iklim di dalam kebijakan dan limit bank.", href: "/pelatihan/climate-risk-management" },
+];
+
 export function ExpertiseAreas({
   academies,
 }: {
-  academies: Array<{ code: string; slug: string; nameId: string; focusId: string; colorHex: string; programCount: number }>;
+  academies: Array<{ code: string; slug: string; nameId: string; colorHex: string; programCount: number }>;
 }) {
   return (
     <section className="bg-[var(--paper)]">
       <div className={`${SECTION} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <h2 className="fx-heading">Bidang keahlian</h2>
-            <p className={LEAD}>Dari GRC, audit, dan keuangan hingga keamanan siber, AI, kepemimpinan, dan human capital.</p>
+            <h2 className="fx-heading">Mulai dari kebutuhan institusi Anda</h2>
+            <p className={LEAD}>Pilih persoalan yang ingin diselesaikan. Setiap topik langsung menuju program yang relevan.</p>
             <div className="fx-hex relative mt-8 hidden w-64 lg:block">
               <Image src="/brand/cat-risk-grc.jpg" alt="" fill sizes="256px" className="object-cover" />
             </div>
           </div>
         </div>
         <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
-          {academies.map((academy) => (
-            <li key={academy.code} className="fx-row">
-              <Link href={`/academy/${academy.slug}`} className="group flex gap-4 py-3.5 sm:py-5">
-                <span aria-hidden="true" className="fx-hex flex w-11 shrink-0 self-start items-center justify-center text-[11px] font-bold text-white" style={{ backgroundColor: academy.colorHex }}>
-                  {academy.code}
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-semibold leading-snug text-[var(--text-primary)] group-hover:underline">{academy.nameId.replace(/ Academy$/, "")}</span>
-                  <span className="mt-1 hidden text-sm leading-relaxed text-[var(--text-secondary)] sm:line-clamp-2">{academy.focusId}</span>
-                  <span className="mt-1.5 block text-sm font-semibold text-[var(--gold-ink)]">{academy.programCount} program</span>
-                </span>
+          {BUSINESS_NEEDS.map((need) => (
+            <li key={need.title} className="fx-row">
+              <Link href={need.href} className="group block py-5">
+                <span className="block font-editorial text-xl font-semibold leading-snug text-[var(--text-primary)] group-hover:underline">{need.title}</span>
+                <span className="mt-1.5 block text-base leading-relaxed text-[var(--text-secondary)]">{need.text}</span>
               </Link>
             </li>
           ))}
         </ul>
+        <div className="lg:col-span-12">
+          <h3 className="font-sans text-base font-bold text-[var(--text-primary)]">Atau jelajahi {academies.length} academy</h3>
+          <Link href="/training-perbankan" className={cn(TEXT_LINK, "sm:hidden")}>Lihat semua academy <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <ul className="mt-3 hidden gap-x-8 sm:grid sm:grid-cols-2 lg:grid-cols-3">
+            {academies.map((academy) => (
+              <li key={academy.code} className="fx-row">
+                <Link href={`/academy/${academy.slug}`} className="group flex min-h-14 items-center gap-3 py-2.5">
+                  <span aria-hidden="true" className="fx-hex flex w-9 shrink-0 items-center justify-center text-[10px] font-bold text-white" style={{ backgroundColor: academy.colorHex }}>{academy.code}</span>
+                  <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-[var(--text-primary)] group-hover:underline">{academy.nameId.replace(/ Academy$/, "")}</span>
+                  <span className="shrink-0 text-sm text-[var(--text-secondary)]">{academy.programCount} program</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -284,11 +303,13 @@ function FlagshipActions({ flagship }: { flagship: FeaturedFlagship }) {
   return (
     <div className="mt-4 flex flex-wrap gap-x-6">
       <Link href={`/flagship/${flagship.slug}`} className={TEXT_LINK} aria-label={`Detail program ${flagship.titleId}`}>Detail program</Link>
-      <Link href={inquiryHref(`Registrasi ${flagship.titleId} (${flagship.code})`)} className={TEXT_LINK} aria-label={`Registrasi ${flagship.titleId}`}>Registrasi</Link>
-      <Link href={inquiryHref(`Penawaran ${flagship.titleId} (${flagship.code})`)} className={TEXT_LINK} aria-label={`Minta penawaran ${flagship.titleId}`}>Minta penawaran</Link>
+      <Link href={inquiryHref(`Penawaran ${flagship.titleId} (${flagship.code})`)} className={TEXT_LINK} aria-label={`Minta proposal ${flagship.titleId}`}>Minta proposal</Link>
     </div>
   );
 }
+
+const PRIORITY_TOPICS = ["audit-internal-bank", "climate-risk-management", "iso-27001", "iso-22301", "uu-pdp"]
+  .flatMap((slug) => getStrategicPageBySlug(slug) ?? []);
 
 export function FeaturedPrograms({ flagships, total }: { flagships: FeaturedFlagship[]; total: number }) {
   const [lead, ...rest] = flagships;
@@ -317,23 +338,35 @@ export function FeaturedPrograms({ flagships, total }: { flagships: FeaturedFlag
           <article key={flagship.code} className="fx-row py-7">
             <h3 className="font-sans text-lg font-bold leading-snug text-[var(--text-primary)]">{flagship.titleId}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">{flagship.taglineId}</p>
-            <FlagshipFacts flagship={flagship} />
+            <div className="hidden sm:block"><FlagshipFacts flagship={flagship} /></div>
             <FlagshipActions flagship={flagship} />
           </article>
         ))}
       </div>
+
+      <h3 className="mt-10 font-sans text-base font-bold text-[var(--text-primary)]">Topik regulasi dan standar lainnya</h3>
+      <ul className="mt-3 grid gap-x-12 md:grid-cols-2">
+        {PRIORITY_TOPICS.map((topic) => (
+          <li key={topic.slug} className="fx-row">
+            <Link href={strategicPath(topic)} className="group block py-4">
+              <span className="font-semibold text-[var(--text-primary)] group-hover:underline">{topic.label}</span>
+              <span className="mt-0.5 block text-sm leading-relaxed text-[var(--text-secondary)]">{topic.teaser}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
 const SOLUTIONS = [
   { title: "In-house training", text: "Kelas khusus institusi Anda dengan studi kasus yang relevan.", href: "/in-house-training-perbankan" },
-  { title: "Customized training", text: "Silabus disusun dari tema dan tantangan yang Anda ajukan.", href: "/request-tema" },
-  { title: "Training Needs Analysis", text: "Pemetaan kesenjangan kompetensi per unit kerja.", href: "/tna" },
-  { title: "Corporate University", text: "Rancangan academy, kurikulum, dan tata kelola pembelajaran.", href: "/solusi-hrd-bank" },
-  { title: "Advisory & consulting", text: "Diskusi terarah untuk tata kelola, risiko, dan SDM.", href: inquiryHref("Advisory & consulting") },
-  { title: "Annual Learning Partnership", text: "Satu rencana belajar tahunan untuk seluruh unit.", href: "/harga#kemitraan" },
-  { title: "Implementation assistance", text: "Pendampingan penerapan hasil pelatihan di tempat kerja.", href: inquiryHref("Pendampingan implementasi") },
+  { title: "Kelas publik", text: "Jadwal terbuka dan tema bulanan sepanjang tahun.", href: "/kalender" },
+  { title: "Consulting & advisory", text: "Pendampingan kebijakan, SOP, risiko, dan perbaikan proses.", href: "/layanan/consulting-advisory" },
+  { title: "Pendampingan regulasi", text: "Pemetaan kesenjangan dan rencana aksi atas ketentuan baru.", href: "/kontak?need=REGULATORY&topic=Pendampingan+implementasi+regulasi#quick-inquiry" },
+  { title: "Pengembangan kompetensi", text: "TNA, asesmen, dan rancangan corporate university.", href: "/solusi-hrd-bank" },
+  { title: "Annual Learning Partnership", text: "Satu rencana belajar tahunan untuk seluruh unit.", href: "/layanan/annual-learning-partnership" },
+  { title: "Learning roadmap", text: "Susun jalur belajar per jabatan dengan HRD Planner.", href: "/hrd-planner" },
 ];
 
 export function CorporateSolutions() {
@@ -346,8 +379,8 @@ export function CorporateSolutions() {
             Mulai dari pemetaan kebutuhan, pelaksanaan, hingga penerapan di unit kerja.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <PillLink href="/tna?tab=rfq" tone="gold">Request Proposal</PillLink>
-            <PillLink href="/hrd-planner" tone="outlineLight">Susun rencana HRD</PillLink>
+            <PillLink href="/kontak#quick-inquiry" tone="gold">Diskusikan Kebutuhan Anda</PillLink>
+            <PillLink href="/tna?tab=rfq" tone="outlineLight">Minta Proposal</PillLink>
           </div>
         </div>
         <ul className="lg:col-span-7">
@@ -516,18 +549,19 @@ export function AcquisitionCta({ whatsappUrl }: { whatsappUrl: string }) {
   return (
     <section className="rti-hex-grid text-white">
       <div className={`${CONTAINER} py-16 sm:py-24`}>
-        <h2 lang="en" className="fx-heading max-w-3xl !text-white">Let&rsquo;s Build Your Organization&rsquo;s Next Capability.</h2>
+        <h2 className="fx-heading max-w-3xl !text-white">Mari Rancang Roadmap Pengembangan Kompetensi Institusi Anda.</h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200">
-          Sampaikan kebutuhan, jadwal, dan anggaran Anda. Tim RTI akan membantu menyusun langkah berikutnya.
+          Sampaikan sasaran, jadwal, dan unit kerja yang terlibat. Tim RTI membantu menyusun langkah berikutnya.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <PillLink href="/tna?tab=rfq" tone="gold">Request Proposal</PillLink>
-          <PillLink href="#quick-inquiry" tone="outlineLight">Konsultasi dengan Tim RTI</PillLink>
-          <PillLink href="/request-tema" tone="outlineLight">Request Training</PillLink>
+          <PillLink href="#quick-inquiry" tone="gold">Diskusikan Kebutuhan Anda</PillLink>
           <PillLink href={whatsappUrl} tone="outlineLight" external>
-            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Hubungi WhatsApp
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Hubungi via WhatsApp
           </PillLink>
-          <PillLink href="/harga#kemitraan" tone="outlineLight">Annual Learning Partnership</PillLink>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-x-7">
+          <Link href="/tna?tab=rfq" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Minta proposal resmi</Link>
+          <Link href="/dokumen" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Unduh katalog</Link>
         </div>
       </div>
     </section>

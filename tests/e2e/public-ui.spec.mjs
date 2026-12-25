@@ -1,13 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const WIDTHS = [320, 360, 390, 414, 430, 768, 820, 1024, 1180, 1366, 1440, 1920];
+const WIDTHS = [320, 360, 375, 390, 414, 430, 768, 820, 834, 1024, 1180, 1280, 1366, 1440, 1920];
 const ROUTES = [
   "/", "/tentang", "/program", "/flagship", "/pathway", "/kalender", "/solusi-hrd-bank", "/in-house-training-perbankan",
   "/training-perbankan", "/hrd-planner", "/harga", "/regulasi", "/insight", "/kontak", "/tna", "/tna?tab=rfq",
   "/request-tema", "/trust-center", "/trainer", "/dokumen", "/privasi", "/terms", "/admin/login", "/admin/forgot-password",
 ];
-const DETAIL_ROUTES = ["academy", "program", "flagship", "pathway", "solusi", "topik", "insight"];
+const DETAIL_ROUTES = ["academy", "program", "flagship", "pathway", "solusi", "topik", "insight", "pelatihan", "layanan"];
 
 async function detailPaths(request) {
   const xml = await (await request.get("/sitemap.xml")).text();
@@ -36,8 +36,8 @@ async function overflowing(page) {
   });
 }
 
-test("setiap halaman publik responsif pada 12 lebar layar tanpa galat konsol", async ({ page, request }) => {
-  test.setTimeout(600_000);
+test("setiap halaman publik responsif pada 15 lebar layar tanpa galat konsol", async ({ page, request }) => {
+  test.setTimeout(900_000);
   const problems = [];
   let current = "";
   page.on("pageerror", (error) => problems.push(`${current}: pageerror ${error.message.slice(0, 200)}`));
@@ -90,10 +90,15 @@ test("mode gelap OS tidak menghasilkan teks terang di atas kartu terang", async 
 test("tautan internal beranda, header, dan footer tidak rusak", async ({ page, request }) => {
   test.setTimeout(240_000);
   await page.goto("/");
-  await page.getByRole("button", { name: /Program Training/ }).click();
-  const paths = await page.locator("a[href]").evaluateAll((links) => [...new Set(links
-    .map((link) => new URL(link.href)).filter((url) => url.origin === location.origin).map((url) => url.pathname + url.search))]);
-  expect(paths.length).toBeGreaterThan(40);
+  const collect = () => page.locator("a[href]").evaluateAll((links) => links
+    .map((link) => new URL(link.href)).filter((url) => url.origin === location.origin).map((url) => url.pathname + url.search));
+  const found = [];
+  for (const menu of ["Program", "Academy", "Solusi Institusi"]) {
+    await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("button", { name: menu }).click();
+    found.push(...await collect());
+  }
+  const paths = [...new Set(found)];
+  expect(paths.length).toBeGreaterThan(60);
   const broken = [];
   for (const path of paths) {
     const response = await request.get(path);
@@ -104,12 +109,12 @@ test("tautan internal beranda, header, dan footer tidak rusak", async ({ page, r
 
 test("beranda memuat 12 seksi inti dan CTA yang benar @cross", async ({ page }, info) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Building Capabilities\.\s*Transforming Organizations\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Membangun Kompetensi\.\s*Memperkuat Institusi\.\s*Mendorong Transformasi\./);
   for (const name of [
-    "Temukan perjalanan belajar yang tepat", "Bidang keahlian", "Program unggulan",
-    /^(Pelatihan mendatang|Rencana pelatihan 2027)$/, "Konsultasikan kebutuhan training Anda",
+    "Temukan perjalanan belajar yang tepat", "Mulai dari kebutuhan institusi Anda", "Program unggulan",
+    /^(Pelatihan mendatang|Rencana pelatihan 2027)$/, "Diskusikan kebutuhan Anda",
     "Solusi korporat untuk seluruh siklus pengembangan SDM", "Insight dan pembaruan regulasi",
-    "Dapat diperiksa sebelum Anda memilih", "Pertanyaan umum", /Next Capability/,
+    "Dapat diperiksa sebelum Anda memilih", "Pertanyaan umum", /Mari Rancang Roadmap/,
   ]) await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   await expect(page.getByRole("region", { name: "Cakupan katalog" })).toBeVisible();
   await dismissConsent(page);
@@ -138,7 +143,7 @@ test("navigasi menyesuaikan ukuran layar dan target sentuh minimal 44 px @cross"
   await dismissConsent(page);
   const desktop = (page.viewportSize()?.width ?? 0) >= 1024;
   if (desktop) {
-    await page.getByRole("button", { name: "Layanan" }).click();
+    await page.getByRole("button", { name: "Solusi Institusi" }).click();
     await expect(page.getByRole("link", { name: /Request Tema Khusus/ })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("#header-services")).toBeHidden();
@@ -152,7 +157,7 @@ test("navigasi menyesuaikan ukuran layar dan target sentuh minimal 44 px @cross"
   }
   await page.getByRole("button", { name: "Buka menu navigasi" }).click();
   const menu = page.locator("#header-mobile");
-  await expect(menu.getByRole("link", { name: "Hubungi RTI" })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Diskusikan Kebutuhan Anda" })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Portal Belajar" })).toHaveAttribute("href", /trainlive/);
 });
 
@@ -179,7 +184,7 @@ test("bilah mobile mengganti dan mengembalikan topik WhatsApp saat berpindah hal
   const message = async () => new URL(await link.getAttribute("href")).searchParams.get("text");
   await link.click();
   expect(await message()).toContain(title);
-  await bar.getByRole("link", { name: "Konsultasi" }).click();
+  await bar.getByRole("link", { name: "Proposal" }).click();
   await expect(page).toHaveURL(/\/kontak/);
   await link.click();
   expect(await message()).not.toContain(title);
@@ -196,26 +201,51 @@ test("jangkar pada tautan beranda tersedia di halaman tujuan", async ({ page }) 
   }
 });
 
-test("konsultasi singkat tervalidasi dan tersimpan", async ({ page }) => {
-  await page.goto("/kontak?topic=Uji%20otomatis%20GRC#quick-inquiry");
+test("konsultasi singkat tervalidasi dan menerima nomor WhatsApp", async ({ page }) => {
+  await page.goto("/kontak?topic=Uji%20otomatis%20GRC&need=REGULATORY#quick-inquiry");
   await dismissConsent(page);
-  const form = page.locator("#quick-inquiry form");
-  await expect(form.getByLabel("Topik training")).toHaveValue("Uji otomatis GRC");
-  await form.getByRole("button", { name: "Ajukan konsultasi" }).click();
+  const section = page.locator("#quick-inquiry");
+  const form = section.locator("form");
+  await expect(form).toContainText("Uji otomatis GRC");
+  await expect(form.getByLabel("Jenis kebutuhan")).toHaveValue("REGULATORY");
+  await form.getByRole("button", { name: "Kirim permintaan" }).click();
   await expect(form.getByLabel("Nama")).toBeFocused();
   await form.getByLabel("Nama").fill("Penguji Otomatis");
   await form.getByLabel("Institusi").fill("Lembaga Sintetis");
-  await form.getByLabel("Email aktif").fill("uji@example.com");
+  await form.getByLabel("Email atau nomor WhatsApp").fill("bukan kontak");
   await form.getByRole("checkbox").check();
-  await form.getByRole("button", { name: "Ajukan konsultasi" }).click();
-  await expect(page.getByRole("status")).toContainText("Nomor referensi");
+  await form.getByRole("button", { name: "Kirim permintaan" }).click();
+  await expect(form.getByRole("alert")).toContainText("email atau nomor WhatsApp");
+  await expect(form.getByLabel("Email atau nomor WhatsApp")).toBeFocused();
+  await form.getByLabel("Email atau nomor WhatsApp").fill("0812 0000 0000");
+  await form.getByRole("button", { name: "Kirim permintaan" }).click();
+  await expect(section.getByRole("status")).toContainText("Nomor referensi");
+  await expect(section.getByRole("status")).toContainText("melalui WhatsApp");
+});
+
+test("landing page strategis memiliki metadata unik, canonical, dan data terstruktur valid", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname).filter((path) => /^\/(pelatihan|layanan)\//.test(path));
+  expect(paths.length).toBe(13);
+  const titles = new Set();
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
+    expect(html, path).toMatch(new RegExp(`<link rel="canonical" href="https://[^"]+${path}"`));
+    expect(html, path).not.toMatch(/<meta name="robots" content="[^"]*noindex/);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+    const types = blocks.flat().flatMap((block) => block["@type"]);
+    for (const type of ["BreadcrumbList", "Service", "FAQPage"]) expect(types, `${path} ${type}`).toContain(type);
+  }
+  expect(titles.size).toBe(paths.length);
+  expect((await request.get("/pelatihan/tidak-ada")).status()).toBe(404);
 });
 
 test("tangkapan layar halaman utama", async ({ page, request }) => {
   test.setTimeout(300_000);
   await page.goto("/");
   await dismissConsent(page);
-  for (const route of ["/program", "/kontak", "/trust-center", "/privasi", "/tentang", "/harga", "/kalender", "/admin/login", ...(await detailPaths(request))]) {
+  for (const route of ["/program", "/pelatihan/icofr", "/layanan/consulting-advisory", "/kontak", "/trust-center", "/privasi", "/tentang", "/harga", "/kalender", "/admin/login", ...(await detailPaths(request))]) {
     for (const [device, width, height] of [["hp", 390, 844], ["ipad", 820, 1180], ["desktop", 1440, 900]]) {
       await page.setViewportSize({ width, height });
       await page.goto(route);

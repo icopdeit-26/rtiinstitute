@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  ArrowRight,
   ChevronDown,
+  GraduationCap,
   Menu as MenuIcon,
   Search,
   ShoppingBag,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { NavMenuItem } from "@/lib/cms/settings";
 import { LEARNING_PORTAL_URL } from "@/lib/site-links";
+import { cn } from "@/lib/utils";
 import { useApp } from "@/components/providers/AppProviders";
 
 export interface HeaderAcademyLink {
@@ -32,37 +33,64 @@ interface HeaderLink {
 }
 
 const SERVICE_LINKS: HeaderLink[] = [
-  {
-    label: "HRD Training Planner (Interaktif)",
-    desc: "Petakan kebutuhan & dapatkan rekomendasi dari katalog program",
-    href: "/hrd-planner",
-  },
-  {
-    label: "Solusi HRD & Corporate University",
-    desc: "10 solusi TNA, Competency Gap, Training Plan & Evaluasi",
-    href: "/solusi-hrd-bank",
-  },
-  {
-    label: "In-House Training Perbankan",
-    desc: "Kurikulum custom 25–30 peserta/batch & studi kasus bank",
-    href: "/in-house-training-perbankan",
-  },
-  {
-    label: "Solusi per Segmen Institusi",
-    desc: "Bank Umum, BPD, Bank Syariah, BPR & Lembaga Keuangan",
-    href: "/solusi/bank-umum-bpd",
-  },
-  {
-    label: "Request Tema Khusus",
-    desc: "Ajukan topik pelatihan custom — draft silabus < 24 jam",
-    href: "/request-tema",
-  },
+  { label: "In-House Training", desc: "Kelas khusus dengan studi kasus institusi Anda", href: "/in-house-training-perbankan" },
+  { label: "Annual Learning Partnership", desc: "Satu rencana belajar tahunan untuk seluruh unit", href: "/layanan/annual-learning-partnership" },
+  { label: "Consulting & Advisory", desc: "Pendampingan regulasi, SOP, risiko, dan kompetensi", href: "/layanan/consulting-advisory" },
+  { label: "Solusi HRD & Corporate University", desc: "TNA, kesenjangan kompetensi, dan evaluasi", href: "/solusi-hrd-bank" },
+  { label: "HRD Training Planner", desc: "Rekomendasi awal langsung dari katalog program", href: "/hrd-planner" },
+  { label: "Solusi per Segmen Institusi", desc: "Bank umum, BPD, dan segmen lainnya", href: "/solusi/bank-umum-bpd" },
+  { label: "Request Tema Khusus", desc: "Ajukan topik di luar katalog", href: "/request-tema" },
+];
+
+/** Topik prioritas pada menu Program. Halamannya ada di src/data/strategic-pages.ts. */
+const TOPIC_LINKS: HeaderLink[] = [
+  { label: "ICoFR", href: "/pelatihan/icofr" },
+  { label: "CRMS", href: "/pelatihan/crms" },
+  { label: "Cybersecurity", href: "/pelatihan/cybersecurity-perbankan" },
+  { label: "AI untuk perbankan", href: "/pelatihan/ai-untuk-perbankan" },
+  { label: "Audit internal", href: "/pelatihan/audit-internal-bank" },
+  { label: "Manajemen risiko", href: "/pelatihan/manajemen-risiko-bank" },
+  { label: "Branch Manager Development", href: "/pelatihan/branch-manager-development-program" },
+  { label: "Climate risk management", href: "/pelatihan/climate-risk-management" },
+  { label: "ISO 27001", href: "/pelatihan/iso-27001" },
+  { label: "ISO 22301", href: "/pelatihan/iso-22301" },
+  { label: "UU PDP dan ISO 27701", href: "/pelatihan/uu-pdp" },
 ];
 
 const PROGRAM_MENU_PATHS = new Set(["/program", "/training-perbankan", "/flagship", "/kalender", "/pathway"]);
 const MOBILE_LINK_CLASS = "flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[#0F2342] hover:bg-slate-50 dark:text-white dark:hover:bg-white/5";
 
-type DesktopMenu = "program" | "services";
+type DesktopMenu = "program" | "academy" | "services";
+
+const NAV_ITEM_CLASS = "relative inline-flex h-full items-center gap-1 whitespace-nowrap px-2.5 text-[14px] font-semibold transition xl:px-3";
+const MENU_PANEL_CLASS = "max-h-[calc(100dvh-90px)] overflow-y-auto rounded-[22px] border border-slate-200/90 bg-white shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]";
+const MENU_LINK_CLASS = "block rounded-xl px-3 py-2 text-sm font-semibold text-[#0F2342] transition hover:bg-slate-50 dark:text-white dark:hover:bg-white/5";
+
+function navTone(active: boolean) {
+  return active ? "text-[#0F2342] dark:text-white" : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white";
+}
+
+function ActiveMark({ active }: { active: boolean }) {
+  return active ? <span aria-hidden="true" className="absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-[#D4A039] xl:inset-x-3" /> : null;
+}
+
+function MobileGroup({ label, links, pathname, onNavigate }: { label: string; links: HeaderLink[]; pathname: string; onNavigate: () => void }) {
+  return (
+    <details className="group">
+      <summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none [&::-webkit-details-marker]:hidden`}>
+        {label}
+        <ChevronDown aria-hidden="true" className="h-4 w-4 group-open:rotate-180" />
+      </summary>
+      <div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">
+        {links.map((item) => (
+          <Link key={item.href} href={item.href} onClick={onNavigate} className={MOBILE_LINK_CLASS} aria-current={pathname === item.href ? "page" : undefined}>
+            {item.label}{item.badge && <span className="ml-2 text-xs text-[#7E5F22] dark:text-[#E2C78E]">{item.badge}</span>}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 export function SiteHeader({
   menuItems,
@@ -79,11 +107,11 @@ export function SiteHeader({
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const programMenuOpen = desktopMenu?.name === "program";
+  const academyMenuOpen = desktopMenu?.name === "academy";
   const servicesMenuOpen = desktopMenu?.name === "services";
-  const catalogLink = menuItems.find((item) => item.href === "/program");
   const programLinks: HeaderLink[] = [
     ...(!menuItems.some(({ href }) => href === "/training-perbankan") ? [
-      { label: "Ringkasan Training Perbankan", href: "/training-perbankan" },
+      { label: "Training Perbankan", href: "/training-perbankan" },
     ] : []),
     ...menuItems.filter(({ href }) => href !== "/program" && PROGRAM_MENU_PATHS.has(href)).map(menuLink),
   ];
@@ -142,12 +170,15 @@ export function SiteHeader({
   const isProgramActive =
     pathname.startsWith("/program") ||
     pathname.startsWith("/training-perbankan") ||
-    pathname.startsWith("/academy") ||
+    pathname.startsWith("/pelatihan") ||
     pathname.startsWith("/flagship") ||
     pathname.startsWith("/kalender") ||
     pathname.startsWith("/pathway");
 
+  const isAcademyActive = pathname.startsWith("/academy");
+
   const isServiceActive =
+    pathname.startsWith("/layanan") ||
     pathname.startsWith("/hrd-planner") ||
     pathname.startsWith("/solusi-hrd-bank") ||
     pathname.startsWith("/in-house-training-perbankan") ||
@@ -179,157 +210,88 @@ export function SiteHeader({
             <span className="block truncate font-sans text-[19px] font-extrabold tracking-tight text-[#0F2342] sm:text-[21px] dark:text-white">
               {settings.brand.name}
             </span>
-            <span className="block truncate font-sans text-[10px] font-semibold tracking-[0.04em] text-[#4B5B73] lg:hidden xl:block dark:text-slate-300">
-              People &bull; Competency &bull; Performance
-            </span>
           </div>
         </Link>
 
-        {/* Center Navigation matching reference: Beranda | Program Training ⌄ | Layanan ⌄ | Tentang Kami | Insight */}
+        {/* Program | Academy | Solusi Institusi | Insights | Tentang Kami | Kontak. Logo berfungsi sebagai tautan Beranda. */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden h-full items-center gap-1 lg:flex xl:gap-2"
+          className="hidden h-full items-center lg:flex xl:gap-1"
         >
-          <Link
-            href="/"
-            aria-current={pathname === "/" ? "page" : undefined}
-            className={`relative hidden h-full xl:inline-flex items-center whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
-              pathname === "/"
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-            }`}
-          >
-            Beranda
-            {pathname === "/" && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-            )}
-          </Link>
-
-          {/* Program Training Dropdown */}
-          <div
-            className="flex h-full items-center"
-            {...desktopMenuHandlers("program")}
-          >
-            <button
-              type="button"
-              onClick={() => toggleDesktopMenu("program")}
-              aria-expanded={programMenuOpen}
-              aria-controls="header-program"
-              className={`relative inline-flex h-full items-center gap-1 whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
-                isProgramActive
-                  ? "text-[#0F2342] dark:text-white"
-                  : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-              }`}
-            >
-              Program Training
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${programMenuOpen ? "rotate-180" : ""}`}
-              />
-              {isProgramActive && (
-                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-              )}
+          <div className="flex h-full items-center" {...desktopMenuHandlers("program")}>
+            <button type="button" onClick={() => toggleDesktopMenu("program")} aria-expanded={programMenuOpen} aria-controls="header-program" className={cn(NAV_ITEM_CLASS, navTone(isProgramActive))}>
+              Program
+              <ChevronDown aria-hidden="true" className={cn("h-3.5 w-3.5 transition-transform", programMenuOpen && "rotate-180")} />
+              <ActiveMark active={isProgramActive} />
             </button>
-
             {programMenuOpen && (
-              <div id="header-program" className="absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-1">
-                <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]">
-                  <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-4 dark:border-white/10">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
-                        Katalog Program Pelatihan Perbankan 2027
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
-                        {academies.length} Academy spesialis &middot; {academies.reduce((count, academy) => count + academy.programCount, 0)} program terstruktur &middot; Basic hingga Executive
-                      </p>
-                    </div>
-                    <Link
-                      href="/program"
-                      onClick={() => setDesktopMenu(null)}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#0F2342] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1B4B8A]"
-                    >
-                      {catalogLink ? menuLink(catalogLink).label : "Lihat Semua Program"}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+              <div id="header-program" className="absolute left-1/2 top-full w-[720px] -translate-x-1/2 pt-1">
+                <div className={cn(MENU_PANEL_CLASS, "grid grid-cols-[1fr_1.7fr] gap-6 p-6")}>
+                  <div>
+                    <p className="px-3 text-sm text-slate-600 dark:text-slate-300">Katalog</p>
+                    <ul className="mt-1">
+                      {[{ label: "Semua program", href: "/program" } as HeaderLink, ...programLinks].map((item) => (
+                        <li key={item.href}>
+                          <Link href={item.href} onClick={() => setDesktopMenu(null)} className={MENU_LINK_CLASS}>
+                            {item.label}{item.badge && <span className="ml-2 text-[#7E5F22] dark:text-[#E2C78E]">{item.badge}</span>}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-
-                  <div className="grid grid-cols-3 gap-2">
-                    {academies.map((ac) => (
-                      <Link
-                        key={ac.code}
-                        href={`/academy/${ac.slug}`}
-                        onClick={() => setDesktopMenu(null)}
-                        className="group flex items-center gap-2.5 rounded-lg border border-transparent p-2 text-left transition hover:border-slate-200 hover:bg-slate-50 dark:hover:border-white/10 dark:hover:bg-white/5"
-                      >
-                        <span
-                          className="flex h-7 w-9 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white"
-                          style={{ backgroundColor: ac.colorHex }}
-                        >
-                          {ac.code}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-[#0F2342] group-hover:text-[#1B4B8A] dark:text-white">
-                            {ac.shortName}
-                          </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            {ac.programCount} program
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3.5 text-xs dark:border-white/10">
-                    {programLinks.map((item) => (
-                      <Link key={item.href} href={item.href} onClick={() => setDesktopMenu(null)}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/10 dark:bg-white/5 dark:text-white">
-                        {item.label}{item.badge && <span className="ml-2 text-[#936215] dark:text-[#E2C78E]">{item.badge}</span>}
-                      </Link>
-                    ))}
+                  <div>
+                    <p className="px-3 text-sm text-slate-600 dark:text-slate-300">Topik prioritas</p>
+                    <ul className="mt-1 grid grid-cols-2 gap-x-2">
+                      {TOPIC_LINKS.map((item) => (
+                        <li key={item.href}><Link href={item.href} onClick={() => setDesktopMenu(null)} className={MENU_LINK_CLASS}>{item.label}</Link></li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Layanan Dropdown */}
-          <div
-            className="relative flex h-full items-center"
-            {...desktopMenuHandlers("services")}
-          >
-            <button
-              type="button"
-              onClick={() => toggleDesktopMenu("services")}
-              aria-expanded={servicesMenuOpen}
-              aria-controls="header-services"
-              className={`relative inline-flex h-full items-center gap-1 whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
-                isServiceActive
-                  ? "text-[#0F2342] dark:text-white"
-                  : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-              }`}
-            >
-              Layanan
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${servicesMenuOpen ? "rotate-180" : ""}`}
-              />
-              {isServiceActive && (
-                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-              )}
+          <div className="flex h-full items-center" {...desktopMenuHandlers("academy")}>
+            <button type="button" onClick={() => toggleDesktopMenu("academy")} aria-expanded={academyMenuOpen} aria-controls="header-academy" className={cn(NAV_ITEM_CLASS, navTone(isAcademyActive))}>
+              Academy
+              <ChevronDown aria-hidden="true" className={cn("h-3.5 w-3.5 transition-transform", academyMenuOpen && "rotate-180")} />
+              <ActiveMark active={isAcademyActive} />
             </button>
+            {academyMenuOpen && (
+              <div id="header-academy" className="absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-1">
+                <div className={cn(MENU_PANEL_CLASS, "p-5")}>
+                  <ul className="grid grid-cols-3 gap-1">
+                    {academies.map((ac) => (
+                      <li key={ac.code}>
+                        <Link href={`/academy/${ac.slug}`} onClick={() => setDesktopMenu(null)} className="group flex items-center gap-3 rounded-xl p-2 transition hover:bg-slate-50 dark:hover:bg-white/5">
+                          <span aria-hidden="true" className="fx-hex flex w-9 shrink-0 items-center justify-center text-[10px] font-bold text-white" style={{ backgroundColor: ac.colorHex }}>{ac.code}</span>
+                          <span className="min-w-0">
+                            <span className="block text-sm font-semibold leading-snug text-[#0F2342] dark:text-white">{ac.shortName}</span>
+                            <span className="block text-xs text-slate-600 dark:text-slate-300">{ac.programCount} program</span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
 
+          <div className="relative flex h-full items-center" {...desktopMenuHandlers("services")}>
+            <button type="button" onClick={() => toggleDesktopMenu("services")} aria-expanded={servicesMenuOpen} aria-controls="header-services" className={cn(NAV_ITEM_CLASS, navTone(isServiceActive))}>
+              Solusi Institusi
+              <ChevronDown aria-hidden="true" className={cn("h-3.5 w-3.5 transition-transform", servicesMenuOpen && "rotate-180")} />
+              <ActiveMark active={isServiceActive} />
+            </button>
             {servicesMenuOpen && (
-              <div id="header-services" className="absolute left-0 top-full w-[330px] pt-1">
-                <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]">
+              <div id="header-services" className="absolute left-0 top-full w-[360px] pt-1">
+                <div className={cn(MENU_PANEL_CLASS, "p-2.5")}>
                   {serviceLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setDesktopMenu(null)}
-                      className="block rounded-xl px-3.5 py-2.5 transition hover:bg-slate-50 dark:hover:bg-white/5"
-                    >
-                      <p className="text-xs font-bold text-[#0F2342] dark:text-white">
-                        {item.label}{item.badge && <span className="ml-2 text-[#936215] dark:text-[#E2C78E]">{item.badge}</span>}
-                      </p>
-                      {item.desc && <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{item.desc}</p>}
+                    <Link key={item.href} href={item.href} onClick={() => setDesktopMenu(null)} className={MENU_LINK_CLASS}>
+                      {item.label}{item.badge && <span className="ml-2 text-[#7E5F22] dark:text-[#E2C78E]">{item.badge}</span>}
+                      {item.desc && <span className="mt-0.5 block text-xs font-normal text-slate-600 dark:text-slate-300">{item.desc}</span>}
                     </Link>
                   ))}
                 </div>
@@ -337,34 +299,14 @@ export function SiteHeader({
             )}
           </div>
 
-          <Link
-            href="/tentang"
-            aria-current={pathname === "/tentang" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
-              pathname.startsWith("/tentang")
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-            }`}
-          >
-            Tentang Kami
-            {pathname.startsWith("/tentang") && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-            )}
+          <Link href="/insight" aria-current={pathname === "/insight" ? "page" : undefined} className={cn(NAV_ITEM_CLASS, navTone(isInsightActive))}>
+            Insights<ActiveMark active={isInsightActive} />
           </Link>
-
-          <Link
-            href="/insight"
-            aria-current={pathname === "/insight" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
-              isInsightActive
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-            }`}
-          >
-            Insight
-            {isInsightActive && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-            )}
+          <Link href="/tentang" aria-current={pathname === "/tentang" ? "page" : undefined} className={cn(NAV_ITEM_CLASS, navTone(pathname.startsWith("/tentang")))}>
+            Tentang Kami<ActiveMark active={pathname.startsWith("/tentang")} />
+          </Link>
+          <Link href="/kontak" aria-current={pathname === "/kontak" ? "page" : undefined} className={cn(NAV_ITEM_CLASS, navTone(pathname === "/kontak"), "hidden xl:inline-flex")}>
+            Kontak<ActiveMark active={pathname === "/kontak"} />
           </Link>
         </nav>
 
@@ -401,15 +343,17 @@ export function SiteHeader({
 
           <a
             href={LEARNING_PORTAL_URL}
-            className="hidden h-11 items-center whitespace-nowrap rounded-full border border-[#0F2342]/25 px-4 text-[13.5px] font-semibold text-[#0F2342] transition hover:border-[#0F2342] xl:inline-flex dark:border-white/25 dark:text-white"
+            aria-label="Portal Belajar"
+            title="Portal Belajar"
+            className="hidden h-11 w-11 items-center justify-center rounded-lg text-[#0F2342] transition hover:bg-slate-100 xl:inline-flex dark:text-white dark:hover:bg-white/10"
           >
-            Portal Belajar
+            <GraduationCap className="h-5 w-5" aria-hidden="true" />
           </a>
           <Link
-            href="/kontak"
+            href="/kontak#quick-inquiry"
             className="hidden h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#0F2342] px-5 text-[13.5px] font-bold text-white transition hover:bg-[#1B4B8A] sm:inline-flex dark:bg-[#D4B474] dark:text-[#071528]"
           >
-            Hubungi RTI
+            Diskusikan Kebutuhan Anda
           </Link>
 
           <button
@@ -479,58 +423,23 @@ export function SiteHeader({
           </form>
 
           <nav aria-label="Navigasi utama mobile" className="grid gap-1">
-            <Link href="/" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS} aria-current={pathname === "/" ? "page" : undefined}>
-              Beranda
-            </Link>
-            <details className="group">
-              <summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none [&::-webkit-details-marker]:hidden`}>
-                Program Training
-                <ChevronDown className="h-4 w-4 group-open:rotate-180" />
-              </summary>
-              <div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">
-                <Link href="/program" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
-                  aria-current={pathname === "/program" ? "page" : undefined}>
-                  {catalogLink ? menuLink(catalogLink).label : "Lihat Semua Program"}
-                </Link>
-                {[...programLinks, ...academies.map((academy): HeaderLink => ({ label: academy.shortName, href: `/academy/${academy.slug}` }))].map((item) => (
-                  <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
-                    aria-current={pathname === item.href ? "page" : undefined}>
-                    {item.label}{item.badge && <span className="ml-2 text-xs text-[#936215] dark:text-[#E2C78E]">{item.badge}</span>}
-                  </Link>
-                ))}
-              </div>
-            </details>
-            <details className="group">
-              <summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none [&::-webkit-details-marker]:hidden`}>
-                Layanan
-                <ChevronDown className="h-4 w-4 group-open:rotate-180" />
-              </summary>
-              <div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">
-                {serviceLinks.map((item) => (
-                  <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
-                    aria-current={pathname === item.href ? "page" : undefined}>
-                    {item.label}{item.badge && <span className="ml-2 text-xs text-[#936215] dark:text-[#E2C78E]">{item.badge}</span>}
-                  </Link>
-                ))}
-              </div>
-            </details>
-            <Link href="/tentang" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
-              aria-current={pathname === "/tentang" ? "page" : undefined}>
-              Tentang Kami
-            </Link>
-            <Link href="/insight" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
-              aria-current={pathname === "/insight" ? "page" : undefined}>
-              Insight
-            </Link>
+            <MobileGroup label="Program" links={[{ label: "Semua program", href: "/program" }, ...programLinks, ...TOPIC_LINKS]} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+            <MobileGroup label="Academy" links={academies.map((academy) => ({ label: academy.shortName, href: `/academy/${academy.slug}` }))} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+            <MobileGroup label="Solusi Institusi" links={serviceLinks} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+            {[{ label: "Insights", href: "/insight" }, { label: "Tentang Kami", href: "/tentang" }, { label: "Kontak", href: "/kontak" }].map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS} aria-current={pathname === item.href ? "page" : undefined}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10">
             <Link
-              href="/kontak"
+              href="/kontak#quick-inquiry"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-12 w-full items-center justify-center rounded-full bg-[#0F2342] text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]"
             >
-              Hubungi RTI
+              Diskusikan Kebutuhan Anda
             </Link>
             <a
               href={LEARNING_PORTAL_URL}

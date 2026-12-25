@@ -40,7 +40,7 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `${flg.titleId} (${flg.code}) — Flagship Training Perbankan`,
+    title: `${flg.titleId}: Flagship`,
     description: `${flg.taglineId} Durasi ${flg.durationLabel} · Learning Journey 4 Tahap (Diagnose, Learn, Apply, Review) & Opsi Investasi A/B/C.`,
     canonicalPath: `/flagship/${flg.slug}`,
     useRouteOgImage: true,
