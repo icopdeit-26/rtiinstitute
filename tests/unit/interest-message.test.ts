@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SITE_SETTINGS, withOfficialWhatsapp } from "@/lib/cms/settings";
-import { buildInterestMessage, buildWhatsAppUrl } from "@/lib/utils";
+import { buildInterestMessage, buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/utils";
 
 describe("buildInterestMessage", () => {
   it("names the program or service being viewed", () => {
@@ -31,5 +31,12 @@ describe("official WhatsApp number", () => {
     }
     const other = { ...contact, whatsappNumber: "6281234567890", whatsappDisplay: "wa.me/6281234567890" };
     expect(withOfficialWhatsapp(other)).toEqual(other);
+  });
+});
+
+describe("formatWhatsAppNumber", () => {
+  it("shows the same number the link uses", () => {
+    expect(formatWhatsAppNumber("6287883336017")).toBe("+62 878 8333 6017");
+    expect(formatWhatsAppNumber("0811 1143 989")).toBe("+62 811 1143 989");
   });
 });

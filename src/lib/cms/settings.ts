@@ -119,8 +119,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   },
   contact: {
     consultationPhoneDisplay: "0811 1143 989",
-    whatsappNumber: "628111143989",
-    whatsappDisplay: "wa.me/628111143989",
+    whatsappNumber: "6287883336017",
+    whatsappDisplay: "wa.me/6287883336017",
     email: "learning@rtiinstitute.id",
     address: "Graha Mustika Ratu Lt. 7, Jl. Jend. Gatot Subroto Kav. 74–75, Jakarta Selatan",
     operatingHours: "Senin–Jumat, 08.30–17.30 WIB",

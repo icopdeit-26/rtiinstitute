@@ -39,6 +39,13 @@ export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
   return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }
 
+/** Nomor WhatsApp yang dibaca pengunjung, diturunkan dari nomor yang dipakai tautannya. */
+export function formatWhatsAppNumber(phoneDigits: string): string {
+  const digits = new URL(buildWhatsAppUrl(phoneDigits, "")).pathname.slice(1);
+  const local = digits.startsWith("62") ? digits.slice(2) : digits;
+  return `+62 ${local.match(/^(\d{3})(\d{4})(\d+)$/)?.slice(1).join(" ") ?? local}`;
+}
+
 /** Pesan WhatsApp kontekstual untuk program atau layanan yang sedang dilihat. */
 export function buildInterestMessage(brandName: string, subject?: string | null): string {
   const topic = subject?.replace(/\s+/g, " ").trim().slice(0, 160);

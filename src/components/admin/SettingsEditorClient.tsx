@@ -352,7 +352,7 @@ export function SettingsEditorClient({
                 <input
                   value={contact.whatsappDisplay}
                   onChange={(e) => setContact({ ...contact, whatsappDisplay: e.target.value })}
-                  placeholder="wa.me/628111143989"
+                  placeholder="wa.me/6287883336017"
                   className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-mono font-normal"
                 />
               </label>
