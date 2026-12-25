@@ -22,7 +22,7 @@ describe("buildInterestMessage", () => {
 
 describe("formatWhatsAppNumber", () => {
   it("shows the same number the link uses", () => {
-    expect(formatWhatsAppNumber("6287883336017")).toBe("+62 878 8333 6017");
-    expect(formatWhatsAppNumber("0811 1143 989")).toBe("+62 811 1143 989");
+    expect(formatWhatsAppNumber("6287883336017")).toBe("0878 8333 6017");
+    expect(formatWhatsAppNumber("0811 1143 989")).toBe("0811 1143 989");
   });
 });

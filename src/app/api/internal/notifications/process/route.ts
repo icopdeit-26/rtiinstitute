@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { notificationWorkerAuthorized, processLeadNotifications } from "@/lib/leads/notifications";
+import { getWhatsAppChannel, notificationWorkerAuthorized, processLeadNotifications } from "@/lib/leads/notifications";
 
 const headers = { "Cache-Control": "private, no-store" };
 
@@ -10,11 +10,13 @@ export async function POST(request: Request) {
   }
   const relay = URL.parse(process.env.RTI_NOTIFICATION_WEBHOOK_URL?.trim() ?? "");
   const secret = process.env.RTI_NOTIFICATION_WEBHOOK_SECRET?.trim() ?? "";
-  if (!relay || relay.protocol !== "https:" || relay.username || relay.password || relay.hash || secret.length < 32) {
-    return NextResponse.json({ error: "Relay belum siap" }, { status: 503, headers });
-  }
+  const relayReady = relay && relay.protocol === "https:" && !relay.username && !relay.password && !relay.hash && secret.length >= 32;
   try {
-    const result = await processLeadNotifications({ relay, secret });
+    const whatsapp = await getWhatsAppChannel();
+    if (!relayReady && !whatsapp) {
+      return NextResponse.json({ error: "Kanal notifikasi belum siap" }, { status: 503, headers });
+    }
+    const result = await processLeadNotifications({ relay: relayReady ? { relay, secret } : null, whatsapp });
     return NextResponse.json(result, { headers });
   } catch (error) {
     console.error("Lead notifications failed", { errorType: error instanceof Error ? error.name : "Unknown" });

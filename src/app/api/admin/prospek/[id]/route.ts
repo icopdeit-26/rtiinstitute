@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireAdminPermission } from "@/lib/auth/session";
 import { readJsonBody, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
 import { prisma } from "@/lib/db/prisma";
+import { notifyTeamAfterResponse } from "@/lib/leads/notifications";
 
 const action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("stage"), stage: z.enum([
@@ -64,6 +65,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       });
       return 200;
     }, { isolationLevel: "Serializable" });
+    if (status === 200 && fields.action === "requeue") notifyTeamAfterResponse();
     return status === 200 ? NextResponse.json({ ok: true })
       : NextResponse.json({ error: status === 404 ? "Prospek tidak ditemukan" : "Tindakan tidak lagi tersedia" }, { status });
   } catch (error) {

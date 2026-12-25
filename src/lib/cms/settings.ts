@@ -118,7 +118,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     timezone: "Asia/Jakarta",
   },
   contact: {
-    consultationPhoneDisplay: "0811 1143 989",
+    consultationPhoneDisplay: "0878 8333 6017",
     whatsappNumber: "6287883336017",
     whatsappDisplay: "wa.me/6287883336017",
     email: "learning@rtiinstitute.id",
@@ -194,6 +194,21 @@ export const DEFAULT_HEADER_MENU: NavMenuItem[] = [
   { labelId: "Dokumen", labelEn: "Downloads", href: "/dokumen" },
 ];
 
+/**
+ * Nomor lama RTI diganti pada 25 Des 2026. Baris CMS yang masih menyimpan nilai bawaan lama
+ * dibaca sebagai nomor baru; nomor lain yang diatur admin tidak disentuh.
+ */
+export function retireLegacyContactNumbers(contact: SiteSettings["contact"]): SiteSettings["contact"] {
+  const isLegacy = (value: string) => /^(?:62|0)8111143989$/.test(value.replace(/\D/g, ""));
+  const current = DEFAULT_SITE_SETTINGS.contact;
+  return {
+    ...contact,
+    consultationPhoneDisplay: isLegacy(contact.consultationPhoneDisplay) ? current.consultationPhoneDisplay : contact.consultationPhoneDisplay,
+    whatsappNumber: isLegacy(contact.whatsappNumber) ? current.whatsappNumber : contact.whatsappNumber,
+    whatsappDisplay: contact.whatsappDisplay.includes("628111143989") ? current.whatsappDisplay : contact.whatsappDisplay,
+  };
+}
+
 export const getSiteSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     try {
@@ -216,7 +231,7 @@ export const getSiteSettings = unstable_cache(
       }
       return {
         brand: { ...DEFAULT_SITE_SETTINGS.brand, ...readStoredSiteSetting("brand", map.get("brand")) },
-        contact: { ...DEFAULT_SITE_SETTINGS.contact, ...readStoredSiteSetting("contact", map.get("contact")) },
+        contact: retireLegacyContactNumbers({ ...DEFAULT_SITE_SETTINGS.contact, ...readStoredSiteSetting("contact", map.get("contact")) }),
         theme: { ...DEFAULT_SITE_SETTINGS.theme, ...readStoredSiteSetting("theme", map.get("theme")) },
         pricing,
         pdp: { ...DEFAULT_SITE_SETTINGS.pdp, ...readStoredSiteSetting("pdp", map.get("pdp")) },
@@ -228,7 +243,7 @@ export const getSiteSettings = unstable_cache(
       return DEFAULT_SITE_SETTINGS;
     }
   },
-  ["site-settings"],
+  ["site-settings-v2"],
   { tags: ["settings"], revalidate: 300 }
 );
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { notifyTeamAfterResponse } from "@/lib/leads/notifications";
 import { formError, readPublicForm, savePublicSubmission } from "@/lib/leads/public-submissions";
 
 const TnaGapItemSchema = z.object({
@@ -126,6 +127,7 @@ export async function POST(request: Request) {
         requestedPrograms: data.programs,
       }),
     });
+    notifyTeamAfterResponse();
     return NextResponse.json({
       ok: true, docCode: submission.referenceCode, leadCode: submission.lead.code, submissionId: submission.formRecordId,
     }, { status: 201 });
