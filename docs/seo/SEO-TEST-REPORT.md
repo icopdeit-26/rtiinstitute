@@ -16,9 +16,9 @@ Sisa P2: `/kontak` dan `/privasi` kurang dari 200 kata.
 | Uji | Hasil | Tempat |
 |---|---|---|
 | Unit dan integrasi | 162 lulus | Lokal; CI menjalankan ulang |
-| Playwright (Chromium, Firefox, WebKit) | 32 lulus | CI PR #26 |
-| Typecheck, lint, build, uji produksi, pemulihan database | Lulus | CI PR #26 |
-| Pemindaian rahasia, dependensi, analisis statis, permukaan produksi | Lulus | CI PR #26 |
+| Playwright (Chromium, Firefox, WebKit) | 32 lulus | CI PR #26 dan #27 |
+| Typecheck, lint, build, uji produksi, pemulihan database | Lulus | CI PR #26 dan #27 |
+| Pemindaian rahasia, dependensi, analisis statis, permukaan produksi | Lulus | CI PR #26 dan #27 |
 | Dari `www` ke landing page, kirim konsultasi, prospek tersimpan | Lulus, HTTP 201 | Peramban lokal |
 | Audit terhadap server dengan sitemap mati | Gagal sebagaimana mestinya | Lokal |
 | Dashboard admin tanpa sesi | Dialihkan ke login | Lokal |
@@ -31,6 +31,8 @@ Sisa P2: `/kontak` dan `/privasi` kurang dari 200 kata.
 | Pelatihan ICoFR | 100 | 100 | 100 | 100 | 1,0 s | 0 | 60 ms |
 | Katalog | 98 | 100 | 100 | 100 | 1,7 s | 0 | 160 ms |
 | Program IAC-14 | 98 | 100 | 100 | 100 | 1,5 s | 0 | 150 ms |
+
+Angka di atas berasal dari commit `24be15a`. Pada commit `e672c5a` (PR #27), median kelima halaman 100 di keempat kategori; satu dari tiga pengukuran beranda bernilai 90.
 
 ## PageSpeed Insights, produksi sebelum perubahan
 | Halaman | Performance | LCP | Data pengguna |
