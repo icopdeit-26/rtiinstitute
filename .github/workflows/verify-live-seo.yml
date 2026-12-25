@@ -1,15 +1,52 @@
-name: Verify live SEO
+name: Verify live production
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+    - cron: "37 1,7,13,19 * * *"
+
 permissions:
   contents: read
+
+concurrency:
+  group: rti-production-smoke
+  cancel-in-progress: false
+
 jobs:
+  public-operations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: node scripts/verify-live-operations.mjs
+
   public-seo:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 1,7,13,19 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
       - run: npm run test:seo:live
+
+  dependency-audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 1,7,13,19 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: npm run security:deps
