@@ -539,6 +539,7 @@ export function ProgramExplorerClient({
 
           {/* RIGHT RESULTS COLUMN */}
           <div className="lg:col-span-9">
+            <h2 className="sr-only">Hasil katalog program</h2>
             {/* Results Toolbar */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-slate-600 dark:text-slate-300">

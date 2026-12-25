@@ -341,7 +341,7 @@ export default async function RegulatoryReferencePage() {
                                 href={ref.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
+                                className="inline-flex min-h-6 items-center font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
                               >
                                 {ref.label}
                               </a>
@@ -405,7 +405,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -459,7 +459,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -512,7 +512,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -790,7 +790,7 @@ export default async function RegulatoryReferencePage() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-block text-xs font-bold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                    className="mt-3 inline-flex min-h-6 items-center text-xs font-bold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                   >
                     {item.regulation}
                   </a>
