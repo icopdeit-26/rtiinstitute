@@ -16,6 +16,7 @@ Tidak ada automasi yang menerbitkan konten atau mengubah layanan luar.
 |---|---|---|---|
 | P0 | Search Console, Bing Webmaster, dan kirim sitemap | Pemilik | Akses DNS atau variabel lingkungan |
 | P0 | Selesaikan konflik dan merge PR #23 | Pemilik, Engineering | Persetujuan |
+| P0 | Tutup PR #28 setelah PR #26 dan #27 digabung | Pemilik | Bagian yang berguna sudah ada di PR #27 |
 | P1 | GA4 | Pemilik | ID aliran web |
 | P1 | Tinjau tiga draf ICoFR dan enam landing page baru | Kurikulum | Ahli bernama |
 | P1 | Perbarui regulasi pada 22 program | Kurikulum | |

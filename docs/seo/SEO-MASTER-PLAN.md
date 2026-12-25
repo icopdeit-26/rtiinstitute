@@ -6,7 +6,7 @@ Diperbarui 26 Desember 2026. Dokumen ini menjadi pintu masuk ke seluruh berkas d
 Menjadikan rtiinstitute.id rujukan pembelajaran, pendampingan, dan pengetahuan perbankan Indonesia yang menghasilkan prospek terkualifikasi. Peringkat, trafik, dan kutipan AI adalah hasil di luar kendali kami; yang dikendalikan adalah kualitas teknis, isi, dan pengukurannya.
 
 ## Keadaan sekarang
-| Ukuran | Sebelum | Sesudah PR #26 dan PR P1 |
+| Ukuran | Sebelum | Sesudah PR #26 dan PR #27 |
 |---|---:|---:|
 | Skor terverifikasi dengan kontrol yang sama | 48 | 82,5 |
 | Cakupan verifikasi | 84% | 84,2% |
@@ -26,7 +26,7 @@ Perkiraan awal 82/100 pada penugasan tidak terbukti oleh kontrol yang dipakai di
 | Tahap | Isi | Status |
 |---|---|---|
 | 1. Fondasi teknis | Host kanonis, sitemap, metadata, data terstruktur, gate CI | Selesai di PR #26, menunggu persetujuan |
-| 2. SEO komersial | Landing page, halaman program, CTA | Selesai di PR P1, menunggu persetujuan |
+| 2. SEO komersial | Landing page, halaman program, CTA | Selesai di PR #27, menunggu persetujuan |
 | 3. Otoritas pengetahuan | Klaster ICoFR, peninjau bernama, profil trainer | Draf siap ditinjau; sisanya memerlukan data RTI |
 | 4. AI Search dan akuisisi | GA4, atribusi, baseline kutipan AI | Kode siap; akses BLOCKED |
 | 5. Tata kelola | Dashboard, gate, pemantauan bulanan | Dashboard dan gate selesai |

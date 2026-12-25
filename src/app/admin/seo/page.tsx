@@ -47,7 +47,7 @@ export default async function AdminSeoPage() {
   const report = await getSeoReport({ includeLeads: hasPermission(session.roleCode, "crm:manage") });
   const urls = report.sections.reduce((total, { urls: count }) => total + count, 0);
   const { duplicateTitles, duplicateDescriptions, longTitles } = report.metadata;
-  const leadRows = (rows: Array<{ label: string; total: number; qualified: number }>) => rows.map((row) => [row.label, row.total, row.qualified]);
+  const leadRows = (rows: Array<{ label: string; total: number; quoted: number }>) => rows.map((row) => [row.label, row.total, row.quoted]);
 
   return (
     <div className="space-y-5">
@@ -173,11 +173,11 @@ export default async function AdminSeoPage() {
       </Panel>
 
       {report.leads && (
-        <Panel title={`Pengajuan ${LEAD_WINDOW_DAYS} hari terakhir`} note="Prospek terkualifikasi adalah pengajuan yang sudah melewati tahap Baru dan Dihubungi, tidak termasuk yang batal. Kanal hanya tercatat bila pengunjung menyetujui analitik dan datang lewat tautan ber-UTM.">
+        <Panel title={`Pengajuan ${LEAD_WINDOW_DAYS} hari terakhir`} note="Kolom Penawaran menghitung prospek yang sudah dikirimi penawaran atau lebih jauh. Tahap Memenuhi kriteria tidak dipakai karena TNA dan RFQ masuk ke tahap itu secara otomatis. Kanal hanya tercatat bila pengunjung menyetujui analitik dan datang lewat tautan ber-UTM.">
           <div className="grid gap-6 lg:grid-cols-3">
-            <Table head={["Halaman atau formulir", "Masuk", "Kualifikasi"]} rows={leadRows(report.leads.byForm)} empty="Belum ada pengajuan." />
-            <Table head={["Kanal", "Masuk", "Kualifikasi"]} rows={leadRows(report.leads.byChannel)} empty="Belum ada pengajuan." />
-            <Table head={["Jenis", "Masuk", "Kualifikasi"]} rows={leadRows(report.leads.byKind)} empty="Belum ada pengajuan." />
+            <Table head={["Halaman atau formulir", "Masuk", "Penawaran"]} rows={leadRows(report.leads.byForm)} empty="Belum ada pengajuan." />
+            <Table head={["Kanal", "Masuk", "Penawaran"]} rows={leadRows(report.leads.byChannel)} empty="Belum ada pengajuan." />
+            <Table head={["Jenis", "Masuk", "Penawaran"]} rows={leadRows(report.leads.byKind)} empty="Belum ada pengajuan." />
           </div>
         </Panel>
       )}

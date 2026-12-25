@@ -11,7 +11,9 @@ export const sentence = (text: string) => {
 export function joinId(items: string[], conjunction = "dan"): string {
   if (items.length < 2) return items[0] ?? "";
   if (items.length === 2) return `${items[0]} ${conjunction} ${items[1]}`;
-  return `${items.slice(0, -1).join(", ")}, ${conjunction} ${items.at(-1)}`;
+  // Butir yang sudah memuat koma dipisahkan titik koma agar batasnya tetap jelas.
+  const separator = items.some((item) => item.includes(",")) ? "; " : ", ";
+  return `${items.slice(0, -1).join(separator)}${separator}${conjunction} ${items.at(-1)}`;
 }
 
 export function durationText(days: number): string {
@@ -61,7 +63,7 @@ export function programFaqs(program: {
     }] : []),
     ...(program.regulatoryRelevance.trim() ? [{
       question: `Regulasi atau standar apa yang menjadi acuan ${title}?`,
-      answer: `Acuan utamanya ${sentence(program.regulatoryRelevance)} Kami menyesuaikan materi dengan ketentuan yang berlaku saat kelas dilaksanakan; naskah resmi tetap menjadi rujukan akhir.`,
+      answer: `Katalog program ini mencantumkan ${sentence(program.regulatoryRelevance)} Kami menyesuaikan materi dengan ketentuan yang berlaku saat kelas dilaksanakan; naskah resmi tetap menjadi rujukan akhir.`,
     }] : []),
     ...(program.nextProgram ? [{
       question: `Apa program lanjutan setelah ${title}?`,
@@ -70,8 +72,12 @@ export function programFaqs(program: {
   ];
 }
 
-/** Huruf awal dikecilkan di tengah kalimat, kecuali untuk singkatan dan istilah seperti "POJK" atau "KRI". */
-function lowerFirst(text: string): string {
+const PROPER_NOUN = /^(Basel|Excel|Permendagri|Perpres|Power|Python|Tableau)\b/;
+
+/** Huruf awal dikecilkan di tengah kalimat, kecuali singkatan, nama produk, dan istilah seperti "Business Impact Analysis". */
+export function lowerFirst(text: string): string {
   const clean = text.trim();
-  return /^[A-Z][a-z]/.test(clean) ? clean[0].toLowerCase() + clean.slice(1) : clean;
+  const [first = "", second = ""] = clean.split(/\s+/);
+  const keep = /^.[^a-z]/.test(first) || /[A-Z]/.test(first.slice(1)) || /^[A-Z][a-z]/.test(second) || PROPER_NOUN.test(clean);
+  return keep ? clean : clean.charAt(0).toLowerCase() + clean.slice(1);
 }

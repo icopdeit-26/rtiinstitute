@@ -31,5 +31,5 @@ Urutan pengisian silabus: IAC-14 sampai IAC-18, GRC-C08, GRC-C12, GRC-C19, SBC-0
 |---|---|---|
 | 8 segmen institusi | Draf. Bank Syariah, BPR, dan BUMN paling dekat dengan kata kunci P0 | Pemilik |
 | `/privasi` | Belum merinci jenis data, pihak penerima, dan transfer | Legal dan DPO |
-| `/layanan/pendampingan-sria` | Tidak ada program SRIA khusus di katalog; halaman menautkan program syariah terkait | Kurikulum |
+| `/layanan/pendampingan-sria` | Tidak ada program SRIA khusus di katalog; halaman menautkan program syariah terkait. Pastikan layanan ini memang ditawarkan | Kurikulum |
 | Studi kasus | Memerlukan izin klien atau anonimisasi | Pemilik |

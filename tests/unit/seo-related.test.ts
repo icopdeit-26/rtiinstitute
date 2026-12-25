@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { INSIGHT_DRAFTS } from "@/data/insight-drafts";
 import { getPublishedInsightBySlug, INSIGHT_ARTICLES_2027 } from "@/data/insights-2027";
 import { duplicateGroups, integrationStatus, reviewDueAt } from "@/lib/seo/admin-report";
-import { programFaqs } from "@/lib/seo/program-copy";
+import { joinId, lowerFirst, programFaqs } from "@/lib/seo/program-copy";
 import { articlesForProgram, programCodesForArticle, relatedArticles, strategicPagesForArticle, strategicPagesForProgram } from "@/lib/seo/related";
 
 describe("related content", () => {
@@ -34,6 +34,12 @@ describe("program FAQ", () => {
     expect(faqs).toHaveLength(5);
     expect(faqs[1].answer).toBe("Selama 2 hari, peserta membahas konsep dan KRI. Studi kasusnya: pemantauan override.");
     expect(faqs[4].answer).toContain("Continuous Control Monitoring (IAC-13)");
+  });
+
+  it("keeps product names, abbreviations and formal terms capitalised", () => {
+    for (const term of ["VaR & sensitivitas", "PivotTable", "Power BI", "Permendagri 79/2022", "Business Impact Analysis", "POJK 12/2024"]) expect(lowerFirst(term)).toBe(term);
+    expect(lowerFirst("Pemantauan KRI harian")).toBe("pemantauan KRI harian");
+    expect(joinId(["kredit, pasar", "RCSA", "ICAAP"])).toBe("kredit, pasar; RCSA; dan ICAAP");
   });
 
   it("omits questions the catalog cannot answer", () => {

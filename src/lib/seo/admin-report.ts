@@ -105,13 +105,13 @@ export async function getSeoReport(options: { includeLeads: boolean }) {
 }
 
 async function getLeadReport(since: Date) {
-  type Row = { label: string; total: bigint; qualified: bigint };
+  type Row = { label: string; total: bigint; quoted: bigint };
   // Kolom yang dipilih hanya sumber dan tahap; tidak ada data pribadi yang dibaca untuk laporan ini.
   const [byForm, byChannel, byKind] = await Promise.all([
     prisma.$queryRaw<Row[]>`
       SELECT COALESCE(NULLIF(left(form."gapsJson"->>'formSource', 64), ''), lower(NULLIF(left(form."gapsJson"->>'requestOrigin', 64), '')), lower(submission.kind::text)) AS label,
         COUNT(DISTINCT lead.id) AS total,
-        COUNT(DISTINCT lead.id) FILTER (WHERE lead.stage::text NOT IN ('NEW', 'CONTACTED', 'LOST')) AS qualified
+        COUNT(DISTINCT lead.id) FILTER (WHERE lead.stage::text IN ('QUOTE_SENT', 'NEGOTIATION', 'WON', 'DELIVERED', 'RENEWAL_UPSELL')) AS quoted
       FROM "PublicLeadSubmission" submission
       JOIN "Lead" lead ON lead.id = submission."leadId"
       LEFT JOIN "TnaSubmission" form ON form.id = submission."formRecordId"
@@ -121,17 +121,17 @@ async function getLeadReport(since: Date) {
       SELECT COALESCE(NULLIF(lower(left(btrim(lead."utmJson"->>'utm_source'), 40)), '')
           || COALESCE(' / ' || NULLIF(lower(left(btrim(lead."utmJson"->>'utm_medium'), 40)), ''), ''), 'tanpa UTM') AS label,
         COUNT(*) AS total,
-        COUNT(*) FILTER (WHERE lead.stage::text NOT IN ('NEW', 'CONTACTED', 'LOST')) AS qualified
+        COUNT(*) FILTER (WHERE lead.stage::text IN ('QUOTE_SENT', 'NEGOTIATION', 'WON', 'DELIVERED', 'RENEWAL_UPSELL')) AS quoted
       FROM "PublicLeadSubmission" submission JOIN "Lead" lead ON lead.id = submission."leadId"
       WHERE lead."deletedAt" IS NULL AND submission."createdAt" >= ${since}
       GROUP BY 1 ORDER BY total DESC, label LIMIT 10`,
     prisma.$queryRaw<Row[]>`
       SELECT submission.kind::text AS label, COUNT(*) AS total,
-        COUNT(*) FILTER (WHERE lead.stage::text NOT IN ('NEW', 'CONTACTED', 'LOST')) AS qualified
+        COUNT(*) FILTER (WHERE lead.stage::text IN ('QUOTE_SENT', 'NEGOTIATION', 'WON', 'DELIVERED', 'RENEWAL_UPSELL')) AS quoted
       FROM "PublicLeadSubmission" submission JOIN "Lead" lead ON lead.id = submission."leadId"
       WHERE lead."deletedAt" IS NULL AND submission."createdAt" >= ${since}
       GROUP BY 1 ORDER BY total DESC, label`,
   ]);
-  const clean = (rows: Row[]) => rows.map(({ label, total, qualified }) => ({ label, total: Number(total), qualified: Number(qualified) }));
+  const clean = (rows: Row[]) => rows.map(({ label, total, quoted }) => ({ label, total: Number(total), quoted: Number(quoted) }));
   return { byForm: clean(byForm), byChannel: clean(byChannel), byKind: clean(byKind) };
 }

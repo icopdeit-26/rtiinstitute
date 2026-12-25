@@ -863,7 +863,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     keywords: ["pendampingan SRIA", "shariah restricted investment account", "POJK 4 2026", "PADK 14 2026", "produk investasi perbankan syariah"],
     h1: "Pendampingan SRIA: menyiapkan bank syariah menawarkan produk investasi terikat",
     lead:
-      "SRIA memisahkan dana investasi dari simpanan, dan risikonya ditanggung nasabah investor. Karena itu, tata kelola, penilaian investor, dan pengungkapannya berbeda dari produk pendanaan biasa. Kami membantu tim memetakan kesenjangan dan menyiapkan dokumennya.",
+      "SRIA memisahkan dana investasi dari simpanan, dan risiko investasinya ditanggung nasabah investor. Karena itu, tata kelola, penilaian investor, dan pengungkapannya berbeda dari produk pendanaan biasa. Kami membantu tim memetakan kesenjangan dan menyiapkan dokumennya.",
     problemsTitle: "Pekerjaan yang biasanya belum siap",
     problems: [
       { title: "Struktur pengambilan keputusan", text: "Komite investasi harus terpisah dari komite pembiayaan, sementara orang dan kewenangannya sering masih sama." },
@@ -886,7 +886,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
       },
       {
         name: "PADK 14 Tahun 2026",
-        note: "Tata kelola dan manajemen risiko produk investasi, termasuk komite investasi (Pasal 6), IDD (Pasal 12), LPP (Pasal 22), dan penyesuaian kebijakan dalam enam bulan (Pasal 26).",
+        note: "Tata kelola dan manajemen risiko produk investasi, termasuk komite investasi (Pasal 6), IDD (Pasal 12), dan LPP (Pasal 22). Berlaku sejak 28 Oktober 2026; bank menyesuaikan kebijakan dan prosedurnya paling lambat enam bulan sejak tanggal itu, dan produk hanya boleh dipasarkan kembali setelah penyesuaian selesai (Pasal 26).",
         url: "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-14-Tahun-2026-Tata-Kelola-dan-Manajemen-Risiko-dalam-Penyelenggaraan-Produk-Investasi-Perbankan-Syariah/Salinan%20PADK%20Nomor%2014%20Tahun%202026.pdf",
       },
       {
@@ -898,7 +898,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     programCodes: ["ISB-04", "ISB-06", "ISB-07", "ISB-08", "ISB-09", "ISB-10"],
     insightSlugs: [],
     faqs: [
-      { question: "Apa bedanya SRIA dengan deposito syariah?", answer: "Deposito adalah simpanan. SRIA adalah investasi terikat: dana disalurkan ke aset yang ditentukan, dan risikonya ditanggung nasabah investor, bukan bank. Karena itu produk ini tidak boleh dipasarkan sebagai simpanan." },
+      { question: "Apa bedanya SRIA dengan deposito syariah?", answer: "Deposito adalah simpanan. SRIA adalah investasi terikat: dana disalurkan ke aset yang ditentukan, dan risiko investasinya ditanggung nasabah investor. Bank tetap bertanggung jawab atas kerugian akibat kesalahan, kelalaian, atau pelanggaran akad oleh pihaknya (Pasal 20 PADK 14/2026). Karena itu produk ini tidak boleh dipasarkan sebagai simpanan." },
       { question: "Siapa yang boleh ditawari?", answer: "PADK 14/2026 membatasi penawaran kepada nasabah yang diklasifikasikan sebagai investor sophisticated setelah penilaian pengetahuan, pengalaman, dan kapasitas keuangan." },
       { question: "Apakah RTI mengurus izin produk ke OJK?", answer: "Tidak. Pengajuan dilakukan bank. Kami membantu menyiapkan bahan pendukung dan memeriksa kelengkapannya terhadap ketentuan." },
       { question: "Apakah pendapat DPS tetap diperlukan?", answer: "Ya. Kesesuaian syariah berada dalam kewenangan DPS bank dan fatwa DSN-MUI. Draf yang kami siapkan selalu menunggu tinjauan DPS." },

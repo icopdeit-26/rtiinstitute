@@ -62,7 +62,7 @@ export default async function EditorialPolicyPage() {
           <Breadcrumbs items={[{ label: "Kebijakan Editorial" }]} />
           <h1 className="text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">Kebijakan editorial dan koreksi</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-            Halaman ini menjelaskan bagaimana {settings.brand.name} menyusun artikel dan halaman program, serta cara melaporkan isi yang keliru. Alur peninjauan berlaku untuk artikel baru dan pembaruan sejak kebijakan ini terbit.
+            Halaman ini menjelaskan bagaimana {settings.brand.name} menyusun artikel dan halaman program, serta cara melaporkan isi yang keliru. Alur peninjauan di bawah berlaku untuk artikel yang terbit atau diperbarui setelah kebijakan ini. Isi yang terbit sebelumnya belum semuanya melewati seluruh tahap.
           </p>
         </div>
       </section>

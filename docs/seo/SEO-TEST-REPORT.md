@@ -3,7 +3,7 @@
 Tanggal 25-26 Desember 2026.
 
 ## Perayapan penuh
-| | Sebelum | PR #26 | PR P1 |
+| | Sebelum | PR #26 | PR #27 |
 |---|---:|---:|---:|
 | Halaman dapat diindeks | 416 | 416 | 423 |
 | P0 | 1 | 0 | 0 |
@@ -15,11 +15,12 @@ Sisa P2: `/kontak` dan `/privasi` kurang dari 200 kata.
 ## Pengujian lain
 | Uji | Hasil | Tempat |
 |---|---|---|
-| Unit dan integrasi | 159 lulus | Lokal; CI menjalankan ulang |
+| Unit dan integrasi | 162 lulus | Lokal; CI menjalankan ulang |
 | Playwright (Chromium, Firefox, WebKit) | 32 lulus | CI PR #26 |
 | Typecheck, lint, build, uji produksi, pemulihan database | Lulus | CI PR #26 |
 | Pemindaian rahasia, dependensi, analisis statis, permukaan produksi | Lulus | CI PR #26 |
 | Dari `www` ke landing page, kirim konsultasi, prospek tersimpan | Lulus, HTTP 201 | Peramban lokal |
+| Audit terhadap server dengan sitemap mati | Gagal sebagaimana mestinya | Lokal |
 | Dashboard admin tanpa sesi | Dialihkan ke login | Lokal |
 
 ## Lighthouse mobile, laboratorium (CI PR #26, median tiga kali)
@@ -43,6 +44,9 @@ Sisa P2: `/kontak` dan `/privasi` kurang dari 200 kata.
 | Teks yang sama di lebih dari separuh halaman, median | 46% | 35% |
 | Teks khas, median | 24% | 31% |
 | Kemiripan pasangan tertinggi | 0,65 | 0,57 |
+
+## Review independen
+Seorang peninjau terpisah membaca diff kedua PR tanpa ikut menulisnya. Tidak ada temuan kritis atau tinggi; lima sedang dan enam rendah. Sepuluh sudah diperbaiki dan diuji ulang. Satu diperbaiki sebagian: rujukan regulasi IAC-14 di database masih perlu dilengkapi editor. Peninjau tidak memeriksa produksi, isi asli regulasi, maupun login secara langsung.
 
 ## Batasan
 Lingkungan lokal memakai klien Prisma tanpa mesin native dan paket `xlsx` versi lama karena unduhannya tidak dapat diakses. CI memakai dependensi yang sebenarnya.
