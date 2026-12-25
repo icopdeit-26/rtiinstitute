@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DEFAULT_SITE_SETTINGS, withOfficialWhatsapp } from "@/lib/cms/settings";
 import { buildInterestMessage, buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/utils";
 
 describe("buildInterestMessage", () => {
@@ -17,6 +18,19 @@ describe("buildInterestMessage", () => {
     const url = new URL(buildWhatsAppUrl("0811 1143 989", buildInterestMessage("RTI Institute", "CASA & Funding")));
     expect(url.pathname).toBe("/628111143989");
     expect(url.searchParams.get("text")).toContain("CASA & Funding");
+  });
+});
+
+describe("official WhatsApp number", () => {
+  const { contact } = DEFAULT_SITE_SETTINGS;
+
+  it("replaces only the retired number stored in the CMS", () => {
+    for (const whatsappNumber of ["628111143989", "0811 1143 989", "+62 811-1143-989"]) {
+      expect(withOfficialWhatsapp({ ...contact, whatsappNumber, whatsappDisplay: "wa.me/628111143989", email: "a@b.id" }))
+        .toMatchObject({ whatsappNumber: "6287883336017", whatsappDisplay: "wa.me/6287883336017", email: "a@b.id" });
+    }
+    const other = { ...contact, whatsappNumber: "6281234567890", whatsappDisplay: "wa.me/6281234567890" };
+    expect(withOfficialWhatsapp(other)).toEqual(other);
   });
 });
 

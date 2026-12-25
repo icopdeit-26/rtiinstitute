@@ -20,5 +20,5 @@ Prasyarat T-01 sampai T-14: build produksi, PostgreSQL 16 atau 17 dengan katalog
 | T-14 | WS14 | RBAC tujuh peran | `test:production` | Akses sesuai peran | PASS |
 | T-15 | WS17 | Formulir di produksi | Kirim satu konsultasi nyata | Muncul di Admin > Prospek dan notifikasi terkirim | NOT VERIFIED |
 | T-16 | WS17 | Reset kata sandi dan SMTP produksi | Minta tautan, buka, masuk dengan MFA | Berhasil | NOT VERIFIED |
-| T-17 | WS05 | Googlebot asli | URL Inspection | Halaman dapat diambil | BLOCKED |
+| T-17 | WS05 | Googlebot asli | URL Inspection | Halaman dapat diambil | PASS untuk beranda |
 | T-18 | WS10 | Peristiwa di GA4 | DebugView | Peristiwa diterima | BLOCKED |

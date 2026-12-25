@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_SITE_SETTINGS, retireLegacyContactNumbers } from "@/lib/cms/settings";
+import { DEFAULT_SITE_SETTINGS, withOfficialWhatsapp } from "@/lib/cms/settings";
 import { getWhatsAppConfig, sendLeadWhatsApp } from "@/lib/leads/whatsapp";
 
 const environment = { RTI_WHATSAPP_ACCESS_TOKEN: "t".repeat(40), RTI_WHATSAPP_PHONE_NUMBER_ID: "106540352242922" };
@@ -37,15 +37,15 @@ describe("WhatsApp lead notification", () => {
   });
 });
 
-describe("retireLegacyContactNumbers", () => {
+describe("withOfficialWhatsapp", () => {
   const contact = DEFAULT_SITE_SETTINGS.contact;
   it("replaces the stored legacy numbers", () => {
-    expect(retireLegacyContactNumbers({
+    expect(withOfficialWhatsapp({
       ...contact, consultationPhoneDisplay: "0811 1143 989", whatsappNumber: "628111143989", whatsappDisplay: "wa.me/628111143989",
     })).toMatchObject({ consultationPhoneDisplay: "0878 8333 6017", whatsappNumber: "6287883336017", whatsappDisplay: "wa.me/6287883336017" });
   });
   it("keeps any other number chosen in the CMS", () => {
     const custom = { ...contact, consultationPhoneDisplay: "021 555 0100", whatsappNumber: "628120000000", whatsappDisplay: "wa.me/628120000000" };
-    expect(retireLegacyContactNumbers(custom)).toEqual(custom);
+    expect(withOfficialWhatsapp(custom)).toEqual(custom);
   });
 });
