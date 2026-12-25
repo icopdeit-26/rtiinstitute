@@ -23,11 +23,13 @@ const formatLabels: Record<PricingFormat, string> = {
   WEBINAR: "Webinar",
 };
 
-export function BreakevenCalculator({ tiers, initialTierKey = "I2", disclaimer, compact = false }: {
+export function BreakevenCalculator({ tiers, initialTierKey = "I2", disclaimer, compact = false, headingLevel: Heading = "h3" }: {
   tiers: CalculatorOption[];
   initialTierKey?: string;
   disclaimer: string;
   compact?: boolean;
+  /** Sesuaikan dengan heading di atasnya agar tingkat heading tidak melompat. */
+  headingLevel?: "h2" | "h3";
 }) {
   const { canViewPrices, priceMode } = useApp();
   const id = useId();
@@ -51,9 +53,9 @@ export function BreakevenCalculator({ tiers, initialTierKey = "I2", disclaimer, 
         <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--royal)]/12 text-[var(--royal)]">
           <Calculator className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h3 id={`${id}-title`} className="font-sans font-bold">
+        <Heading id={`${id}-title`} className="font-sans font-bold">
           {formats.length > 1 ? "Kalkulator In-House vs Kelas Publik" : "Kalkulator Investasi"}
-        </h3>
+        </Heading>
       </div>
 
       <div className={`mt-5 grid gap-4 ${compact ? "" : "md:grid-cols-2"}`}>

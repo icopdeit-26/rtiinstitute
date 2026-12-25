@@ -11,7 +11,24 @@ const MAX_REQUEST_BYTES = 1024 * 1024;
 const MAX_UPLOAD_BYTES = 26 * 1024 * 1024;
 const UPLOAD_ROUTE = /^\/api\/admin\/(?:import\/excel|training-kits\/[^/]+\/assets)\/?$/;
 
+/**
+ * Situs hanya dilayani dari origin kanonis. Pengunjung www dialihkan karena formulir dari host lain
+ * ditolak pemeriksaan asal permintaan, dan isi yang sama tidak boleh terindeks di dua host.
+ */
+function canonicalHostRedirect(request: NextRequest): NextResponse | null {
+  if (process.env.NODE_ENV !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const canonical = process.env.NEXT_PUBLIC_SITE_URL && URL.parse(process.env.NEXT_PUBLIC_SITE_URL);
+  if (!canonical) return null;
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim().toLowerCase();
+  if (host.replace(/:\d+$/, "") !== `www.${canonical.hostname}`) return null;
+  const { pathname, search } = request.nextUrl;
+  // no-store: bila CDN menyimpan respons ini tanpa membedakan host, pengunjung host kanonis ikut berputar.
+  return NextResponse.redirect(canonical.origin + pathname + search, { status: 301, headers: { "Cache-Control": "private, no-store" } });
+}
+
 export async function proxy(request: NextRequest) {
+  const canonicalRedirect = canonicalHostRedirect(request);
+  if (canonicalRedirect) return canonicalRedirect;
   const { pathname, search, searchParams } = request.nextUrl;
   let decodedPath: string;
   try {
@@ -58,7 +75,7 @@ export async function proxy(request: NextRequest) {
   }
 
   if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/_next/") ||
-      pathname.startsWith("/downloads/") ||
+      pathname.startsWith("/downloads/") || pathname.startsWith("/sitemaps/") ||
       ["/robots.txt", "/sitemap.xml", "/icon.png", "/manifest.webmanifest", "/llms.txt", "/index.md", "/.well-known/mcp/server-card.json"].includes(pathname) ||
       /\/(?:opengraph|twitter)-image(?:-[a-z0-9]+)?$/i.test(pathname)) {
     return NextResponse.next();

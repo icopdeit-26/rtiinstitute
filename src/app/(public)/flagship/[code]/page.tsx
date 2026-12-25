@@ -2,6 +2,7 @@ import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 import { ArrowRight, CheckCircle2, Download, Layers, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings, getPricingRulesConfig } from "@/lib/cms/settings";
@@ -9,6 +10,7 @@ import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { projectPrice } from "@/lib/pricing/visibility";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { sentence } from "@/lib/seo/program-copy";
 import {
   buildBreadcrumbJsonLd,
   buildCourseJsonLd,
@@ -41,7 +43,7 @@ export async function generateMetadata({
   }
   return buildPageMetadata({
     title: `${flg.titleId}: Flagship`,
-    description: `${flg.taglineId} Durasi ${flg.durationLabel} · Learning Journey 4 Tahap (Diagnose, Learn, Apply, Review) & Opsi Investasi A/B/C.`,
+    description: `${sentence(flg.taglineId)} Durasi ${flg.durationLabel} · Learning Journey 4 Tahap (Diagnose, Learn, Apply, Review) & Opsi Investasi A/B/C.`,
     canonicalPath: `/flagship/${flg.slug}`,
     useRouteOgImage: true,
     keywords: [
@@ -86,6 +88,10 @@ export default async function FlagshipDetailPage({
     return await checkSlugRedirectOrNotFound(`/flagship/${code}`);
   }
 
+  if (code !== flg.slug) permanentRedirect(`/flagship/${flg.slug}`);
+
+  // Flagship dapat berjudul sama dengan program inti di katalog.
+  const heading = flg.programs.some(({ program }) => program.titleId === flg.titleId) ? `${flg.titleId}: Program Flagship` : flg.titleId;
   const extraMeta = FLAGSHIP_EXTRA_META.find((m) => m.code === flg.code);
   const mode = await getPublicPriceMode(settings.pricing);
 
@@ -185,7 +191,7 @@ export default async function FlagshipDetailPage({
               {flg.durationLabel} · {flg.format}
             </span>
           </div>
-          <h1 className="mt-4 max-w-4xl text-3xl font-bold text-white sm:text-4xl">{flg.titleId}</h1>
+          <h1 className="mt-4 max-w-4xl text-3xl font-bold text-white sm:text-4xl">{heading}</h1>
           <p className="mt-3 max-w-3xl text-base text-white/90">{flg.taglineId}</p>
           <p className="mt-4 text-xs text-white/75">
             <strong>Target Peserta:</strong> {flg.target}
