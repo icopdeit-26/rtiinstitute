@@ -94,14 +94,14 @@ export default async function TrainerStandardsPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/tna?tab=rfq"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0B1F3A] px-5 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 <ClipboardList className="h-4 w-4" />
                 Minta Profil &amp; Opsi CV Trainer (RFQ)
               </Link>
               <Link
                 href="/tentang"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
                 Pelajari Metodologi &amp; Tata Kelola RTI
               </Link>
@@ -113,7 +113,7 @@ export default async function TrainerStandardsPage() {
       <section className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* 4-Step Vetting Process */}
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
             PROSES KURASI FASILITATOR
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">

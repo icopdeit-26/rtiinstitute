@@ -1,0 +1,104 @@
+name: UI acceptance
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: rti_ci
+          POSTGRES_PASSWORD: rti_ci_ephemeral
+          POSTGRES_DB: rti_verify
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rti_ci -d rti_verify"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://rti_ci:rti_ci_ephemeral@127.0.0.1:5432/rti_verify
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SITE_URL: https://localhost:3443
+      RTI_PUBLIC_INDEXING: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          check-latest: true
+          cache: npm
+      - run: npm ci --ignore-scripts --engine-strict
+      - run: npm run db:generate
+      - run: npm run db:deploy
+      - run: npm run db:initialize
+        env:
+          RTI_APPROVE_INITIAL_CATALOG: "1"
+      - run: npm run build
+      - name: Install browsers
+        working-directory: tests/e2e
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Start production server behind a test HTTPS ingress
+        run: |
+          umask 077
+          for name in TOTP_ENCRYPTION_KEY PRICE_ACCESS_SECRET AUTH_RATE_LIMIT_SECRET RTI_INGRESS_SHARED_SECRET RTI_NOTIFICATION_WEBHOOK_SECRET RTI_NOTIFICATION_WORKER_TOKEN; do
+            value=$(openssl rand -hex 32)
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+            export "$name=$value"
+          done
+          export RTI_TRUST_IP_HEADER=x-rti-client-ip RTI_NOTIFICATION_WEBHOOK_URL=https://relay.example.invalid/ui
+          mkdir -m 700 "$RUNNER_TEMP/private"
+          export RTI_ADMIN_EMAIL=ui-admin@example.invalid RTI_ADMIN_NAME="UI Acceptance" RTI_ADMIN_ROLE=SUPER_ADMIN
+          export RTI_ADMIN_PASSWORD=$(openssl rand -hex 24) RTI_ADMIN_ENROLLMENT_FILE="$RUNNER_TEMP/private/factor.txt"
+          echo "::add-mask::$RTI_ADMIN_PASSWORD"
+          for name in RTI_ADMIN_EMAIL RTI_ADMIN_PASSWORD RTI_ADMIN_ENROLLMENT_FILE; do echo "$name=${!name}" >> "$GITHUB_ENV"; done
+          npm run db:provision-admin
+          export E2E_CERT="$RUNNER_TEMP/private/cert.pem" E2E_KEY="$RUNNER_TEMP/private/key.pem"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=localhost -addext subjectAltName=DNS:localhost -keyout "$E2E_KEY" -out "$E2E_CERT" 2>/dev/null
+          nohup npm start > "$RUNNER_TEMP/next.log" 2>&1 &
+          nohup node tests/e2e/https-ingress.mjs > "$RUNNER_TEMP/ingress.log" 2>&1 &
+          for attempt in $(seq 60); do curl -ksf -o /dev/null https://localhost:3443/ && exit 0; sleep 1; done
+          tail -50 "$RUNNER_TEMP/next.log"; exit 1
+      - name: Browser acceptance
+        working-directory: tests/e2e
+        run: npx playwright test
+      - name: Lighthouse (laboratory, mobile)
+        if: always()
+        run: |
+          mkdir -p tests/e2e/lighthouse
+          for route in "" program kontak; do
+            for run in 1 2 3; do
+              npx --yes lighthouse@13.9.1 "https://localhost:3443/$route" --quiet --output=json --output-path="tests/e2e/lighthouse/${route:-home}.$run.json" --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors" || true
+            done
+          done
+          node tests/e2e/lighthouse-summary.mjs tests/e2e/lighthouse
+      - name: Server log
+        if: always()
+        run: tail -80 "$RUNNER_TEMP/next.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: ui-acceptance
+          path: |
+            tests/e2e/report
+            tests/e2e/shots
+            tests/e2e/lighthouse
+          retention-days: 14

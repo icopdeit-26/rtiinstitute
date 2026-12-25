@@ -76,7 +76,7 @@ export function AcquisitionFlowSection() {
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B1F3A] text-[#E2C78E]">
                           <Icon className="h-4.5 w-4.5" />
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-[#A8843E]">
+                        <span className="font-mono text-[11px] font-bold text-[var(--gold-ink)]">
                           LANGKAH {step.no}
                         </span>
                       </div>
@@ -220,7 +220,7 @@ export function CompetencyVisualSection({ academies }: { academies: AcademyBarDT
           <div className="rti-card flex flex-col justify-between p-6 lg:col-span-6">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                   INFOGRAFIS · 4 LEVEL KOMPETENSI
                 </span>
                 <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
@@ -270,7 +270,7 @@ export function CompetencyVisualSection({ academies }: { academies: AcademyBarDT
           <div className="rti-card flex flex-col justify-between p-6 lg:col-span-6">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                   INFOGRAFIS · DISTRIBUSI 306 PROGRAM
                 </span>
                 <Link
@@ -402,7 +402,7 @@ export function PricingComparisonInfographic() {
               </h3>
               <p
                 className="mt-1 font-editorial text-xl font-semibold"
-                style={{ color: opt.featured ? "#A8843E" : opt.accent }}
+                style={{ color: opt.featured ? "var(--gold-ink)" : opt.accent }}
               >
                 {opt.highlight}
               </p>

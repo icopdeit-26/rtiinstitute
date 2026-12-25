@@ -39,12 +39,12 @@ function getCategoryPillStyle(academyCode: string): {
     case "GRC":
     case "IAC":
     case "SBC":
-      return { bg: "bg-[#FEF7E6] text-[#9A6E18]", text: "#9A6E18", icon: ShieldCheck };
+      return { bg: "bg-[#FEF7E6] text-[#7E5F22]", text: "#9A6E18", icon: ShieldCheck };
     case "DTC":
       return { bg: "bg-[#EBF2FF] text-[#1A4B8C]", text: "#1A4B8C", icon: Laptop };
     case "LHP":
     case "CXS":
-      return { bg: "bg-[#FEF6E8] text-[#9A6E18]", text: "#9A6E18", icon: Users };
+      return { bg: "bg-[#FEF6E8] text-[#7E5F22]", text: "#9A6E18", icon: Users };
     default:
       return { bg: "bg-[#EDF4FF] text-[#173A6E]", text: "#173A6E", icon: Landmark };
   }

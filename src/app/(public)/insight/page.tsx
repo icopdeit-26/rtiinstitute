@@ -102,7 +102,7 @@ export default async function InsightCenterPage({
                 href="/regulasi"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 py-2.5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
-                <Radar className="h-4 w-4 text-[#A8843E]" />
+                <Radar className="h-4 w-4 text-[var(--gold-ink)]" />
                 Radar Regulasi 2027
               </Link>
               <Link
@@ -201,7 +201,7 @@ export default async function InsightCenterPage({
             </p>
           </Link>
           <Link href="/pathway" className="rti-card rti-card-hover p-5">
-            <Sparkles className="h-5 w-5 text-[#A8843E]" />
+            <Sparkles className="h-5 w-5 text-[var(--gold-ink)]" />
             <h3 className="mt-2.5 text-sm font-bold text-[var(--text-primary)]">
               Matriks Kompetensi 13 Fungsi × 4 Level
             </h3>

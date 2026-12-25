@@ -199,12 +199,12 @@ export default async function PricingPage() {
               </p>
             </div>
             <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--card-bg)] px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0B1F3A] dark:text-[#E2C78E]">
-              <MapPin className="h-3.5 w-3.5 text-[#A8843E]" />
+              <MapPin className="h-3.5 w-3.5 text-[var(--gold-ink)]" />
               Basis Wilayah: Jakarta &amp; Sekitarnya
             </span>
           </div>
 
-          <div className="mt-4 overflow-x-auto rti-card">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto rti-card">
             <table className="w-full min-w-[620px] border-collapse text-left text-xs sm:text-sm">
               <thead className="bg-[var(--surface-muted)] text-[var(--text-secondary)]">
                 <tr>
@@ -437,7 +437,7 @@ export default async function PricingPage() {
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
               1 kredit = 1 kelas in-house 1 hari Basic/Intermediate (maks. 30 peserta). Program multi-hari dikonversi secara transparan:
             </p>
-            <div className="mt-3 overflow-x-auto">
+            <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-3 overflow-x-auto">
               <table className="w-full border-collapse text-xs">
                 <thead className="bg-[var(--surface-muted)]">
                   <tr>
@@ -509,7 +509,7 @@ export default async function PricingPage() {
         {mode === "exact" && <div className="mt-10 rti-card p-6">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 CONTOH ALOKASI 1 TAHUN ANGGARAN
               </span>
               <h3 className="mt-1 font-sans text-lg font-bold text-[var(--text-primary)]">
@@ -520,7 +520,7 @@ export default async function PricingPage() {
               Nilai Pay per Class Rp 649 jt → Paket Rp 565 jt (Hemat Rp 84 jt / ±13%)
             </span>
           </div>
-          <div className="mt-4 overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left text-xs">
               <thead className="bg-[var(--surface-muted)]">
                 <tr>
@@ -649,7 +649,7 @@ export default async function PricingPage() {
               <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 Harga katalog RTI Institute berada di sekitar titik tengah rentang pasar — di atas pelatihan umum namun jauh di bawah program eksekutif internasional, dengan kustomisasi studi kasus setiap bank.
               </p>
-              <div className="mt-3 max-h-72 overflow-y-auto overflow-x-auto">
+              <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-3 max-h-72 overflow-y-auto overflow-x-auto">
                 <table className="w-full border-collapse text-left text-[11.5px]">
                   <thead className="sticky top-0 bg-[var(--surface-muted)]">
                     <tr>

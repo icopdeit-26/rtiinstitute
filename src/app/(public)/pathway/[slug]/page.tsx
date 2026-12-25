@@ -97,7 +97,7 @@ export default async function PathwayPage({
     <div>
       <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section
-        className="py-12 text-white"
+        className="rti-fluid-hero py-12 text-white sm:py-16"
         style={{ background: `linear-gradient(135deg, #10243D 0%, ${pathway.colorHex} 100%)` }}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

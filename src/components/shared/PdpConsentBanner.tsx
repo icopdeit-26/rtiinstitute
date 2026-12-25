@@ -104,7 +104,7 @@ export function PdpConsentBanner({ currentPolicyVersion }: { currentPolicyVersio
   return (
     <aside
       aria-label="Persetujuan Privasi Data UU PDP"
-      className="fixed bottom-16 right-3 z-[80] w-[calc(100%-1.5rem)] max-w-sm rounded-xl border border-[var(--border-strong)] bg-[var(--card-bg)]/98 p-4 shadow-xl shadow-[#0B1F3A]/15 backdrop-blur-md md:bottom-5 md:right-5"
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-3 z-[80] w-[calc(100%-1.5rem)] max-w-sm rounded-xl border border-[var(--border-strong)] bg-[var(--card-bg)]/98 p-4 shadow-xl shadow-[#0B1F3A]/15 backdrop-blur-md lg:bottom-5 lg:right-5"
     >
       <div className="flex items-start gap-2.5">
         <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--teal)]/25 bg-[var(--teal)]/10 text-[var(--teal)]">
@@ -114,7 +114,7 @@ export function PdpConsentBanner({ currentPolicyVersion }: { currentPolicyVersio
           <p className="font-bold text-[var(--text-primary)]">
             {isEn ? "Data Privacy (Law No. 27/2022)" : "Privasi Data (UU No. 27/2022)"}
           </p>
-          <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
             {isEn
               ? "We record cookie preferences in compliance with Indonesia PDP Law. "
               : "Kami mencatat persetujuan cookie sesuai UU PDP. "}
@@ -126,7 +126,7 @@ export function PdpConsentBanner({ currentPolicyVersion }: { currentPolicyVersio
       </div>
 
       {customizeOpen && (
-        <div className="mt-3 space-y-2 border-t border-[var(--border-subtle)] pt-3 text-[11px]">
+        <div className="mt-3 space-y-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
           <div className="flex items-center justify-between">
             <span className="font-bold uppercase tracking-wider text-[var(--text-secondary)]">
               Preferensi Granular
@@ -175,7 +175,7 @@ export function PdpConsentBanner({ currentPolicyVersion }: { currentPolicyVersio
           type="button"
           disabled={saving}
           onClick={() => setCustomizeOpen((v) => !v)}
-          className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] px-2.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]"
+          className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--border-subtle)] px-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]"
         >
           <SlidersHorizontal className="h-3 w-3" />
           {isEn ? "Manage" : "Atur"}
@@ -184,7 +184,7 @@ export function PdpConsentBanner({ currentPolicyVersion }: { currentPolicyVersio
           type="button"
           disabled={saving}
           onClick={() => saveConsent({ analytics: false, marketing: false })}
-          className="h-8 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] px-3 text-[11px] font-semibold text-[var(--text-primary)] hover:bg-[var(--surface)]"
+          className="min-h-11 whitespace-nowrap rounded-full border border-[var(--border-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--surface)]"
         >
           {isEn ? "Essential" : "Esensial"}
         </button>
@@ -196,7 +196,7 @@ export function PdpConsentBanner({ currentPolicyVersion }: { currentPolicyVersio
               customizeOpen ? { analytics, marketing } : { analytics: true, marketing: true }
             )
           }
-          className="h-8 whitespace-nowrap rounded-lg bg-[#0B1F3A] px-3.5 text-[11px] font-semibold text-white hover:bg-[#1B4B8A]"
+          className="min-h-11 whitespace-nowrap rounded-full bg-[#0B1F3A] px-3.5 text-xs font-semibold text-white hover:bg-[#1B4B8A]"
         >
           {customizeOpen ? (isEn ? "Save" : "Simpan") : isEn ? "Accept All" : "Setuju Semua"}
         </button>

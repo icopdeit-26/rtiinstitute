@@ -208,7 +208,7 @@ export default async function SegmentSolutionPage({
             />
 
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                 <Award className="h-3.5 w-3.5" />
                 Paket yang Disarankan
               </span>

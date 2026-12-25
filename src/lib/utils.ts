@@ -39,6 +39,14 @@ export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
   return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }
 
+/** Pesan WhatsApp kontekstual untuk program atau layanan yang sedang dilihat. */
+export function buildInterestMessage(brandName: string, subject?: string | null): string {
+  const topic = subject?.replace(/\s+/g, " ").trim().slice(0, 160);
+  return topic
+    ? `Halo ${brandName}, saya tertarik mendapatkan informasi lebih lanjut mengenai ${topic}. Mohon informasi silabus, jadwal dan penawaran pelatihannya.`
+    : `Halo ${brandName}, saya ingin berkonsultasi mengenai kebutuhan pelatihan dan pengembangan kompetensi institusi kami.`;
+}
+
 export function maskEmail(email: string): string {
   const [local, domain] = email.split("@");
   if (!local || !domain) return "***";

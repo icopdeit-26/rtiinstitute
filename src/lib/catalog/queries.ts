@@ -259,6 +259,58 @@ export const getHomePageData = unstable_cache(
   { tags: ["catalog", "pages", "pricing"], revalidate: 300 }
 );
 
+/** Data eksplorasi beranda: jalur jabatan, regulasi, dan jadwal publik yang benar-benar terbuka. */
+export const getHomeDiscoveryData = unstable_cache(
+  async () => {
+    const [pathways, regulations, sessions] = await Promise.all([
+      prisma.pathway.findMany({
+        where: { status: "PUBLISHED", deletedAt: null },
+        orderBy: { sortOrder: "asc" },
+        select: { slug: true, nameId: true, descriptionId: true },
+      }),
+      prisma.regulation.findMany({
+        where: {
+          deletedAt: null,
+          category: "BINDING",
+          programs: { some: { program: { status: "PUBLISHED", deletedAt: null } } },
+        },
+        orderBy: { code: "asc" },
+        take: 6,
+        select: { code: true, title: true },
+      }),
+      prisma.publicSession.findMany({
+        where: {
+          deletedAt: null,
+          status: "OPEN",
+          startDate: { gte: new Date() },
+          program: { status: "PUBLISHED", deletedAt: null },
+        },
+        orderBy: { startDate: "asc" },
+        take: 4,
+        select: {
+          id: true,
+          startDate: true,
+          endDate: true,
+          cityOrOnline: true,
+          program: { select: { slug: true, titleId: true } },
+        },
+      }),
+    ]);
+
+    return {
+      pathways,
+      regulations,
+      sessions: sessions.map(({ startDate, endDate, ...session }) => ({
+        ...session,
+        startDate: startDate.toISOString(),
+        endDate: endDate.toISOString(),
+      })),
+    };
+  },
+  ["home-discovery-data"],
+  { tags: ["catalog", "pages"], revalidate: 300 }
+);
+
 export interface ProgramFilterParams {
   q?: string;
   mandatory?: string;

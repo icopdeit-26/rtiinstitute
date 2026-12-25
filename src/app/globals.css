@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Tema gelap dipilih lewat kelas `.dark` pada <html>. Tanpa varian ini, utilitas `dark:` mengikuti
+   preferensi OS sementara variabel warna tetap terang, sehingga teks putih tampil di atas kartu putih. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --navy: #0B1F3A;
   --navy-deep: #071528;
@@ -166,48 +170,179 @@
 }
 
 
-/* Fluid executive identity — progressive enhancement of existing RTI surfaces. */
+/* ==========================================================================
+   Fluid Executive Design — lengkung organik + heksagon RTI
+   ========================================================================== */
 :root {
   --radius-card: 22px;
   --radius-modal: 26px;
+  --gold-ink: #7E5F22;
+  --paper: #FBFAF7;
+  --hex-pointy: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --hex-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='208' viewBox='0 0 120 208'%3E%3Cpath d='M60 0v35M60 35l60 34v70l-60 35L0 139V69zM60 174v34' fill='none' stroke='%23A8843E' stroke-opacity='.2'/%3E%3C/svg%3E");
 }
-.rti-hero-boardroom {
+
+.dark {
+  --gold-ink: #E2C78E;
+  --paper: #0A1626;
+}
+
+.rti-hero-boardroom,
+.rti-hex-grid,
+.rti-page-aura,
+.rti-fluid-hero {
   position: relative;
   isolation: isolate;
-  border-end-start-radius: clamp(24px, 5vw, 80px);
-  border-end-end-radius: clamp(48px, 10vw, 160px);
 }
+
 .rti-hero-boardroom::before,
-.rti-hex-grid::before {
+.rti-hex-grid::before,
+.rti-page-aura::before,
+.rti-fluid-hero::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  z-index: -1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpath d='M30 1 60 18 60 52 30 69 0 52 0 18Z M90 35 120 52 120 86 90 103 60 86 60 52Z' fill='none' stroke='%23A8843E' stroke-opacity='.18'/%3E%3C/svg%3E");
-  mask-image: linear-gradient(110deg, transparent 35%, black);
+  background-image: var(--hex-lattice);
+  mask-image: linear-gradient(100deg, transparent 52%, black);
 }
-.rti-hex-grid {
-  position: relative;
-  isolation: isolate;
-  border-start-start-radius: clamp(28px, 6vw, 96px);
-  border-start-end-radius: clamp(16px, 3vw, 48px);
+
+.rti-hero-boardroom {
+  border-end-start-radius: clamp(24px, 5vw, 80px);
+  border-end-end-radius: clamp(48px, 10vw, 160px);
 }
+
+/* Hanya seksi selebar halaman; kartu kecil mempertahankan radius kartunya. */
+section.rti-hex-grid {
+  border-start-start-radius: clamp(36px, 8vw, 128px);
+  border-start-end-radius: clamp(16px, 2vw, 32px);
+}
+
+/* Header halaman dalam: lengkung asimetris menggantikan garis batas lurus. */
+.rti-page-aura {
+  border-bottom-width: 0;
+  background-color: var(--surface-muted);
+  background-image: linear-gradient(180deg, var(--paper) 0%, var(--surface-muted) 100%);
+  border-end-end-radius: clamp(44px, 9vw, 144px);
+}
+
+.rti-page-aura h1,
+.rti-fluid-hero h1 {
+  max-width: 28ch;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.85rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.rti-fluid-hero {
+  overflow: hidden;
+  border-end-start-radius: clamp(20px, 3vw, 48px);
+  border-end-end-radius: clamp(52px, 10vw, 160px);
+}
+
 .rti-arch-grid-light {
   background-size: 96px 96px;
 }
+
+/* Beranda */
+.fx-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--navy);
+  border-end-end-radius: clamp(64px, 14vw, 220px);
+}
+
+.fx-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--hex-lattice);
+  mask-image: radial-gradient(ellipse 60% 90% at 88% 30%, black, transparent 78%);
+}
+
+.fx-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(20px, 3vw, 40px) clamp(88px, 14vw, 208px) clamp(20px, 3vw, 40px) clamp(56px, 8vw, 120px);
+}
+
+.fx-photo-alt {
+  border-radius: clamp(88px, 13vw, 190px) clamp(20px, 3vw, 40px) clamp(56px, 8vw, 120px) clamp(20px, 3vw, 40px);
+}
+
+.fx-hex {
+  aspect-ratio: 0.8660254;
+  clip-path: var(--hex-pointy);
+}
+
+.fx-panel {
+  border-radius: clamp(24px, 4vw, 56px) clamp(56px, 11vw, 168px) clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px);
+}
+
+.fx-heading {
+  color: var(--text-primary);
+  font-size: clamp(1.65rem, 1.2rem + 1.7vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.fx-row {
+  border-top: 1px solid var(--border-subtle);
+  transition: border-color 180ms ease;
+}
+
+.fx-row:hover,
+.fx-row:focus-within {
+  border-color: var(--gold);
+}
+
+.fx-field {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  /* 16px mencegah iOS Safari memperbesar halaman ketika field difokuskan. */
+  font-size: 16px;
+  padding: 0 14px;
+}
+
 @media (min-width: 768px) and (max-width: 1180px) {
-  .rti-hero-boardroom { border-end-end-radius: 88px; }
   .rti-card { border-radius: 24px; }
 }
+
 @media (max-width: 767px) {
-  .rti-hero-boardroom { border-end-start-radius: 24px; border-end-end-radius: 56px; }
   .rti-card { border-radius: 18px; }
   .rti-hero-boardroom a, .rti-hero-boardroom button,
   .rti-hex-grid a, .rti-hex-grid button { min-height: 44px; }
-  .rti-hero-boardroom h1 { overflow-wrap: anywhere; }
+  .rti-page-aura h1, .rti-fluid-hero h1, .fx-heading { overflow-wrap: break-word; }
 }
+
 @media (hover: none) {
   .rti-card-hover:hover { transform: none; }
 }
+
+/* Item grid boleh menyusut di bawah lebar isinya; tabel dan teks panjang menggulir di wadahnya sendiri. */
+#main-content .grid > * { min-width: 0; }
+
+/* WCAG 2.2 — ukuran target minimal 24 × 24 px. */
+#main-content input[type="checkbox"],
+#main-content input[type="radio"] {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Bidang isian pada layar sentuh: minimal 16px agar iOS tidak melakukan zoom otomatis. */
+@media (pointer: coarse) {
+  main input:not([type="checkbox"]):not([type="radio"]):not([inputmode="numeric"]),
+  main select,
+  main textarea { font-size: 16px; }
+}
+

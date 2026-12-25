@@ -25,7 +25,13 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { topic } = await searchParams;
+  const initialTopic = typeof topic === "string" ? topic.trim().slice(0, 220) : "";
   const [settings, locale, requestHeaders] = await Promise.all([
     getSiteSettings(),
     getServerLocale(),
@@ -71,7 +77,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <QuickInquiry isEn={isEn} />
+      <QuickInquiry isEn={isEn} defaultTopic={initialTopic} />
       <section id="konsultasi" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="rti-card p-6 lg:col-span-7">
@@ -144,21 +150,21 @@ export default async function ContactPage() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0F766E] px-6 text-sm font-semibold text-white transition hover:bg-[#0B5E58]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0F766E] px-6 text-sm font-semibold text-white transition hover:bg-[#0B5E58]"
               >
                 <MessageCircle className="h-4 w-4" />
                 {isEn ? "Chat on WhatsApp Now" : "Chat WhatsApp Sekarang"}
               </a>
               <Link
                 href="/tna"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-semibold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0B1F3A] px-5 text-sm font-semibold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 <ClipboardList className="h-4 w-4" />
                 {isEn ? "TNA Form & RFQ 2027" : "Isi TNA Form / RFQ 2027"}
               </Link>
               <Link
                 href="/dokumen"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-strong)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
                 <Download className="h-4 w-4" />
                 {isEn ? "Download 2027 Catalog" : "Unduh Katalog 2027"}

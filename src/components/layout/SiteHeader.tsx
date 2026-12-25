@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import type { NavMenuItem } from "@/lib/cms/settings";
+import { LEARNING_PORTAL_URL } from "@/lib/site-links";
 import { useApp } from "@/components/providers/AppProviders";
 
 export interface HeaderAcademyLink {
@@ -59,7 +60,7 @@ const SERVICE_LINKS: HeaderLink[] = [
 ];
 
 const PROGRAM_MENU_PATHS = new Set(["/program", "/training-perbankan", "/flagship", "/kalender", "/pathway"]);
-const MOBILE_LINK_CLASS = "flex min-h-[42px] items-center rounded-lg px-3 text-sm font-semibold text-[#0F2342] hover:bg-slate-50 dark:text-white dark:hover:bg-white/5";
+const MOBILE_LINK_CLASS = "flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-[#0F2342] hover:bg-slate-50 dark:text-white dark:hover:bg-white/5";
 
 type DesktopMenu = "program" | "services";
 
@@ -163,7 +164,7 @@ export function SiteHeader({
 
   return (
     <header onKeyDown={handleEscape} className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/96 backdrop-blur-md dark:border-white/10 dark:bg-[#091527]/96">
-      <div className="relative mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex h-16 max-w-7xl lg:h-[74px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Lockup matching reference: Hexagonal emblem + RTI Institute + People • Competency • Performance */}
         <Link href="/" onClick={() => setMobileOpen(false)} className="group flex min-w-0 items-center gap-2 sm:gap-3">
           <Image
@@ -178,7 +179,7 @@ export function SiteHeader({
             <span className="block truncate font-sans text-[19px] font-extrabold tracking-tight text-[#0F2342] sm:text-[21px] dark:text-white">
               {settings.brand.name}
             </span>
-            <span className="block truncate font-sans text-[9.5px] font-semibold tracking-[0.04em] text-[#4B5B73] sm:text-[10px] dark:text-slate-300">
+            <span className="block truncate font-sans text-[10px] font-semibold tracking-[0.04em] text-[#4B5B73] lg:hidden xl:block dark:text-slate-300">
               People &bull; Competency &bull; Performance
             </span>
           </div>
@@ -192,7 +193,7 @@ export function SiteHeader({
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
+            className={`relative hidden h-full xl:inline-flex items-center whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
               pathname === "/"
                 ? "text-[#0F2342] dark:text-white"
                 : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
@@ -214,7 +215,7 @@ export function SiteHeader({
               onClick={() => toggleDesktopMenu("program")}
               aria-expanded={programMenuOpen}
               aria-controls="header-program"
-              className={`relative inline-flex h-full items-center gap-1 px-3 text-[13.5px] font-semibold transition ${
+              className={`relative inline-flex h-full items-center gap-1 whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
                 isProgramActive
                   ? "text-[#0F2342] dark:text-white"
                   : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
@@ -234,7 +235,7 @@ export function SiteHeader({
                 <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]">
                   <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-4 dark:border-white/10">
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C89635]">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                         Katalog Program Pelatihan Perbankan 2027
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
@@ -300,7 +301,7 @@ export function SiteHeader({
               onClick={() => toggleDesktopMenu("services")}
               aria-expanded={servicesMenuOpen}
               aria-controls="header-services"
-              className={`relative inline-flex h-full items-center gap-1 px-3 text-[13.5px] font-semibold transition ${
+              className={`relative inline-flex h-full items-center gap-1 whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
                 isServiceActive
                   ? "text-[#0F2342] dark:text-white"
                   : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
@@ -339,7 +340,7 @@ export function SiteHeader({
           <Link
             href="/tentang"
             aria-current={pathname === "/tentang" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
+            className={`relative inline-flex h-full items-center whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
               pathname.startsWith("/tentang")
                 ? "text-[#0F2342] dark:text-white"
                 : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
@@ -354,7 +355,7 @@ export function SiteHeader({
           <Link
             href="/insight"
             aria-current={pathname === "/insight" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
+            className={`relative inline-flex h-full items-center whitespace-nowrap px-3 text-[13.5px] font-semibold transition ${
               isInsightActive
                 ? "text-[#0F2342] dark:text-white"
                 : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
@@ -374,7 +375,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Daftar penawaran (${cartItems.length} item)`}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/15 dark:bg-white/5 dark:text-white"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D4A039] px-1 text-[10px] font-bold text-[#0F2342]">
@@ -393,16 +394,22 @@ export function SiteHeader({
             aria-label={searchOpen ? "Tutup pencarian program" : "Cari program pelatihan"}
             aria-expanded={searchOpen}
             aria-controls="header-search"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0F2342] transition hover:bg-slate-100 dark:text-white dark:hover:bg-white/10"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#0F2342] transition hover:bg-slate-100 dark:text-white dark:hover:bg-white/10"
           >
             {searchOpen ? <X className="h-4.5 w-4.5" /> : <Search className="h-4.5 w-4.5" />}
           </button>
 
+          <a
+            href={LEARNING_PORTAL_URL}
+            className="hidden h-11 items-center whitespace-nowrap rounded-full border border-[#0F2342]/25 px-4 text-[13.5px] font-semibold text-[#0F2342] transition hover:border-[#0F2342] xl:inline-flex dark:border-white/25 dark:text-white"
+          >
+            Portal Belajar
+          </a>
           <Link
             href="/kontak"
-            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
+            className="hidden h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#0F2342] px-5 text-[13.5px] font-bold text-white transition hover:bg-[#1B4B8A] sm:inline-flex dark:bg-[#D4B474] dark:text-[#071528]"
           >
-            Hubungi Kami
+            Hubungi RTI
           </Link>
 
           <button
@@ -415,7 +422,7 @@ export function SiteHeader({
             aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             aria-expanded={mobileOpen}
             aria-controls="header-mobile"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#0F2342] lg:hidden dark:border-white/15 dark:text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-[#0F2342] lg:hidden dark:border-white/15 dark:text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
@@ -438,12 +445,12 @@ export function SiteHeader({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari program training, regulasi OJK, sertifikasi, atau topik..."
                 autoFocus
-                className="h-10 w-full rounded-lg border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-[#0F2342] focus:border-[#D4A039] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#091527] dark:text-white"
+                className="h-12 w-full rounded-full border border-slate-300 bg-slate-50 pl-10 pr-4 text-base text-[#0F2342] focus:border-[#D4A039] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#091527] dark:text-white"
               />
             </div>
             <button
               type="submit"
-              className="h-10 rounded-lg bg-[#0F2342] px-5 text-xs font-bold text-white transition hover:bg-[#1B4B8A]"
+              className="h-12 rounded-full bg-[#0F2342] px-6 text-sm font-bold text-white transition hover:bg-[#1B4B8A]"
             >
               Cari
             </button>
@@ -461,11 +468,11 @@ export function SiteHeader({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari program training..."
-              className="h-10 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-[#0F2342] dark:border-white/15 dark:bg-[#091527] dark:text-white"
+              className="h-12 min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 text-base text-[#0F2342] dark:border-white/15 dark:bg-[#091527] dark:text-white"
             />
             <button
               type="submit"
-              className="h-10 rounded-lg bg-[#0F2342] px-4 text-xs font-bold text-white"
+              className="h-12 rounded-full bg-[#0F2342] px-5 text-sm font-bold text-white"
             >
               Cari
             </button>
@@ -521,10 +528,16 @@ export function SiteHeader({
             <Link
               href="/kontak"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] text-sm font-bold text-white"
+              className="flex min-h-12 w-full items-center justify-center rounded-full bg-[#0F2342] text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]"
             >
-              Hubungi Kami
+              Hubungi RTI
             </Link>
+            <a
+              href={LEARNING_PORTAL_URL}
+              className="mt-2.5 flex min-h-12 w-full items-center justify-center rounded-full border border-[#0F2342]/25 text-sm font-semibold text-[#0F2342] dark:border-white/25 dark:text-white"
+            >
+              Portal Belajar
+            </a>
           </div>
         </div>
       )}

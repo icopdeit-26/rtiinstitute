@@ -28,7 +28,7 @@ export function SeoFaqSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
               <HelpCircle className="h-3.5 w-3.5" /> {eyebrow}
             </span>
             <h2 className="mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -135,7 +135,7 @@ export function ContextualLeadCta({
         <div className="flex shrink-0 flex-wrap gap-2.5 lg:flex-col lg:items-stretch">
           <Link
             href={primaryHref}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#E2C78E] px-5 text-xs font-extrabold text-[#0B1F3A] transition hover:bg-white"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#E2C78E] px-5 text-xs font-extrabold text-[#0B1F3A] transition hover:bg-white"
           >
             <ClipboardList className="h-4 w-4" />
             {primaryLabel}
@@ -145,14 +145,14 @@ export function ContextualLeadCta({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-4 text-xs font-bold text-white transition hover:brightness-110"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0F766E] px-4 text-xs font-bold text-white transition hover:brightness-110"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp Konsultan
             </a>
             <Link
               href={secondaryHref}
-              className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white transition hover:bg-white/20"
             >
               {secondaryLabel}
             </Link>
