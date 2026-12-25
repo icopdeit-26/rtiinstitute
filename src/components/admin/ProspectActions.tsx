@@ -3,18 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { LeadStage } from "@prisma/client";
-
-const stages: Record<LeadStage, string> = {
-  NEW: "Baru",
-  CONTACTED: "Dihubungi",
-  QUALIFIED: "Memenuhi kriteria",
-  QUOTE_SENT: "Penawaran dikirim",
-  NEGOTIATION: "Negosiasi",
-  WON: "Disepakati",
-  LOST: "Ditutup",
-  DELIVERED: "Selesai",
-  RENEWAL_UPSELL: "Perpanjangan",
-};
+import { LEAD_STAGE_LABELS } from "@/lib/leads/lead-detail";
 
 export function ProspectActions({ id, stage, showRetry, allowWithdrawal, canClaim = false }: {
   id: string;
@@ -55,14 +44,14 @@ export function ProspectActions({ id, stage, showRetry, allowWithdrawal, canClai
     void submit({ action: "stage", stage: values.get("stage") }, "Tahap prospek diperbarui.");
   }
 
-  const button = "rounded-lg border border-[var(--border-strong)] px-3 py-2 text-sm font-semibold disabled:opacity-50";
+  const button = "min-h-[44px] rounded-lg border border-[var(--border-strong)] px-3 py-2 text-sm font-semibold disabled:opacity-50";
   return (
     <div className="rti-card space-y-3 p-4">
       <form onSubmit={updateStage} className="flex flex-wrap items-end gap-2">
         <label className="grid gap-1 text-sm">
           Tahap prospek
-          <select key={stage} name="stage" defaultValue={stage} className="rti-input">
-            {Object.entries(stages).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+          <select key={stage} name="stage" defaultValue={stage} className="min-h-[44px] rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-3 text-sm">
+            {Object.entries(LEAD_STAGE_LABELS).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
           </select>
         </label>
         <button type="submit" className={button} disabled={busy}>Simpan tahap</button>
