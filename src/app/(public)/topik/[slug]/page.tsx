@@ -187,7 +187,7 @@ export default async function HotTopicDetailPage({
                     Daftar Modul Future-Ready Banking — Topik 0{topic.no}
                   </h2>
                 </div>
-                <div className="overflow-x-auto">
+                <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="overflow-x-auto">
                   <table className="w-full min-w-[600px] border-collapse text-left text-xs">
                     <thead className="bg-[var(--surface-muted)] text-[var(--text-secondary)]">
                       <tr>

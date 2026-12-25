@@ -239,21 +239,21 @@ export default async function HrdSolutionCenterPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/hrd-planner"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 <Compass className="h-4 w-4" />
                 Gunakan HRD Training Planner
               </Link>
               <Link
                 href="/tna"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
               >
                 <ClipboardCheck className="h-4 w-4" />
                 Isi TNA Form / RFQ 2027
               </Link>
               <Link
                 href="/dokumen"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
                 <FileSpreadsheet className="h-4 w-4 text-[#0F766E]" />
                 Unduh Paket Katalog &amp; Template HRD

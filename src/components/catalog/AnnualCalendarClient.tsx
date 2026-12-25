@@ -108,7 +108,7 @@ export function AnnualCalendarClient({
     <div className="space-y-6">
       {/* Controls bar */}
       <div className="rti-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] p-1">
+        <div className="flex flex-wrap rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-1">
           <button
             type="button"
             onClick={() => setView("monthly")}
@@ -223,7 +223,7 @@ export function AnnualCalendarClient({
           ))}
         </div>
       ) : view === "segment" ? (
-        <div className="rti-card overflow-x-auto">
+        <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-left text-xs">
             <thead className="bg-[#0B1F3A] text-white">
               <tr>
@@ -256,7 +256,7 @@ export function AnnualCalendarClient({
           </table>
         </div>
       ) : (
-        <div className="rti-card overflow-x-auto">
+        <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
           <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-3.5 sm:flex-row sm:items-center">
             <div>
               <h2 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">

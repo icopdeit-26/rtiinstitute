@@ -85,7 +85,9 @@ jobs:
         run: |
           mkdir -p tests/e2e/lighthouse
           for route in "" program kontak; do
-            npx --yes lighthouse@13 "https://localhost:3443/$route" --quiet --output=json --output-path="tests/e2e/lighthouse/${route:-home}.json" --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors" || true
+            for run in 1 2 3; do
+              npx --yes lighthouse@13.9.1 "https://localhost:3443/$route" --quiet --output=json --output-path="tests/e2e/lighthouse/${route:-home}.$run.json" --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors" || true
+            done
           done
           node tests/e2e/lighthouse-summary.mjs tests/e2e/lighthouse
       - name: Server log

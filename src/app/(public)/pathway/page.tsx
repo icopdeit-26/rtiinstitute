@@ -265,7 +265,7 @@ export default async function PathwayMatrixIndexPage() {
             Rekomendasi program inti dan flagship berdasarkan fungsi kerja dan level jabatan.
           </p>
 
-          <div className="mt-4 overflow-x-auto rti-card">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto rti-card">
             <table className="w-full min-w-[900px] border-collapse text-left text-xs">
               <thead className="bg-[#0B1F3A] text-white">
                 <tr>
@@ -356,7 +356,7 @@ export default async function PathwayMatrixIndexPage() {
             </span>
           </div>
 
-          <div className="mt-4 overflow-x-auto rti-card">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto rti-card">
             <table className="w-full min-w-[760px] border-collapse text-xs">
               <thead className="bg-[var(--surface-muted)]">
                 <tr>

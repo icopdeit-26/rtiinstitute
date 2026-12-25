@@ -327,6 +327,17 @@
   .rti-card-hover:hover { transform: none; }
 }
 
+/* Item grid boleh menyusut di bawah lebar isinya; tabel dan teks panjang menggulir di wadahnya sendiri. */
+main .grid > * { min-width: 0; }
+
+/* WCAG 2.2 — ukuran target minimal 24 × 24 px. */
+main input[type="checkbox"],
+main input[type="radio"] {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
 /* Bidang isian pada layar sentuh: minimal 16px agar iOS tidak melakukan zoom otomatis. */
 @media (pointer: coarse) {
   main input:not([type="checkbox"]):not([type="radio"]),

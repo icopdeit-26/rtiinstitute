@@ -402,7 +402,7 @@ export function PricingComparisonInfographic() {
               </h3>
               <p
                 className="mt-1 font-editorial text-xl font-semibold"
-                style={{ color: opt.featured ? "#A8843E" : opt.accent }}
+                style={{ color: opt.featured ? "var(--gold-ink)" : opt.accent }}
               >
                 {opt.highlight}
               </p>

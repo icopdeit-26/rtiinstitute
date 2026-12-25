@@ -238,13 +238,13 @@ export function ExpertiseAreas({
         <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
           {academies.map((academy) => (
             <li key={academy.code} className="fx-row">
-              <Link href={`/academy/${academy.slug}`} className="group flex gap-4 py-5">
-                <span aria-hidden="true" className="fx-hex mt-0.5 flex w-11 shrink-0 items-center justify-center text-[11px] font-bold text-white" style={{ backgroundColor: academy.colorHex }}>
+              <Link href={`/academy/${academy.slug}`} className="group flex gap-4 py-3.5 sm:py-5">
+                <span aria-hidden="true" className="fx-hex flex w-11 shrink-0 self-start items-center justify-center text-[11px] font-bold text-white" style={{ backgroundColor: academy.colorHex }}>
                   {academy.code}
                 </span>
                 <span className="min-w-0">
                   <span className="block font-semibold leading-snug text-[var(--text-primary)] group-hover:underline">{academy.nameId.replace(/ Academy$/, "")}</span>
-                  <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-[var(--text-secondary)]">{academy.focusId}</span>
+                  <span className="mt-1 hidden text-sm leading-relaxed text-[var(--text-secondary)] sm:line-clamp-2">{academy.focusId}</span>
                   <span className="mt-1.5 block text-sm font-semibold text-[var(--gold-ink)]">{academy.programCount} program</span>
                 </span>
               </Link>
@@ -268,11 +268,11 @@ export interface FeaturedFlagship {
 
 function FlagshipFacts({ flagship }: { flagship: FeaturedFlagship }) {
   return (
-    <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+    <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
       {[["Durasi", flagship.durationLabel], ["Metode", flagship.format], ["Peserta", flagship.target]].map(([term, value]) => (
         <div key={term} className="contents">
           <dt className="font-semibold text-[var(--text-primary)]">{term}</dt>
-          <dd className="-mt-1 text-[var(--text-secondary)] sm:mt-0">{value}</dd>
+          <dd className="text-[var(--text-secondary)]">{value}</dd>
         </div>
       ))}
     </dl>

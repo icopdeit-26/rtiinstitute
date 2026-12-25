@@ -154,7 +154,7 @@ export default async function RegulatoryReferencePage() {
             ))}
           </div>
 
-          <div className="mt-6 rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-6 rti-card overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead className="bg-[#0B1F3A] text-white">
                 <tr>
@@ -298,7 +298,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 1. Pelatihan wajib minimal sekali setahun & pemeliharaan kompetensi tahunan */}
-          <div className="rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-rose-950/5 px-4 py-3 dark:bg-rose-900/20">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 1. Kategori A — Pelatihan Wajib Tahunan &amp; Pemeliharaan Kompetensi Tahunan (OJK)
@@ -420,7 +420,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 2. Program tahunan yang dapat didukung dengan pelatihan */}
-          <div className="rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-amber-50/70 px-4 py-3 dark:bg-amber-900/15">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 2. Program Tahunan &amp; Pengujian yang Dapat Didukung dengan Pelatihan
@@ -588,7 +588,7 @@ export default async function RegulatoryReferencePage() {
                 POJK 11/POJK.03/2022 menetapkan pengujian keamanan siber berdasarkan skenario
                 minimal 1 kali dalam 1 tahun (bersama SEOJK 29/2022, PBI 2/2024, dan PADG 24/2024).
               </p>
-              <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
+              <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead className="bg-[#0B1F3A] text-white">
                     <tr>
@@ -617,7 +617,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 3. Ketentuan Pelatihan & Kompetensi Bank Indonesia */}
-          <div id="ketentuan-bi" className="scroll-mt-24 rti-card overflow-x-auto">
+          <div id="ketentuan-bi" role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="scroll-mt-24 rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-indigo-950/5 px-4 py-3 dark:bg-indigo-900/20">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 3. Kategori B — Ringkasan Ketentuan Pelatihan &amp; Kompetensi Bank Indonesia (Sistem Pembayaran, KKS &amp; PUVA)
@@ -656,7 +656,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] font-semibold text-[var(--gold-ink)] underline underline-offset-2 dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center text-xs font-semibold text-[var(--gold-ink)] underline underline-offset-2 dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -697,7 +697,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 4. Program Pendukung Pemenuhan Regulasi (Kategori C) */}
-          <div className="rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-3">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 4. Kategori C — 15 Tema Pendukung Pemenuhan Regulasi (Usulan Kalender Tahunan)
@@ -816,7 +816,7 @@ export default async function RegulatoryReferencePage() {
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
             C. Radar Regulasi &amp; Topik Baru 2027 (8 Ketentuan Prioritas)
           </h2>
-          <div className="mt-4 overflow-x-auto rti-card">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto rti-card">
             <table className="w-full min-w-[780px] border-collapse text-left text-xs">
               <thead className="bg-[#0B1F3A] text-white">
                 <tr>

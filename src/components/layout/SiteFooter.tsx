@@ -71,7 +71,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             <div className="mt-5 flex flex-wrap gap-2.5">
               <Link
                 href="/tna?tab=rfq"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#0B1F3A] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 Ajukan Penawaran (RFQ)
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -80,7 +80,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#0F766E]/35 bg-[#0F766E]/10 px-3.5 text-xs font-bold text-[#0F766E] transition hover:bg-[#0F766E] hover:text-white dark:text-[#5EEAD4]"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#0F766E]/35 bg-[#0F766E]/10 px-3.5 text-xs font-bold text-[#0F766E] transition hover:bg-[#0F766E] hover:text-white dark:text-[#5EEAD4]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp

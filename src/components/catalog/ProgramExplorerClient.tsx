@@ -61,7 +61,7 @@ const LEVEL_OPTIONS = [
     value: "INTERMEDIATE",
     badge: "Intermediate",
     sub: "(Menengah)",
-    pillClass: "bg-[#FDF3DF] text-[#9A6B16]",
+    pillClass: "bg-[#FDF3DF] text-[#7E5F22]",
   },
   {
     value: "ADVANCED",
@@ -407,7 +407,7 @@ export function ProgramExplorerClient({
                             {cat.label}
                           </span>
                         </span>
-                        <span className="tabular-nums text-[11px] font-medium text-slate-400">
+                        <span className="tabular-nums text-[11px] font-medium text-slate-600 dark:text-slate-300">
                           ({categoryCounts[cat.key] ?? 0})
                         </span>
                       </label>
@@ -562,7 +562,7 @@ export function ProgramExplorerClient({
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="sort-programs"
-                    className="text-xs font-medium text-slate-500 dark:text-slate-400"
+                    className="text-xs font-medium text-slate-600 dark:text-slate-400"
                   >
                     Urutkan:
                   </label>
@@ -589,7 +589,7 @@ export function ProgramExplorerClient({
                     className={`flex h-9 w-9 items-center justify-center transition ${
                       view === "grid"
                         ? "bg-[#102A52] text-white"
-                        : "text-slate-500 hover:text-[#0F2342] dark:text-slate-300"
+                        : "text-slate-600 hover:text-[#0F2342] dark:text-slate-300"
                     }`}
                   >
                     <LayoutGrid className="h-4 w-4" />
@@ -602,7 +602,7 @@ export function ProgramExplorerClient({
                     className={`flex h-9 w-9 items-center justify-center transition ${
                       view === "list"
                         ? "bg-[#102A52] text-white"
-                        : "text-slate-500 hover:text-[#0F2342] dark:text-slate-300"
+                        : "text-slate-600 hover:text-[#0F2342] dark:text-slate-300"
                     }`}
                   >
                     <List className="h-4 w-4" />

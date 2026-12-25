@@ -73,7 +73,7 @@ export function ProgramDetailActions({
         <button
           type="button"
           onClick={handleRequestQuote}
-          className="group inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
+          className="group inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
         >
           <span>{isEn ? "Request Proposal" : "Ajukan Penawaran"}</span>
           <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
@@ -83,7 +83,7 @@ export function ProgramDetailActions({
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/55 bg-[#0E2240]/45 px-5.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/12"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/55 bg-[#0E2240]/45 px-5.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/12"
         >
           <MessageCircle className="h-4 w-4 shrink-0 text-[#F3CB6E]" />
           <span>{secondaryLabel}</span>

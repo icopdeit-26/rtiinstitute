@@ -94,7 +94,7 @@ export function RegulatoryReferenceFilter({
         </div>
       </div>
 
-      <div className="rti-card overflow-x-auto">
+      <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
         <table className="w-full min-w-[760px] border-collapse text-left text-xs">
           <thead className="bg-[var(--surface-muted)] text-[var(--text-secondary)]">
             <tr>

@@ -203,14 +203,14 @@ export function HomeHeroBanner() {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/program"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-bold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-bold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
               >
                 Lihat Program Training
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/kontak#quick-inquiry"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/55 bg-[#0E2240]/45 px-5.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/12"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/55 bg-[#0E2240]/45 px-5.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/12"
               >
                 Konsultasi Kebutuhan
               </Link>
@@ -761,7 +761,7 @@ export function HomeConsultationCtaBanner() {
           <div className="flex flex-wrap items-center gap-3.5">
             <Link
               href="/kontak"
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
             >
               <CalendarDays className="h-4.5 w-4.5" />
               Jadwalkan Diskusi
@@ -770,7 +770,7 @@ export function HomeConsultationCtaBanner() {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-white px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:bg-slate-100"
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-white px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:bg-slate-100"
             >
               <MessageCircle className="h-4.5 w-4.5 text-[#13294B]" />
               {settings.contact.consultationPhoneDisplay || "0811 1143 989"}

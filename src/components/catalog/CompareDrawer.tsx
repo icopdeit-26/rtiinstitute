@@ -114,7 +114,7 @@ export function CompareDrawer() {
               </button>
             </div>
 
-            <div className="mt-5 overflow-x-auto">
+            <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-5 overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[var(--border-subtle)]">

@@ -367,14 +367,14 @@ export function HrdTrainingPlannerClient({
             href={waSummaryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0F766E] px-5 text-xs font-bold text-white transition hover:brightness-110"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0F766E] px-5 text-xs font-bold text-white transition hover:brightness-110"
           >
             <MessageCircle className="h-4 w-4" />
             Konfirmasi Cepat via WhatsApp
           </a>
           <Link
             href="/program"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] px-5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
           >
             Kembali ke Katalog {catalog.length} Program
           </Link>
@@ -597,7 +597,7 @@ export function HrdTrainingPlannerClient({
             <button
               type="button"
               onClick={goToStep2}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
             >
               Lihat Rekomendasi Program
               <ArrowRight className="h-4 w-4" />
@@ -740,7 +740,7 @@ export function HrdTrainingPlannerClient({
                 <button
                   type="button"
                   onClick={goToStep3}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B1F3A] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
                 >
                   Lanjut ke Pengajuan Proposal
                   <ArrowRight className="h-4 w-4" />
@@ -748,7 +748,7 @@ export function HrdTrainingPlannerClient({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-4 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-4 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Ubah Kriteria Kebutuhan
@@ -895,7 +895,7 @@ export function HrdTrainingPlannerClient({
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-4 text-xs font-semibold text-[var(--text-primary)]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 text-xs font-semibold text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Kembali ke Rekomendasi
@@ -904,7 +904,7 @@ export function HrdTrainingPlannerClient({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
             >
               {submitting ? (
                 <>Menyimpan Pengajuan...</>

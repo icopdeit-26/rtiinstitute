@@ -293,7 +293,7 @@ export default async function AboutPage() {
 
         {/* Responsive delivery methodology — no fixed-width tables on mobile. */}
         <section aria-labelledby="delivery-methods-title" className="rti-card min-w-0 p-4 sm:p-6 lg:p-8">
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
             DELIVERY METHODOLOGY
           </span>
           <h2 id="delivery-methods-title" className="mt-2 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">

@@ -1036,7 +1036,7 @@ export function TnaRfqClient({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
             >
               <Send className="h-4 w-4" />
               {submitting

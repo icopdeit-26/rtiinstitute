@@ -642,14 +642,14 @@ export function FinalCtaSection() {
                 <button
                   type="button"
                   onClick={() => setCartOpen(true)}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#E2C78E] px-6 text-sm font-bold text-[#071528] transition hover:bg-white"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#E2C78E] px-6 text-sm font-bold text-[#071528] transition hover:bg-white"
                 >
                   {isEn ? "Request Official Proposal" : "Ajukan Permintaan Penawaran"}
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <Link
                   href="/kontak"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/25 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/12"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/12"
                 >
                   {isEn ? "Schedule 30-Min Consultation" : "Jadwalkan Konsultasi 30 Menit"}
                 </Link>
@@ -657,7 +657,7 @@ export function FinalCtaSection() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#2DD4BF]/35 bg-[#0F766E] px-5 text-sm font-semibold text-white transition hover:brightness-110"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#2DD4BF]/35 bg-[#0F766E] px-5 text-sm font-semibold text-white transition hover:brightness-110"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {settings.contact.consultationPhoneDisplay}
