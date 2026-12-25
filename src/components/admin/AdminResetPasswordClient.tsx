@@ -3,7 +3,13 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
-export function AdminResetPasswordClient({ token }: { token: string }) {
+// Token dibaca saat formulir dikirim: fragmen URL hanya ada di browser dan tidak pernah dikirim ke server.
+function readResetToken(): string {
+  const token = new URLSearchParams(window.location.hash.slice(1)).get("token") ?? "";
+  return /^[a-f0-9]{64}$/i.test(token) ? token : "";
+}
+
+export function AdminResetPasswordClient() {
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -16,6 +22,11 @@ export function AdminResetPasswordClient({ token }: { token: string }) {
     setError(null);
     if (password !== confirmation) {
       setError("Konfirmasi kata sandi tidak sama.");
+      return;
+    }
+    const token = readResetToken();
+    if (!token) {
+      setError("Tautan reset tidak valid atau sudah kedaluwarsa.");
       return;
     }
     setLoading(true);
@@ -31,6 +42,7 @@ export function AdminResetPasswordClient({ token }: { token: string }) {
         return;
       }
       setMessage(data.message);
+      window.history.replaceState(null, "", window.location.pathname);
       setPassword("");
       setConfirmation("");
     } catch {
