@@ -14,6 +14,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         userAgent: ["*", "Googlebot", "Bingbot", "OAI-SearchBot"],
         allow: "/",
         disallow: ["/admin", "/api", "/downloads", "/portal", "/katalog/"],
+        // Kebijakan RTI: boleh diindeks dan dikutip dalam jawaban AI, tidak untuk melatih model.
+        other: { "Content-Signal": "search=yes, ai-input=yes, ai-train=no" },
       },
     ],
     sitemap: new URL("/sitemap.xml", origin).href,

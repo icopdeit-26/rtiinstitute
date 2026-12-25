@@ -51,6 +51,28 @@ for (const agent of agents) {
     });
   }
 }
+await check("Content-Signal in robots.txt", async () => {
+  const { body } = await get("/robots.txt", agents[0]);
+  requireCondition(/^content-signal:.*\bai-train=no\b/im.test(body), "Content-Signal missing");
+});
+await check("/llms.txt", async () => {
+  const { body } = await get("/llms.txt", agents[0]);
+  requireCondition(body.startsWith("# ") && body.includes("](" + origin + "/"), "llms.txt is empty or has no absolute links");
+});
+await check("Markdown homepage", async () => {
+  const response = await fetch(origin + "/", { headers: { Accept: "text/markdown" }, signal: AbortSignal.timeout(20000) });
+  requireCondition((response.headers.get("content-type") ?? "").startsWith("text/markdown"), "Homepage did not return Markdown");
+  const html = await fetch(origin + "/", { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(20000) });
+  requireCondition((html.headers.get("content-type") ?? "").startsWith("text/html"), "Browsers no longer receive HTML");
+});
+await check("MCP server card and endpoint", async () => {
+  const { body } = await get("/.well-known/mcp/server-card.json", agents[0]);
+  const response = await fetch(JSON.parse(body).remotes[0].url, {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }), signal: AbortSignal.timeout(20000),
+  });
+  requireCondition((await response.json()).result?.tools?.length > 0, "MCP endpoint returned no tools");
+});
 if (failures.length) {
   console.error(failures.length + " production SEO checks failed.");
   process.exitCode = 1;

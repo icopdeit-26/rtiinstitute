@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { verifiedIngressClientIp } from "@/lib/auth/ingress";
 import { getRequestSiteOrigin, requestSecurityResponse, requireSameOrigin } from "@/lib/auth/request-security";
 import { SESSION_COOKIE_NAME, isSecureRequest } from "@/lib/auth/session-cookie";
+import { prefersMarkdown } from "@/lib/seo/accept-markdown";
 import { ATTRIBUTION_COOKIE, CONSENT_SESSION_COOKIE, getActiveAnalyticsConsent, sanitizeAttribution } from "@/lib/analytics/server-consent";
 
 const LEGACY_TRAINING_KITS = "/uploads/training-kits";
@@ -57,9 +58,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl, { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
   }
 
+  const isHome = pathname === "/";
+  if (isHome && ["GET", "HEAD"].includes(request.method) && prefersMarkdown(request.headers.get("accept"))) {
+    return NextResponse.rewrite(new URL("/index.md", request.url));
+  }
+
   if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/_next/") ||
       pathname.startsWith("/downloads/") ||
-      ["/robots.txt", "/sitemap.xml", "/icon.png", "/manifest.webmanifest"].includes(pathname) ||
+      ["/robots.txt", "/sitemap.xml", "/icon.png", "/manifest.webmanifest", "/llms.txt", "/index.md", "/.well-known/mcp/server-card.json"].includes(pathname) ||
       /\/(?:opengraph|twitter)-image(?:-[a-z0-9]+)?$/i.test(pathname)) {
     return NextResponse.next();
   }
@@ -89,6 +95,11 @@ export async function proxy(request: NextRequest) {
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
   response.headers.set("Cache-Control", "private, no-store");
+
+  if (isHome) {
+    // Arahkan agen ke indeks situs dan versi Markdown (RFC 8288).
+    response.headers.set("Link", '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"');
+  }
 
   if (isAdmin || pathname.startsWith("/portal") || pathname.startsWith("/katalog/")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
