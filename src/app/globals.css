@@ -205,8 +205,10 @@
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background-image: var(--hex-lattice);
-  mask-image: linear-gradient(100deg, transparent 52%, black);
+  /* Pola digambar sebagai mask, bukan background-image, agar tidak dihitung sebagai elemen LCP. */
+  background-color: #A8843E;
+  mask-image: var(--hex-lattice), linear-gradient(100deg, transparent 52%, black);
+  mask-composite: intersect;
 }
 
 .rti-hero-boardroom {
@@ -260,8 +262,9 @@ section.rti-hex-grid {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--hex-lattice);
-  mask-image: radial-gradient(ellipse 60% 90% at 88% 30%, black, transparent 78%);
+  background-color: #A8843E;
+  mask-image: var(--hex-lattice), radial-gradient(ellipse 60% 90% at 88% 30%, black, transparent 78%);
+  mask-composite: intersect;
 }
 
 .fx-photo {
