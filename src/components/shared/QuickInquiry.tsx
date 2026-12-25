@@ -79,7 +79,7 @@ export function QuickInquiry({
       }
       setResult({ reference: data.referenceCode, via: contact.email ? "email" : "WhatsApp" });
       attempt.current = null;
-      dispatchAnalyticsEvent("submit_inquiry", { source, need });
+      dispatchAnalyticsEvent("consultation_request", { source, need });
       dispatchAnalyticsEvent("generate_lead", { source, lead_type: "inquiry" });
     } catch {
       setError(isEn ? "Connection error. Please try again." : "Koneksi gagal. Silakan coba kembali.");

@@ -35,7 +35,7 @@ const proofSchema = z.object({ summary: z.string().optional() });
 export async function generateMetadata(): Promise<Metadata> {
   const [home, settings] = await Promise.all([getHomePageData(), getSiteSettings()]);
   return buildPageMetadata({
-    title: "Training Perbankan & LJK Indonesia",
+    title: "Training Perbankan & In-House Training",
     description: homeDescription(home.stats.programs),
     canonicalPath: "/",
     brandName: settings.brand.name,

@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
+import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { formSubmissionAttempt, type FormSubmissionAttempt } from "@/lib/leads/submission-request";
 
@@ -129,6 +130,8 @@ export function CustomTopicRequestForm({
         return;
       }
       attempt.current = null;
+      dispatchAnalyticsEvent("submit_topic_request", { academy_code: academyCode, delivery_mode: format });
+      dispatchAnalyticsEvent("generate_lead", { source: "request_tema", lead_type: "topic" });
       setSubmitted({
         requestCode: data.requestCode,
         leadCode: data.leadCode,

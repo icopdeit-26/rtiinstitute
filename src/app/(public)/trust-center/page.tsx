@@ -18,6 +18,7 @@ const sections = [
   { title: "Kurikulum & hasil pembelajaran", text: "Tinjau silabus program, metode pembelajaran dan keluaran yang direncanakan. Ruang lingkup akhir mengikuti penawaran yang disepakati.", href: "/program", label: "Lihat katalog program" },
   { title: "Dokumen pengadaan", text: "Akses dokumen katalog yang tersedia dan ajukan permintaan dokumen legalitas, profil kandidat, atau referensi melalui tim konsultasi.", href: "/dokumen", label: "Lihat dokumen" },
   { title: "Pelindungan data pribadi", text: "Pelajari kebijakan pemrosesan data untuk konsultasi dan layanan, termasuk kanal kontak dan hak subjek data.", href: "/privasi", label: "Baca kebijakan privasi" },
+  { title: "Mutu dan koreksi konten", text: "Lihat sumber yang kami pakai, alur peninjauan artikel, serta cara melaporkan isi yang keliru atau mengirim pengaduan.", href: "/kebijakan-editorial", label: "Baca kebijakan editorial" },
   { title: "Identitas penyelenggara", text: "Tinjau informasi perusahaan dan hubungi kanal resmi untuk konfirmasi administrasi vendor.", href: "/tentang", label: "Tentang RTI Institute" },
   { title: "Penawaran resmi & persetujuan", text: "Sampaikan kebutuhan, anggaran, dan persyaratan procurement untuk mendapatkan ruang lingkup dan penawaran yang dapat ditinjau institusi.", href: "/tna?tab=rfq", label: "Ajukan RFQ resmi" },
 ];

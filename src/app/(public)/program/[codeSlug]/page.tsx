@@ -28,11 +28,12 @@ import { prisma } from "@/lib/db/prisma";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
-import { programSeoDescription, programSeoTitle, sentence } from "@/lib/seo/program-copy";
+import { programFaqs, programSeoDescription, programSeoTitle, sentence } from "@/lib/seo/program-copy";
+import { articlesForProgram, strategicPagesForProgram } from "@/lib/seo/related";
+import { strategicPath } from "@/data/strategic-pages";
 import {
   buildBreadcrumbJsonLd,
   buildCourseJsonLd,
-  type FaqSchemaItem,
 } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta, SeoFaqSection } from "@/components/seo/SeoLeadSection";
@@ -66,7 +67,7 @@ export async function generateMetadata({
   }
 
   const { program } = detail;
-  const regCodes = program.regulations.map((r) => r.regulation.code);
+  const regulationTitles = program.regulations.map((r) => r.regulation.title);
   return buildPageMetadata({
     title: program.seoTitle || programSeoTitle(program.titleId, program.code),
     description: program.seoDescription || programSeoDescription({ ...program, days: Number(program.days) }),
@@ -78,7 +79,7 @@ export async function generateMetadata({
       `pelatihan ${program.titleId}`,
       `training ${program.academy.shortName}`,
       "in-house training perbankan",
-      ...regCodes.slice(0, 4),
+      ...regulationTitles.slice(0, 4),
     ],
   });
 }
@@ -163,7 +164,7 @@ export default async function ProgramDetailPage({
     languages: program.languages,
     targetAudience: program.target,
     teaches: [...program.competencies, ...program.objectives],
-    about: [program.academy.nameId, ...program.regulations.map((r) => r.regulation.code)],
+    about: [program.academy.nameId, ...program.regulations.map((r) => r.regulation.title)],
     imageUrl: courseImageUrl,
     inhousePrice: card.inhousePrice,
     publicPrice: card.publicPrice,
@@ -181,24 +182,9 @@ export default async function ProgramDetailPage({
     { name: program.titleId, path: `/program/${program.slug}` },
   ]);
 
-  const programFaqs: FaqSchemaItem[] = [
-    {
-      question: `Siapa peserta yang paling sesuai mengikuti ${program.titleId} (${program.code})?`,
-      answer: `Program level ${program.level} ini dirancang khusus untuk ${program.target}. Prasyarat peserta: ${program.prerequisite}`,
-    },
-    {
-      question: `Apakah pelatihan ${program.code} dapat diselenggarakan secara In-House atau Online untuk bank kami?`,
-      answer: `Ya. Program berdurasi ${durationLabel} ini tersedia dalam format In-House (kapasitas standar 25–30 peserta per kelas), Online/Live Virtual, maupun Hybrid dengan kustomisasi studi kasus sesuai profil risiko dan regulasi institusi Anda.`,
-    },
-    {
-      question: "Apa saja deliverable dan evaluasi yang diterima HRD pasca pelatihan?",
-      answer: `Peserta dan unit kerja memperoleh modul digital, workbook/template praktik (${program.deliverables.slice(0, 3).join("; ")}), evaluasi pre-test & post-test (Kirkpatrick Level 1–2), sertifikat resmi, serta laporan pelaksanaan untuk pertanggungjawaban HRD.`,
-    },
-    {
-      question: "Bagaimana cara mendapatkan silabus lengkap, CV trainer, dan proposal resmi?",
-      answer: `Klik tombol Ajukan Penawaran di halaman ini atau kirimkan kebutuhan melalui halaman TNA/RFQ. Tim konsultan RTI Institute mengirimkan draft silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam < 24 jam kerja.`,
-    },
-  ];
+  const faqs = programFaqs({ ...program, days: card.days });
+  const topicPages = strategicPagesForProgram(program.code);
+  const articles = articlesForProgram({ code: program.code, academyCode: program.academy.code });
 
   const hasOnline =
     program.formats.includes("ONLINE") || program.formats.includes("HYBRID");
@@ -499,11 +485,11 @@ export default async function ProgramDetailPage({
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4.5 w-4.5 shrink-0 text-[#D4A039]" />
                     <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-white">
-                      Urgensi Program
+                      Hasil Belajar
                     </h3>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    {program.whyId}
+                    {program.outcomes.join(" ")}
                   </p>
                 </div>
 
@@ -549,7 +535,7 @@ export default async function ProgramDetailPage({
                         href={`/program?regulation=${encodeURIComponent(regulation.code)}`}
                         className="underline-offset-2 transition hover:text-[#1B4B8A] hover:underline dark:hover:text-[#F3CB6E]"
                       >
-                        {regulation.code}
+                        {regulation.title}
                       </Link>
                     </span>
                   ))}
@@ -629,7 +615,7 @@ export default async function ProgramDetailPage({
             {/* Card 3: Deliverable Kegiatan, Learning Outcomes & Metodologi */}
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
-                Deliverable Kegiatan, Learning Outcomes &amp; Metodologi
+                Keluaran, Dampak &amp; Metodologi
               </h2>
 
               <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -656,7 +642,7 @@ export default async function ProgramDetailPage({
                   <div className="flex items-center gap-2">
                     <Trophy className="h-4.5 w-4.5 shrink-0 text-[#1B6CA8] dark:text-[#7DD3FC]" />
                     <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-white">
-                      Learning Outcomes
+                      Dampak yang Diharapkan
                     </h3>
                   </div>
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -960,6 +946,34 @@ export default async function ProgramDetailPage({
           </div>
         )}
 
+        {(topicPages.length > 0 || articles.length > 0) && (
+          <div className="mt-12 border-t border-slate-200/80 pt-10 dark:border-white/10">
+            <h2 className="font-sans text-2xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
+              Pelajari lebih lanjut
+            </h2>
+            <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
+              {topicPages.map((page) => (
+                <li key={page.slug} className="fx-row">
+                  <Link href={strategicPath(page)} className="group block py-4">
+                    <span className="font-semibold text-[var(--text-primary)] group-hover:underline">
+                      {page.section === "pelatihan" ? `Pelatihan ${page.label}` : page.label}
+                    </span>
+                    <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">{page.teaser}</span>
+                  </Link>
+                </li>
+              ))}
+              {articles.map((article) => (
+                <li key={article.slug} className="fx-row">
+                  <Link href={`/insight/${article.slug}`} className="group block py-4">
+                    <span className="font-semibold text-[var(--text-primary)] group-hover:underline">{article.title}</span>
+                    <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">Artikel, {article.readingMinutes} menit baca</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <ContextualLeadCta
           eyebrow={`IN-HOUSE & KUSTOMISASI · ${program.code}`}
           title={`Ingin Menyelenggarakan ${program.titleId} untuk Tim Anda?`}
@@ -972,7 +986,7 @@ export default async function ProgramDetailPage({
       <SeoFaqSection
         eyebrow={`FAQ PROGRAM · ${program.code}`}
         title={`Pertanyaan Umum tentang ${program.titleId}`}
-        items={programFaqs}
+        items={faqs}
         ctaHref="/tna?tab=rfq"
         ctaLabel="Minta Proposal Program Ini"
       />

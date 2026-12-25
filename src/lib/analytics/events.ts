@@ -1,21 +1,22 @@
 export type AnalyticsEventName =
   | "view_program"
   | "view_academy"
-  | "search_program"
+  | "training_search"
   | "click_consultation"
   | "start_inquiry"
-  | "submit_inquiry"
+  | "consultation_request"
   | "start_rfq"
-  | "submit_rfq"
+  | "rfq_submit"
   | "generate_lead"
+  | "submit_topic_request"
   | "select_training_category"
-  | "download_catalog"
+  | "catalog_download"
   | "download_syllabus"
   | "start_training_planner"
   | "complete_training_planner"
   | "start_request_proposal"
   | "submit_request_proposal"
-  | "click_whatsapp"
+  | "whatsapp_click"
   | "planner_completed"
   | "calculator_completed"
   | "proposal_generated"
@@ -67,12 +68,19 @@ export function dispatchAnalyticsEvent(
   );
 }
 
-// Normalize public routes to avoid leaking arbitrary URL segments or query strings to analytics.
+const PUBLIC_PATHS = new Set(["/", "/program", "/flagship", "/hrd-planner", "/harga", "/tna", "/regulasi", "/kalender", "/insight", "/kontak", "/trust-center", "/tentang", "/trainer", "/dokumen", "/pathway", "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/request-tema", "/privasi", "/terms", "/kebijakan-editorial"]);
+
+/**
+ * Path yang boleh dikirim ke analitik. Slug halaman publik diteruskan agar konversi terbaca per landing page;
+ * segmen yang tidak berbentuk slug, misalnya berisi email atau nomor telepon, disamarkan menjadi "detail".
+ */
 export function analyticsPagePath(path: string): string | null {
-  const publicPaths = new Set(["/", "/program", "/flagship", "/hrd-planner", "/harga", "/tna", "/regulasi", "/kalender", "/insight", "/kontak", "/trust-center", "/tentang", "/trainer", "/dokumen", "/pathway", "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/request-tema", "/privasi", "/terms"]);
-  if (publicPaths.has(path)) return path;
-  const match = /^\/(program|flagship|academy|pathway|insight|solusi|topik|pelatihan|layanan)\/[^/?#]+\/?$/.exec(path);
-  return match ? "/" + match[1] + "/detail" : null;
+  if (PUBLIC_PATHS.has(path)) return path;
+  const match = /^\/(program|flagship|academy|pathway|insight|solusi|topik|pelatihan|layanan)\/([^/?#]+)\/?$/.exec(path);
+  if (!match) return null;
+  const slug = match[2];
+  const isSlug = slug.length <= 110 && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(slug) && !/\d{7}/.test(slug.replaceAll("-", ""));
+  return `/${match[1]}/${isSlug ? slug : "detail"}`;
 }
 
 /**
@@ -87,10 +95,10 @@ export function analyticsContentView(path: string): { name: "view_program" | "vi
 }
 
 /** Niat klik pada tautan kontak. Klik bukan lead: lead baru tercatat sebagai `generate_lead` setelah server menerima formulir. */
-export function analyticsLinkEvent(href: string, origin: string): "click_whatsapp" | "click_consultation" | null {
+export function analyticsLinkEvent(href: string, origin: string): "whatsapp_click" | "click_consultation" | null {
   try {
     const url = new URL(href, origin);
-    if (url.hostname === "wa.me") return "click_whatsapp";
+    if (url.hostname === "wa.me") return "whatsapp_click";
     return url.origin === origin && url.hash === "#quick-inquiry" ? "click_consultation" : null;
   } catch {
     return null;

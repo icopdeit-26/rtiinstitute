@@ -37,3 +37,41 @@ export function programSeoDescription(program: {
     formats ? `Tersedia ${formats}.` : "",
   ].filter(Boolean).join(" ");
 }
+
+/** Pertanyaan umum disusun dari isi program sehingga jawabannya berbeda di setiap halaman. */
+export function programFaqs(program: {
+  titleId: string; days: number; target: string; prerequisite: string; topics: string[]; caseStudy: string;
+  deliverables: string[]; evaluation: string; regulatoryRelevance: string; formats: string[];
+  nextProgram?: { code: string; titleId: string } | null;
+}): Array<{ question: string; answer: string }> {
+  const { titleId: title } = program;
+  const deliverables = joinId(program.deliverables.slice(0, 4));
+  return [
+    {
+      question: `Siapa yang sebaiknya mengikuti pelatihan ${title}?`,
+      answer: `${sentence(program.target)} Prasyarat: ${sentence(lowerFirst(program.prerequisite))}`,
+    },
+    {
+      question: `Apa saja yang dibahas dalam pelatihan ${title}?`,
+      answer: `Selama ${durationText(program.days)}, peserta membahas ${joinId(program.topics.map(lowerFirst))}.${program.caseStudy ? ` Studi kasusnya: ${sentence(lowerFirst(program.caseStudy))}` : ""}`,
+    },
+    ...(deliverables ? [{
+      question: `Keluaran apa yang dibawa pulang peserta ${title}?`,
+      answer: `Peserta menyusun ${deliverables}. Pencapaian dinilai melalui ${sentence(lowerFirst(program.evaluation))}`,
+    }] : []),
+    ...(program.regulatoryRelevance.trim() ? [{
+      question: `Regulasi atau standar apa yang menjadi acuan ${title}?`,
+      answer: `Acuan utamanya ${sentence(program.regulatoryRelevance)} Kami menyesuaikan materi dengan ketentuan yang berlaku saat kelas dilaksanakan; naskah resmi tetap menjadi rujukan akhir.`,
+    }] : []),
+    ...(program.nextProgram ? [{
+      question: `Apa program lanjutan setelah ${title}?`,
+      answer: `${program.nextProgram.titleId} (${program.nextProgram.code}). Urutannya dapat disesuaikan dengan jabatan dan pengalaman peserta.`,
+    }] : []),
+  ];
+}
+
+/** Huruf awal dikecilkan di tengah kalimat, kecuali untuk singkatan dan istilah seperti "POJK" atau "KRI". */
+function lowerFirst(text: string): string {
+  const clean = text.trim();
+  return /^[A-Z][a-z]/.test(clean) ? clean[0].toLowerCase() + clean.slice(1) : clean;
+}

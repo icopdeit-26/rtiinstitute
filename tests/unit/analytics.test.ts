@@ -43,12 +43,18 @@ describe("Consent-Gated PII-Free Analytics Utilities", () => {
     expect(analyticsContentView("/flagship/flg-08-banking-internal-audit-icofr-excellence")?.params.program_code).toBe("FLG-08");
     expect(analyticsContentView("/academy/governance-risk-compliance")).toEqual({ name: "view_academy", params: { academy: "governance-risk-compliance" } });
     for (const path of ["/program", "/program/budi@bank.co.id", "/academy/08123456789", "/kontak"]) expect(analyticsContentView(path)).toBeNull();
-    expect(analyticsPagePath("/pelatihan/icofr")).toBe("/pelatihan/detail");
+  });
+
+  it("keeps public slugs so conversions can be read per landing page, but masks anything else", () => {
+    expect(analyticsPagePath("/pelatihan/iso-27001")).toBe("/pelatihan/iso-27001");
+    expect(analyticsPagePath("/program/grc-r05-risk-control-self-assessment-rcsa")).toBe("/program/grc-r05-risk-control-self-assessment-rcsa");
+    for (const slug of ["budi@bank.co.id", "0812-3456-7890", "a081234567890", "Budi%20Santoso"]) expect(analyticsPagePath(`/pelatihan/${slug}`), slug).toBe("/pelatihan/detail");
+    for (const path of ["/admin", "/api/requests/tna", "/pelatihan/icofr/lain"]) expect(analyticsPagePath(path), path).toBeNull();
   });
 
   it("separates contact intent from accepted leads", () => {
     const origin = "https://rtiinstitute.id";
-    expect(analyticsLinkEvent("https://wa.me/628111143989?text=Halo", origin)).toBe("click_whatsapp");
+    expect(analyticsLinkEvent("https://wa.me/628111143989?text=Halo", origin)).toBe("whatsapp_click");
     expect(analyticsLinkEvent("/kontak?topic=ICoFR#quick-inquiry", origin)).toBe("click_consultation");
     expect(analyticsLinkEvent("https://example.com/#quick-inquiry", origin)).toBeNull();
     expect(analyticsLinkEvent("/program", origin)).toBeNull();
