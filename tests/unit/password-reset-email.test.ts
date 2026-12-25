@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { assertSmtpConfigured, sendAdminPasswordResetEmail } from "@/lib/auth/password-reset-email";
 
 const sender = "reset@example.com";
-const resetUrl = "https://rti.example.invalid/admin/reset-password?token=test";
+const resetUrl = "https://rti.example.invalid/admin/reset-password#token=test";
 const ambiguousAddresses = [
   "<a@outside.example(@company.example",
   "Victim <a@outside.example (victim@company.example",
@@ -81,6 +81,7 @@ describe("Password reset email recipient security", () => {
         envelope: { from: sender, to: [to] },
       });
       expect(close).toHaveBeenCalledOnce();
+      expect(String(sendMail.mock.calls[0][0].text).split("\n")).toContain(resetUrl);
     },
   );
 });
