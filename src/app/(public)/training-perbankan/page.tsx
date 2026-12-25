@@ -30,7 +30,7 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Training Perbankan & Pelatihan Karyawan Bank 2027 (In-House & Publik)",
+  title: "Training Perbankan: In-House dan Kelas Publik",
   description:
     "Penyedia training perbankan & pengembangan SDM bank terstruktur: academy spesialis, program berbasis regulasi OJK & BI, flagship, in-house, dan Annual Learning Partnership.",
   canonicalPath: "/training-perbankan",

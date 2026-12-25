@@ -30,7 +30,7 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `Pelatihan ${ac.nameId} (${ac.code}) — ${ac._count.programs} Program 2027`,
+    title: `Pelatihan ${ac.nameId.replace(/ Academy$/, "")}`,
     description: `${ac.focusId} Tersedia ${ac._count.programs} program in-house & publik level Basic hingga Executive sesuai regulasi OJK & kebutuhan bank.`,
     canonicalPath: `/academy/${ac.slug}`,
     keywords: [
