@@ -69,14 +69,14 @@ export async function crawl({ base, origin, concurrency = 4, delay = 0, limit = 
   const robots = await request("/robots.txt");
   const sitemapResponse = await request("/sitemap.xml");
   let sitemapBodies = [sitemapResponse.body];
-  const sitemapFiles = ["/sitemap.xml"];
+  const sitemapFiles = [{ route: "/sitemap.xml", status: sitemapResponse.response.status }];
   if (/<sitemapindex\b/i.test(sitemapResponse.body)) {
     sitemapBodies = [];
     for (const match of sitemapResponse.body.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       const route = toRoute(match[1]);
       if (!route) continue;
-      sitemapFiles.push(route);
       const child = await request(route);
+      sitemapFiles.push({ route, status: child.response.status });
       sitemapBodies.push(child.response.status === 200 ? child.body : "");
     }
   }
@@ -165,7 +165,6 @@ export async function crawl({ base, origin, concurrency = 4, delay = 0, limit = 
     sampled: Number.isFinite(limit),
     robots: { status: robots.response.status, body: robots.body },
     sitemap,
-    sitemapStatus: sitemapResponse.response.status,
     sitemapFiles,
     pages,
     reachable,

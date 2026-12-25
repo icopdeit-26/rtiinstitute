@@ -2,13 +2,12 @@ import { CatalogDownloadLink } from "@/components/shared/CatalogDownloadLink";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { permanentRedirect } from "next/navigation";
 import { ArrowRight, CheckCircle2, Download, Layers, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings, getPricingRulesConfig } from "@/lib/cms/settings";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { projectPrice } from "@/lib/pricing/visibility";
-import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { checkSlugRedirectOrNotFound, redirectToSlug } from "@/lib/seo/redirect";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { sentence } from "@/lib/seo/program-copy";
 import {
@@ -57,8 +56,10 @@ export async function generateMetadata({
 
 export default async function FlagshipDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ code: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { code } = await params;
   const [flg, settings, rules, requestHeaders] = await Promise.all([
@@ -88,7 +89,7 @@ export default async function FlagshipDetailPage({
     return await checkSlugRedirectOrNotFound(`/flagship/${code}`);
   }
 
-  if (code !== flg.slug) permanentRedirect(`/flagship/${flg.slug}`);
+  if (code !== flg.slug) redirectToSlug(`/flagship/${flg.slug}`, await searchParams);
 
   // Flagship dapat berjudul sama dengan program inti di katalog.
   const heading = flg.programs.some(({ program }) => program.titleId === flg.titleId) ? `${flg.titleId}: Program Flagship` : flg.titleId;

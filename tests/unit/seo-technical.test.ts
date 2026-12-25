@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DESCRIPTION_LIMIT, TITLE_LIMIT, buildPageMetadata, fitDescription, pickTitle } from "@/lib/seo/metadata";
 import { durationText, joinId, programSeoDescription, programSeoTitle } from "@/lib/seo/program-copy";
+import { redirectToSlug } from "@/lib/seo/redirect";
 import { isSitemapSection, renderSitemapIndex, renderUrlSet, SITEMAP_SECTIONS } from "@/lib/seo/sitemap";
 import { proxy } from "@/proxy";
 
@@ -33,6 +34,7 @@ describe("canonical host", () => {
   it("honours the forwarded host set by the CDN", async () => {
     expect((await visit("127.0.0.1:3000", { headers: { "x-forwarded-host": "www.rtiinstitute.id" } })).status).toBe(301);
     expect((await visit("www.rtiinstitute.id", { headers: { "x-forwarded-host": "rtiinstitute.id" } })).status).toBe(200);
+    expect((await visit("www.rtiinstitute.id", { headers: { "x-forwarded-host": "app.internal" } })).status).toBe(301);
   });
 
   it("never redirects the canonical host, other hosts, or form submissions", async () => {
@@ -58,6 +60,7 @@ describe("search snippets", () => {
     expect(cut.length).toBeLessThanOrEqual(DESCRIPTION_LIMIT);
     expect(cut).toMatch(/(kata|panjang)…$/);
     expect(fitDescription("  Pendek   saja. ")).toBe("Pendek saja.");
+    expect(fitDescription(`${"kata ".repeat(24)}sesuai UU No. 27 Tahun 2022 tentang pelindungan data pribadi bagi bank.`)).not.toMatch(/No\.$/);
   });
 
   it("keeps the program code while it fits because it separates programs with the same name", () => {
@@ -76,6 +79,16 @@ describe("search snippets", () => {
     expect(text).toBe("Audit yang berjalan terus-menerus. Pelatihan tingkat lanjutan 2 hari: Konsep, Indikator, Otomasi. Tersedia in-house atau hybrid.");
     expect(durationText(0.5)).toBe("4 jam");
     expect(joinId(["a", "b", "c"])).toBe("a, b, dan c");
+  });
+});
+
+describe("short program codes", () => {
+  it("redirect to the full address without losing campaign parameters", () => {
+    const target = (query: Record<string, string | string[] | undefined>) => {
+      try { return redirectToSlug("/program/iac-14-icofr", query); } catch (error) { return (error as { digest: string }).digest.split(";")[2]; }
+    };
+    expect(target({})).toBe("/program/iac-14-icofr");
+    expect(target({ utm_source: "li", tag: ["a", "b"], kosong: undefined })).toBe("/program/iac-14-icofr?utm_source=li&tag=a&tag=b");
   });
 });
 

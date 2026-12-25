@@ -109,6 +109,13 @@ export function evaluateSite(site) {
     ...(isCrawlable(robots.body, "/") ? [] : [{ url: "/robots.txt", evidence: "Beranda ditutup dari perayapan" }]),
     ...(robots.body.includes(`Sitemap: ${origin}/sitemap.xml`) ? [] : [{ url: "/robots.txt", evidence: "Baris Sitemap kanonis tidak ada" }]),
   ]);
+  // Tanpa aturan ini, sitemap atau beranda yang mati hanya mengosongkan aturan lain dan audit tetap lulus.
+  const home = pages.get("/");
+  rule("TECH-09", "P0", "Beranda dan seluruh berkas sitemap dapat dibuka", site.sitemapFiles.length + 1, [
+    ...site.sitemapFiles.filter((file) => file.status !== 200).map((file) => ({ url: file.route, evidence: `HTTP ${file.status}` })),
+    ...(sitemap.length ? [] : [{ url: "/sitemap.xml", evidence: "Tidak memuat URL satu pun" }]),
+    ...(home?.status === 200 && home.html ? [] : [{ url: "/", evidence: `HTTP ${home?.status ?? 0}` }]),
+  ]);
   each("TECH-02", "P0", "URL sitemap kanonis, HTTP 200, dan dapat diindeks", visitedSitemap, (entry) => {
     const page = pages.get(entry.route);
     if (entry.origin !== origin) return `Origin ${entry.origin}`;
