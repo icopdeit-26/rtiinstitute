@@ -194,6 +194,16 @@ export const DEFAULT_HEADER_MENU: NavMenuItem[] = [
   { labelId: "Dokumen", labelEn: "Downloads", href: "/dokumen" },
 ];
 
+/**
+ * Nomor WhatsApp lama masih tersimpan di CMS produksi. Nomor itu diganti dengan nomor resmi saat dibaca,
+ * tanpa menulis ke database; nomor lain yang disimpan admin tetap dihormati.
+ */
+export function withOfficialWhatsapp(contact: SiteSettings["contact"]): SiteSettings["contact"] {
+  if (contact.whatsappNumber.replace(/\D/g, "").replace(/^0/, "62") !== "628111143989") return contact;
+  const { whatsappNumber, whatsappDisplay } = DEFAULT_SITE_SETTINGS.contact;
+  return { ...contact, whatsappNumber, whatsappDisplay };
+}
+
 export const getSiteSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     try {
@@ -216,7 +226,7 @@ export const getSiteSettings = unstable_cache(
       }
       return {
         brand: { ...DEFAULT_SITE_SETTINGS.brand, ...readStoredSiteSetting("brand", map.get("brand")) },
-        contact: { ...DEFAULT_SITE_SETTINGS.contact, ...readStoredSiteSetting("contact", map.get("contact")) },
+        contact: withOfficialWhatsapp({ ...DEFAULT_SITE_SETTINGS.contact, ...readStoredSiteSetting("contact", map.get("contact")) }),
         theme: { ...DEFAULT_SITE_SETTINGS.theme, ...readStoredSiteSetting("theme", map.get("theme")) },
         pricing,
         pdp: { ...DEFAULT_SITE_SETTINGS.pdp, ...readStoredSiteSetting("pdp", map.get("pdp")) },

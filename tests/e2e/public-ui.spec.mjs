@@ -55,6 +55,10 @@ test("setiap halaman publik responsif pada 15 lebar layar tanpa galat konsol", a
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width < 768 ? 844 : 1024 });
       const wide = await overflowing(page);
+      if (route === "/") {
+        const clipped = await page.locator("header a[href='/'] span").first().evaluate((name) => name.scrollWidth > name.clientWidth + 1);
+        if (clipped) problems.push(`${route} @${width}: nama merek terpotong`);
+      }
       if (wide.length) problems.push(`${route} @${width}: overflow ${wide.join(" | ")}`);
     }
   }

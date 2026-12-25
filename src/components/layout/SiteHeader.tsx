@@ -62,7 +62,7 @@ const MOBILE_LINK_CLASS = "flex min-h-11 items-center rounded-xl px-3 text-sm fo
 
 type DesktopMenu = "program" | "academy" | "services";
 
-const NAV_ITEM_CLASS = "relative inline-flex h-full items-center gap-1 whitespace-nowrap px-2.5 text-[14px] font-semibold transition xl:px-3";
+const NAV_ITEM_CLASS = "relative inline-flex h-full items-center gap-1 whitespace-nowrap px-2 text-[14px] font-semibold transition xl:px-3";
 const MENU_PANEL_CLASS = "max-h-[calc(100dvh-90px)] overflow-y-auto rounded-[22px] border border-slate-200/90 bg-white shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]";
 const MENU_LINK_CLASS = "block rounded-xl px-3 py-2 text-sm font-semibold text-[#0F2342] transition hover:bg-slate-50 dark:text-white dark:hover:bg-white/5";
 
@@ -71,7 +71,7 @@ function navTone(active: boolean) {
 }
 
 function ActiveMark({ active }: { active: boolean }) {
-  return active ? <span aria-hidden="true" className="absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-[#D4A039] xl:inset-x-3" /> : null;
+  return active ? <span aria-hidden="true" className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-[#D4A039] xl:inset-x-3" /> : null;
 }
 
 function MobileGroup({ label, links, pathname, onNavigate }: { label: string; links: HeaderLink[]; pathname: string; onNavigate: () => void }) {
@@ -351,9 +351,9 @@ export function SiteHeader({
           </a>
           <Link
             href="/kontak#quick-inquiry"
-            className="hidden h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#0F2342] px-5 text-[13.5px] font-bold text-white transition hover:bg-[#1B4B8A] sm:inline-flex dark:bg-[#D4B474] dark:text-[#071528]"
+            className="hidden h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#0F2342] px-4 text-[13.5px] font-bold xl:px-5 text-white transition hover:bg-[#1B4B8A] sm:inline-flex dark:bg-[#D4B474] dark:text-[#071528]"
           >
-            Diskusikan Kebutuhan Anda
+            Diskusikan Kebutuhan<span className="lg:hidden xl:inline">&nbsp;Anda</span>
           </Link>
 
           <button

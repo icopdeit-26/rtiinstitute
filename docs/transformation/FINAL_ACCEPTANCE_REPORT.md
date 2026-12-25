@@ -1,6 +1,6 @@
 # Laporan penerimaan (interim)
 
-Belum final: PR #19 belum digabung dan belum ada verifikasi setelah deployment.
+PR #19 digabung 25 Desember 2026 10.51 WIB setelah persetujuan reviewer. Verifikasi formulir dan email di produksi belum dilakukan.
 
 | ID | Kriteria | Status |
 |---|---|---|
@@ -10,7 +10,7 @@ Belum final: PR #19 belum digabung dan belum ada verifikasi setelah deployment.
 | AC04 | CTA utama berfungsi | PASS pada kandidat |
 | AC05 | Konsultasi singkat diterima | PASS pada database uji; produksi NOT VERIFIED |
 | AC06 | RFQ diproses | PASS pada database uji; produksi NOT VERIFIED |
-| AC07 | WhatsApp memakai kontak bisnis resmi | BLOCKED: PR #18 dan pengaturan CMS |
+| AC07 | WhatsApp memakai kontak bisnis resmi | Nomor resmi +62 878 8333 6017 dikonfirmasi pemilik; menunggu rilis |
 | AC08 | Seluruh program tetap tersedia | PASS: 318 |
 | AC09 | Statistik katalog konsisten | PASS di web; dokumen cetak terbuka |
 | AC10 | Sitemap valid | PASS |
@@ -33,4 +33,4 @@ Belum final: PR #19 belum digabung dan belum ada verifikasi setelah deployment.
 | AC27 | Tidak ada penghambat keamanan High | NOT VERIFIED: menunggu keputusan pemilik atas register privat |
 | AC28 | Peristiwa analitik | PASS uji unit; GA4 sebagai dependensi |
 | AC29 | Cadangan dan rollback | Rollback kode siap; pemulihan cadangan produksi NOT VERIFIED |
-| AC30 | Review independen dan bukti rilis | BLOCKED: menunggu reviewer |
+| AC30 | Review independen dan bukti rilis | PASS untuk PR #19 |
