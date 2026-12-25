@@ -1,0 +1,11 @@
+# SheetJS berhenti menerbitkan ke npm setelah 0.18.5. Proyek ini memakai 0.20.3 dari cdn.sheetjs.com,
+# yang sudah memuat perbaikan keduanya. Basis data npm tidak mencatat versi perbaikan itu.
+[[IgnoredVulns]]
+id = "GHSA-4r6h-8v6p-xvw6"
+ignoreUntil = 2027-06-30
+reason = "Prototype pollution, diperbaiki pada SheetJS 0.19.3."
+
+[[IgnoredVulns]]
+id = "GHSA-5pgg-2g8v-p4x9"
+ignoreUntil = 2027-06-30
+reason = "ReDoS, diperbaiki pada SheetJS 0.20.2."

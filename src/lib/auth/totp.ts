@@ -14,7 +14,7 @@ function getCipherKey(): Buffer {
 
 export function encryptTotpSecret(secret: string): string {
   const iv = crypto.randomBytes(12);
-  const cipher = crypto.createCipheriv("aes-256-gcm", getCipherKey(), iv);
+  const cipher = crypto.createCipheriv("aes-256-gcm", getCipherKey(), iv, { authTagLength: 16 });
   const encrypted = Buffer.concat([cipher.update(secret, "utf8"), cipher.final()]);
   const tag = cipher.getAuthTag();
   return `${iv.toString("hex")}:${tag.toString("hex")}:${encrypted.toString("hex")}`;
@@ -29,7 +29,8 @@ export function decryptTotpSecret(payload: string): string {
   const decipher = crypto.createDecipheriv(
     "aes-256-gcm",
     getCipherKey(),
-    Buffer.from(ivHex, "hex")
+    Buffer.from(ivHex, "hex"),
+    { authTagLength: 16 }
   );
   decipher.setAuthTag(Buffer.from(tagHex, "hex"));
   const decrypted = Buffer.concat([
