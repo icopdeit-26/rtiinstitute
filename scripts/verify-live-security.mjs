@@ -42,7 +42,9 @@ function handshake(options = {}) {
   });
 }
 
-function directives(policy) {
+// Ingress dapat menambahkan header CSP kedua; fetch menggabungkannya dengan koma.
+function directives(header) {
+  const policy = header?.split(",").find((value) => /\bscript-src\s/.test(value));
   return Object.fromEntries((policy ?? "").split(";").map((part) => part.trim().split(/\s+/)).map(([name, ...values]) => [name, values]));
 }
 
