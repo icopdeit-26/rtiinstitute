@@ -180,8 +180,18 @@ async function main() {
     assert.equal(llms.status, 200);
     assert.match(llms.headers.get("x-robots-tag") ?? "", /noindex/);
     assert.match(await llms.text(), /^# .+\n\n> /);
-    const markdownHome = await request("/", { headers: { Accept: "text/markdown" } });
-    assert.match(markdownHome.headers.get("content-type") ?? "", /^text\/markdown/);
+    // Diuji lewat HTTP, bukan dengan mengimpor next.config: Hostinger mengganti berkas itu saat build.
+    for (const [accept, type] of [
+      ["text/markdown", "text/markdown"],
+      ["text/markdown, text/plain;q=0.5", "text/markdown"],
+      ["text/markdown, text/html, */*", "text/markdown"],
+      ["text/html, text/markdown;q=0.5", "text/html"],
+      ["text/html,application/xhtml+xml,*/*;q=0.8", "text/html"],
+      ["*/*", "text/html"],
+    ]) {
+      const home = await request("/", { headers: { Accept: accept } });
+      assert.equal(home.headers.get("content-type")?.split(";", 1)[0], type, `Accept: ${accept}`);
+    }
     const serverCard = await (await request("/.well-known/mcp/server-card.json")).json();
     assert.equal(serverCard.remotes[0].url, `${canonical}/api/mcp`);
     const mcpSearch = await request("/api/mcp", json({

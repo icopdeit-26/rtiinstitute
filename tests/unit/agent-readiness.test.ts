@@ -23,7 +23,6 @@ vi.mock("@/lib/cms/settings", async (load) => ({
 import { POST } from "@/app/api/mcp/route";
 import robots from "@/app/robots";
 import { proxy } from "@/proxy";
-import nextConfig from "../../next.config";
 import { buildHomeMarkdown, buildLlmsTxt, type AgentContent } from "@/lib/seo/agent-content";
 
 const origin = "https://rtiinstitute.id";
@@ -51,19 +50,6 @@ describe("crawler and Markdown discovery", () => {
     const result = await robots();
     expect(result.rules).toMatchObject([{ allow: "/", other: { "Content-Signal": "search=yes, ai-input=yes, ai-train=no" } }]);
     expect(result.sitemap).toBe(`${origin}/sitemap.xml`);
-  });
-
-  it("serves Markdown only to clients that ask for it", async () => {
-    const rewrites = await nextConfig.rewrites?.();
-    const rule = rewrites && !Array.isArray(rewrites) ? rewrites.beforeFiles?.[0] : undefined;
-    expect(rule).toMatchObject({ source: "/", destination: "/index.md" });
-    const accepts = new RegExp(`^${rule?.has?.[0].value}$`);
-    for (const accept of ["text/markdown", "text/markdown, text/plain;q=0.5", "text/markdown, text/html, */*"]) {
-      expect(accept).toMatch(accepts);
-    }
-    for (const accept of ["*/*", "text/html,application/xhtml+xml,*/*;q=0.8", "text/html, text/markdown;q=0.5"]) {
-      expect(accept).not.toMatch(accepts);
-    }
   });
 
   it("points the homepage at llms.txt through a Link header", async () => {
