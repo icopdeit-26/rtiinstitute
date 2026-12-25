@@ -46,13 +46,18 @@ describe("Production request security", () => {
 
   it("supports standard reverse-proxy headers only when RTI_INGRESS_MODE=managed", () => {
     vi.stubEnv("RTI_INGRESS_MODE", "managed");
-    expect(getRateLimitClient(request({
-      "X-Forwarded-For": "203.0.113.42, 10.0.0.1",
-    }))).toBe("203.0.113.42");
-    expect(getRateLimitClient(request({
-      "CF-Connecting-IP": "::ffff:198.51.100.7",
-    }))).toBe("198.51.100.7");
+    expect(getRateLimitClient(request({ "X-Real-IP": "::ffff:198.51.100.7" }))).toBe("198.51.100.7");
+    expect(getRateLimitClient(request({ "X-Forwarded-For": "203.0.113.42" }))).toBe("203.0.113.42");
     expect(getRateLimitClient(request())).toBe("127.0.0.1");
+  });
+
+  it("ignores client-supplied addresses in managed mode", () => {
+    vi.stubEnv("RTI_INGRESS_MODE", "managed");
+    const verified = { "X-Real-IP": "203.0.113.42" };
+    for (const spoofed of ["CF-Connecting-IP", "X-RTI-Client-IP", "X-Forwarded-For"]) {
+      expect(getRateLimitClient(request({ ...verified, [spoofed]: "192.0.2.200" }))).toBe("203.0.113.42");
+    }
+    expect(getRateLimitClient(request({ "X-Forwarded-For": "192.0.2.200, 203.0.113.42" }))).toBe("203.0.113.42");
   });
 });
 

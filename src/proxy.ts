@@ -6,6 +6,11 @@ import { SESSION_COOKIE_NAME, isSecureRequest } from "@/lib/auth/session-cookie"
 import { ATTRIBUTION_COOKIE, CONSENT_SESSION_COOKIE, getActiveAnalyticsConsent, sanitizeAttribution } from "@/lib/analytics/server-consent";
 
 const LEGACY_TRAINING_KITS = "/uploads/training-kits";
+// Rute JSON terbesar menerima 512 KB. Hanya dua rute unggah admin yang memerlukan batas 26 MB.
+const MAX_REQUEST_BYTES = 1024 * 1024;
+const MAX_UPLOAD_BYTES = 26 * 1024 * 1024;
+const UPLOAD_ROUTE = /^\/api\/admin\/(?:import\/excel|training-kits\/[^/]+\/assets)\/?$/;
+
 export async function proxy(request: NextRequest) {
   const { pathname, search, searchParams } = request.nextUrl;
   let decodedPath: string;
@@ -24,6 +29,15 @@ export async function proxy(request: NextRequest) {
     });
   }
 
+  const hasSessionCookie = /^[a-f0-9]{64}$/.test(request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "");
+  // The route still authenticates the session; this only decides which byte ceiling applies.
+  const maxBytes = hasSessionCookie && UPLOAD_ROUTE.test(decodedPath) ? MAX_UPLOAD_BYTES : MAX_REQUEST_BYTES;
+  if (Number(request.headers.get("content-length")) > maxBytes) {
+    return NextResponse.json({ error: "Ukuran permintaan melebihi batas." }, {
+      status: 413, headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+
   const isAdmin = decodedPath === "/admin" || decodedPath.startsWith("/admin/");
   const isAdminApi = decodedPath === "/api/admin" || decodedPath.startsWith("/api/admin/");
   if (isAdminApi && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
@@ -37,7 +51,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const isPublicAdminAuth = ["/admin/login", "/admin/forgot-password", "/admin/reset-password"].includes(decodedPath);
-  if (isAdmin && !isPublicAdminAuth && !/^[a-f0-9]{64}$/.test(request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "")) {
+  if (isAdmin && !isPublicAdminAuth && !hasSessionCookie) {
     const loginUrl = new URL("/admin/login", getRequestSiteOrigin(request));
     loginUrl.searchParams.set("next", pathname + search);
     return NextResponse.redirect(loginUrl, { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
