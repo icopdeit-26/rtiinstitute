@@ -35,13 +35,13 @@ export function AcquisitionFlowSection() {
   const steps = isEn
     ? [
         { no: "01", kpi: "< 3 Clicks", title: "Select Program / TNA", caption: "306 programs across 12 Academies or free TNA consultation.", Icon: Search },
-        { no: "02", kpi: "< 24 Hours", title: "Proposal & Syllabus", caption: "25-element syllabus, practitioner CVs & indicative estimate.", Icon: ClipboardList },
+        { no: "02", kpi: "3 Days", title: "Proposal & Syllabus", caption: "25-element syllabus, practitioner CVs & indicative estimate.", Icon: ClipboardList },
         { no: "03", kpi: "25–30 Pax", title: "Class Delivery", caption: "In-House / Public / Online tailored to your bank's cases.", Icon: Presentation },
         { no: "04", kpi: "30–60–90 Days", title: "Evaluation & Impact", caption: "Pre/Post-tests, workbooks, HRD report & certificates.", Icon: Award },
       ]
     : [
         { no: "01", kpi: "< 3 Klik", title: "Pilih Program / TNA", caption: "306 program di 12 Academy atau konsultasi TNA gratis.", Icon: Search },
-        { no: "02", kpi: "< 24 Jam", title: "Proposal & Silabus", caption: "Silabus 25 elemen, CV trainer & estimasi awal transparan.", Icon: ClipboardList },
+        { no: "02", kpi: "3 Hari Kerja", title: "Proposal & Silabus", caption: "Silabus 25 elemen, CV trainer & estimasi awal transparan.", Icon: ClipboardList },
         { no: "03", kpi: "25–30 Org", title: "Eksekusi Kelas", caption: "In-House / Publik / Online dengan studi kasus bank Anda.", Icon: Presentation },
         { no: "04", kpi: "30–60–90 Hari", title: "Evaluasi & Dampak", caption: "Pre/Post-test, kertas kerja, laporan HRD & sertifikat.", Icon: Award },
       ];

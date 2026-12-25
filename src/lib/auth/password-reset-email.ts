@@ -33,11 +33,7 @@ export function assertSmtpConfigured() {
   return { host, port, secure, auth: { user, pass }, from };
 }
 
-export async function sendAdminPasswordResetEmail(to: string, resetUrl: string): Promise<void> {
-  if (!isPlainMailbox(to)) {
-    throw new Error("SMTP_RECIPIENT_INVALID");
-  }
-
+export function createSmtpTransport() {
   const { from, ...smtpConfig } = assertSmtpConfigured();
   const transporter = nodemailer.createTransport({
     ...smtpConfig,
@@ -46,6 +42,15 @@ export async function sendAdminPasswordResetEmail(to: string, resetUrl: string):
     socketTimeout: 15_000,
     tls: { minVersion: "TLSv1.2", rejectUnauthorized: true },
   });
+  return { transporter, from };
+}
+
+export async function sendAdminPasswordResetEmail(to: string, resetUrl: string): Promise<void> {
+  if (!isPlainMailbox(to)) {
+    throw new Error("SMTP_RECIPIENT_INVALID");
+  }
+
+  const { transporter, from } = createSmtpTransport();
 
   try {
     await transporter.sendMail({

@@ -28,7 +28,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "In-House Training Perbankan sesuai Studi Kasus Bank",
   description:
-    "Layanan in-house training perbankan untuk 25–30 peserta/batch (on-site, online, hybrid). Kustomisasi studi kasus & regulasi OJK, diskon multi-batch 5–8%, proposal < 24 jam.",
+    "Layanan in-house training perbankan untuk 25–30 peserta/batch (on-site, online, hybrid). Kustomisasi studi kasus & regulasi OJK, diskon multi-batch 5–8%.",
   canonicalPath: "/in-house-training-perbankan",
   keywords: [
     "in house training perbankan",
@@ -316,7 +316,7 @@ export default async function InHouseTrainingPage() {
         </div>
 
         <ContextualLeadCta
-          eyebrow="PROPOSAL IN-HOUSE TRAINING < 24 JAM"
+          eyebrow="PROPOSAL IN-HOUSE TRAINING"
           title="Diskusikan Kebutuhan In-House Training Unit Kerja Anda"
           description="Sampaikan topik, estimasi jumlah peserta, dan target jadwal. Tim konsultan kami menyiapkan draft silabus 25 elemen dan simulasi biaya."
           whatsappNumber={settings.contact.whatsappNumber}

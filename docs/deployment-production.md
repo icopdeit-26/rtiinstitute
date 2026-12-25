@@ -32,6 +32,10 @@ Siapkan endpoint HTTPS relay melalui `RTI_NOTIFICATION_WEBHOOK_URL`, rahasia tan
 
 Relay menerima objek JSON `reference_code` dan `kind`. Verifikasi `X-RTI-Timestamp` sebagai detik Unix dan `X-RTI-Signature` dalam format `sha256=<hex>` untuk HMAC-SHA256 atas `<timestamp>.<byte JSON mentah>`. Batasi usia tanda tangan dan simpan `Idempotency-Key` bersama pekerjaan relay secara atomik sebelum menjawab sukses. Verifikasi pengajuan sintetis dari formulir hingga kotak masuk, retry setelah kegagalan relay, deduplikasi, dan bounce.
 
+### Email ke tim
+
+Selama WhatsApp belum aktif, setiap TNA, RFQ, konsultasi singkat, dan tema khusus dikirim ke email resmi pada pengaturan kontak CMS memakai konfigurasi `SMTP_*` yang sama dengan reset kata sandi. Email hanya memuat jenis formulir, nomor referensi, dan tautan panel. Email juga mengambil alih bila Meta menolak pesan WhatsApp secara permanen.
+
 ### WhatsApp untuk TNA dan RFQ
 
 Isi `RTI_WHATSAPP_ACCESS_TOKEN` (token System User permanen dengan izin `whatsapp_business_messaging`) dan `RTI_WHATSAPP_PHONE_NUMBER_ID` untuk mengaktifkan pesan otomatis. Buat templat kategori Utility bernama `rti_formulir_baru`, bahasa Indonesia, dengan isi berikut, lalu tunggu persetujuan Meta.

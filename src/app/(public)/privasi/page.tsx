@@ -54,7 +54,7 @@ export default async function PrivacyPage() {
               {settings.brand.name} ({settings.brand.legalName}) menggunakan data pada formulir untuk menanggapi pengajuan Anda, termasuk permintaan estimasi harga, penawaran pelatihan, dan konsultasi kebutuhan kompetensi (TNA). Kami mencatat persetujuan untuk setiap pengajuan beserta versi kebijakan dan waktunya. Staf yang menangani pengajuan dapat menggunakan email atau WhatsApp yang Anda isi untuk menindaklanjuti permintaan.
             </p>
             <p className="mt-1.5">
-              Persetujuan untuk menanggapi pengajuan terpisah dari preferensi cookie analitik dan pemasaran. Ketika relay notifikasi dipakai, layanan tersebut menerima nomor referensi dan jenis pengajuan untuk memberi tahu staf.
+              Persetujuan untuk menanggapi pengajuan terpisah dari preferensi cookie analitik dan pemasaran. Notifikasi kepada staf, melalui email, WhatsApp, atau layanan relay, hanya memuat nomor referensi dan jenis pengajuan.
             </p>
             <PrivacyPreferencesButton />
           </section>

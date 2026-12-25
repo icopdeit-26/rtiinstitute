@@ -685,7 +685,7 @@ export function FinalCtaSection() {
                   <li className="flex items-start gap-2.5">
                     <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#E2C78E]" />
                     <span>
-                      <strong className="text-white">Proposal &lt; 24 Jam Kerja</strong> — silabus 25 elemen, CV trainer &amp; estimasi awal.
+                      <strong className="text-white">Target proposal 3 hari kerja</strong> — silabus 25 elemen, CV trainer &amp; estimasi awal.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
