@@ -68,7 +68,8 @@ export function pickTitle(candidates: string[], limit = TITLE_LIMIT): string {
 export function fitDescription(text: string, limit = DESCRIPTION_LIMIT): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= limit) return clean;
-  const sentences = clean.slice(0, limit + 1).match(/^.*[.!?](?=\s)/)?.[0];
+  // "No. 27" bukan akhir kalimat.
+  const sentences = clean.slice(0, limit + 1).match(/^.*(?<!\bNo)[.!?](?=\s)/)?.[0];
   if (sentences && sentences.length >= limit * 0.55) return sentences;
   const cut = clean.slice(0, limit - 1);
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:·(–—-]+$/, "")}…`;

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
-import { permanentRedirect } from "next/navigation";
 import {
   BarChart3,
   BookOpen,
@@ -26,7 +25,7 @@ import { getProgramDetailBySlugOrCode, publishProgramCard } from "@/lib/catalog/
 import { getSiteSettings } from "@/lib/cms/settings";
 import { prisma } from "@/lib/db/prisma";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
-import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { checkSlugRedirectOrNotFound, redirectToSlug } from "@/lib/seo/redirect";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { programFaqs, programSeoDescription, programSeoTitle, sentence } from "@/lib/seo/program-copy";
 import { articlesForProgram, strategicPagesForProgram } from "@/lib/seo/related";
@@ -109,8 +108,10 @@ const HERO_BENEFITS = [
 
 export default async function ProgramDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ codeSlug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { codeSlug } = await params;
   const [detail, settings, requestHeaders] = await Promise.all([
@@ -125,7 +126,7 @@ export default async function ProgramDetailPage({
 
   const { program, card, related } = detail;
   // Kode singkat seperti /program/iac-14 tetap diterima, tetapi hanya satu alamat yang diindeks.
-  if (codeSlug !== program.slug) permanentRedirect(`/program/${program.slug}`);
+  if (codeSlug !== program.slug) redirectToSlug(`/program/${program.slug}`, await searchParams);
   const siteUrl = resolveSiteUrl(settings);
   const [mode, sameTitle] = await Promise.all([
     getPublicPriceMode(settings.pricing),

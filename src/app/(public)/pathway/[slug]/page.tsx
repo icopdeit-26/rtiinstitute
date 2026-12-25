@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
+import { sentence } from "@/lib/seo/program-copy";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   }
   return buildPageMetadata({
     title: `Learning Pathway: ${pw.nameId}`,
-    description: `${pw.descriptionId} Susun jalur pengembangan kompetensi bertahap untuk unit kerja bank Anda.`,
+    description: `${sentence(pw.descriptionId)} Susun jalur pengembangan kompetensi bertahap untuk unit kerja bank Anda.`,
     canonicalPath: `/pathway/${pw.slug}`,
     keywords: [
       `learning pathway ${pw.nameId}`,

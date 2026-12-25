@@ -18,7 +18,7 @@ function html(route: string, options: { title?: string; h1?: string; robots?: st
     <body><main><h1>${options.h1 ?? `Heading ${route}`}</h1>${options.body ?? ""}<p>${"kata ".repeat(210)}</p></main></body></html>`;
 }
 
-function evaluate(pages: Record<string, string | { status: number }>, sitemap = Object.keys(pages)) {
+function evaluate(pages: Record<string, string | { status: number }>, sitemap = Object.keys(pages), sitemapStatus = 200) {
   const map = new Map(Object.entries(pages).map(([route, value]) => {
     const parsed = typeof value === "string" ? parsePage(value) : undefined;
     return [route, {
@@ -27,7 +27,8 @@ function evaluate(pages: Record<string, string | { status: number }>, sitemap = 
     }];
   }));
   const report = evaluateSite({
-    base: origin, origin, sampled: false, pages: map, reachable: new Set(map.keys()), missingStatus: 404, sitemapFiles: [],
+    base: origin, origin, sampled: false, pages: map, reachable: new Set(map.keys()), missingStatus: 404,
+    sitemapFiles: [{ route: "/sitemap.xml", status: 200 }, { route: "/sitemaps/program", status: sitemapStatus }],
     robots: { status: 200, body: `User-Agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${origin}/sitemap.xml` },
     sitemap: sitemap.map((route) => ({ loc: origin + (route === "/" ? "" : route), lastmod: null })),
   });
@@ -37,7 +38,12 @@ function evaluate(pages: Record<string, string | { status: number }>, sitemap = 
 describe("SEO audit rules", () => {
   it("passes a healthy site", () => {
     const failures = evaluate({ "/": html("/", { body: '<a href="/a">A</a>' }), "/a": html("/a") });
-    for (const id of ["TECH-01", "TECH-02", "TECH-06", "LINK-01", "META-02", "CONT-01", "DATA-02", "DATA-03", "DATA-05"]) expect(failures(id), id).toEqual([]);
+    for (const id of ["TECH-01", "TECH-02", "TECH-09", "TECH-06", "LINK-01", "META-02", "CONT-01", "DATA-02", "DATA-03", "DATA-05"]) expect(failures(id), id).toEqual([]);
+  });
+
+  it("fails when a sitemap file or the homepage is down instead of skipping the empty rules", () => {
+    expect(evaluate({ "/": html("/") }, ["/"], 500)("TECH-09")).toEqual([{ url: "/sitemaps/program", evidence: "HTTP 500" }]);
+    expect(evaluate({ "/": { status: 500 } }, [])("TECH-09").map((item) => item.url)).toEqual(["/sitemap.xml", "/"]);
   });
 
   it("reports broken links with the page that contains them", () => {

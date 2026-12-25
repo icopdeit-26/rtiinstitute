@@ -19,8 +19,10 @@ function canonicalHostRedirect(request: NextRequest): NextResponse | null {
   if (process.env.NODE_ENV !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
   const canonical = process.env.NEXT_PUBLIC_SITE_URL && URL.parse(process.env.NEXT_PUBLIC_SITE_URL);
   if (!canonical) return null;
-  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim().toLowerCase();
-  if (host.replace(/:\d+$/, "") !== `www.${canonical.hostname}`) return null;
+  // Proxy hosting bisa menaruh host pengunjung di salah satu header. Bila ada yang sudah kanonis,
+  // jangan alihkan, supaya permintaan tidak berputar.
+  const hosts = ["x-forwarded-host", "host"].map((name) => (request.headers.get(name) ?? "").split(",")[0].trim().toLowerCase().replace(/:\d+$/, ""));
+  if (!hosts.includes(`www.${canonical.hostname}`) || hosts.includes(canonical.hostname)) return null;
   const { pathname, search } = request.nextUrl;
   // no-store: bila CDN menyimpan respons ini tanpa membedakan host, pengunjung host kanonis ikut berputar.
   return NextResponse.redirect(canonical.origin + pathname + search, { status: 301, headers: { "Cache-Control": "private, no-store" } });
