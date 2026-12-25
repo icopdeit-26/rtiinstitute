@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Target,
 } from "lucide-react";
+import { STRATEGIC_PAGES, strategicPath } from "@/data/strategic-pages";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { FIVE_PRIORITY_ANNUAL_PROGRAMS } from "@/lib/catalog/mandatory-training";
@@ -31,7 +32,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Training Perbankan & Pelatihan Karyawan Bank 2027 (In-House & Publik)",
   description:
-    "Penyedia training perbankan & pengembangan SDM bank terstruktur: 12 Academy, 306 program berbasis regulasi OJK & BI, 15 Flagship, In-House & Annual Learning Partnership.",
+    "Penyedia training perbankan & pengembangan SDM bank terstruktur: academy spesialis, program berbasis regulasi OJK & BI, flagship, in-house, dan Annual Learning Partnership.",
   canonicalPath: "/training-perbankan",
   keywords: [
     "training perbankan",
@@ -54,7 +55,7 @@ const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
   {
     question: "Apakah program pelatihan perbankan RTI Institute bisa disesuaikan dengan kebutuhan spesifik bank?",
     answer:
-      "Ya. Seluruh 306 program dalam katalog 2027 dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
+      "Ya. Seluruh program dalam katalog dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
   },
   {
     question: "Format penyelenggaraan apa saja yang tersedia?",
@@ -131,7 +132,7 @@ export default async function TrainingPerbankanPage() {
       siteUrl,
       name: "Jasa Training Perbankan & Pengembangan SDM Bank — RTI Institute",
       description:
-        "Layanan pelatihan perbankan terstruktur lintas 12 Academy dan 306 program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.",
+        `Layanan pelatihan perbankan terstruktur lintas ${academies.length} Academy dan ${programCount} program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.`,
       path: "/training-perbankan",
       serviceType: "Banking Corporate Training & Human Capital Development",
       providerName: settings.brand.name,
@@ -502,10 +503,24 @@ export default async function TrainingPerbankanPage() {
           </div>
         </div>
 
+        <div>
+          <h2 className="fx-heading">Training perbankan menurut topik</h2>
+          <ul className="mt-5 grid gap-x-12 md:grid-cols-2">
+            {STRATEGIC_PAGES.map((page) => (
+              <li key={page.slug} className="fx-row">
+                <Link href={strategicPath(page)} className="group block py-4">
+                  <span className="font-semibold text-[var(--text-primary)] group-hover:underline">{page.label}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-[var(--text-secondary)]">{page.teaser}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <ContextualLeadCta
           eyebrow="VENDOR TRAINING PERBANKAN TERSTRUKTUR"
           title="Siap Menyusun Program Training Perbankan untuk Tahun Anggaran Anda?"
-          description="Gunakan HRD Training Planner untuk memperoleh rekomendasi awal berbasis 306 program atau ajukan Request for Quotation (RFQ) resmi."
+          description="Gunakan HRD Training Planner untuk memperoleh rekomendasi awal dari katalog program atau ajukan Request for Quotation (RFQ) resmi."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai kebutuhan training perbankan untuk institusi kami.`}
           primaryHref="/hrd-planner"

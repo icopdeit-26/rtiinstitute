@@ -10,6 +10,7 @@ import { QrCodeSvg } from "@/components/shared/QrCodeSvg";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildContactPageJsonLd } from "@/lib/seo/structured-data";
+import { INQUIRY_NEED_KEYS } from "@/lib/leads/inquiry-needs";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -30,8 +31,9 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { topic } = await searchParams;
+  const { topic, need } = await searchParams;
   const initialTopic = typeof topic === "string" ? topic.trim().slice(0, 220) : "";
+  const initialNeed = INQUIRY_NEED_KEYS.find((key) => key === need);
   const [settings, locale, requestHeaders] = await Promise.all([
     getSiteSettings(),
     getServerLocale(),
@@ -77,7 +79,7 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <QuickInquiry isEn={isEn} defaultTopic={initialTopic} />
+      <QuickInquiry isEn={isEn} defaultTopic={initialTopic} defaultNeed={initialNeed} source="contact" />
       <section id="konsultasi" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="rti-card p-6 lg:col-span-7">

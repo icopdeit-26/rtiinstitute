@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { preferencesChanged, readBrowserPreferences } from "@/lib/analytics/browser-preferences";
 import {
+  analyticsContentView,
+  analyticsLinkEvent,
   analyticsPagePath,
   isValidGaMeasurementId,
   sanitizeAnalyticsParams,
@@ -70,6 +72,8 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
       if (!ensureGtagLoaded()) { lastPage.current = null; return; }
       if (lastPage.current !== pathname && typeof window.gtag === "function") {
         window.gtag("event", "page_view", pageContext);
+        const view = analyticsContentView(pathname ?? "");
+        if (view) window.gtag("event", view.name, { ...sanitizeAnalyticsParams(view.params), ...pageContext });
         lastPage.current = pathname;
       }
     };
@@ -87,11 +91,21 @@ export function AnalyticsProvider({ policyVersion }: { policyVersion: string }) 
       window.gtag("event", custom.detail.name, { ...sanitizeAnalyticsParams(custom.detail.params), ...pageContext });
     };
 
+    // Satu pendengar untuk semua tautan WhatsApp dan konsultasi, sehingga CTA baru otomatis terukur.
+    const onLinkClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      const name = link && analyticsLinkEvent(link.href, window.location.origin);
+      if (!name || !ensureGtagLoaded() || typeof window.gtag !== "function") return;
+      window.gtag("event", name, { placement: link.closest("header") ? "header" : link.closest("footer") ? "footer" : link.closest("main") ? "content" : "mobile_bar", ...pageContext });
+    };
+
+    document.addEventListener("click", onLinkClick, true);
     window.addEventListener(preferencesChanged, onConsentChanged);
     window.addEventListener("storage", onConsentChanged);
     window.addEventListener("rti:analytics", onAnalyticsEvent);
     return () => {
       clearTimeout(expirationTimer);
+      document.removeEventListener("click", onLinkClick, true);
       window.removeEventListener(preferencesChanged, onConsentChanged);
       window.removeEventListener("storage", onConsentChanged);
       window.removeEventListener("rti:analytics", onAnalyticsEvent);

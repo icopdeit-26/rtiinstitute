@@ -94,9 +94,11 @@ export function LeadDetailView(props: LeadDetailProps) {
                 <MessageCircle className="h-4 w-4" /> Chat WhatsApp
               </a>
             )}
-            <a href={`mailto:${contact.email}`} className={`${action} border border-[var(--border-strong)]`}>
-              <Mail className="h-4 w-4" /> Kirim email
-            </a>
+            {contact.email && (
+              <a href={`mailto:${contact.email}`} className={`${action} border border-[var(--border-strong)]`}>
+                <Mail className="h-4 w-4" /> Kirim email
+              </a>
+            )}
           </div>
         )}
         <p className="text-xs text-[var(--text-secondary)]">Data kontak diisi sendiri oleh pemohon. Verifikasi sebelum tindak lanjut.</p>
@@ -161,7 +163,7 @@ export function LeadDetailView(props: LeadDetailProps) {
               showRetry={props.showRetry} allowWithdrawal={!consent.revokedAt} />
           </section>
           <Card title="Kontak">
-            <Fields fields={[{ label: "Email", value: contact.email }, { label: "WhatsApp", value: contact.whatsapp || "—" }]} />
+            <Fields fields={[{ label: "Email", value: contact.email || "—" }, { label: "WhatsApp", value: contact.whatsapp || "—" }]} />
           </Card>
           <Card title="Persetujuan data">
             <Fields fields={[
