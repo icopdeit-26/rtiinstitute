@@ -3,7 +3,10 @@ import { isIP } from "node:net";
 import { decodeAuthSecret } from "./secrets";
 
 const INGRESS_KEY_HEADER = "x-rti-ingress-key";
-const MANAGED_IP_HEADERS = ["cf-connecting-ip", "x-real-ip", "x-forwarded-for"] as const;
+// Hostinger CDN menimpa X-Real-IP dan menambahkan alamat yang terhubung sebagai entri terakhir
+// X-Forwarded-For. Header lain diteruskan apa adanya dari klien sehingga tidak boleh dipercaya.
+// https://www.hostinger.com/support/hostinger-cdn-visitor-ip-addresses-in-logs-and-analytics/
+const MANAGED_IP_HEADERS = ["x-real-ip", "x-forwarded-for"] as const;
 
 export function isManagedIngressMode(environment: NodeJS.ProcessEnv = process.env): boolean {
   return environment.RTI_INGRESS_MODE?.trim().toLowerCase() === "managed";
@@ -49,13 +52,8 @@ function normalizeClientIp(value: string): string | null {
   return [high >>> 8, high & 255, low >>> 8, low & 255].join(".");
 }
 
-function extractFirstValidIp(rawValue: string | null): string | null {
-  if (!rawValue) return null;
-  for (const part of rawValue.split(",")) {
-    const normalized = normalizeClientIp(part);
-    if (normalized) return normalized;
-  }
-  return null;
+function lastForwardedIp(rawValue: string | null): string | null {
+  return normalizeClientIp(rawValue?.split(",").at(-1) ?? "");
 }
 
 export function verifiedIngressClientIp(headers: Headers): string | null {
@@ -68,12 +66,9 @@ export function verifiedIngressClientIp(headers: Headers): string | null {
   }
   if (!isManagedIngressMode(process.env)) return null;
 
-  const configuredHeader = process.env.RTI_TRUST_IP_HEADER?.trim();
-  const candidates = isValidIpHeaderName(configuredHeader)
-    ? [configuredHeader, ...MANAGED_IP_HEADERS]
-    : [...MANAGED_IP_HEADERS];
-  for (const headerName of candidates) {
-    const clientIp = extractFirstValidIp(headers.get(headerName));
+  // Tanpa rahasia ingress, RTI_TRUST_IP_HEADER khusus (mis. x-rti-client-ip) dapat diisi oleh klien.
+  for (const headerName of MANAGED_IP_HEADERS) {
+    const clientIp = lastForwardedIp(headers.get(headerName));
     if (clientIp) return clientIp;
   }
   return "127.0.0.1";
