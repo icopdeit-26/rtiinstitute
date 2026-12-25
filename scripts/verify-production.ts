@@ -176,6 +176,19 @@ async function main() {
     assert.equal(robots.status, 200);
     assert.match(await robots.text(), /^Disallow: \/\s*$/m);
     assert.equal((await request("/sitemap.xml")).status, 200);
+    const llms = await request("/llms.txt");
+    assert.equal(llms.status, 200);
+    assert.match(llms.headers.get("x-robots-tag") ?? "", /noindex/);
+    assert.match(await llms.text(), /^# .+\n\n> /);
+    const markdownHome = await request("/", { headers: { Accept: "text/markdown" } });
+    assert.match(markdownHome.headers.get("content-type") ?? "", /^text\/markdown/);
+    const serverCard = await (await request("/.well-known/mcp/server-card.json")).json();
+    assert.equal(serverCard.remotes[0].url, `${canonical}/api/mcp`);
+    const mcpSearch = await request("/api/mcp", json({
+      jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_program", arguments: { code: program.slug } },
+    }));
+    assert.equal(mcpSearch.status, 200);
+    assert.equal((await mcpSearch.json()).result.structuredContent.url, `${canonical}/program/${program.slug}`);
     const tracked = "/?utm_source=uji";
     assert.ok(!(await request(tracked)).headers.getSetCookie().some(value => value.startsWith("rti_utm=")));
     const consentData = { essential: true, analytics: true, marketing: false };

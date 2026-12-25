@@ -8,6 +8,7 @@ import { QuoteCartDrawer } from "@/components/layout/QuoteCartDrawer";
 import { CompareDrawer } from "@/components/catalog/CompareDrawer";
 import { PdpConsentBanner } from "@/components/shared/PdpConsentBanner";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
+import { WebMcpTools } from "@/components/seo/WebMcpTools";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,7 @@ export default async function PublicLayout({
       <CompareDrawer />
       <PdpConsentBanner currentPolicyVersion={settings.pdp.policyVersion} />
       <AnalyticsProvider policyVersion={settings.pdp.policyVersion} />
+      <WebMcpTools />
     </div>
   );
 }

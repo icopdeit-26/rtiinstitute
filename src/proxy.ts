@@ -59,7 +59,7 @@ export async function proxy(request: NextRequest) {
 
   if (pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/_next/") ||
       pathname.startsWith("/downloads/") ||
-      ["/robots.txt", "/sitemap.xml", "/icon.png", "/manifest.webmanifest"].includes(pathname) ||
+      ["/robots.txt", "/sitemap.xml", "/icon.png", "/manifest.webmanifest", "/llms.txt", "/index.md", "/.well-known/mcp/server-card.json"].includes(pathname) ||
       /\/(?:opengraph|twitter)-image(?:-[a-z0-9]+)?$/i.test(pathname)) {
     return NextResponse.next();
   }
@@ -89,6 +89,11 @@ export async function proxy(request: NextRequest) {
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
   response.headers.set("Cache-Control", "private, no-store");
+
+  if (pathname === "/") {
+    // Arahkan agen ke indeks situs dan versi Markdown (RFC 8288).
+    response.headers.set("Link", '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"');
+  }
 
   if (isAdmin || pathname.startsWith("/portal") || pathname.startsWith("/katalog/")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
