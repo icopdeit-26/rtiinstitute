@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, EyeOff, KeyRound, Lock } from "lucide-react";
+import { Check, Copy, Eye, EyeOff, KeyRound, Lock } from "lucide-react";
 
 export function AdminLoginClient({ returnPath }: { returnPath: string }) {
   const [step, setStep] = useState<"credentials" | "totp">("credentials");
@@ -12,6 +12,7 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
   const [showPassword, setShowPassword] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [manualSecret, setManualSecret] = useState<string | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [totpCode, setTotpCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -21,6 +22,7 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
     setError(null);
     setQrDataUrl(null);
     setManualSecret(null);
+    setCopyState("idle");
     setTotpCode("");
     setLoading(true);
     try {
@@ -44,6 +46,16 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
       setError("Gagal terhubung ke server autentikasi");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleCopySecret() {
+    if (!manualSecret) return;
+    try {
+      await navigator.clipboard.writeText(manualSecret);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
     }
   }
 
@@ -89,11 +101,13 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
           </span>
         </div>
         <h1 className="mt-2 font-sans text-2xl font-bold text-[var(--text-primary)]">
-          {step === "credentials" ? "Masuk ke Panel Admin" : "Verifikasi 2FA Wajib"}
+          {step === "credentials" ? "Masuk ke Panel Admin" : qrDataUrl ? "Aktivasi Google Authenticator" : "Verifikasi 2FA Wajib"}
         </h1>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
           {step === "credentials"
             ? "Seluruh peran admin dilindungi autentikasi dua faktor (TOTP) dan audit log."
+            : qrDataUrl
+            ? "Scan QR Code untuk mengaktifkan keamanan akun Anda, lalu masukkan kode 6 digit yang muncul di aplikasi."
             : "Masukkan kode 6 digit dari aplikasi Authenticator (Google Authenticator / Authy)."}
         </p>
 
@@ -159,17 +173,31 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
         ) : (
           <form onSubmit={handleVerifyTotp} className="mt-5 space-y-4">
             {qrDataUrl && (
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-white p-4 text-center">
-                <p className="text-xs font-bold text-[#10243D]">
-                  Pindai QR ini pada aplikasi Authenticator Anda (Setup Pertama):
-                </p>
+              <div className="border-b border-[var(--border-subtle)] pb-5 text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={qrDataUrl} alt="QR Setup 2FA" className="mx-auto mt-3 h-44 w-44" />
-                {manualSecret && (
-                  <p className="mt-2 font-mono text-[11px] text-slate-600">
-                    Manual Key: <strong>{manualSecret}</strong>
+                <img
+                  src={qrDataUrl}
+                  alt="QR Code aktivasi 2FA untuk aplikasi Authenticator"
+                  width={220}
+                  height={220}
+                  className="mx-auto h-[220px] w-[220px] rounded-xl border border-[var(--border-subtle)] bg-white"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopySecret}
+                  className="mx-auto mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-[var(--royal)] hover:underline"
+                >
+                  {copyState === "copied" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  <span aria-live="polite">{copyState === "copied" ? "Setup Key Tersalin" : "Salin Setup Key"}</span>
+                </button>
+                {copyState === "failed" && (
+                  <p role="status" className="break-all font-mono text-xs text-[var(--text-primary)]">
+                    {manualSecret}
                   </p>
                 )}
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  Membuka halaman ini di HP yang sama? Salin setup key, lalu tempel di aplikasi Authenticator.
+                </p>
               </div>
             )}
             <div>
@@ -196,7 +224,7 @@ export function AdminLoginClient({ returnPath }: { returnPath: string }) {
               className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--royal)] text-sm font-bold text-white hover:opacity-95 disabled:opacity-50"
             >
               <KeyRound className="h-4 w-4" />
-              {loading ? "Memverifikasi..." : "Masuk ke Dashboard"}
+              {loading ? "Memverifikasi..." : qrDataUrl ? "Verifikasi & Aktifkan 2FA" : "Masuk ke Dashboard"}
             </button>
             <button
               type="button"
