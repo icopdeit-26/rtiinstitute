@@ -24,6 +24,16 @@ for (const [page, files] of runs) {
   for (const [key, target] of Object.entries(minimum)) {
     if (Math.round((categories[key]?.score ?? 0) * 100) < target) { console.log(`  GAGAL ${key} < ${target}`); process.exitCode = 1; }
   }
+  const parts = [];
+  JSON.stringify(audits["lcp-breakdown-insight"]?.details ?? {}, (key, value) => {
+    if (value?.snippet) parts.push(value.snippet.slice(0, 160));
+    if (value?.subpart && value?.duration) parts.push(`${value.subpart} ${Math.round(value.duration.value ?? value.duration)}ms`);
+    return value;
+  });
+  console.log(`  LCP: ${parts.join(" | ")} | FCP ${audits["first-contentful-paint"]?.displayValue}`);
+  const requests = (audits["network-requests"]?.details?.items ?? []).filter((item) => ["Font", "Stylesheet", "Script", "Document"].includes(item.resourceType));
+  const totals = Object.groupBy(requests, (item) => item.resourceType);
+  console.log(`  transfer: ${Object.entries(totals).map(([type, items]) => `${type} ${items.length}x ${Math.round(items.reduce((sum, item) => sum + item.transferSize, 0) / 1024)}KB`).join(", ")}`);
   const work = (audits["mainthread-work-breakdown"]?.details?.items ?? []).slice(0, 4).map((item) => `${item.groupLabel} ${Math.round(item.duration)}ms`);
   console.log(`  thread utama: ${work.join(", ")}`);
 }
