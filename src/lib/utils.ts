@@ -43,7 +43,7 @@ export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
 export function formatWhatsAppNumber(phoneDigits: string): string {
   const digits = new URL(buildWhatsAppUrl(phoneDigits, "")).pathname.slice(1);
   const local = digits.startsWith("62") ? digits.slice(2) : digits;
-  return `+62 ${local.match(/^(\d{3})(\d{4})(\d+)$/)?.slice(1).join(" ") ?? local}`;
+  return `0${local.match(/^(\d{3})(\d{4})(\d+)$/)?.slice(1).join(" ") ?? local}`;
 }
 
 /** Pesan WhatsApp kontekstual untuk program atau layanan yang sedang dilihat. */

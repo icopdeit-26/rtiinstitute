@@ -1,5 +1,11 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { after } from "next/server";
+import type { PublicLeadKind } from "@prisma/client";
+import { getSiteSettings } from "@/lib/cms/settings";
 import { prisma } from "@/lib/db/prisma";
+import {
+  getWhatsAppConfig, sendLeadWhatsApp, WHATSAPP_LEAD_KINDS, type DeliveryResult, type WhatsAppConfig,
+} from "./whatsapp";
 
 const maxAttempts = 6;
 const limit = 10;
@@ -12,7 +18,67 @@ export function notificationWorkerAuthorized(header: string | null, token: strin
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
-export async function processLeadNotifications(config: { relay: URL; secret: string }) {
+async function sendToRelay(
+  config: { relay: URL; secret: string },
+  job: { leadId: string },
+  submission: { referenceCode: string; kind: PublicLeadKind },
+): Promise<DeliveryResult> {
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const body = JSON.stringify({ reference_code: submission.referenceCode, kind: submission.kind });
+  const signature = createHmac("sha256", config.secret).update(`${timestamp}.${body}`).digest("hex");
+  try {
+    const response = await fetch(config.relay, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": job.leadId,
+        "X-RTI-Timestamp": timestamp,
+        "X-RTI-Signature": `sha256=${signature}`,
+      },
+      body,
+      redirect: "error",
+      signal: AbortSignal.timeout(8_000),
+      cache: "no-store",
+    });
+    await response.body?.cancel().catch(() => {});
+    return {
+      failure: response.ok ? null : `relay_http_${response.status}`,
+      retryable: response.status === 408 || response.status === 429 || response.status >= 500,
+    };
+  } catch {
+    return { failure: "relay_unavailable", retryable: true };
+  }
+}
+
+export interface NotificationChannels {
+  relay?: { relay: URL; secret: string } | null;
+  whatsapp?: (WhatsAppConfig & { to: string }) | null;
+}
+
+/** Kanal WhatsApp beserta penerimanya: nomor WhatsApp resmi yang tersimpan di CMS. */
+export async function getWhatsAppChannel(): Promise<NotificationChannels["whatsapp"]> {
+  const config = getWhatsAppConfig();
+  return config && { ...config, to: (await getSiteSettings()).contact.whatsappNumber };
+}
+
+/** Kirim notifikasi TNA/RFQ setelah respons selesai. Kegagalan tidak memengaruhi pengajuan yang sudah tersimpan. */
+export function notifyTeamAfterResponse() {
+  if (!getWhatsAppConfig()) return;
+  after(async () => {
+    try {
+      const whatsapp = await getWhatsAppChannel();
+      const first = await processLeadNotifications({ whatsapp });
+      if (first.retried > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 65_000));
+        await processLeadNotifications({ whatsapp });
+      }
+    } catch (error) {
+      console.error("Lead notifications failed", { errorType: error instanceof Error ? error.name : "Unknown" });
+    }
+  });
+}
+
+export async function processLeadNotifications(config: NotificationChannels) {
   const now = new Date();
   const claimToken = randomUUID();
   const expired = await prisma.leadNotificationOutbox.updateMany({
@@ -25,6 +91,11 @@ export async function processLeadNotifications(config: { relay: URL; secret: str
       WHERE "attempts" < ${maxAttempts}
         AND (("status" = 'PENDING' AND "nextAttemptAt" <= ${now})
           OR ("status" = 'SENDING' AND "leaseUntil" <= ${now}))
+        AND (${Boolean(config.relay)} OR EXISTS (
+          SELECT 1 FROM "PublicLeadSubmission" AS submission
+          WHERE submission."leadId" = "LeadNotificationOutbox"."leadId"
+            AND submission."kind"::text = ANY(${[...WHATSAPP_LEAD_KINDS]}::text[])
+        ))
       ORDER BY "nextAttemptAt", "leadId"
       LIMIT ${limit}
       FOR UPDATE SKIP LOCKED
@@ -48,30 +119,13 @@ export async function processLeadNotifications(config: { relay: URL; secret: str
     let failure: string | null = "submission_unavailable";
     let retryable = false;
     if (submission) {
-      const timestamp = String(Math.floor(Date.now() / 1000));
-      const body = JSON.stringify({ reference_code: submission.referenceCode, kind: submission.kind });
-      const signature = createHmac("sha256", config.secret).update(`${timestamp}.${body}`).digest("hex");
-      try {
-        const response = await fetch(config.relay, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": job.leadId,
-            "X-RTI-Timestamp": timestamp,
-            "X-RTI-Signature": `sha256=${signature}`,
-          },
-          body,
-          redirect: "error",
-          signal: AbortSignal.timeout(8_000),
-          cache: "no-store",
-        });
-        failure = response.ok ? null : `relay_http_${response.status}`;
-        retryable = response.status === 408 || response.status === 429 || response.status >= 500;
-        await response.body?.cancel().catch(() => {});
-      } catch {
-        failure = "relay_unavailable";
-        retryable = true;
-      }
+      const viaWhatsApp = config.whatsapp && (WHATSAPP_LEAD_KINDS as readonly PublicLeadKind[]).includes(submission.kind);
+      const delivery = viaWhatsApp
+        ? await sendLeadWhatsApp(config.whatsapp!, { to: config.whatsapp!.to, ...submission })
+        : config.relay
+          ? await sendToRelay(config.relay, job, submission)
+          : { failure: "channel_unavailable", retryable: true };
+      ({ failure, retryable } = delivery);
     }
     const retry = Boolean(failure && retryable && job.attempts < maxAttempts);
     const updated = await prisma.leadNotificationOutbox.updateMany({

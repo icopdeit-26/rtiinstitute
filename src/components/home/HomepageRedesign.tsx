@@ -773,7 +773,7 @@ export function HomeConsultationCtaBanner() {
               className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-white px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:bg-slate-100"
             >
               <MessageCircle className="h-4.5 w-4.5 text-[#13294B]" />
-              {settings.contact.consultationPhoneDisplay || "0811 1143 989"}
+              {settings.contact.consultationPhoneDisplay || "0878 8333 6017"}
             </a>
           </div>
         </div>

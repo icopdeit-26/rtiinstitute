@@ -32,6 +32,14 @@ Siapkan endpoint HTTPS relay melalui `RTI_NOTIFICATION_WEBHOOK_URL`, rahasia tan
 
 Relay menerima objek JSON `reference_code` dan `kind`. Verifikasi `X-RTI-Timestamp` sebagai detik Unix dan `X-RTI-Signature` dalam format `sha256=<hex>` untuk HMAC-SHA256 atas `<timestamp>.<byte JSON mentah>`. Batasi usia tanda tangan dan simpan `Idempotency-Key` bersama pekerjaan relay secara atomik sebelum menjawab sukses. Verifikasi pengajuan sintetis dari formulir hingga kotak masuk, retry setelah kegagalan relay, deduplikasi, dan bounce.
 
+### WhatsApp untuk TNA dan RFQ
+
+Isi `RTI_WHATSAPP_ACCESS_TOKEN` (token System User permanen dengan izin `whatsapp_business_messaging`) dan `RTI_WHATSAPP_PHONE_NUMBER_ID` untuk mengaktifkan pesan otomatis. Buat templat kategori Utility bernama `rti_formulir_baru`, bahasa Indonesia, dengan isi berikut, lalu tunggu persetujuan Meta.
+
+> Formulir {{1}} baru masuk di situs RTI Institute dengan nomor referensi {{2}}. Buka panel admin untuk melihat detail dan menindaklanjuti.
+
+Penerima adalah nomor WhatsApp pada pengaturan kontak CMS dan harus berbeda dari nomor pengirim. Pesan hanya memuat jenis formulir dan nomor referensi. Pengiriman berjalan sesudah respons formulir; saat aktif, WhatsApp menggantikan relay untuk TNA dan RFQ. Kegagalan sementara dicoba ulang, dan pekerjaan `DEAD` dapat dijadwalkan ulang dari detail prospek. Penjadwal di atas tetap disarankan untuk percobaan ulang jangka panjang.
+
 Pasang monitor `GET /api/health`. HTTP 200 berarti database merespons, jumlah program publik mencapai ambang `RTI_MIN_PUBLISHED_PROGRAMS`, dan tersedia Super Admin aktif yang sudah mengaktifkan faktor. Monitor penjadwal dan relay secara terpisah. Konfigurasikan alert untuk respons 5xx, 429 login, usia antrean, terminal delivery failures, latensi database, ruang penyimpanan, cadangan gagal, dan checkout aset yang gagal. Ekspor jejak audit minimum ke penyimpanan terbatas dengan retensi sesuai kebijakan RTI.
 
 ## Pengelolaan prospek dan persetujuan

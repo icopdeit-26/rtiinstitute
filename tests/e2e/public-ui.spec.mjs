@@ -55,6 +55,17 @@ test("setiap halaman publik responsif pada 15 lebar layar tanpa galat konsol", a
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: width < 768 ? 844 : 1024 });
       const wide = await overflowing(page);
+      if (route === "/") {
+        // Diberi cadangan 15 px untuk scrollbar klasik, yang tidak tampak pada mode headless.
+        const clipped = await page.locator("header > div").first().evaluate((bar) => {
+          bar.style.paddingRight = `${parseFloat(getComputedStyle(bar).paddingRight) + 15}px`;
+          const name = bar.querySelector("a[href='/'] span");
+          const result = name.scrollWidth > name.clientWidth + 1;
+          bar.style.paddingRight = "";
+          return result;
+        });
+        if (clipped) problems.push(`${route} @${width}: nama merek terpotong`);
+      }
       if (wide.length) problems.push(`${route} @${width}: overflow ${wide.join(" | ")}`);
     }
   }

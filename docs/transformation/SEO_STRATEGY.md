@@ -8,4 +8,6 @@ Strategi dasar ada di `../seo-master-audit-and-roadmap.md`. Tambahan pada rilis 
 - Data terstruktur: BreadcrumbList, Service, daftar program, dan FAQPage. Tidak ada rating atau ulasan.
 - Tautan internal: menu Program, beranda, `/training-perbankan`, dan tautan silang antar-topik.
 
-**Belum terbukti:** akses Googlebot asli, hasil Rich Results Test (memerlukan login Google), dan data Search Console. Pencarian web pada 25 Desember 2026 belum menampilkan situs ini untuk nama merek beserta kata "training perbankan".
+**Terbukti:** beranda terindeks dan dapat diambil Google (Search Console, 25 Desember 2026).
+
+**Belum terbukti:** pengindeksan landing page baru, hasil Rich Results Test (memerlukan login Google), dan data Search Console. Pencarian web pada 25 Desember 2026 belum menampilkan situs ini untuk nama merek beserta kata "training perbankan".
