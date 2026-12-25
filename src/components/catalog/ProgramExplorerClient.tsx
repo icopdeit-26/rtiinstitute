@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import type { PublicProgramCardDTO } from "@/lib/catalog/queries";
+import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 import { CATALOG_CATEGORIES } from "@/lib/catalog/categories";
 import { useApp } from "@/components/providers/AppProviders";
 import { Modal } from "@/components/shared/Modal";
@@ -175,6 +176,16 @@ export function ProgramExplorerClient({
     }
     return counts;
   }, [facets.academies]);
+
+  // Teks pencarian tidak dikirim karena dapat memuat data pribadi; hanya fakta bahwa pencarian terjadi.
+  const searchKey = searchParams.get("q")?.trim() ?? "";
+  const filterCount = [...searchParams.keys()].filter((key) => !["q", "page", "sort", "focus"].includes(key)).length;
+  useEffect(() => {
+    if (!searchKey && filterCount === 0) return;
+    // Ditunda satu siklus agar pendengar analitik di layout sudah terpasang pada muatan pertama.
+    const timer = setTimeout(() => dispatchAnalyticsEvent("search_program", { has_keyword: Boolean(searchKey), filter_count: filterCount }), 0);
+    return () => clearTimeout(timer);
+  }, [searchKey, filterCount]);
 
   function updateParam(updates: Record<string, string | null>) {
     const next = new URLSearchParams(searchParams.toString());

@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { readBrowserPreferences } from "@/lib/analytics/browser-preferences";
 import {
+  analyticsContentView,
+  analyticsLinkEvent,
+  analyticsPagePath,
   isValidGaMeasurementId,
   sanitizeAnalyticsParams,
 } from "@/lib/analytics/events";
@@ -33,6 +36,24 @@ describe("Consent-Gated PII-Free Analytics Utilities", () => {
       program_count: 3,
       safe_flag: true,
     });
+  });
+
+  it("reports catalogue views by public code only", () => {
+    expect(analyticsContentView("/program/grc-r05-risk-control-self-assessment-rcsa")).toEqual({ name: "view_program", params: { program_code: "GRC-R05", content_type: "program" } });
+    expect(analyticsContentView("/flagship/flg-08-banking-internal-audit-icofr-excellence")?.params.program_code).toBe("FLG-08");
+    expect(analyticsContentView("/academy/governance-risk-compliance")).toEqual({ name: "view_academy", params: { academy: "governance-risk-compliance" } });
+    for (const path of ["/program", "/program/budi@bank.co.id", "/academy/08123456789", "/kontak"]) expect(analyticsContentView(path)).toBeNull();
+    expect(analyticsPagePath("/pelatihan/icofr")).toBe("/pelatihan/detail");
+  });
+
+  it("separates contact intent from accepted leads", () => {
+    const origin = "https://rtiinstitute.id";
+    expect(analyticsLinkEvent("https://wa.me/628111143989?text=Halo", origin)).toBe("click_whatsapp");
+    expect(analyticsLinkEvent("/kontak?topic=ICoFR#quick-inquiry", origin)).toBe("click_consultation");
+    expect(analyticsLinkEvent("https://example.com/#quick-inquiry", origin)).toBeNull();
+    expect(analyticsLinkEvent("/program", origin)).toBeNull();
+    // Nama berkas unduhan tidak boleh terbuang oleh filter kata kunci data pribadi.
+    expect(sanitizeAnalyticsParams({ document: "05_Competency_Matrix_Pathway_2027.pdf" })).toHaveProperty("document");
   });
 
   it("honors optional browser preferences only while their recorded expiry is active", () => {

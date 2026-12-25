@@ -38,7 +38,7 @@ const CATEGORY_GROUPS: Array<{
   {
     key: "CATALOG",
     title: "Katalog Utama, Executive Summary & Brosur Flagship",
-    subtitle: "Dokumen presentasi dan katalog lengkap 12 Academy, 306 program, serta 15 Flagship.",
+    subtitle: "Dokumen presentasi dan katalog edisi cetak. Jumlah program terkini tersedia di katalog daring.",
   },
   {
     key: "PLANNING",

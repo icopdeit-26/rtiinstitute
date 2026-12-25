@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { INSIGHT_ARTICLES_2027 } from "@/data/insights-2027";
+import { STRATEGIC_PAGES, strategicPath } from "@/data/strategic-pages";
 import { canIndexPublicSite, getPublicSiteOrigin } from "@/lib/seo/publication";
 
 export const dynamic = "force-dynamic";
@@ -59,6 +60,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
+    ...STRATEGIC_PAGES.map((page) => ({
+      url: `${base}${strategicPath(page)}`,
+      lastModified: latestCatalogUpdate,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     ...academies.map((a) => ({
       url: `${base}/academy/${a.slug}`,
       lastModified: a.updatedAt,

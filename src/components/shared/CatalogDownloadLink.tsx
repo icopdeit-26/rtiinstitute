@@ -26,7 +26,7 @@ export function CatalogDownloadLink({ href, label, className, children }: {
     <a
       href={href}
       download
-      onClick={() => dispatchAnalyticsEvent("download_catalog", { document_name: filename })}
+      onClick={() => dispatchAnalyticsEvent("download_catalog", { document: filename })}
       className={className}
     >
       {children}

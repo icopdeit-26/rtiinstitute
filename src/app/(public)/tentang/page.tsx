@@ -474,7 +474,7 @@ export default async function AboutPage() {
               <ul className="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
-                  306 Program × 25 elemen terstruktur
+                  {stats.programs} program × 25 elemen terstruktur
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
@@ -491,7 +491,7 @@ export default async function AboutPage() {
                 href="/program"
                 className="flex h-11 items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] text-xs font-semibold text-white transition hover:bg-[#1B4B8A]"
               >
-                Buka 306 Program Explorer
+                Buka katalog program
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link

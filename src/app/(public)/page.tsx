@@ -32,6 +32,7 @@ const homeBlockTypes = [
   "HERO_CAROUSEL", "FACTUAL_STATS", "SEGMENT_TILES", "ACADEMY_CAROUSEL", "FLAGSHIP_CAROUSEL",
   "PARTNERSHIP_LADDER", "HOT_TOPICS", "VERIFIED_PROOF", "FINAL_CTA",
 ] as const;
+const FEATURED_FLAGSHIPS = ["FLG-08", "FLG-09", "FLG-11", "FLG-10", "FLG-05"];
 const proofSchema = z.object({ summary: z.string().optional() });
 
 function getHomeFaqs(stats: { academies: number; programs: number; flagships: number; pathways: number }): FaqSchemaItem[] {
@@ -113,6 +114,12 @@ export default async function HomePage() {
     .toSorted((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 3);
 
+  // Program dengan relevansi regulasi tertinggi didahulukan; sisanya mengikuti urutan CMS bila ada yang tidak terbit.
+  const featuredFlagships = [
+    ...FEATURED_FLAGSHIPS.flatMap((code) => home.flagships.filter((flagship) => flagship.code === code)),
+    ...home.flagships.filter((flagship) => !FEATURED_FLAGSHIPS.includes(flagship.code)),
+  ].slice(0, 5);
+
   const order = home.blocks ?? homeBlockTypes.map((blockType) => ({ id: blockType, blockType }));
   const isActive = (type: (typeof homeBlockTypes)[number]) => order.some(({ blockType }) => blockType === type);
 
@@ -130,14 +137,14 @@ export default async function HomePage() {
     ),
     ACADEMY_CAROUSEL: (
       <ExpertiseAreas
-        academies={home.academies.map(({ code, slug, nameId, focusId, colorHex, _count }) => ({
-          code, slug, nameId, focusId, colorHex, programCount: _count.programs,
+        academies={home.academies.map(({ code, slug, nameId, colorHex, _count }) => ({
+          code, slug, nameId, colorHex, programCount: _count.programs,
         }))}
       />
     ),
     FLAGSHIP_CAROUSEL: (
       <>
-        <FeaturedPrograms flagships={home.flagships.slice(0, 5)} total={home.stats.flagships} />
+        <FeaturedPrograms flagships={featuredFlagships} total={home.stats.flagships} />
         <UpcomingTraining sessions={discovery.sessions} />
       </>
     ),

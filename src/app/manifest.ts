@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${DEFAULT_SITE_SETTINGS.brand.name} — Pelatihan Perbankan & Human Capital Partner`,
     short_name: DEFAULT_SITE_SETTINGS.brand.name,
     description:
-      "Katalog pelatihan perbankan & jasa keuangan 2027: 12 Academy, 306 program berbasis regulasi OJK & BI, 15 Flagship, dan Annual Learning Partnership.",
+      "Katalog pelatihan perbankan & jasa keuangan 2027: academy spesialis, program berbasis regulasi OJK & BI, program flagship, dan Annual Learning Partnership.",
     start_url: "/",
     display: "standalone",
     background_color: "#F7F9FC",

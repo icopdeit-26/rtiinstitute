@@ -66,7 +66,7 @@ export async function generateMetadata({
   const { program } = detail;
   const regCodes = program.regulations.map((r) => r.regulation.code);
   return buildPageMetadata({
-    title: program.seoTitle || `${program.titleId} (${program.code}) — Training Perbankan`,
+    title: program.seoTitle || `Pelatihan ${program.titleId} (${program.code})`,
     description:
       program.seoDescription ||
       `${program.taglineId} Durasi ${Number(program.days)} hari · Level ${program.level} · Tersedia In-House (25–30 peserta), Online & Publik. Minta silabus & proposal < 24 jam.`,

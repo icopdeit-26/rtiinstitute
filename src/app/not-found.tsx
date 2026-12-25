@@ -4,15 +4,15 @@ import { ArrowRight, BookOpen, ClipboardList, Compass, MessageCircle } from "luc
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
-      <span className="inline-flex items-center rounded-full border border-[#A8843E]/40 bg-[#A8843E]/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[#A8843E]">
+      <span className="inline-flex items-center rounded-full border border-[#A8843E]/40 bg-[#A8843E]/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[#7E5F22] dark:text-[#E2C78E]">
         404 · Halaman Tidak Ditemukan
       </span>
       <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
         Program atau Halaman yang Anda Cari Tidak Tersedia
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-        Tautan mungkin telah diperbarui pada Katalog Pelatihan Perbankan 2027. Jelajahi 306 program
-        resmi kami atau sampaikan tema pelatihan khusus yang dibutuhkan institusi Anda.
+        Tautan mungkin telah diperbarui pada Katalog Pelatihan Perbankan 2027. Jelajahi katalog program
+        kami atau sampaikan tema pelatihan khusus yang dibutuhkan institusi Anda.
       </p>
 
       <div className="mt-8 grid w-full max-w-2xl gap-3 sm:grid-cols-2">
@@ -23,7 +23,7 @@ export default function NotFound() {
           <div className="flex items-center gap-3">
             <BookOpen className="h-5 w-5 shrink-0 text-[#1B4B8A]" />
             <div>
-              <p className="text-sm font-bold text-[var(--text-primary)]">Katalog 306 Program</p>
+              <p className="text-sm font-bold text-[var(--text-primary)]">Katalog program</p>
               <p className="text-xs text-[var(--text-secondary)]">Cari berdasarkan Academy &amp; OJK</p>
             </div>
           </div>
