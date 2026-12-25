@@ -161,7 +161,7 @@ export function SidebarQuoteButton({
 const LEVEL_PILL_STYLES: Record<string, { label: string; cls: string }> = {
   BASIC: { label: "Basic", cls: "bg-[#E6F7EE] text-[#177245]" },
   INTERMEDIATE: { label: "Intermediate", cls: "bg-[#E8F3FF] text-[#175599]" },
-  ADVANCED: { label: "Advanced", cls: "bg-[#FEF2DC] text-[#A26B13]" },
+  ADVANCED: { label: "Advanced", cls: "bg-[#FEF2DC] text-[#7E5F22]" },
   EXECUTIVE: { label: "Executive", cls: "bg-[#ECEEF7] text-[#102A52]" },
 };
 
