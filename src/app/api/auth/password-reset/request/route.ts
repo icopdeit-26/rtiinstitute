@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
 import {
@@ -23,6 +23,26 @@ const genericResponse = () => NextResponse.json(
   { headers: { "Cache-Control": "private, no-store" } },
 );
 
+async function issuePasswordReset(user: { id: string; email: string }, origin: string): Promise<void> {
+  const token = randomBytes(32).toString("hex");
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.adminPasswordReset.deleteMany({ where: { userId: user.id } });
+      await tx.adminPasswordReset.create({
+        data: { tokenHash, userId: user.id, expiresAt: new Date(Date.now() + 30 * 60 * 1000) },
+      });
+    });
+    // A fragment never leaves the browser, so the token stays out of CDN and access logs.
+    const resetUrl = new URL("/admin/reset-password", origin);
+    resetUrl.hash = `token=${token}`;
+    await sendAdminPasswordResetEmail(user.email, resetUrl.toString());
+  } catch (error) {
+    console.error("[AUTH password-reset email]", error instanceof Error ? error.name : "UnknownError");
+    await prisma.adminPasswordReset.deleteMany({ where: { tokenHash } }).catch(() => undefined);
+  }
+}
+
 export async function POST(request: Request) {
   try {
     requireSameOrigin(request);
@@ -40,30 +60,16 @@ export async function POST(request: Request) {
 
     // Validate SMTP configuration before checking account existence so configuration
     // failures cannot become an account-enumeration signal.
-    const token = randomBytes(32).toString("hex");
-    const tokenHash = createHash("sha256").update(token).digest("hex");
     const user = await prisma.user.findFirst({
       where: { email, isActive: true, deletedAt: null },
       select: { id: true, email: true },
     });
 
     if (user) {
-      const now = new Date();
-      const expiresAt = new Date(now.getTime() + 30 * 60 * 1000);
-      await prisma.$transaction(async (tx) => {
-        await tx.adminPasswordReset.deleteMany({ where: { userId: user.id } });
-        await tx.adminPasswordReset.create({ data: { tokenHash, userId: user.id, expiresAt } });
-      });
-
       const origin = getRequestSiteOrigin(request);
-      const resetUrl = new URL("/admin/reset-password", origin);
-      resetUrl.searchParams.set("token", token);
-      try {
-        await sendAdminPasswordResetEmail(user.email, resetUrl.toString());
-      } catch (error) {
-        await prisma.adminPasswordReset.deleteMany({ where: { tokenHash } });
-        console.error("[AUTH password-reset email]", error instanceof Error ? error.name : "UnknownError");
-      }
+      // Token creation and SMTP delivery run after the response, so its latency does not
+      // reveal whether the mailbox belongs to an administrator.
+      after(() => issuePasswordReset(user, origin));
     }
 
     return genericResponse();

@@ -133,7 +133,7 @@ export function QuoteCartDrawer() {
         <div className="space-y-2 border-t border-[var(--border-strong)] bg-[var(--surface)] p-5">
           {cartItems.length > 0 && (
             <a href={buildWhatsAppUrl(settings.contact.whatsappNumber, message)} target="_blank" rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-4 text-xs font-bold text-white">
+              className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0F766E] px-4 text-xs font-bold text-white">
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {isEn ? "Send Quote via WhatsApp" : "Kirim Penawaran via WhatsApp"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

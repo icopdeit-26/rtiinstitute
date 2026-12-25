@@ -367,14 +367,14 @@ export function HrdTrainingPlannerClient({
             href={waSummaryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0F766E] px-5 text-xs font-bold text-white transition hover:brightness-110"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0F766E] px-5 text-xs font-bold text-white transition hover:brightness-110"
           >
             <MessageCircle className="h-4 w-4" />
             Konfirmasi Cepat via WhatsApp
           </a>
           <Link
             href="/program"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] px-5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 text-xs font-bold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
           >
             Kembali ke Katalog {catalog.length} Program
           </Link>
@@ -442,7 +442,7 @@ export function HrdTrainingPlannerClient({
       {step === 1 && (
         <div className="rti-card space-y-6 p-6 sm:p-8">
           <div>
-            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
+            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
               TAHAP 1 DARI 3
             </span>
             <h2 className="mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -597,7 +597,7 @@ export function HrdTrainingPlannerClient({
             <button
               type="button"
               onClick={goToStep2}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
             >
               Lihat Rekomendasi Program
               <ArrowRight className="h-4 w-4" />
@@ -613,7 +613,7 @@ export function HrdTrainingPlannerClient({
             <div className="rti-card p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                     <Sparkles className="h-3.5 w-3.5" /> REKOMENDASI AWAL BERBASIS KATALOG 2027
                   </span>
                   <h2 className="mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -696,7 +696,7 @@ export function HrdTrainingPlannerClient({
           <aside className="space-y-4 lg:col-span-4">
             <div className="rti-card p-5 text-xs">
               <div className="flex items-center gap-2 font-bold text-[var(--text-primary)]">
-                <Compass className="h-4 w-4 text-[#A8843E]" />
+                <Compass className="h-4 w-4 text-[var(--gold-ink)]" />
                 <span>Training Needs Summary</span>
               </div>
               <dl className="mt-3.5 space-y-3 border-t border-[var(--border-subtle)] pt-3.5">
@@ -728,7 +728,7 @@ export function HrdTrainingPlannerClient({
                   <ul className="mt-2 space-y-1.5 text-[11.5px] text-[var(--text-secondary)]">
                     {recommendation.preliminaryObjectives.slice(0, 4).map((obj, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
-                        <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A8843E]" />
+                        <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--gold-ink)]" />
                         <span>{obj}</span>
                       </li>
                     ))}
@@ -740,7 +740,7 @@ export function HrdTrainingPlannerClient({
                 <button
                   type="button"
                   onClick={goToStep3}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B1F3A] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
                 >
                   Lanjut ke Pengajuan Proposal
                   <ArrowRight className="h-4 w-4" />
@@ -748,7 +748,7 @@ export function HrdTrainingPlannerClient({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-4 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-4 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Ubah Kriteria Kebutuhan
@@ -764,7 +764,7 @@ export function HrdTrainingPlannerClient({
       {step === 3 && (
         <form onSubmit={handleSubmit} className="rti-card space-y-5 p-6 sm:p-8">
           <div>
-            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
+            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
               TAHAP 3 DARI 3 · KIRIM PERMINTAAN PROPOSAL
             </span>
             <h2 className="mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -895,7 +895,7 @@ export function HrdTrainingPlannerClient({
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-4 text-xs font-semibold text-[var(--text-primary)]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 text-xs font-semibold text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Kembali ke Rekomendasi
@@ -904,7 +904,7 @@ export function HrdTrainingPlannerClient({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
             >
               {submitting ? (
                 <>Menyimpan Pengajuan...</>

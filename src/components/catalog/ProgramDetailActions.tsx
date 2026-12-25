@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, GitCompareArrows, Heart, MessageCircle, Monitor } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { buildInterestMessage, buildWhatsAppUrl } from "@/lib/utils";
 import type { PublicProgramCardDTO } from "@/lib/catalog/queries";
 import { resolveProgramCoverImage } from "@/lib/catalog/categories";
 import { formatPublishedPrice, type PublishedPrice } from "@/lib/pricing/visibility";
@@ -49,9 +49,7 @@ export function ProgramDetailActions({
 
   const waUrl = buildWhatsAppUrl(
     settings.contact.whatsappNumber,
-    `Halo Tim ${settings.brand.name}, saya tertarik dengan [${code}] ${title}${
-      inhousePrice.kind !== "locked" ? ` (estimasi awal ${formatPublishedPrice(inhousePrice)})` : ""
-    }. Mohon informasi jadwal & penawaran resminya.`
+    buildInterestMessage(settings.brand.name, `${title} (${code})`)
   );
 
   const handleRequestQuote = () => {
@@ -75,7 +73,7 @@ export function ProgramDetailActions({
         <button
           type="button"
           onClick={handleRequestQuote}
-          className="group inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
+          className="group inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#F4CE72] via-[#E5B853] to-[#D49F3B] px-5.5 text-sm font-extrabold text-[#0E2240] shadow-lg shadow-black/20 transition hover:brightness-105"
         >
           <span>{isEn ? "Request Proposal" : "Ajukan Penawaran"}</span>
           <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
@@ -85,7 +83,7 @@ export function ProgramDetailActions({
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/55 bg-[#0E2240]/45 px-5.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/12"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/55 bg-[#0E2240]/45 px-5.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-[#F3CB6E] hover:bg-white/12"
         >
           <MessageCircle className="h-4 w-4 shrink-0 text-[#F3CB6E]" />
           <span>{secondaryLabel}</span>
@@ -152,7 +150,7 @@ export function SidebarQuoteButton({
         });
         setCartOpen(true);
       }}
-      className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-5 text-sm font-extrabold text-white shadow-sm transition hover:brightness-105"
+      className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-5 text-sm font-extrabold text-[#0E2240] shadow-sm transition hover:brightness-105"
     >
       <span>Minta Penawaran Program</span>
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -163,7 +161,7 @@ export function SidebarQuoteButton({
 const LEVEL_PILL_STYLES: Record<string, { label: string; cls: string }> = {
   BASIC: { label: "Basic", cls: "bg-[#E6F7EE] text-[#177245]" },
   INTERMEDIATE: { label: "Intermediate", cls: "bg-[#E8F3FF] text-[#175599]" },
-  ADVANCED: { label: "Advanced", cls: "bg-[#FEF2DC] text-[#A26B13]" },
+  ADVANCED: { label: "Advanced", cls: "bg-[#FEF2DC] text-[#7E5F22]" },
   EXECUTIVE: { label: "Executive", cls: "bg-[#ECEEF7] text-[#102A52]" },
 };
 

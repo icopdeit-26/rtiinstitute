@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import type { PublicProgramCardDTO } from "@/lib/catalog/queries";
+import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 import { CATALOG_CATEGORIES } from "@/lib/catalog/categories";
 import { useApp } from "@/components/providers/AppProviders";
 import { Modal } from "@/components/shared/Modal";
@@ -61,7 +62,7 @@ const LEVEL_OPTIONS = [
     value: "INTERMEDIATE",
     badge: "Intermediate",
     sub: "(Menengah)",
-    pillClass: "bg-[#FDF3DF] text-[#9A6B16]",
+    pillClass: "bg-[#FDF3DF] text-[#7E5F22]",
   },
   {
     value: "ADVANCED",
@@ -175,6 +176,16 @@ export function ProgramExplorerClient({
     }
     return counts;
   }, [facets.academies]);
+
+  // Teks pencarian tidak dikirim karena dapat memuat data pribadi; hanya fakta bahwa pencarian terjadi.
+  const searchKey = searchParams.get("q")?.trim() ?? "";
+  const filterCount = [...searchParams.keys()].filter((key) => !["q", "page", "sort", "focus"].includes(key)).length;
+  useEffect(() => {
+    if (!searchKey && filterCount === 0) return;
+    // Ditunda satu siklus agar pendengar analitik di layout sudah terpasang pada muatan pertama.
+    const timer = setTimeout(() => dispatchAnalyticsEvent("search_program", { has_keyword: Boolean(searchKey), filter_count: filterCount }), 0);
+    return () => clearTimeout(timer);
+  }, [searchKey, filterCount]);
 
   function updateParam(updates: Record<string, string | null>) {
     const next = new URLSearchParams(searchParams.toString());
@@ -407,7 +418,7 @@ export function ProgramExplorerClient({
                             {cat.label}
                           </span>
                         </span>
-                        <span className="tabular-nums text-[11px] font-medium text-slate-400">
+                        <span className="tabular-nums text-[11px] font-medium text-slate-600 dark:text-slate-300">
                           ({categoryCounts[cat.key] ?? 0})
                         </span>
                       </label>
@@ -529,7 +540,7 @@ export function ProgramExplorerClient({
               </p>
               <Link
                 href="/kontak"
-                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-4 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105"
+                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-4 text-xs font-extrabold text-[#0E2240] shadow-sm transition hover:brightness-105"
               >
                 Konsultasi Sekarang
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -539,6 +550,7 @@ export function ProgramExplorerClient({
 
           {/* RIGHT RESULTS COLUMN */}
           <div className="lg:col-span-9">
+            <h2 className="sr-only">Hasil katalog program</h2>
             {/* Results Toolbar */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-slate-600 dark:text-slate-300">
@@ -562,7 +574,7 @@ export function ProgramExplorerClient({
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="sort-programs"
-                    className="text-xs font-medium text-slate-500 dark:text-slate-400"
+                    className="text-xs font-medium text-slate-600 dark:text-slate-400"
                   >
                     Urutkan:
                   </label>
@@ -589,7 +601,7 @@ export function ProgramExplorerClient({
                     className={`flex h-9 w-9 items-center justify-center transition ${
                       view === "grid"
                         ? "bg-[#102A52] text-white"
-                        : "text-slate-500 hover:text-[#0F2342] dark:text-slate-300"
+                        : "text-slate-600 hover:text-[#0F2342] dark:text-slate-300"
                     }`}
                   >
                     <LayoutGrid className="h-4 w-4" />
@@ -602,7 +614,7 @@ export function ProgramExplorerClient({
                     className={`flex h-9 w-9 items-center justify-center transition ${
                       view === "list"
                         ? "bg-[#102A52] text-white"
-                        : "text-slate-500 hover:text-[#0F2342] dark:text-slate-300"
+                        : "text-slate-600 hover:text-[#0F2342] dark:text-slate-300"
                     }`}
                   >
                     <List className="h-4 w-4" />
@@ -660,7 +672,7 @@ export function ProgramExplorerClient({
             {/* Program Cards Grid / Empty State */}
             {initialItems.length === 0 ? (
               <div className="rounded-2xl border border-slate-200/90 bg-white px-5 py-8 text-center shadow-xs sm:px-10 sm:py-12 dark:border-white/10 dark:bg-[#102038]">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#A8843E]/15 text-[#A8843E]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#A8843E]/15 text-[var(--gold-ink)]">
                   <Search aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <h2 className="mt-4 font-sans text-lg font-extrabold text-[#0F2342] dark:text-white">

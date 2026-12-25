@@ -66,7 +66,7 @@ export async function generateMetadata({
   const { program } = detail;
   const regCodes = program.regulations.map((r) => r.regulation.code);
   return buildPageMetadata({
-    title: program.seoTitle || `${program.titleId} (${program.code}) — Training Perbankan`,
+    title: program.seoTitle || `Pelatihan ${program.titleId} (${program.code})`,
     description:
       program.seoDescription ||
       `${program.taglineId} Durasi ${Number(program.days)} hari · Level ${program.level} · Tersedia In-House (25–30 peserta), Online & Publik. Minta silabus & proposal < 24 jam.`,
@@ -905,7 +905,7 @@ export default async function ProgramDetailPage({
                                 : "bg-[#F4F7FC] font-semibold text-[#1E3354] hover:bg-[#EBF1FA] dark:bg-[#0B192E] dark:text-slate-200"
                             }`}
                           >
-                            <span className="flex h-5 w-6 shrink-0 items-center justify-center rounded-md bg-[#FEF0CB] font-mono text-[10px] font-extrabold text-[#9A6B16]">
+                            <span className="flex h-5 w-6 shrink-0 items-center justify-center rounded-md bg-[#FEF0CB] font-mono text-[10px] font-extrabold text-[#7E5F22]">
                               {String(st.stepOrder).padStart(2, "0")}
                             </span>
                             <span className="truncate">{st.program.titleId}</span>
@@ -927,7 +927,7 @@ export default async function ProgramDetailPage({
                             : "bg-[#F4F7FC] font-semibold text-[#1E3354] hover:bg-[#EBF1FA] dark:bg-[#0B192E] dark:text-slate-200"
                         }`}
                       >
-                        <span className="flex h-5 w-6 shrink-0 items-center justify-center rounded-md bg-[#FEF0CB] font-mono text-[10px] font-extrabold text-[#9A6B16]">
+                        <span className="flex h-5 w-6 shrink-0 items-center justify-center rounded-md bg-[#FEF0CB] font-mono text-[10px] font-extrabold text-[#7E5F22]">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         <span className="truncate">{item.titleId}</span>

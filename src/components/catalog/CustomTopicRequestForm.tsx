@@ -395,7 +395,7 @@ export function CustomTopicRequestForm({
                 className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-xs font-semibold text-[var(--text-primary)] focus:border-[#0B1F3A] focus:bg-[var(--card-bg)] focus:outline-none"
               />
               {isOutsideJakarta && (
-                <p className="mt-1 flex items-center gap-1 text-[10.5px] font-medium text-[#A8843E]">
+                <p className="mt-1 flex items-center gap-1 text-[10.5px] font-medium text-[var(--gold-ink)]">
                   <MapPin className="h-3 w-3 shrink-0" />
                   Di luar Jakarta &amp; sekitarnya menyesuaikan aspek transportasi &amp; akomodasi trainer.
                 </p>

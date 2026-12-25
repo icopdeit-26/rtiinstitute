@@ -30,7 +30,7 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `Pelatihan ${ac.nameId} (${ac.code}) — ${ac._count.programs} Program 2027`,
+    title: `Pelatihan ${ac.nameId.replace(/ Academy$/, "")}`,
     description: `${ac.focusId} Tersedia ${ac._count.programs} program in-house & publik level Basic hingga Executive sesuai regulasi OJK & kebutuhan bank.`,
     canonicalPath: `/academy/${ac.slug}`,
     keywords: [
@@ -97,7 +97,7 @@ export default async function AcademyDetailPage({
     <div>
       <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section
-        className="py-12 text-white"
+        className="rti-fluid-hero py-12 text-white sm:py-16"
         style={{
           background: `linear-gradient(135deg, #10243D 0%, ${academy.colorHex} 100%)`,
         }}

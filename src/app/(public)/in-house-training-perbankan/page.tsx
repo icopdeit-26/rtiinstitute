@@ -26,7 +26,7 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "In-House Training Perbankan — Kurikulum Custom & Studi Kasus Bank",
+  title: "In-House Training Perbankan sesuai Studi Kasus Bank",
   description:
     "Layanan in-house training perbankan untuk 25–30 peserta/batch (on-site, online, hybrid). Kustomisasi studi kasus & regulasi OJK, diskon multi-batch 5–8%, proposal < 24 jam.",
   canonicalPath: "/in-house-training-perbankan",
@@ -157,21 +157,21 @@ export default async function InHouseTrainingPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/hrd-planner"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 <Compass className="h-4 w-4" />
                 Rancang Program di HRD Planner
               </Link>
               <Link
                 href="/tna?tab=rfq"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
               >
                 <ClipboardList className="h-4 w-4" />
                 Minta Penawaran In-House (RFQ)
               </Link>
               <Link
                 href="/request-tema"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
                 Request Tema Kustom
               </Link>
@@ -190,7 +190,7 @@ export default async function InHouseTrainingPage() {
               </p>
             </div>
             <div className="rti-card p-5">
-              <Layers className="h-5 w-5 text-[#A8843E]" />
+              <Layers className="h-5 w-5 text-[var(--gold-ink)]" />
               <h2 className="mt-2.5 text-sm font-extrabold text-[var(--text-primary)]">
                 Studi Kasus &amp; Kerahasiaan Terjaga
               </h2>
@@ -216,7 +216,7 @@ export default async function InHouseTrainingPage() {
       <section className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
         {/* 4-Step In-House Execution */}
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
             METODOLOGI PELAKSANAAN
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -297,7 +297,7 @@ export default async function InHouseTrainingPage() {
                 className="group rti-card rti-card-hover flex flex-col justify-between p-5"
               >
                 <div>
-                  <span className="font-mono text-xs font-bold text-[#A8843E]">
+                  <span className="font-mono text-xs font-bold text-[var(--gold-ink)]">
                     {flg.code} · {flg.durationLabel}
                   </span>
                   <h3 className="mt-2 font-sans text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--royal)]">

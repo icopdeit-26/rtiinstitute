@@ -78,7 +78,7 @@ export default async function TnaRfqPage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-6 text-xs font-semibold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[#A8843E]" /> Target Penawaran Resmi: 3 Hari Kerja
+              <Clock className="h-4 w-4 text-[var(--gold-ink)]" /> Target Penawaran Resmi: 3 Hari Kerja
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-[#0F766E]" /> Terlindungi Kepatuhan UU PDP 27/2022

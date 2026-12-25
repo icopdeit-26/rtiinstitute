@@ -465,9 +465,9 @@ export const CATALOG_DOWNLOADS_2027: CatalogDownloadItem[] = [
     format: "PDF",
     sizeLabel: "10,8 MB",
     fileUrl: "/downloads/01_Banking_LD_Catalog_2027_RTI_Institute.pdf",
-    description: "Katalog resmi lengkap 2027 mencakup 12 Academy, 306 program (25 elemen), 15 Flagship, 15 Learning Pathway, 8 Hot Topics, Kalender, dan Pricing Matrix.",
+    description: "Katalog resmi lengkap 2027 edisi cetak dengan 306 program (25 elemen), 12 Academy, 15 Flagship, 15 Learning Pathway, 8 Hot Topics, Kalender, dan Pricing Matrix.",
     relatedWebHref: "/program",
-    relatedWebLabel: "Buka 306 Program Explorer",
+    relatedWebLabel: "Buka katalog daring terkini",
   },
   {
     id: "doc-02",

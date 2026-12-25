@@ -46,22 +46,22 @@ export async function POST(request: Request) {
     }
 
     let setup: { qrDataUrl: string; manualSecret: string } | undefined;
-    const developmentEnrollment = process.env.NODE_ENV !== "production" && !activeUser.totpEnabled;
-    if (developmentEnrollment) {
+    // The secret is only ever returned until the first code is verified; afterwards the factor is never shown again.
+    if (!activeUser.totpEnabled) {
       let encrypted = activeUser.totpSecretEncrypted;
       if (!encrypted) {
         const generated = encryptTotpSecret(generateTotpSetup(email).secret);
         const stored = await prisma.user.updateMany({
-          where: { id: activeUser.id, passwordHash: activeUser.passwordHash, isActive: true, deletedAt: null, totpSecretEncrypted: null },
+          where: { id: activeUser.id, passwordHash: activeUser.passwordHash, isActive: true, deletedAt: null, totpEnabled: false, totpSecretEncrypted: null },
           data: { totpSecretEncrypted: generated },
         });
-        encrypted = stored.count ? generated : (await prisma.user.findUnique({
-          where: { id: activeUser.id }, select: { totpSecretEncrypted: true },
+        encrypted = stored.count ? generated : (await prisma.user.findFirst({
+          where: { id: activeUser.id, totpEnabled: false }, select: { totpSecretEncrypted: true },
         }))?.totpSecretEncrypted ?? null;
       }
       if (!encrypted) return invalidCredentials();
       const secret = decryptTotpSecret(encrypted);
-      setup = { qrDataUrl: await QRCode.toDataURL(authenticator.keyuri(email, "RTI Institute Admin", secret), { width: 220, margin: 1 }), manualSecret: secret };
+      setup = { qrDataUrl: await QRCode.toDataURL(authenticator.keyuri(email, "RTI Institute Admin", secret), { width: 440, margin: 2 }), manualSecret: secret };
     } else if (!activeUser.totpSecretEncrypted) {
       return NextResponse.json({ error: "Faktor 2FA belum disiapkan. Hubungi administrator." }, { status: 403 });
     }
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     await recordAuditLog({
       actorId: activeUser.id,
       actorEmail: activeUser.email,
-      action: "AUTH_LOGIN_STEP1",
+      action: setup ? "AUTH_2FA_SETUP_SHOWN" : "AUTH_LOGIN_STEP1",
       entityType: "USER",
       entityId: activeUser.id,
       userAgent: request.headers.get("user-agent"),

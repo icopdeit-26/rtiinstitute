@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Target,
 } from "lucide-react";
+import { STRATEGIC_PAGES, strategicPath } from "@/data/strategic-pages";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { FIVE_PRIORITY_ANNUAL_PROGRAMS } from "@/lib/catalog/mandatory-training";
@@ -29,9 +30,9 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Training Perbankan & Pelatihan Karyawan Bank 2027 (In-House & Publik)",
+  title: "Training Perbankan: In-House dan Kelas Publik",
   description:
-    "Penyedia training perbankan & pengembangan SDM bank terstruktur: 12 Academy, 306 program berbasis regulasi OJK & BI, 15 Flagship, In-House & Annual Learning Partnership.",
+    "Penyedia training perbankan & pengembangan SDM bank terstruktur: academy spesialis, program berbasis regulasi OJK & BI, flagship, in-house, dan Annual Learning Partnership.",
   canonicalPath: "/training-perbankan",
   keywords: [
     "training perbankan",
@@ -54,7 +55,7 @@ const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
   {
     question: "Apakah program pelatihan perbankan RTI Institute bisa disesuaikan dengan kebutuhan spesifik bank?",
     answer:
-      "Ya. Seluruh 306 program dalam katalog 2027 dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
+      "Ya. Seluruh program dalam katalog dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
   },
   {
     question: "Format penyelenggaraan apa saja yang tersedia?",
@@ -131,7 +132,7 @@ export default async function TrainingPerbankanPage() {
       siteUrl,
       name: "Jasa Training Perbankan & Pengembangan SDM Bank — RTI Institute",
       description:
-        "Layanan pelatihan perbankan terstruktur lintas 12 Academy dan 306 program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.",
+        `Layanan pelatihan perbankan terstruktur lintas ${academies.length} Academy dan ${programCount} program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.`,
       path: "/training-perbankan",
       serviceType: "Banking Corporate Training & Human Capital Development",
       providerName: settings.brand.name,
@@ -175,21 +176,21 @@ export default async function TrainingPerbankanPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/hrd-planner"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 <Compass className="h-4 w-4" />
                 Susun Rencana di HRD Training Planner
               </Link>
               <Link
                 href="/tna?tab=rfq"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
               >
                 <ClipboardList className="h-4 w-4" />
                 Request Training Proposal (RFQ)
               </Link>
               <Link
                 href="/program"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
                 Jelajahi {programCount} Program
                 <ArrowRight className="h-4 w-4" />
@@ -216,7 +217,7 @@ export default async function TrainingPerbankanPage() {
         <div>
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 ARSITEKTUR KURIKULUM 2027
               </span>
               <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -307,7 +308,7 @@ export default async function TrainingPerbankanPage() {
 
           <div className="rti-card flex flex-col justify-between p-6">
             <div>
-              <Award className="h-6 w-6 text-[#A8843E]" />
+              <Award className="h-6 w-6 text-[var(--gold-ink)]" />
               <h2 className="mt-3 font-sans text-lg font-bold text-[var(--text-primary)]">
                 Annual Learning Partnership (6–21%)
               </h2>
@@ -329,7 +330,7 @@ export default async function TrainingPerbankanPage() {
         <div>
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 PROGRAM PRIORITAS 2027
               </span>
               <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -421,7 +422,7 @@ export default async function TrainingPerbankanPage() {
                   <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
                     {item.targetMarket}
                   </p>
-                  <p className="mt-1.5 font-mono text-[10.5px] font-semibold text-[#A8843E]">
+                  <p className="mt-1.5 font-mono text-[10.5px] font-semibold text-[var(--gold-ink)]">
                     {item.regulation}
                   </p>
                 </div>
@@ -490,7 +491,7 @@ export default async function TrainingPerbankanPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#A8843E]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold-ink)]" />
               <div>
                 <h3 className="text-sm font-bold text-[var(--text-primary)]">Kualifikasi Trainer Terverifikasi</h3>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -502,10 +503,24 @@ export default async function TrainingPerbankanPage() {
           </div>
         </div>
 
+        <div>
+          <h2 className="fx-heading">Training perbankan menurut topik</h2>
+          <ul className="mt-5 grid gap-x-12 md:grid-cols-2">
+            {STRATEGIC_PAGES.map((page) => (
+              <li key={page.slug} className="fx-row">
+                <Link href={strategicPath(page)} className="group block py-4">
+                  <span className="font-semibold text-[var(--text-primary)] group-hover:underline">{page.label}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-[var(--text-secondary)]">{page.teaser}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <ContextualLeadCta
           eyebrow="VENDOR TRAINING PERBANKAN TERSTRUKTUR"
           title="Siap Menyusun Program Training Perbankan untuk Tahun Anggaran Anda?"
-          description="Gunakan HRD Training Planner untuk memperoleh rekomendasi awal berbasis 306 program atau ajukan Request for Quotation (RFQ) resmi."
+          description="Gunakan HRD Training Planner untuk memperoleh rekomendasi awal dari katalog program atau ajukan Request for Quotation (RFQ) resmi."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai kebutuhan training perbankan untuk institusi kami.`}
           primaryHref="/hrd-planner"

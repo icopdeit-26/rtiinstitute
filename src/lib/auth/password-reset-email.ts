@@ -61,7 +61,7 @@ export async function sendAdminPasswordResetEmail(to: string, resetUrl: string):
         resetUrl,
         "",
         "Tautan hanya dapat digunakan satu kali. Jika Anda tidak meminta reset password, abaikan email ini.",
-      ].join("\\n"),
+      ].join("\n"),
       html: `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#172033;line-height:1.6"><h2>Reset Password Admin RTI Institute</h2><p>Kami menerima permintaan untuk mengatur ulang kata sandi akun Admin RTI Institute.</p><p><a href="${resetUrl}" style="display:inline-block;padding:12px 20px;background:#211537;color:#fff;text-decoration:none;border-radius:8px">Atur ulang kata sandi</a></p><p>Tautan berlaku selama <strong>30 menit</strong> dan hanya dapat digunakan satu kali.</p><p>Jika Anda tidak meminta reset password, abaikan email ini.</p></body></html>`,
     });
   } finally {

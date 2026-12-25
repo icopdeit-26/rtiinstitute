@@ -2,6 +2,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { getCatalogStats } from "@/lib/catalog/queries";
 
 export const alt = "RTI Institute — Katalog Pelatihan Perbankan & Jasa Keuangan 2027";
 export const size = {
@@ -19,7 +20,10 @@ async function loadEmblemDataUri(): Promise<string | null> {
   }
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function OpenGraphImage() {
+  const stats = await getCatalogStats().catch(() => null);
   const emblemSrc = await loadEmblemDataUri();
 
   return new ImageResponse(
@@ -108,10 +112,12 @@ export default async function OpenGraphImage() {
         >
           <div style={{ display: "flex", gap: 36 }}>
             {[
-              { value: "12", label: "Academy Spesialis" },
-              { value: "306", label: "Program Katalog" },
-              { value: "15", label: "Program Flagship" },
-              { value: "6–21%", label: "Efisiensi Partnership" },
+              ...(stats ? [
+                { value: String(stats.academies), label: "Academy Spesialis" },
+                { value: String(stats.programs), label: "Program Katalog" },
+                { value: String(stats.flagships), label: "Program Flagship" },
+                { value: String(stats.pathways), label: "Learning Pathway" },
+              ] : []),
             ].map((stat) => (
               <div key={stat.label} style={{ display: "flex", flexDirection: "column" }}>
                 <span style={{ fontSize: 28, fontWeight: 800, color: "#E2C78E" }}>{stat.value}</span>

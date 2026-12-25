@@ -490,7 +490,7 @@ export function HomePageBuilderClient({
               maxLength={320}
               value={seo.seoDescription}
               onChange={(e) => setSeo({ ...seo, seoDescription: e.target.value })}
-              placeholder="Mitra strategis pelatihan SDM perbankan & LJK Indonesia. 12 Academy, 306 program berbasis regulasi OJK & BI..."
+              placeholder="Mitra strategis pelatihan SDM perbankan & LJK Indonesia. Academy dan program berbasis regulasi OJK & BI..."
               className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3 font-normal"
             />
           </label>
@@ -506,7 +506,7 @@ export function HomePageBuilderClient({
             <p className="text-[11px] text-[#006621] dark:text-[#81c995]">https://rtiinstitute.id/</p>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
               {seo.seoDescription ||
-                "Mitra strategis pelatihan SDM perbankan & LJK Indonesia. 12 Academy, 306 program berbasis regulasi OJK & BI."}
+                "Mitra strategis pelatihan SDM perbankan & LJK Indonesia. Academy dan program berbasis regulasi OJK & BI."}
             </p>
           </div>
 

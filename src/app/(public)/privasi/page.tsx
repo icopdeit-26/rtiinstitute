@@ -27,11 +27,11 @@ export default async function PrivacyPage() {
   const retentionDays = getPublicFormRetentionDays();
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <div>
       <JsonLd data={breadcrumbJsonLd} nonce={nonce} />
+      <section className="rti-page-aura py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: "Kebijakan Privasi (UU PDP)" }]} />
-
-      <div className="rti-card p-6 sm:p-8">
         <div className="flex items-center gap-2 text-[var(--teal)]">
           <ShieldCheck className="h-5 w-5" />
           <span className="text-xs font-bold uppercase tracking-wider">
@@ -41,8 +41,11 @@ export default async function PrivacyPage() {
         <h1 className="mt-2 text-3xl font-bold text-[var(--text-primary)]">
           Kebijakan Pelindungan Data Pribadi
         </h1>
+        </div>
+      </section>
 
-        <div className="mt-6 space-y-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="space-y-7 text-sm leading-relaxed text-[var(--text-secondary)]">
           <section>
             <h2 className="font-sans text-base font-bold text-[var(--text-primary)]">
               1. Tujuan &amp; Dasar Pemrosesan Data

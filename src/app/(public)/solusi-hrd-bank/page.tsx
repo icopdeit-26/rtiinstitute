@@ -26,7 +26,7 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Solusi HRD, Human Capital & Corporate University Bank — 10 Layanan",
+  title: "Solusi HRD dan Corporate University Bank",
   description:
     "Pusat solusi HRD & L&D bank: Training Needs Analysis (TNA), Competency Gap Assessment, Annual Training Plan, Optimasi Budget, Learning Path, In-House Custom & Evaluasi Kirkpatrick.",
   canonicalPath: "/solusi-hrd-bank",
@@ -239,21 +239,21 @@ export default async function HrdSolutionCenterPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/hrd-planner"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0B1F3A] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 <Compass className="h-4 w-4" />
                 Gunakan HRD Training Planner
               </Link>
               <Link
                 href="/tna"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#A8843E] bg-[#A8843E]/10 px-5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white dark:text-[#E2C78E]"
               >
                 <ClipboardCheck className="h-4 w-4" />
                 Isi TNA Form / RFQ 2027
               </Link>
               <Link
                 href="/dokumen"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
               >
                 <FileSpreadsheet className="h-4 w-4 text-[#0F766E]" />
                 Unduh Paket Katalog &amp; Template HRD
@@ -316,7 +316,7 @@ export default async function HrdSolutionCenterPage() {
                       </p>
                     </div>
                     <div>
-                      <p className="inline-flex items-center gap-1 font-bold text-[#A8843E]">
+                      <p className="inline-flex items-center gap-1 font-bold text-[var(--gold-ink)]">
                         <Target className="h-3.5 w-3.5" /> Nilai Bisnis
                       </p>
                       <p className="mt-1 text-[11.5px] text-[var(--text-secondary)]">
@@ -344,7 +344,7 @@ export default async function HrdSolutionCenterPage() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--royal)]">
-                <Scale className="h-4 w-4 text-[#A8843E]" /> Acuan Regulasi Anggaran Pengembangan SDM OJK
+                <Scale className="h-4 w-4 text-[var(--gold-ink)]" /> Acuan Regulasi Anggaran Pengembangan SDM OJK
               </span>
               <h2 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">
                 Kewajiban Minimum Dana Pendidikan &amp; Pelatihan Bank dan LJK
@@ -390,7 +390,7 @@ export default async function HrdSolutionCenterPage() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                 >
                   {item.regulation}
                 </a>

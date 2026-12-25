@@ -129,7 +129,7 @@ export default async function InsightArticlePage({
           <article className="space-y-7 lg:col-span-8">
             {/* Key Takeaways Box */}
             <div className="rti-card border-[#A8843E]/40 bg-[var(--surface)] p-5">
-              <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
                 POIN KUNCI UNTUK TIM HRD &amp; L&amp;D
               </p>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[var(--text-primary)]">

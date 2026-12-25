@@ -154,7 +154,7 @@ export default async function RegulatoryReferencePage() {
             ))}
           </div>
 
-          <div className="mt-6 rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-6 rti-card overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead className="bg-[#0B1F3A] text-white">
                 <tr>
@@ -214,7 +214,7 @@ export default async function RegulatoryReferencePage() {
                     {flgSlug && (
                       <Link
                         href={`/flagship/${flgSlug}`}
-                        className="shrink-0 font-mono text-[11px] font-bold text-[#A8843E] hover:underline"
+                        className="shrink-0 font-mono text-[11px] font-bold text-[var(--gold-ink)] hover:underline"
                       >
                         {d.flagshipCode} →
                       </Link>
@@ -271,8 +271,8 @@ export default async function RegulatoryReferencePage() {
             <h3 className="text-lg font-bold text-[var(--text-primary)]">Checklist Training Regulasi 2027 untuk HRD</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Unduh matriks kerja CSV yang dapat dibuka di Excel. Kategori, cakupan dan tautan sumber mengikuti pemetaan di halaman ini; lengkapi PIC, peserta, jadwal dan bukti pelaksanaan. Validasi kewajiban, frekuensi dan perubahan regulasi bersama Compliance sebelum menetapkan rencana tahunan.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href="/api/resources/annual-training-checklist" download className="inline-flex min-h-11 items-center rounded-lg bg-[#0B1F3A] px-4 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Unduh checklist CSV</a>
-              <a href="/kontak#quick-inquiry" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--text-primary)]">Diskusikan rencana training</a>
+              <a href="/api/resources/annual-training-checklist" download className="inline-flex min-h-11 items-center rounded-full bg-[#0B1F3A] px-4 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Unduh checklist CSV</a>
+              <a href="/kontak#quick-inquiry" className="inline-flex min-h-11 items-center rounded-full border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--text-primary)]">Diskusikan rencana training</a>
             </div>
           </div>
           {/* Kerangka 3 Kategori Kewajiban (A, B, C) */}
@@ -287,7 +287,7 @@ export default async function RegulatoryReferencePage() {
                     <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                       Kategori {cat.code} — {cat.title}
                     </h3>
-                    <p className="text-[11px] font-semibold text-[#A8843E]">{cat.subtitle}</p>
+                    <p className="text-[11px] font-semibold text-[var(--gold-ink)]">{cat.subtitle}</p>
                   </div>
                 </div>
                 <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -298,7 +298,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 1. Pelatihan wajib minimal sekali setahun & pemeliharaan kompetensi tahunan */}
-          <div className="rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-rose-950/5 px-4 py-3 dark:bg-rose-900/20">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 1. Kategori A — Pelatihan Wajib Tahunan &amp; Pemeliharaan Kompetensi Tahunan (OJK)
@@ -341,7 +341,7 @@ export default async function RegulatoryReferencePage() {
                                 href={ref.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
+                                className="inline-flex min-h-6 items-center font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
                               >
                                 {ref.label}
                               </a>
@@ -405,7 +405,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -420,7 +420,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 2. Program tahunan yang dapat didukung dengan pelatihan */}
-          <div className="rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-amber-50/70 px-4 py-3 dark:bg-amber-900/15">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 2. Program Tahunan &amp; Pengujian yang Dapat Didukung dengan Pelatihan
@@ -459,7 +459,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center font-semibold text-[var(--royal)] underline underline-offset-2 dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -512,7 +512,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center font-semibold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -588,7 +588,7 @@ export default async function RegulatoryReferencePage() {
                 POJK 11/POJK.03/2022 menetapkan pengujian keamanan siber berdasarkan skenario
                 minimal 1 kali dalam 1 tahun (bersama SEOJK 29/2022, PBI 2/2024, dan PADG 24/2024).
               </p>
-              <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
+              <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead className="bg-[#0B1F3A] text-white">
                     <tr>
@@ -617,7 +617,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 3. Ketentuan Pelatihan & Kompetensi Bank Indonesia */}
-          <div id="ketentuan-bi" className="scroll-mt-24 rti-card overflow-x-auto">
+          <div id="ketentuan-bi" role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="scroll-mt-24 rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-indigo-950/5 px-4 py-3 dark:bg-indigo-900/20">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 3. Kategori B — Ringkasan Ketentuan Pelatihan &amp; Kompetensi Bank Indonesia (Sistem Pembayaran, KKS &amp; PUVA)
@@ -640,7 +640,7 @@ export default async function RegulatoryReferencePage() {
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 {BI_REGULATORY_TRAINING_SUMMARY.map((item) => (
                   <tr key={item.no} className="align-top hover:bg-[var(--surface)]/60">
-                    <td className="px-4 py-3 font-mono font-bold text-[#A8843E]">
+                    <td className="px-4 py-3 font-mono font-bold text-[var(--gold-ink)]">
                       {String(item.no).padStart(2, "0")}
                     </td>
                     <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
@@ -656,7 +656,7 @@ export default async function RegulatoryReferencePage() {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] font-semibold text-[#A8843E] underline underline-offset-2 dark:text-[#E2C78E]"
+                              className="inline-flex min-h-6 items-center text-xs font-semibold text-[var(--gold-ink)] underline underline-offset-2 dark:text-[#E2C78E]"
                             >
                               {ref.label}
                             </a>
@@ -697,7 +697,7 @@ export default async function RegulatoryReferencePage() {
           </div>
 
           {/* 4. Program Pendukung Pemenuhan Regulasi (Kategori C) */}
-          <div className="rti-card overflow-x-auto">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="rti-card overflow-x-auto">
             <div className="border-b border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-3">
               <h3 className="font-sans text-sm font-extrabold text-[var(--text-primary)]">
                 4. Kategori C — 15 Tema Pendukung Pemenuhan Regulasi (Usulan Kalender Tahunan)
@@ -721,7 +721,7 @@ export default async function RegulatoryReferencePage() {
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 {REGULATORY_SUPPORTING_THEMES.map((item) => (
                   <tr key={item.no} className="align-top hover:bg-[var(--surface)]/60">
-                    <td className="px-4 py-2.5 font-mono font-bold text-[#A8843E]">
+                    <td className="px-4 py-2.5 font-mono font-bold text-[var(--gold-ink)]">
                       {String(item.no).padStart(2, "0")}
                     </td>
                     <td className="px-4 py-2.5 font-bold text-[var(--text-primary)]">
@@ -790,7 +790,7 @@ export default async function RegulatoryReferencePage() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-block text-xs font-bold text-[#A8843E] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
+                    className="mt-3 inline-flex min-h-6 items-center text-xs font-bold text-[var(--gold-ink)] underline underline-offset-2 hover:text-[#0B1F3A] dark:text-[#E2C78E]"
                   >
                     {item.regulation}
                   </a>
@@ -810,13 +810,13 @@ export default async function RegulatoryReferencePage() {
 
         {/* C. Radar Regulasi 2027 */}
         <div id="radar" className="scroll-mt-24">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A8843E]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--gold-ink)]">
             <ShieldAlert className="h-4 w-4" /> Perkembangan Terbaru s.d. November 2026
           </div>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
             C. Radar Regulasi &amp; Topik Baru 2027 (8 Ketentuan Prioritas)
           </h2>
-          <div className="mt-4 overflow-x-auto rti-card">
+          <div role="region" aria-label="Tabel, geser untuk melihat seluruh kolom" tabIndex={0} className="mt-4 overflow-x-auto rti-card">
             <table className="w-full min-w-[780px] border-collapse text-left text-xs">
               <thead className="bg-[#0B1F3A] text-white">
                 <tr>
@@ -834,7 +834,7 @@ export default async function RegulatoryReferencePage() {
                       <td className="px-4 py-3 font-bold text-[var(--text-primary)]">
                         {item.title}
                       </td>
-                      <td className="px-4 py-3 font-mono font-semibold text-[#A8843E]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[var(--gold-ink)]">
                         {item.date}
                       </td>
                       <td className="px-4 py-3 text-[var(--text-secondary)]">{item.implication}</td>
@@ -864,7 +864,7 @@ export default async function RegulatoryReferencePage() {
         {/* D. 8 Hot Topics 2027 */}
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--royal)]">
-            <Flame className="h-4 w-4 text-[#A8843E]" /> Future-Ready Banking 2027
+            <Flame className="h-4 w-4 text-[var(--gold-ink)]" /> Future-Ready Banking 2027
           </div>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
             D. 8 Prioritas Strategis &amp; Hot Topics 2027 (79 Program Prioritas)
@@ -931,7 +931,7 @@ export default async function RegulatoryReferencePage() {
           <ol className="mt-4 grid gap-2 text-xs text-[var(--text-secondary)] md:grid-cols-2">
             {RESEARCH_SOURCES_2027.map((src, i) => (
               <li key={i} className="flex gap-2 leading-relaxed">
-                <span className="font-mono font-bold text-[#A8843E]">
+                <span className="font-mono font-bold text-[var(--gold-ink)]">
                   {String(i + 1).padStart(2, "0")}.
                 </span>
                 <span>{src}</span>

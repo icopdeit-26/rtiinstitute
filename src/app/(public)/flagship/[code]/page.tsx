@@ -40,7 +40,7 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `${flg.titleId} (${flg.code}) — Flagship Training Perbankan`,
+    title: `${flg.titleId}: Flagship`,
     description: `${flg.taglineId} Durasi ${flg.durationLabel} · Learning Journey 4 Tahap (Diagnose, Learn, Apply, Review) & Opsi Investasi A/B/C.`,
     canonicalPath: `/flagship/${flg.slug}`,
     useRouteOgImage: true,
@@ -169,7 +169,7 @@ export default async function FlagshipDetailPage({
     <div>
       <JsonLd data={[courseJsonLd, breadcrumbJsonLd, faqJsonLd]} nonce={nonce} />
       <section
-        className="py-12 text-white"
+        className="rti-fluid-hero py-12 text-white sm:py-16"
         style={{ background: `linear-gradient(135deg, #10243D 0%, ${accent} 100%)` }}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -197,7 +197,7 @@ export default async function FlagshipDetailPage({
         {/* Program Overview, Challenges & Regulatory Relevance */}
         <div className="mb-10 grid gap-6 lg:grid-cols-12">
           <div className="rti-card p-6 lg:col-span-7">
-            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
+            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--gold-ink)]">
               PROGRAM OVERVIEW &amp; BUSINESS CHALLENGES
             </span>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-primary)]">
@@ -410,7 +410,7 @@ export default async function FlagshipDetailPage({
             <div className="rti-card relative flex flex-col overflow-hidden border-[#A8843E] p-6 shadow-md">
               <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[#A8843E]" />
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#A8843E]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--gold-ink)]">
                   Opsi B · + Implementasi
                 </span>
                 <span className="rounded bg-[#0B1F3A] px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#E2C78E]">

@@ -34,7 +34,7 @@ export function SectoralBudgetCalculator() {
   return (
     <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 sm:p-5">
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--royal)]">
-        <Calculator className="h-4 w-4 text-[#A8843E]" aria-hidden="true" />
+        <Calculator className="h-4 w-4 text-[var(--gold-ink)]" aria-hidden="true" />
         Simulasi Indikatif Minimum Anggaran Pengembangan SDM (OJK)
       </div>
       <div className="mt-3 grid gap-4 md:grid-cols-12 md:items-end">

@@ -76,6 +76,7 @@ export function TnaRfqClient({
   const tab = searchParams.get("tab") === "rfq" ? "rfq" : "tna";
   const [submitting, setSubmitting] = useState(false);
   const attempt = useRef<FormSubmissionAttempt | null>(null);
+  const started = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
     docCode: string; leadCode: string; tab: "tna" | "rfq"; organization: string; directorate: string;
@@ -189,7 +190,8 @@ export function TnaRfqClient({
       }
       attempt.current = null;
       setResult({ docCode: json.docCode, leadCode: json.leadCode, tab, organization, directorate });
-      dispatchAnalyticsEvent("submit_request_proposal", {
+      dispatchAnalyticsEvent("generate_lead", { source: "tna_rfq", lead_type: tab });
+      dispatchAnalyticsEvent(tab === "rfq" ? "submit_rfq" : "submit_request_proposal", {
         submission_type: tab === "tna" ? "TNA" : "RFQ",
         program_count: programs.length,
         format: formatPreference,
@@ -307,7 +309,16 @@ export function TnaRfqClient({
         ))}
       </datalist>
 
-      <form onSubmit={handleSubmit} aria-busy={submitting} className="space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        onFocus={() => {
+          if (started.current || tab !== "rfq") return;
+          started.current = true;
+          dispatchAnalyticsEvent("start_rfq", { source: "tna_page" });
+        }}
+        aria-busy={submitting}
+        className="space-y-6"
+      >
         {/* Section A / 1: Identity */}
         <div className="rti-card p-6">
           <h2 className="font-sans text-base font-bold text-[var(--text-primary)]">
@@ -1036,7 +1047,7 @@ export function TnaRfqClient({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0B1F3A] px-6 text-xs font-bold text-white transition hover:bg-[#1B4B8A] disabled:opacity-60 dark:bg-[#D4B474] dark:text-[#071528]"
             >
               <Send className="h-4 w-4" />
               {submitting

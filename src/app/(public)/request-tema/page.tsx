@@ -106,7 +106,7 @@ export default async function CustomTopicRequestPage({
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#A8843E]" />
+              <Clock className="h-3.5 w-3.5 text-[var(--gold-ink)]" />
               {isEn ? "Draft Syllabus < 24 Business Hours" : "Draft Silabus < 24 Jam Kerja"}
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -151,7 +151,7 @@ export default async function CustomTopicRequestPage({
               </div>
 
               <div className="p-5">
-                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#A8843E]">
+                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                   {isEn ? "CUSTOM CURRICULUM WORKFLOW" : "ALUR PENYUSUNAN TEMA KUSTOM"}
                 </p>
                 <ol className="mt-4 space-y-3.5">
