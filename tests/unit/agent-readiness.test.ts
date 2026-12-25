@@ -23,7 +23,7 @@ vi.mock("@/lib/cms/settings", async (load) => ({
 import { POST } from "@/app/api/mcp/route";
 import robots from "@/app/robots";
 import { proxy } from "@/proxy";
-import { prefersMarkdown } from "@/lib/seo/accept-markdown";
+import nextConfig from "../../next.config";
 import { buildHomeMarkdown, buildLlmsTxt, type AgentContent } from "@/lib/seo/agent-content";
 
 const origin = "https://rtiinstitute.id";
@@ -54,19 +54,22 @@ describe("crawler and Markdown discovery", () => {
   });
 
   it("serves Markdown only to clients that ask for it", async () => {
-    expect(prefersMarkdown("text/markdown, text/plain;q=0.5")).toBe(true);
-    expect(prefersMarkdown("text/html,application/xhtml+xml,*/*;q=0.8")).toBe(false);
-    expect(prefersMarkdown("text/html, text/markdown;q=0.5")).toBe(false);
-    expect(prefersMarkdown("text/markdown;q=0")).toBe(false);
-    expect(prefersMarkdown("*/*")).toBe(false);
-    expect(prefersMarkdown(null)).toBe(false);
+    const rewrites = await nextConfig.rewrites?.();
+    const rule = rewrites && !Array.isArray(rewrites) ? rewrites.beforeFiles?.[0] : undefined;
+    expect(rule).toMatchObject({ source: "/", destination: "/index.md" });
+    const accepts = new RegExp(`^${rule?.has?.[0].value}$`);
+    for (const accept of ["text/markdown", "text/markdown, text/plain;q=0.5", "text/markdown, text/html, */*"]) {
+      expect(accept).toMatch(accepts);
+    }
+    for (const accept of ["*/*", "text/html,application/xhtml+xml,*/*;q=0.8", "text/html, text/markdown;q=0.5"]) {
+      expect(accept).not.toMatch(accepts);
+    }
+  });
 
-    const get = (path: string, accept: string) => proxy(new NextRequest(origin + path, { headers: { Accept: accept } }));
-    expect((await get("/", "text/markdown")).headers.get("x-middleware-rewrite")).toBe(`${origin}/index.md`);
-    expect((await get("/program", "text/markdown")).headers.get("x-middleware-rewrite")).toBeNull();
-    const html = await get("/", "text/html");
-    expect(html.headers.get("x-middleware-rewrite")).toBeNull();
-    expect(html.headers.get("link")).toContain("</llms.txt>");
+  it("points the homepage at llms.txt through a Link header", async () => {
+    const get = (path: string) => proxy(new NextRequest(origin + path));
+    expect((await get("/")).headers.get("link")).toContain("</llms.txt>");
+    expect((await get("/program")).headers.get("link")).toBeNull();
   });
 
   it("builds llms.txt and the Markdown homepage from published content", () => {
