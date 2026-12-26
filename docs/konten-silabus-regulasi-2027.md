@@ -44,7 +44,8 @@ Sumber: [naskah POJK 17/2023](https://jdih.ojk.go.id/Web/ViewPeraturan/PreviewDo
 ## Menambah peninjau, trainer, dan studi kasus klien
 Ketiganya masih kosong karena nama dan izin harus berasal dari RTI. Selama kosong, halaman tampil seperti sebelumnya.
 
-- Peninjau dan trainer: tambahkan ke `EXPERTS` di `src/data/experts.ts`, lengkap dengan tanggal dan nomor arsip persetujuan. Trainer langsung tampil di `/trainer`.
+- Peninjau: tambahkan ke `EXPERTS` di `src/data/experts.ts`, lengkap dengan tanggal dan nomor arsip persetujuan.
+- Trainer: kelola lewat Admin > Associate Trainer. Lihat [associate-trainer.md](associate-trainer.md).
 - Artikel: isi `reviewedBy` dengan slug peninjau, setelah ia benar-benar membaca artikelnya, lalu perbarui `updatedAt`.
 - Studi kasus klien: tambahkan ke `CASE_STUDIES` di `src/data/case-studies.ts`. Studi kasus tampil di halaman program terkait.
 

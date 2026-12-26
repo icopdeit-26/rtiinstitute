@@ -17,6 +17,7 @@ export type Permission =
   | "audit:read"
   | "crm:manage"
   | "sessions:manage"
+  | "trainers:manage"
   | "chatbot:manage";
 
 export const ROLE_PERMISSIONS: Record<RoleCode, Permission[]> = {
@@ -37,6 +38,7 @@ export const ROLE_PERMISSIONS: Record<RoleCode, Permission[]> = {
     "audit:read",
     "crm:manage",
     "sessions:manage",
+    "trainers:manage",
     "chatbot:manage",
   ],
   CONTENT_EDITOR: [
@@ -59,7 +61,7 @@ export const ROLE_PERMISSIONS: Record<RoleCode, Permission[]> = {
     "audit:read",
   ],
   SALES_AM: ["dashboard:read", "catalog:read", "pricing:read", "crm:manage"],
-  TRAINING_OPS: ["dashboard:read", "catalog:read", "sessions:manage"],
+  TRAINING_OPS: ["dashboard:read", "catalog:read", "sessions:manage", "trainers:manage"],
   CHATBOT_MANAGER: ["dashboard:read", "catalog:read", "chatbot:manage"],
   VIEWER: ["dashboard:read", "catalog:read", "pricing:read", "pages:read"],
 };

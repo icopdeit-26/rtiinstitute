@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../src/lib/db/prisma";
+import { eraseTrainerData, getTrainerDirectory } from "../src/lib/trainers/directory";
 
 async function main() {
   const execute = process.argv.includes("--execute");
@@ -20,6 +21,10 @@ async function main() {
   } satisfies Prisma.ConsentRecordWhereInput;
   let removed = 0;
   let removedPreferences = 0;
+  // Pelamar trainer yang ditolak. Trainer aktif dan pelamar yang menunggu keputusan tidak disentuh.
+  const rejectedTrainers = { status: "REJECTED", reviewedAt: { lt: cutoff } } satisfies Prisma.AssociateTrainerWhereInput;
+  const { registrationOpen: trainersReady } = await getTrainerDirectory();
+  let erasedTrainers = 0;
   if (execute) {
     while (true) {
       const result = await prisma.$transaction(async tx => {
@@ -46,11 +51,19 @@ async function main() {
       if (result < 100) break;
     }
     removedPreferences = (await prisma.consentRecord.deleteMany({ where: preferences })).count;
+    for (const { id } of trainersReady ? await prisma.associateTrainer.findMany({ where: rejectedTrainers, select: { id: true } }) : []) {
+      await prisma.$transaction(async tx => {
+        await eraseTrainerData(tx, id);
+        await tx.auditLog.create({ data: { action: "TRAINER_ERASE", entityType: "ASSOCIATE_TRAINER", entityId: id, afterJson: { reason: "retention" } } });
+      });
+      erasedTrainers++;
+    }
   }
   const expired = await prisma.publicLeadSubmission.count({ where });
   const awaitingReview = await prisma.publicLeadSubmission.count({ where: { createdAt: { lt: cutoff }, NOT: where } });
   const expiredPreferences = await prisma.consentRecord.count({ where: preferences });
-  console.log(JSON.stringify({ execute, cutoff: cutoff.toISOString(), removed, expired, awaitingReview, removedPreferences, expiredPreferences }));
+  const expiredTrainers = trainersReady ? await prisma.associateTrainer.count({ where: rejectedTrainers }) : 0;
+  console.log(JSON.stringify({ execute, cutoff: cutoff.toISOString(), removed, expired, awaitingReview, removedPreferences, expiredPreferences, erasedTrainers, expiredTrainers }));
 }
 
 main().catch(error => {

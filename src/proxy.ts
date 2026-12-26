@@ -7,8 +7,10 @@ import { ATTRIBUTION_COOKIE, CONSENT_SESSION_COOKIE, getActiveAnalyticsConsent, 
 
 const LEGACY_TRAINING_KITS = "/uploads/training-kits";
 // Rute JSON terbesar menerima 512 KB. Hanya dua rute unggah admin yang memerlukan batas 26 MB.
+// Pendaftaran trainer menerima CV PDF 3 MB dari publik, dengan pembatasan percobaan per IP di rutenya.
 const MAX_REQUEST_BYTES = 1024 * 1024;
 const MAX_UPLOAD_BYTES = 26 * 1024 * 1024;
+const MAX_TRAINER_FORM_BYTES = 4 * 1024 * 1024;
 const UPLOAD_ROUTE = /^\/api\/admin\/(?:import\/excel|training-kits\/[^/]+\/assets)\/?$/;
 
 /**
@@ -50,7 +52,8 @@ export async function proxy(request: NextRequest) {
 
   const hasSessionCookie = /^[a-f0-9]{64}$/.test(request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "");
   // The route still authenticates the session; this only decides which byte ceiling applies.
-  const maxBytes = hasSessionCookie && UPLOAD_ROUTE.test(decodedPath) ? MAX_UPLOAD_BYTES : MAX_REQUEST_BYTES;
+  const maxBytes = hasSessionCookie && UPLOAD_ROUTE.test(decodedPath) ? MAX_UPLOAD_BYTES
+    : decodedPath === "/api/requests/trainer" ? MAX_TRAINER_FORM_BYTES : MAX_REQUEST_BYTES;
   if (Number(request.headers.get("content-length")) > maxBytes) {
     return NextResponse.json({ error: "Ukuran permintaan melebihi batas." }, {
       status: 413, headers: { "Cache-Control": "private, no-store" },
