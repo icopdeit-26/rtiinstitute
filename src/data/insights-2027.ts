@@ -23,6 +23,8 @@ export interface InsightArticle {
   publishedAt: string;
   updatedAt: string;
   reviewer: string;
+  /** Slug di `src/data/experts.ts`. Kosong selama belum ada peninjau bernama yang mengizinkan namanya tampil. */
+  reviewedBy?: string;
   status: "PUBLISHED" | "DRAFT";
   summary: string;
   keyTakeaways: string[];

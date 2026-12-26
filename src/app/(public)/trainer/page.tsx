@@ -7,6 +7,7 @@ import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
+import { TRAINERS } from "@/data/experts";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
@@ -135,6 +136,30 @@ export default async function TrainerStandardsPage() {
             ))}
           </div>
         </div>
+
+        {TRAINERS.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-bold text-[var(--text-primary)]">Profil Trainer</h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Ditampilkan dengan persetujuan tertulis dari setiap trainer.</p>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {TRAINERS.map((trainer) => (
+                <article key={trainer.slug} id={trainer.slug} className="rti-card scroll-mt-24 p-5">
+                  <h3 className="font-sans text-base font-bold text-[var(--text-primary)]">{trainer.name}</h3>
+                  <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{trainer.headline}</p>
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {trainer.experience.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  {trainer.credentials.length > 0 && (
+                    <p className="mt-3 text-xs text-[var(--text-primary)]">Sertifikasi: {trainer.credentials.join(", ")}</p>
+                  )}
+                  <p className="mt-2 text-xs text-[var(--text-secondary)]">
+                    Bidang: {academies.filter(({ code }) => trainer.academyCodes.includes(code)).map(({ shortName }) => shortName).join(", ")}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Qualification Standards per 12 Academies (live from DB) */}
         <div>

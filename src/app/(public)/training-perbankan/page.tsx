@@ -76,7 +76,7 @@ const HRD_BUYING_ANSWERS = [
   },
   {
     q: "Keselarasan Regulasi",
-    a: "Materi merujuk 30 acuan regulasi & standar terkini (OJK, Bank Indonesia, PSAK, UU PDP, COSO, Basel) yang dimutakhirkan sebelum pelaksanaan.",
+    a: "Materi merujuk acuan regulasi & standar terkini (OJK, Bank Indonesia, PSAK, UU PDP, COSO, Basel) yang dimutakhirkan sebelum pelaksanaan.",
   },
   {
     q: "Jenjang Peserta",

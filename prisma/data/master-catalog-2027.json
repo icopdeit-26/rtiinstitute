@@ -4786,7 +4786,7 @@
       "priceTierKey": "I1",
       "whyId": "LCR adalah ketentuan prudensial utama; kesalahan klasifikasi HQLA dan arus kas keluar berdampak pada pelaporan dan strategi.",
       "businessRelevance": "Mendukung: Optimalisasi profitabilitas; Peningkatan kualitas aset; Penguatan tata kelola dan manajemen risiko",
-      "regulatoryRelevance": "POJK 42/POJK.03/2015",
+      "regulatoryRelevance": "POJK 42/POJK.03/2015 sebagaimana diubah dengan POJK 19/2024 (LCR)",
       "target": "ALM, pelaporan, treasury",
       "objectives": [
         "Peserta mampu menerapkan komponen HQLA serta arus kas masuk, dan menyusun LCR Calculation Template."
@@ -4842,7 +4842,7 @@
       "priceTierKey": "I1",
       "whyId": "NSFR mengukur kecukupan pendanaan stabil terhadap aset jangka panjang; strategi pendanaan harus selaras.",
       "businessRelevance": "Mendukung: Optimalisasi profitabilitas; Peningkatan kualitas aset; Penguatan tata kelola dan manajemen risiko",
-      "regulatoryRelevance": "POJK 50/POJK.03/2017",
+      "regulatoryRelevance": "POJK 50/POJK.03/2017 sebagaimana diubah dengan POJK 20/2024 (NSFR)",
       "target": "ALM, pelaporan, perencanaan",
       "objectives": [
         "Peserta mampu menerapkan ASF & RSF serta perhitungan & pelaporan, dan menyusun NSFR Calculation Template."
@@ -8246,7 +8246,7 @@
       "priceTierKey": "B2",
       "whyId": "Pegawai perlu mengenali ketentuan utama yang terkait pekerjaannya agar pelanggaran dapat dicegah.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Peningkatan kualitas aset; Penguatan budaya pelayanan",
-      "regulatoryRelevance": "UU P2SK; POJK 46/POJK.03/2017",
+      "regulatoryRelevance": "UU P2SK; POJK 46/POJK.03/2017; POJK 17/2023",
       "target": "Seluruh pegawai, staf kepatuhan",
       "objectives": [
         "Peserta mampu memahami hierarki regulasi sektor keuangan serta fungsi kepatuhan, dan menyusun Regulatory Map per Unit."
@@ -8862,7 +8862,7 @@
       "priceTierKey": "A2",
       "whyId": "Investigasi yang lemah gagal membuktikan fraud dan memulihkan kerugian.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Peningkatan kualitas aset; Penguatan budaya pelayanan",
-      "regulatoryRelevance": "POJK 46/POJK.03/2017; POJK 17/2023",
+      "regulatoryRelevance": "POJK 12/2024; POJK 17/2023",
       "target": "Investigator, SKAI, anti fraud, legal",
       "objectives": [
         "Peserta mampu mengoptimalkan perencanaan investigasi serta wawancara investigatif, dan menyusun Investigation Report Template."
@@ -9255,7 +9255,7 @@
       "priceTierKey": "I1",
       "whyId": "Kualitas audit ditentukan sejak perencanaan: pemahaman proses, risiko, dan program kerja.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Ketua tim, auditor senior",
       "objectives": [
         "Peserta mampu menerapkan pemahaman auditee serta program kerja audit, dan menyusun Audit Program Template."
@@ -9367,7 +9367,7 @@
       "priceTierKey": "I2",
       "whyId": "Cabang adalah titik rawan selisih kas dan fraud; audit operasional cabang harus tajam dan efisien.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Auditor operasional, SKAI",
       "objectives": [
         "Peserta mampu menerapkan kas & khasanah serta otorisasi & override, dan menyusun Branch Audit Checklist."
@@ -9423,7 +9423,7 @@
       "priceTierKey": "A2",
       "whyId": "Transaksi treasury kompleks dan bernilai besar; auditor harus memahami instrumen, limit, dan valuasi.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Auditor senior, SKAI",
       "objectives": [
         "Peserta mampu mengoptimalkan struktur front-middle-back serta valuasi & PSAK 109, dan menyusun Treasury Audit Program."
@@ -9643,7 +9643,7 @@
       "priceTierKey": "I1",
       "whyId": "Kesimpulan audit hanya sekuat sampelnya; teknik sampling yang tepat menghemat waktu dan meningkatkan keyakinan.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Auditor",
       "objectives": [
         "Peserta mampu menerapkan statistik vs non-statistik serta pemilihan sampel, dan menyusun Sampling Calculator."
@@ -9699,7 +9699,7 @@
       "priceTierKey": "I2",
       "whyId": "Analitik data memungkinkan auditor menguji seluruh transaksi dan menemukan anomali yang terlewat oleh sampling.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Auditor, data analyst SKAI",
       "objectives": [
         "Peserta mampu menerapkan siklus analitik audit serta analitik dengan Excel/Power Query, dan menyusun Audit Analytics Script Library."
@@ -9755,7 +9755,7 @@
       "priceTierKey": "A2",
       "whyId": "Continuous auditing memberi keyakinan lebih cepat dan memfokuskan auditor pada pengecualian.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "SKAI, data analyst",
       "objectives": [
         "Peserta mampu mengoptimalkan konsep & manfaat serta otomasi pengujian, dan menyusun Continuous Audit Plan."
@@ -9810,7 +9810,7 @@
       "priceTierKey": "A2",
       "whyId": "CCM menjadikan lini pertama dan kedua memantau efektivitas kontrol secara real-time.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Risk & control, IT, SKAI",
       "objectives": [
         "Peserta mampu mengoptimalkan CCM vs CA serta sumber data & aturan, dan menyusun CCM Rule Catalogue."
@@ -9865,7 +9865,7 @@
       "priceTierKey": "A3",
       "whyId": "ICOFR memastikan laporan keuangan bebas salah saji material melalui kontrol yang didokumentasikan dan diuji.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "COSO 2013",
+      "regulatoryRelevance": "POJK 15/2024; COSO 2013",
       "target": "Akuntansi, risk & control, SKAI",
       "objectives": [
         "Peserta mampu mengoptimalkan kerangka COSO 2013 serta RCM tingkat proses, dan menyusun ICOFR Risk & Control Matrix."
@@ -9922,7 +9922,7 @@
       "priceTierKey": "I1",
       "whyId": "Kontrol tingkat entitas seperti tata kelola dan budaya memengaruhi efektivitas seluruh kontrol lainnya.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 15/2024; POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Risk & control, SKAI",
       "objectives": [
         "Peserta mampu menerapkan komponen COSO serta penilaian risiko entitas, dan menyusun ELC Assessment Checklist."
@@ -9978,7 +9978,7 @@
       "priceTierKey": "I2",
       "whyId": "ITGC yang lemah membatalkan keandalan kontrol aplikasi dan laporan.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 15/2024; POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "IT, auditor TI, risk & control",
       "objectives": [
         "Peserta mampu menerapkan akses logis serta operasi TI, dan menyusun ITGC Test Script."
@@ -10034,7 +10034,7 @@
       "priceTierKey": "I1",
       "whyId": "Kontrol aplikasi seperti validasi input dan perhitungan otomatis mengurangi kesalahan manusia.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 15/2024; POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "IT, auditor TI, process owner",
       "objectives": [
         "Peserta mampu menerapkan jenis kontrol aplikasi serta interface & report, dan menyusun Application Control Inventory."
@@ -10090,7 +10090,7 @@
       "priceTierKey": "I1",
       "whyId": "Penilaian kontrol harus membedakan desain dan efektivitas operasional dengan bukti yang memadai.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 15/2024; POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Auditor, risk & control",
       "objectives": [
         "Peserta mampu menerapkan konsep TOD & TOE serta teknik pengujian, dan menyusun Control Testing Template."
@@ -10203,7 +10203,7 @@
       "priceTierKey": "I1",
       "whyId": "Laporan yang tajam dan berbasis risiko lebih cepat ditindaklanjuti manajemen.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Auditor, ketua tim",
       "objectives": [
         "Peserta mampu menerapkan struktur temuan 5C serta rating temuan, dan menyusun Audit Report Template."
@@ -10259,7 +10259,7 @@
       "priceTierKey": "I1",
       "whyId": "Temuan berulang muncul karena akar masalah tidak tertangani; RCA mendorong perbaikan permanen.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "Auditor, QA, risk officer",
       "objectives": [
         "Peserta mampu menerapkan teknik 5 Why & fishbone serta kategori akar masalah, dan menyusun Root Cause Analysis Template."
@@ -10315,7 +10315,7 @@
       "priceTierKey": "I1",
       "whyId": "Temuan yang tidak tuntas meningkatkan risiko dan menjadi perhatian pengawas.",
       "businessRelevance": "Mendukung: Penguatan tata kelola dan manajemen risiko; Efisiensi operasional; Peningkatan kualitas aset",
-      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); IIA GIAS 2024",
+      "regulatoryRelevance": "POJK 1/POJK.03/2019 (audit intern); POJK 17/2023; IIA GIAS 2024",
       "target": "SKAI, auditee, komite audit",
       "objectives": [
         "Peserta mampu menerapkan pemantauan tindak lanjut serta eskalasi, dan menyusun Follow-up Tracker."
@@ -21441,6 +21441,51 @@
       "category": "BEST_PRACTICE",
       "regStatus": "Praktik terbaik",
       "notes": "Manajemen pengalaman nasabah"
+    },
+    {
+      "code": "REG-31-POJK-1-2019-AUDIT-INTERN",
+      "title": "POJK 1/POJK.03/2019 Penerapan Fungsi Audit Intern pada Bank Umum",
+      "category": "BINDING",
+      "regStatus": "Berlaku sejak 29 Jan 2019",
+      "notes": "Tidak dicabut oleh POJK 17/2023; dibaca bersama Pasal 83 POJK 17/2023",
+      "sourceUrl": "https://ojk.go.id/id/regulasi/Pages/Penerapan-Fungsi-Audit-Intern-pada-Bank-Umum.aspx",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "code": "REG-32-POJK-46-2017-KEPATUHAN",
+      "title": "POJK 46/POJK.03/2017 Pelaksanaan Fungsi Kepatuhan Bank Umum",
+      "category": "BINDING",
+      "regStatus": "Berlaku sejak 12 Jul 2017",
+      "notes": "Tidak dicabut oleh POJK 17/2023; dibaca bersama Pasal 82 POJK 17/2023",
+      "sourceUrl": "https://ojk.go.id/id/regulasi/Pages/Pelaksanaan-Fungsi-Kepatuhan-Bank-Umum.aspx",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "code": "REG-33-POJK-15-2024-PELAPORAN",
+      "title": "POJK 15/2024 Integritas Pelaporan Keuangan Bank",
+      "category": "BINDING",
+      "regStatus": "Berlaku sejak 9 Okt 2024",
+      "notes": "Kebijakan dan prosedur pengendalian internal dalam proses pelaporan keuangan (ICoFR)",
+      "sourceUrl": "https://ojk.go.id/id/regulasi/Pages/POJK-15-Tahun-2024-Integritas-Pelaporan-Keuangan-Bank.aspx",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "code": "REG-34-POJK-42-2015-LCR",
+      "title": "POJK 42/POJK.03/2015 jo. POJK 19/2024 Liquidity Coverage Ratio (LCR)",
+      "category": "BINDING",
+      "regStatus": "Perubahan berlaku 8 Nov 2024",
+      "notes": "Cakupan diperluas ke seluruh bank umum konvensional, termasuk KBMI 1",
+      "sourceUrl": "https://ojk.go.id/id/regulasi/Pages/POJK-19-Tahun-2024-Perubahan-POJK-Nomor-42POJK032015-tentang-Kewajiban-Pemenuhan-Rasio-Kecukupan-Likuiditas-Bagi-Bank-Umum.aspx",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "code": "REG-35-POJK-50-2017-NSFR",
+      "title": "POJK 50/POJK.03/2017 jo. POJK 20/2024 Net Stable Funding Ratio (NSFR)",
+      "category": "BINDING",
+      "regStatus": "Perubahan berlaku 8 Nov 2024",
+      "notes": "Cakupan diperluas ke seluruh bank umum konvensional, termasuk KBMI 1",
+      "sourceUrl": "https://ojk.go.id/id/regulasi/Pages/POJK-20-Tahun-2024-Perubahan-Atas-POJK-50POJK032017-tentang-Kewajiban-Pemenuhan-NSFR-Bagi-Bank-Umum.aspx",
+      "verifiedAt": "2026-12-26"
     }
   ],
   "priceTiers": [
