@@ -23,7 +23,7 @@ const PUBLISHED = { status: "PUBLISHED", deletedAt: null } as const;
 const EDITORIAL_PATHS = [
   "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/hrd-planner", "/harga", "/tna",
   "/request-tema", "/kalender", "/regulasi", "/trust-center", "/trainer", "/dokumen", "/kontak", "/tentang",
-  "/privasi", "/terms",
+  "/kebijakan-editorial", "/privasi", "/terms",
 ];
 
 const latest = (dates: Date[]) => dates.reduce<Date | undefined>((max, date) => (!max || date > max ? date : max), undefined);

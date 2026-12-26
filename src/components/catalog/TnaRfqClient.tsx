@@ -191,7 +191,7 @@ export function TnaRfqClient({
       attempt.current = null;
       setResult({ docCode: json.docCode, leadCode: json.leadCode, tab, organization, directorate });
       dispatchAnalyticsEvent("generate_lead", { source: "tna_rfq", lead_type: tab });
-      dispatchAnalyticsEvent(tab === "rfq" ? "submit_rfq" : "submit_request_proposal", {
+      dispatchAnalyticsEvent(tab === "rfq" ? "rfq_submit" : "submit_request_proposal", {
         submission_type: tab === "tna" ? "TNA" : "RFQ",
         program_count: programs.length,
         format: formatPreference,

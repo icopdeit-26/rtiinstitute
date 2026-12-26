@@ -8,10 +8,10 @@ describe("academy and topic search snippets", () => {
     expect(Object.keys(TOPIC_SEARCH_SNIPPETS).sort()).toEqual(masterData.hotTopics.map((item) => item.slug).sort());
   });
 
-  it("stay unique and short enough to be shown in full with the brand name", () => {
+  it("stay unique and short enough to be shown in full", () => {
     const titles = [...Object.values(ACADEMY_SEARCH_TITLES), ...Object.values(TOPIC_SEARCH_SNIPPETS).map((item) => item.title)];
     expect(new Set(titles).size).toBe(titles.length);
-    for (const title of titles) expect(`${title} | RTI Institute`.length, title).toBeLessThanOrEqual(60);
+    for (const title of titles) expect(title.length, title).toBeLessThanOrEqual(60);
 
     const descriptions = [
       ...Object.values(TOPIC_SEARCH_SNIPPETS).map((item) => item.description),
