@@ -9,6 +9,7 @@ import { readMultipartForm } from "@/lib/http/multipart";
 import { isSmtpReady } from "@/lib/leads/lead-email";
 import { formDigest, formError, publicConsentFingerprint } from "@/lib/leads/public-submissions";
 import { sendTrainerRegistrationEmail } from "@/lib/trainers/notify";
+import { trainerPortalVisitor } from "@/lib/trainers/portal";
 import { MAX_CV_BYTES, TrainerProfileSchema, TrainerRegistrationSchema } from "@/lib/trainers/registration";
 
 const MAX_FORM_BYTES = MAX_CV_BYTES + 64 * 1024;
@@ -35,8 +36,9 @@ function parseData(value: FormDataEntryValue | null): unknown {
 
 export async function POST(request: Request) {
   try {
-    requireSameOrigin(request);
-    const clientIp = getRateLimitClient(request);
+    const portalVisitor = trainerPortalVisitor(request.headers);
+    if (!portalVisitor) requireSameOrigin(request);
+    const clientIp = portalVisitor ?? getRateLimitClient(request);
     await checkRateLimit("trainer-registration", [clientIp], { limit: 10, windowSeconds: 3600 });
     const rawKey = request.headers.get("idempotency-key") ?? "";
     if (!UUID_V4.test(rawKey)) throw new RequestSecurityError(400, "Muat ulang formulir dan coba lagi.");
