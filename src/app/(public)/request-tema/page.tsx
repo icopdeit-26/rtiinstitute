@@ -14,9 +14,9 @@ import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/structured-
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Request Tema Pelatihan Perbankan Kustom (Draft Silabus < 24 Jam)",
+  title: "Request Tema Pelatihan Perbankan Kustom",
   description:
-    "Ajukan kebutuhan tema pelatihan in-house khusus untuk bank & LJK Anda. Dapatkan draft silabus 25 elemen, kurasi trainer praktisi perbankan, dan estimasi awal dalam < 24 jam kerja.",
+    "Ajukan kebutuhan tema pelatihan in-house khusus untuk bank & LJK Anda. Dapatkan draft silabus 25 elemen, kurasi trainer praktisi perbankan, dan estimasi awal dengan target 3 hari kerja.",
   canonicalPath: "/request-tema",
   keywords: [
     "request tema pelatihan bank",
@@ -53,7 +53,7 @@ export default async function CustomTopicRequestPage({
     siteUrl,
     name: "Desain Kurikulum & In-House Training Kustom Perbankan",
     description:
-      "Penyusunan silabus 25 elemen, studi kasus khusus bank, dan opsi trainer praktisi dalam waktu kurang dari 24 jam kerja.",
+      "Penyusunan silabus 25 elemen, studi kasus khusus bank, dan opsi trainer praktisi dengan target 3 hari kerja.",
     path: "/request-tema",
     serviceType: "Custom Banking Curriculum Design",
     providerName: settings.brand.name,
@@ -63,13 +63,13 @@ export default async function CustomTopicRequestPage({
   const processSteps = isEn
     ? [
         { no: "01", title: "Receive Brief & TNA", desc: "Our curriculum advisors review your topic, target roles, and regulatory context." },
-        { no: "02", title: "25-Element Draft Syllabus", desc: "Module structure, case studies, and deliverables delivered within < 24 business hours." },
+        { no: "02", title: "25-Element Draft Syllabus", desc: "Module structure, case studies, and deliverables targeted within 3 business days." },
         { no: "03", title: "Trainer Selection", desc: "Curated senior banking practitioner facilitators matched to your technical needs." },
         { no: "04", title: "Scope & Proposal Finalization", desc: "Official proposal aligned with scope, location, and delivery schedule." },
       ]
     : [
         { no: "01", title: "Terima Brief & TNA", desc: "Tim konsultan menelaah tema, target jabatan, dan konteks regulasi institusi Anda." },
-        { no: "02", title: "Draft Silabus 25 Elemen", desc: "Rancangan modul, studi kasus, dan deliverables dikirim dalam < 24 jam kerja." },
+        { no: "02", title: "Draft Silabus 25 Elemen", desc: "Rancangan modul, studi kasus, dan deliverables dikirim dengan target 3 hari kerja." },
         { no: "03", title: "Kurasi Opsi Trainer", desc: "Pemilihan fasilitator praktisi senior sesuai segmen dan kebutuhan teknis bank." },
         { no: "04", title: "Finalisasi Scope & Proposal", desc: "Penawaran resmi sesuai ruang lingkup, lokasi, dan jadwal pelaksanaan." },
       ];
@@ -107,7 +107,7 @@ export default async function CustomTopicRequestPage({
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 text-[var(--gold-ink)]" />
-              {isEn ? "Draft Syllabus < 24 Business Hours" : "Draft Silabus < 24 Jam Kerja"}
+              {isEn ? "Draft Syllabus: 3 Business Days" : "Target Draft Silabus: 3 Hari Kerja"}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <FileCheck2 className="h-3.5 w-3.5 text-[#1B4B8A] dark:text-[#D4B474]" />
@@ -189,8 +189,8 @@ export default async function CustomTopicRequestPage({
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
                   <span>
                     {isEn
-                      ? `Response SLA < ${settings.system.leadSlaMinutes} minutes (business hours)`
-                      : `SLA respons < ${settings.system.leadSlaMinutes} menit jam kerja`}
+                      ? "First response within 1 business day"
+                      : "Respons awal maksimal 1 hari kerja"}
                   </span>
                 </li>
                 <li className="flex items-center gap-2">

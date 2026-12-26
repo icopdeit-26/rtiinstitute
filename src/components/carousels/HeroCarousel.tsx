@@ -381,7 +381,7 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
                   {isEn ? "Bank Procurement Standard" : "Standar Pengadaan Bank"}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
-                  {isEn ? "Draft target: 24 working hours" : "Target draft: 24 jam kerja"}
+                  {isEn ? "Draft target: 3 business days" : "Target draft: 3 hari kerja"}
                 </p>
               </div>
             </div>

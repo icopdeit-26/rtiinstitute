@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { INQUIRY_NEED_KEYS, INQUIRY_NEEDS, parseInquiryContact } from "@/lib/leads/inquiry-needs";
+import { notifyTeamAfterResponse } from "@/lib/leads/notifications";
 import { formError, readPublicForm, savePublicSubmission } from "@/lib/leads/public-submissions";
 
 const InquirySchema = z.object({
@@ -53,6 +54,7 @@ export async function POST(request: Request) {
         requestedPrograms: [{ type: "QUICK_INQUIRY", title }],
       }),
     });
+    notifyTeamAfterResponse();
     return NextResponse.json({ ok: true, referenceCode: submission.referenceCode }, { status: 201 });
   } catch (error) {
     return formError(error, "Pengajuan belum berhasil. Silakan coba kembali.", "inquiry");

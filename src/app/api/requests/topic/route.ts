@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { notifyTeamAfterResponse } from "@/lib/leads/notifications";
 import { FREE_EMAIL_DOMAINS, formError, readPublicForm, savePublicSubmission } from "@/lib/leads/public-submissions";
 
 const CustomTopicSchema = z.object({
@@ -78,6 +79,7 @@ export async function POST(request: Request) {
         requestedPrograms: [{ type: "CUSTOM_TOPIC", code: requestCode, title: data.topicTitle, academyCode: data.academyCode }],
       }),
     });
+    notifyTeamAfterResponse();
     return NextResponse.json({
       ok: true, requestCode: submission.referenceCode, leadCode: submission.lead.code, submissionId: submission.formRecordId,
       organization: submission.organization, topicTitle: data.topicTitle,

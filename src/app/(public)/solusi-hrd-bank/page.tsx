@@ -131,7 +131,7 @@ const HRD_SOLUTIONS_10: HrdSolutionItem[] = [
     title: "Customized In-House Training",
     problem: "Materi pelatihan umum sering terlalu normatif dan tidak menyentuh kasus transaksi atau kendala riil bank.",
     approach: "Kustomisasi silabus 25 elemen, studi kasus internal, serta fasilitasi oleh praktisi senior sesuai segmen bank.",
-    stages: ["Intake kebutuhan & topik khusus", "Penyusunan draft silabus < 24 jam", "Pelaksanaan & debrief hasil kelas"],
+    stages: ["Intake kebutuhan & topik khusus", "Penyusunan draft silabus", "Pelaksanaan & debrief hasil kelas"],
     stakeholders: "L&D, Unit Bisnis, Unit Operasional & TI",
     deliverables: "Silabus Kustom 25 Elemen, Workbook & Template Kerja, Laporan Evaluasi",
     businessValue: "Peserta langsung membawa alat kerja dan rencana aksi yang dapat diterapkan keesokan harinya.",

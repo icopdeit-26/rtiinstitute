@@ -65,7 +65,7 @@ const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
   {
     question: "Bagaimana proses permintaan silabus, profil trainer, dan proposal resmi?",
     answer:
-      "HRD atau tim Procurement dapat mengisi HRD Training Planner atau Formulir TNA/RFQ. Tim konsultan RTI Institute menyiapkan draft silabus 25 elemen, kualifikasi trainer praktisi, dan estimasi awal dalam waktu kurang dari 24 jam kerja.",
+      "HRD atau tim Procurement dapat mengisi HRD Training Planner atau Formulir TNA/RFQ. Tim konsultan RTI Institute menyiapkan draft silabus 25 elemen, kualifikasi trainer praktisi, dan estimasi awal dengan target 3 hari kerja.",
   },
 ];
 

@@ -97,7 +97,7 @@ export default async function OpenGraphImage() {
             Pelatihan Perbankan &amp; Jasa Keuangan Berbasis Regulasi OJK &amp; BI
           </div>
           <div style={{ fontSize: 22, lineHeight: 1.45, color: "#CBD5E1" }}>
-            Developing People. Strengthening Institutions. Transforming Banking. — Proposal &amp; silabus 25 elemen siap dalam &lt; 24 jam kerja.
+            Developing People. Strengthening Institutions. Transforming Banking. — Proposal &amp; silabus 25 elemen dengan target 3 hari kerja.
           </div>
         </div>
 
