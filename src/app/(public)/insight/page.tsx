@@ -6,6 +6,7 @@ import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
+import { findReviewer } from "@/data/experts";
 import {
   INSIGHT_ARTICLES_2027,
   INSIGHT_PILLARS,
@@ -176,7 +177,7 @@ export default async function InsightCenterPage({
 
               <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 text-xs">
                 <span className="text-[11px] text-[var(--text-secondary)]">
-                  Ditinjau {article.reviewer}
+                  Ditinjau {findReviewer(article.reviewedBy)?.name ?? article.reviewer}
                 </span>
                 <Link
                   href={`/insight/${article.slug}`}

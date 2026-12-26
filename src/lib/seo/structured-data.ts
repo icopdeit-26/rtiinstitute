@@ -375,6 +375,7 @@ export function buildArticleJsonLd(params: {
   updatedAt: string;
   section: string;
   authorName: string;
+  reviewer?: { name: string; description: string };
   publisherName: string;
   keywords?: string[];
 }) {
@@ -386,6 +387,7 @@ export function buildArticleJsonLd(params: {
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
+      ...(params.reviewer ? { reviewedBy: { "@type": "Person", ...params.reviewer } } : {}),
     },
     headline: params.title,
     description: params.description,

@@ -290,7 +290,7 @@ describe("Catalog 2027 Database Integrity & 318-Program Pricing Consistency", ()
       }),
     ]);
 
-    expect(regCount).toBe(30);
+    expect(regCount).toBe(35);
     expect(pathwayCount).toBe(15);
     expect(hotTopicCount).toBe(8);
     expect(bundleCount).toBe(9);

@@ -21,6 +21,7 @@
     "db:provision-admin": "node --env-file-if-exists=.env --import tsx scripts/provision-admin.ts",
     "db:import:excel": "node --env-file-if-exists=.env --import tsx prisma/importers/cli.ts",
     "db:import:training-assets": "node --env-file-if-exists=.env --import tsx scripts/import-training-assets.ts",
+    "db:content": "node --env-file-if-exists=.env --import tsx scripts/apply-catalog-content.ts",
     "db:retention": "node --env-file-if-exists=.env --import tsx scripts/lead-data-retention.ts",
     "db:studio": "prisma studio",
     "test": "vitest run",

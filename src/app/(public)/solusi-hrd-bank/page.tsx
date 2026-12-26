@@ -142,7 +142,7 @@ const HRD_SOLUTIONS_10: HrdSolutionItem[] = [
     no: "08",
     title: "Technical & Regulatory Upskilling (OJK / BI / PDP)",
     problem: "Perubahan ketentuan OJK & BI (POJK 17/2026 RBB, CRMS, ICOFR, PTIBU, UU PDP, APU PPT) menuntut kesiapan cepat lintas fungsi.",
-    approach: "Kurasi program berbasis Radar Regulasi 2027 dan 30 acuan ketentuan/standar resmi perbankan.",
+    approach: "Kurasi program berbasis Radar Regulasi 2027 serta acuan ketentuan dan standar resmi perbankan.",
     stages: ["Pemetaan dampak regulasi ke unit kerja", "Workshop teknis & simulasi kepatuhan", "Review kesiapan dokumen/kontrol"],
     stakeholders: "Compliance, Risk Management, Internal Audit, Legal, IT Security",
     deliverables: "Pemahaman Operasional Regulasi, Checklist Kesiapan & Kertas Kerja Kontrol",

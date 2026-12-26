@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpenCheck, CheckCircle2, Clock, ShieldCheck } from "lucide-react";
+import { findReviewer } from "@/data/experts";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -42,6 +43,7 @@ export default async function InsightArticlePage({
   const { slug } = await params;
   const article = getPublishedInsightBySlug(slug);
   if (!article) notFound();
+  const reviewer = findReviewer(article.reviewedBy);
 
   const [relatedPrograms, settings, requestHeaders] = await Promise.all([
     prisma.program.findMany({
@@ -86,6 +88,7 @@ export default async function InsightArticlePage({
       updatedAt: article.updatedAt,
       section: article.pillarLabel,
       authorName: article.reviewer,
+      reviewer: reviewer && { name: reviewer.name, description: reviewer.headline },
       publisherName: settings.brand.name,
       keywords: article.keywords,
     }),
@@ -112,6 +115,7 @@ export default async function InsightArticlePage({
             </span>
             <span className="text-[var(--text-secondary)]">
               Diperbarui {article.updatedAt} · {article.reviewer}
+              {reviewer && <> · Ditinjau oleh <strong className="font-semibold text-[var(--text-primary)]">{reviewer.name}</strong>, {reviewer.headline}</>}
             </span>
           </div>
 
