@@ -183,7 +183,7 @@ export function ProgramExplorerClient({
   useEffect(() => {
     if (!searchKey && filterCount === 0) return;
     // Ditunda satu siklus agar pendengar analitik di layout sudah terpasang pada muatan pertama.
-    const timer = setTimeout(() => dispatchAnalyticsEvent("search_program", { has_keyword: Boolean(searchKey), filter_count: filterCount }), 0);
+    const timer = setTimeout(() => dispatchAnalyticsEvent("training_search", { has_keyword: Boolean(searchKey), filter_count: filterCount }), 0);
     return () => clearTimeout(timer);
   }, [searchKey, filterCount]);
 

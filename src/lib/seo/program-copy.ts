@@ -11,7 +11,9 @@ export const sentence = (text: string) => {
 export function joinId(items: string[], conjunction = "dan"): string {
   if (items.length < 2) return items[0] ?? "";
   if (items.length === 2) return `${items[0]} ${conjunction} ${items[1]}`;
-  return `${items.slice(0, -1).join(", ")}, ${conjunction} ${items.at(-1)}`;
+  // Butir yang sudah memuat koma dipisahkan titik koma agar batasnya tetap jelas.
+  const separator = items.some((item) => item.includes(",")) ? "; " : ", ";
+  return `${items.slice(0, -1).join(separator)}${separator}${conjunction} ${items.at(-1)}`;
 }
 
 export function durationText(days: number): string {
@@ -36,4 +38,46 @@ export function programSeoDescription(program: {
     `Pelatihan tingkat ${LEVELS[program.level] ?? program.level.toLowerCase()} ${durationText(program.days)}${topics ? `: ${topics}` : ""}.`,
     formats ? `Tersedia ${formats}.` : "",
   ].filter(Boolean).join(" ");
+}
+
+/** Pertanyaan umum disusun dari isi program sehingga jawabannya berbeda di setiap halaman. */
+export function programFaqs(program: {
+  titleId: string; days: number; target: string; prerequisite: string; topics: string[]; caseStudy: string;
+  deliverables: string[]; evaluation: string; regulatoryRelevance: string; formats: string[];
+  nextProgram?: { code: string; titleId: string } | null;
+}): Array<{ question: string; answer: string }> {
+  const { titleId: title } = program;
+  const deliverables = joinId(program.deliverables.slice(0, 4));
+  return [
+    {
+      question: `Siapa yang sebaiknya mengikuti pelatihan ${title}?`,
+      answer: `${sentence(program.target)} Prasyarat: ${sentence(lowerFirst(program.prerequisite))}`,
+    },
+    {
+      question: `Apa saja yang dibahas dalam pelatihan ${title}?`,
+      answer: `Selama ${durationText(program.days)}, peserta membahas ${joinId(program.topics.map(lowerFirst))}.${program.caseStudy ? ` Studi kasusnya: ${sentence(lowerFirst(program.caseStudy))}` : ""}`,
+    },
+    ...(deliverables ? [{
+      question: `Keluaran apa yang dibawa pulang peserta ${title}?`,
+      answer: `Peserta menyusun ${deliverables}. Pencapaian dinilai melalui ${sentence(lowerFirst(program.evaluation))}`,
+    }] : []),
+    ...(program.regulatoryRelevance.trim() ? [{
+      question: `Regulasi atau standar apa yang menjadi acuan ${title}?`,
+      answer: `Katalog program ini mencantumkan ${sentence(program.regulatoryRelevance)} Kami menyesuaikan materi dengan ketentuan yang berlaku saat kelas dilaksanakan; naskah resmi tetap menjadi rujukan akhir.`,
+    }] : []),
+    ...(program.nextProgram ? [{
+      question: `Apa program lanjutan setelah ${title}?`,
+      answer: `${program.nextProgram.titleId} (${program.nextProgram.code}). Urutannya dapat disesuaikan dengan jabatan dan pengalaman peserta.`,
+    }] : []),
+  ];
+}
+
+const PROPER_NOUN = /^(Basel|Excel|Permendagri|Perpres|Power|Python|Tableau)\b/;
+
+/** Huruf awal dikecilkan di tengah kalimat, kecuali singkatan, nama produk, dan istilah seperti "Business Impact Analysis". */
+export function lowerFirst(text: string): string {
+  const clean = text.trim();
+  const [first = "", second = ""] = clean.split(/\s+/);
+  const keep = /^.[^a-z]/.test(first) || /[A-Z]/.test(first.slice(1)) || /^[A-Z][a-z]/.test(second) || PROPER_NOUN.test(clean);
+  return keep ? clean : clean.charAt(0).toLowerCase() + clean.slice(1);
 }

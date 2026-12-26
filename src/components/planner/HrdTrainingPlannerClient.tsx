@@ -291,6 +291,7 @@ export function HrdTrainingPlannerClient({
       });
 
       dispatchAnalyticsEvent("submit_request_proposal", { origin: "hrd_planner", program_count: chosenPrograms.length });
+      dispatchAnalyticsEvent("generate_lead", { source: "hrd_planner", lead_type: "tna" });
       // Notify analytics layer if active & consented (PII-free)
       if (typeof window !== "undefined") {
         window.dispatchEvent(

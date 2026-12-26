@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Flame, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { TOPIC_SEARCH_TITLES } from "@/data/search-titles";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -31,7 +32,7 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `${ht.titleId}`,
+    title: TOPIC_SEARCH_TITLES[ht.slug] ?? ht.titleId,
     description: `${ht.whyNowId} Lihat program pelatihan prioritas, regulasi OJK/BI terkait, dan deliverable praktis untuk bank Anda.`,
     canonicalPath: `/topik/${ht.slug}`,
     keywords: [

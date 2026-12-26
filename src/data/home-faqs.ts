@@ -1,7 +1,7 @@
 import type { FaqSchemaItem } from "@/lib/seo/structured-data";
 
 export function homeDescription(programs: number): string {
-  return `RTI Institute menyediakan ${programs} program training perbankan dan LJK, in-house training, GRC, audit, cybersecurity, serta pengembangan kompetensi SDM.`;
+  return `${programs} program pelatihan perbankan, in-house training, dan pendampingan implementasi untuk bank, BPR, multifinance, asuransi, dan BUMN. Konsultasikan kebutuhan tim Anda.`;
 }
 
 /** Dipakai halaman beranda dan versi Markdown-nya agar isinya selalu sama. */
