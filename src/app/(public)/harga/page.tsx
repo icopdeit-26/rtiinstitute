@@ -58,7 +58,7 @@ const PRICING_FAQS: FaqSchemaItem[] = [
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Harga Training Perbankan, Tier Investasi & Annual Learning Partnership 2027",
+  title: "Harga Training Perbankan 2027 dan Paket Tahunan",
   description:
     "Bandingkan estimasi biaya in-house training bank, kelas publik, online/hybrid, kalkulator titik impas, dan 5 paket Annual Learning Partnership (efisiensi 6–21%) untuk perencanaan anggaran SDM.",
   canonicalPath: "/harga",
@@ -183,6 +183,7 @@ export default async function PricingPage() {
           <BreakevenCalculator
             tiers={calculatorTiers}
             initialTierKey="I2"
+            headingLevel="h2"
             disclaimer={settings.pricing.disclaimerText}
           />
         </div>

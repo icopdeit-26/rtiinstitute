@@ -140,11 +140,13 @@ export function buildCourseJsonLd(params: {
 }) {
   const prefix = params.pathPrefix ?? "/program";
   const courseUrl = `${params.siteUrl}${prefix}/${params.slug}`;
+  // Harga hanya dicantumkan bila memang tampil di halaman; selebihnya cukup menandai program berbayar.
   const offers: Record<string, unknown>[] = [];
 
   if (params.exposePrice) {
     offers.push({
       "@type": "Offer",
+      category: "Paid",
       name: "In-House Training (25–30 peserta)",
       priceCurrency: "IDR",
       price: params.inhousePrice,
@@ -154,6 +156,7 @@ export function buildCourseJsonLd(params: {
     if (params.publicPrice) {
       offers.push({
         "@type": "Offer",
+        category: "Paid",
         name: "Kelas Publik (per peserta)",
         priceCurrency: "IDR",
         price: params.publicPrice,
@@ -164,6 +167,7 @@ export function buildCourseJsonLd(params: {
   } else if (params.inhouseRange) {
     offers.push({
       "@type": "AggregateOffer",
+      category: "Paid",
       name: "Estimasi In-House Training (25–30 peserta)",
       priceCurrency: "IDR",
       lowPrice: params.inhouseRange.low,
@@ -175,9 +179,7 @@ export function buildCourseJsonLd(params: {
   } else {
     offers.push({
       "@type": "Offer",
-      name: "Penawaran Institusi & Kelas Publik (Hubungi RTI Institute)",
-      priceCurrency: "IDR",
-      availability: "https://schema.org/InStock",
+      category: "Paid",
       url: courseUrl,
     });
   }
@@ -189,15 +191,6 @@ export function buildCourseJsonLd(params: {
       "@type": "CourseInstance",
       courseMode: "Onsite",
       courseWorkload: formatIsoCourseDuration(params.days ?? 2),
-      location: {
-        "@type": "Place",
-        name: "Jakarta & Seluruh Indonesia (In-House / On-Site)",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Jakarta",
-          addressCountry: "ID",
-        },
-      },
     });
   }
   if (formats.includes("ONLINE") || formats.includes("HYBRID")) {

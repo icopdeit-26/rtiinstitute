@@ -10,7 +10,7 @@ import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "HRD Training Planner — Susun Rencana Pelatihan & Rekomendasi Program Bank",
+  title: "HRD Training Planner: Susun Rencana Pelatihan Bank",
   description:
     "Alat interaktif untuk HRD, L&D & Corporate University bank: petakan kebutuhan kompetensi, dapatkan rekomendasi dari katalog program 2027, estimasi format/skema, dan ajukan proposal resmi.",
   canonicalPath: "/hrd-planner",

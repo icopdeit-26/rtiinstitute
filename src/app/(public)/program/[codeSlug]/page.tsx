@@ -23,13 +23,14 @@ import {
 } from "lucide-react";
 import { getProgramDetailBySlugOrCode, publishProgramCard } from "@/lib/catalog/queries";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { prisma } from "@/lib/db/prisma";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
-import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
+import { checkSlugRedirectOrNotFound, redirectToSlug } from "@/lib/seo/redirect";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { programSeoDescription, programSeoTitle, sentence } from "@/lib/seo/program-copy";
 import {
   buildBreadcrumbJsonLd,
   buildCourseJsonLd,
-  buildFaqJsonLd,
   type FaqSchemaItem,
 } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -66,10 +67,8 @@ export async function generateMetadata({
   const { program } = detail;
   const regCodes = program.regulations.map((r) => r.regulation.code);
   return buildPageMetadata({
-    title: program.seoTitle || `Pelatihan ${program.titleId} (${program.code})`,
-    description:
-      program.seoDescription ||
-      `${program.taglineId} Durasi ${Number(program.days)} hari · Level ${program.level} · Tersedia In-House (25–30 peserta), Online & Publik. Minta silabus & proposal < 24 jam.`,
+    title: program.seoTitle || programSeoTitle(program.titleId, program.code),
+    description: program.seoDescription || programSeoDescription({ ...program, days: Number(program.days) }),
     canonicalPath: `/program/${program.slug}`,
     useRouteOgImage: true,
     keywords: [
@@ -108,8 +107,10 @@ const HERO_BENEFITS = [
 
 export default async function ProgramDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ codeSlug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { codeSlug } = await params;
   const [detail, settings, requestHeaders] = await Promise.all([
@@ -123,8 +124,15 @@ export default async function ProgramDetailPage({
   }
 
   const { program, card, related } = detail;
+  // Kode singkat seperti /program/iac-14 tetap diterima, tetapi hanya satu alamat yang diindeks.
+  if (codeSlug !== program.slug) redirectToSlug(`/program/${program.slug}`, await searchParams);
   const siteUrl = resolveSiteUrl(settings);
-  const mode = await getPublicPriceMode(settings.pricing);
+  const [mode, sameTitle] = await Promise.all([
+    getPublicPriceMode(settings.pricing),
+    prisma.program.count({ where: { titleId: program.titleId, id: { not: program.id }, status: "PUBLISHED", deletedAt: null } }),
+  ]);
+  // Dua program boleh berjudul sama di academy berbeda; H1 menyebut academy agar keduanya terbedakan.
+  const heading = sameTitle ? `${program.titleId} (${program.academy.shortName})` : program.titleId;
   const publicCard = publishProgramCard(card, mode, settings.pricing);
   const requirementDetail = getProgramTrainingRequirement(program.code);
   const complementaryNote = requirementDetail ? null : getComplementaryTrainingNote(program.code);
@@ -148,7 +156,7 @@ export default async function ProgramDetailPage({
     code: program.code,
     slug: program.slug,
     title: program.titleId,
-    description: program.seoDescription || program.taglineId,
+    description: program.seoDescription || [sentence(program.taglineId), sentence(program.whyId)].join(" "),
     providerName: settings.brand.name,
     level: program.level,
     days: card.days,
@@ -192,7 +200,6 @@ export default async function ProgramDetailPage({
       answer: `Klik tombol Ajukan Penawaran di halaman ini atau kirimkan kebutuhan melalui halaman TNA/RFQ. Tim konsultan RTI Institute mengirimkan draft silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam < 24 jam kerja.`,
     },
   ];
-  const faqJsonLd = buildFaqJsonLd(programFaqs);
 
   const hasOnline =
     program.formats.includes("ONLINE") || program.formats.includes("HYBRID");
@@ -209,7 +216,7 @@ export default async function ProgramDetailPage({
 
   return (
     <div className="bg-[#F6F8FC] dark:bg-[#07101D]">
-      <JsonLd data={[courseJsonLd, breadcrumbJsonLd, faqJsonLd]} nonce={nonce} />
+      <JsonLd data={[courseJsonLd, breadcrumbJsonLd]} nonce={nonce} />
 
       {/* 1. HERO BANNER (Deep Navy Left + Gold Diagonal Accent + Right Thematic Image) */}
       <section className="relative overflow-hidden bg-[#0E2240] pb-20 pt-6 sm:pb-24 sm:pt-8">
@@ -313,7 +320,7 @@ export default async function ProgramDetailPage({
             </div>
 
             <h1 className="mt-4 font-sans text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[42px]">
-              {program.titleId}
+              {heading}
             </h1>
 
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-200/95 sm:text-[15.5px]">

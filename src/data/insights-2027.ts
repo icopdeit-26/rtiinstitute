@@ -164,7 +164,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
   {
     slug: "panduan-memilih-vendor-training-perbankan",
     title: "Panduan Memilih Vendor Training Perbankan untuk Tim HRD & Procurement",
-    seoTitle: "Panduan Memilih Vendor Training Perbankan (Checklist HRD & Procurement)",
+    seoTitle: "Memilih Vendor Training Perbankan: Checklist HRD",
     seoDescription:
       "7 kriteria objektif memilih penyedia jasa training perbankan: kedalaman silabus, kualifikasi trainer praktisi, kustomisasi studi kasus bank, evaluasi Kirkpatrick, dan transparansi biaya.",
     pillar: "hrd-strategy",
@@ -444,7 +444,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
       "training ICOFR perbankan",
     ],
     relatedAcademyCodes: ["IAC", "GRC"],
-    ctaPath: "/academy/internal-audit-assurance-control",
+    ctaPath: "/academy/internal-audit-internal-control",
     ctaLabel: "Lihat Program Audit Internal & ICOFR",
   },
   {
