@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { applyProgramEditorial, getProgramEditorialCopy } from "../../prisma/program-editorial";
 import masterData from "../../prisma/data/master-catalog-2027.json";
 import { prisma } from "@/lib/db/prisma";
+import { getProgramDetailBySlugOrCode } from "@/lib/catalog/queries";
 
 afterAll(() => prisma.$disconnect());
 
@@ -21,6 +22,12 @@ describe("program editorial reconciliation", () => {
       expect(preview.applied).toEqual([]);
       expect(preview.planned).toEqual([{ code, fields: ["outcomes"] }]);
       expect(preview.skipped).toEqual([{ code, fields: ["objectives"] }]);
+      expect((await prisma.program.findUniqueOrThrow({ where: { code } })).outcomes).toEqual(baseline.outcomes);
+
+      const publicDetail = await getProgramDetailBySlugOrCode(code);
+      expect(publicDetail?.program.objectives).toEqual(edited);
+      expect(publicDetail?.program.outcomes).toEqual(getProgramEditorialCopy(code).outcomes);
+      expect(publicDetail?.program.syllabusJson).toEqual(before.syllabusJson);
       expect((await prisma.program.findUniqueOrThrow({ where: { code } })).outcomes).toEqual(baseline.outcomes);
 
       const applied = await applyProgramEditorial(prisma, { codes: [code], execute: true });
