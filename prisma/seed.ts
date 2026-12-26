@@ -7,6 +7,7 @@ import {
   type RegulationCategory,
 } from "@prisma/client";
 import masterData from "./data/master-catalog-2027.json";
+import { getProgramEditorialCopy } from "./program-editorial";
 import syllabi from "./data/syllabi-2027.json";
 import { SEED_SEGMENTS } from "./catalog-data";
 import { matchRegulationIds } from "./regulation-links";
@@ -383,7 +384,8 @@ async function seedCatalog(prisma: SeedDatabase) {
   // 5. All 306 Official Programs (with 25 bespoke elements!)
   const programIdByCode = new Map<string, string>();
   for (let i = 0; i < masterData.programs.length; i++) {
-    const p = masterData.programs[i];
+    const source = masterData.programs[i];
+    const p = { ...source, ...getProgramEditorialCopy(source.code) };
     const academyId = academyMap.get(p.academyCode);
     if (!academyId) throw new Error(`Missing academy for program ${p.code}: ${p.academyCode}`);
     const clusterId = clusterMap.get(p.clusterKey) ?? null;
