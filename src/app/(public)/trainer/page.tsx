@@ -11,7 +11,7 @@ import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Standar Kualifikasi & Ekosistem Associate Trainer Perbankan",
+  title: "Standar Kualifikasi Trainer Perbankan",
   description:
     "Standar kualifikasi fasilitator & associate trainer praktisi perbankan RTI Institute per 12 Academy, proses kurasi sebelum kelas, dan permintaan resmi profil/CV trainer.",
   canonicalPath: "/trainer",

@@ -50,7 +50,7 @@ export async function generateMetadata({
   });
 
   return buildPageMetadata({
-    title: `Katalog ${totalPrograms || ""} Program Pelatihan Perbankan 2027 (In-House, Online & Publik)`.replace(/\s+/g, " "),
+    title: `Katalog ${totalPrograms || ""} Program Pelatihan Perbankan 2027`.replace(/\s+/g, " "),
     description: `Jelajahi ${totalPrograms || "beragam"} program pelatihan perbankan & LJK, termasuk program terkait regulasi OJK/BI dari level Basic hingga Executive. Ajukan konsultasi dan penawaran.`,
     canonicalPath: "/program",
     noIndex: hasFacetParams,

@@ -11,7 +11,7 @@ import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Formulir TNA 2027 & Permintaan Penawaran Pelatihan (RFQ)",
+  title: "Formulir TNA dan RFQ Pelatihan Perbankan 2027",
   description:
     "Isi Training Needs Analysis (TNA) 2027 per unit kerja bank atau ajukan Request for Quotation (RFQ) resmi untuk in-house training & Annual Partnership. Target penawaran 3 hari kerja.",
   canonicalPath: "/tna",

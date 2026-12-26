@@ -10,7 +10,7 @@ import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Kebijakan Privasi & Kepatuhan UU No. 27/2022 (UU PDP)",
+  title: "Kebijakan Privasi dan Pelindungan Data (UU PDP)",
   description:
     "Informasi pemrosesan data pribadi, hak subjek data, retensi data, dan kontak Pejabat Pelindungan Data Pribadi (DPO) RTI Institute sesuai UU PDP.",
   canonicalPath: "/privasi",

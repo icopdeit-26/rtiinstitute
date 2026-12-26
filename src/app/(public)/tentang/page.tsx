@@ -53,7 +53,7 @@ const deliveryLevelNames: Record<string, string> = {
 };
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Tentang Kami — Strategic Learning & Human Capital Partner Perbankan",
+  title: "Tentang Kami: Mitra Pelatihan dan SDM Perbankan",
   description:
     "Profil RTI Institute (Riset Teknologi Indonesia): 4 Peran Strategis, Strategic Partnership Model, 6-Step Capability Development Model, Evaluasi Kirkpatrick Level 1–4, dan 12 Keunggulan Layanan.",
   canonicalPath: "/tentang",

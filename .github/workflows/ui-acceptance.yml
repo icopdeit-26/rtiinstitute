@@ -84,12 +84,23 @@ jobs:
         if: always()
         run: |
           mkdir -p tests/e2e/lighthouse
-          for route in "" program kontak; do
+          for route in "" program kontak pelatihan/icofr program/iac-14-internal-control-over-financial-reporting-icofr; do
+            name=${route//\//_}
             for run in 1 2 3; do
-              npx --yes lighthouse@13.9.1 "https://localhost:3443/$route" --quiet --output=json --output-path="tests/e2e/lighthouse/${route:-home}.$run.json" --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors" || true
+              npx --yes lighthouse@13.9.1 "https://localhost:3443/$route" --quiet --output=json --output-path="tests/e2e/lighthouse/${name:-home}.$run.json" --chrome-flags="--headless=new --no-sandbox --ignore-certificate-errors" || true
             done
           done
           node tests/e2e/lighthouse-summary.mjs tests/e2e/lighthouse
+      # Merayapi seluruh situs pada server uji, bukan produksi. Temuan P0 dan P1 menggagalkan PR.
+      - name: SEO audit (full crawl of the test server)
+        if: always()
+        run: |
+          node scripts/seo/audit.mjs --base http://127.0.0.1:3000 --origin "$NEXT_PUBLIC_SITE_URL" \
+            --header "x-rti-client-ip: 192.0.2.44" --header "x-rti-ingress-key: $RTI_INGRESS_SHARED_SECRET" \
+            --json tests/e2e/seo/audit.json --markdown tests/e2e/seo/audit.md --fail-on P0,P1
+      - name: SEO audit summary
+        if: always()
+        run: test ! -f tests/e2e/seo/audit.md || cat tests/e2e/seo/audit.md >> "$GITHUB_STEP_SUMMARY"
       - name: Server log
         if: always()
         run: tail -80 "$RUNNER_TEMP/next.log"
@@ -101,4 +112,5 @@ jobs:
             tests/e2e/report
             tests/e2e/shots
             tests/e2e/lighthouse
+            tests/e2e/seo
           retention-days: 14

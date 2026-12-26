@@ -18,7 +18,7 @@ import {
 import { ANNUAL_REGULATORY_CALENDAR_12M } from "@/lib/catalog/mandatory-training";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Annual Training Calendar Perbankan 2027 (Jadwal 12 Bulan & RBB)",
+  title: "Jadwal Training Perbankan 2027: Kalender 12 Bulan",
   description:
     "Kalender pelatihan perbankan 12 bulan (Jan–Des 2027) per level kompetensi Basic–Executive dan kalender triwulanan 7 segmen unit kerja, selaras batas RBB 2028.",
   canonicalPath: "/kalender",

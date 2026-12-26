@@ -31,7 +31,7 @@ import {
 } from "@/data/catalog-reference-2027";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Referensi Regulasi OJK/BI, Radar 2027 & Dinamika Bisnis Perbankan",
+  title: "Regulatory Radar 2027: Regulasi OJK dan BI",
   description:
     "Rujukan resmi 2026–2027 untuk perencanaan pelatihan & RBB bank: indikator OJK/BI/BPS, 6 dinamika bisnis, Radar Regulasi 2027 (POJK 17/2026, CRMS, ICOFR, UU PDP), dan 8 Hot Topics.",
   canonicalPath: "/regulasi",

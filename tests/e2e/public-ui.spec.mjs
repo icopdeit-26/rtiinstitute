@@ -9,9 +9,16 @@ const ROUTES = [
 ];
 const DETAIL_ROUTES = ["academy", "program", "flagship", "pathway", "solusi", "topik", "insight", "pelatihan", "layanan"];
 
+/** Semua path dari sitemap index beserta sitemap per bagian. */
+async function sitemapPaths(request) {
+  const locations = async (path) =>
+    [...(await (await request.get(path)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  const sections = await locations("/sitemap.xml");
+  return (await Promise.all(sections.map(locations))).flat();
+}
+
 async function detailPaths(request) {
-  const xml = await (await request.get("/sitemap.xml")).text();
-  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  const paths = await sitemapPaths(request);
   return DETAIL_ROUTES.map((kind) => paths.find((path) => path.startsWith(`/${kind}/`))).filter(Boolean);
 }
 
@@ -235,8 +242,7 @@ test("konsultasi singkat tervalidasi dan menerima nomor WhatsApp", async ({ page
 });
 
 test("landing page strategis memiliki metadata unik, canonical, dan data terstruktur valid", async ({ request }) => {
-  const xml = await (await request.get("/sitemap.xml")).text();
-  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname).filter((path) => /^\/(pelatihan|layanan)\//.test(path));
+  const paths = (await sitemapPaths(request)).filter((path) => /^\/(pelatihan|layanan)\//.test(path));
   expect(paths.length).toBe(13);
   const titles = new Set();
   for (const path of paths) {

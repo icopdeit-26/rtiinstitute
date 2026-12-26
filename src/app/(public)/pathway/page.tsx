@@ -19,7 +19,7 @@ import {
 } from "@/data/catalog-reference-2027";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Competency Matrix & 15 Learning Pathways Perbankan 2027",
+  title: "15 Learning Pathway dan Matriks Kompetensi Bank",
   description:
     "Peta 15 Learning Pathway berjenjang, Matriks Kompetensi 13 Fungsi × 4 Jenjang Jabatan, 6 Kompetensi Inti Pegawai Bank, dan pemetaan 13 Sasaran Strategis RBB × 12 Academy.",
   canonicalPath: "/pathway",
