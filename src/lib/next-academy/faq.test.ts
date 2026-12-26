@@ -47,6 +47,21 @@ describe("NeXT Academy public FAQ", () => {
     expect(findNextFaq("cara daftar")?.answer).toMatch(/belum menjamin kursi/);
   });
 
+
+  it("keeps the certificate answer conversational and distinguishes planned certification", () => {
+    const entry = findNextFaq("Apakah ada sertifikat BNSP?");
+    expect(entry?.answer).toContain("UAD Training Center dan RTI Institute");
+    expect(entry?.answer).toContain("masih menunggu konfirmasi resmi");
+    expect(entry?.answer).toContain("\n\n");
+    expect(entry?.handoff).toBe(true);
+  });
+
+  it("addresses visitors consistently and offers human support for unknown questions", () => {
+    expect(NEXT_FAQ.map((entry) => entry.answer).join(" ")).not.toMatch(/\bKak(?:ak)?\b/i);
+    expect(FAQ_FALLBACK).toContain("tim admisi");
+    expect(FAQ_FALLBACK).toContain("WhatsApp admin RTI");
+  });
+
   it("uses the correct admin and existing one-door registration", () => {
     const wa = new URL(FAQ_WHATSAPP_URL);
     expect(wa.origin).toBe("https://wa.me");
