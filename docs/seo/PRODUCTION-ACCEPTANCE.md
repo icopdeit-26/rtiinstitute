@@ -1,6 +1,6 @@
 # Penerimaan produksi
 
-Status: **belum di-deploy.** PR menunggu persetujuan kedua yang diwajibkan perlindungan `main`.
+Status: **sudah di-deploy 26 Desember 2026** (PR #26, #28, #29, dan #30). Kolom "Setelah deploy" hanya diisi bila sudah diperiksa di produksi.
 
 | Kriteria | Target | Sebelum deploy | Setelah deploy |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Status: **belum di-deploy.** PR menunggu persetujuan kedua yang diwajibkan perli
 | Mobile performance | 90 | 98-100 | |
 | Accessibility | 95 | 100 | |
 | Metadata halaman prioritas | 100% | 100% | |
-| Canonical dan sitemap | 100% | 100% | |
+| Canonical dan sitemap | 100% | 100% | Sitemap index dan pengalihan www diperiksa |
 | Kesalahan data terstruktur kritis | 0 | 0 | |
 | Tautan internal rusak | 0 | 0 | |
 | Masalah pengindeksan tidak disengaja | 0 | 0 | |

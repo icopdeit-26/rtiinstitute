@@ -9,14 +9,17 @@
 | Mingguan | Kueri, cakupan indeks, konversi per halaman | Search Console, GA4, `/admin/seo` | BLOCKED: akses |
 | Bulanan | Skor kematangan, pesaing, efektivitas artikel, visibilitas AI | Tim digital | Manual |
 
-Tidak ada automasi yang menerbitkan konten atau mengubah layanan luar.
+Tidak ada automasi yang menerbitkan konten atau mengubah layanan luar. Pengiriman IndexNow hanya berjalan bila workflow-nya dijalankan manual.
+
+## Setelah rilis yang mengubah isi
+1. Bila perubahan ada di kode, perbarui tanggalnya di `CONTENT_REVISIONS` atau `EDITORIAL_REVISIONS` (`src/lib/seo/sitemap.ts`), atau `updatedAt` pada landing page. Perubahan lewat panel admin tercatat sendiri.
+2. Setelah deployment selesai, jalankan workflow "Notify search engines (IndexNow)" dari tab Actions dengan tanggal rilis. Google tidak memakai IndexNow; Google membaca `lastmod` di sitemap.
 
 ## Backlog
 | Prioritas | Pekerjaan | Pemilik | Ketergantungan |
 |---|---|---|---|
-| P0 | Search Console, Bing Webmaster, dan kirim sitemap | Pemilik | Akses DNS atau variabel lingkungan |
-| P0 | Selesaikan konflik dan merge PR #23 | Pemilik, Engineering | Persetujuan |
-| P0 | Tutup PR #28 setelah PR #26 dan #27 digabung | Pemilik | Bagian yang berguna sudah ada di PR #27 |
+| P0 | Terapkan silabus dan regulasi ke produksi dengan `npm run db:content` | Pemilik | Tinjauan kurikulum, akses database produksi |
+| P0 | Bing Webmaster Tools, impor dari Search Console | Pemilik | Akun Microsoft |
 | P1 | GA4 | Pemilik | ID aliran web |
 | P1 | Tinjau tiga draf ICoFR dan enam landing page baru | Kurikulum | Ahli bernama |
 | P1 | Perbarui regulasi pada 22 program | Kurikulum | |
@@ -26,7 +29,7 @@ Tidak ada automasi yang menerbitkan konten atau mengubah layanan luar.
 | P2 | Jadwal kelas publik dan schema Event | Operasional | Jadwal nyata |
 | P2 | Google Business Profile | Pemilik | Verifikasi alamat |
 | P2 | Artikel AI, SRIA, dan operasional perbankan | Kurikulum | Peninjau |
-| P3 | IndexNow untuk Bing | Engineering | Setelah Bing Webmaster aktif |
+| P2 | Jalankan workflow "Notify search engines (IndexNow)" setelah rilis isi | Pemilik | Deployment selesai |
 
 ## Protokol visibilitas AI
 Setiap awal bulan, ajukan pertanyaan yang sama di ChatGPT Search, Gemini, Copilot, Perplexity, dan Google AI Mode dari jendela privat berlokasi Indonesia. Catat tanggal, apakah RTI Institute disebut, URL yang dikutip, dan pesaing yang muncul.

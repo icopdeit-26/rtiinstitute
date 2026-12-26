@@ -1,0 +1,33 @@
+name: Notify search engines (IndexNow)
+
+# Hanya manual. Jalankan setelah rilis yang mengubah isi halaman selesai di-deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Hanya halaman yang berubah sejak tanggal ini (YYYY-MM-DD). Kosongkan untuk semua halaman."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rti-indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: node scripts/seo/indexnow.mjs --since "$SINCE"
+        env:
+          SINCE: ${{ inputs.since }}
