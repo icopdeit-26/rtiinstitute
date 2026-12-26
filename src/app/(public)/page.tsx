@@ -15,6 +15,7 @@ import {
   TrustSection,
   UpcomingTraining,
 } from "@/components/home/FluidHome";
+import { NextAcademyPromo } from "@/components/next-academy/Promo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuickInquiry } from "@/components/shared/QuickInquiry";
 import { getHomeFaqs, homeDescription } from "@/data/home-faqs";
@@ -87,7 +88,7 @@ export default async function HomePage() {
 
   // CMS tetap menentukan urutan dan aktivasi blok. Setiap blok memetakan satu atau lebih seksi editorial.
   const blocks: Record<(typeof homeBlockTypes)[number], ReactNode> = {
-    HERO_CAROUSEL: <HomeHero badge={home.slides[0]?.badgeId} />,
+    HERO_CAROUSEL: <><HomeHero badge={home.slides[0]?.badgeId} /><NextAcademyPromo /></>,
     FACTUAL_STATS: <CredibilityStats stats={home.stats} />,
     SEGMENT_TILES: (
       <LearningJourneyFinder
@@ -127,6 +128,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={[academiesJsonLd, buildFaqJsonLd(homeFaqs)]} nonce={nonce} />
+      {!isActive("HERO_CAROUSEL") && <NextAcademyPromo />}
       {order.map(({ id, blockType }) => (
         <Fragment key={id}>{blocks[blockType as keyof typeof blocks]}</Fragment>
       ))}
