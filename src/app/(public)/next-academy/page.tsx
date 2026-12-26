@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarDays, Clock3, MapPin, ShieldCheck, GraduationCap, Laptop } from "lucide-react";
 import { PillLink } from "@/components/home/FluidHome";
-import { RegistrationForm } from "@/components/next-academy/RegistrationForm";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { NEXT_ACADEMY_PROGRAM as program } from "@/lib/leads/next-academy";
 
@@ -32,7 +31,7 @@ export default function NextAcademyPage() {
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">Mulai perjalanan Anda di dunia keamanan siber. Dirancang untuk mahasiswa, fresh graduate, profesional, dan pemula yang ingin membangun kompetensi dasar.</p>
             <p className="mt-4 text-sm text-slate-200">Pendaftaran resmi direncanakan Februari 2027. Tanggal, biaya, dan pelaksanaan final akan dikonfirmasi setelah persetujuan penyelenggara.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <PillLink href="#pendaftaran" tone="gold">Daftar minat sekarang</PillLink>
+              <PillLink href="https://cams.rtiinstitute.id/next-academy/register" tone="gold" external>Daftar minat sekarang</PillLink>
               <PillLink href="#jadwal" tone="outlineLight">Lihat jadwal</PillLink>
             </div>
           </div>
@@ -70,17 +69,17 @@ export default function NextAcademyPage() {
         <div className={`${container} grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-12`}>
           <div>
             <h2 className="fx-heading">Pra-pendaftaran peserta</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-[var(--text-secondary)]">Isi data kontak Anda agar tim kami dapat menginformasikan pembukaan resmi dan ketentuan angkatan perdana. Formulir ini khusus NeXT Academy; tidak ada komitmen pembelian.</p>
-            <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)]">Formulir untuk calon peserta berusia 18 tahun ke atas. Kolom bertanda * wajib diisi.</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-[var(--text-secondary)]">Daftar minat melalui portal akademik CAMSRTI agar tim kami dapat menginformasikan pembukaan resmi dan ketentuan angkatan perdana. Pendaftaran khusus NeXT Academy dilakukan satu pintu, tanpa komitmen pembelian.</p>
+            <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)]">Formulir untuk calon peserta berusia 18 tahun ke atas. Data Anda diisi langsung di CAMSRTI, bukan melalui halaman promosi ini.</p>
           </div>
-          <div className="fx-panel bg-[var(--card-bg)] p-5 sm:p-8"><RegistrationForm /></div>
+          <div className="fx-panel flex flex-col items-start justify-center gap-4 bg-[var(--card-bg)] p-5 sm:p-8"><h3 className="text-xl font-semibold text-[var(--text-primary)]">Pendaftaran resmi satu pintu</h3><p className="text-[var(--text-secondary)]">Isi formulir NeXT Basic 1 di CAMSRTI. Tim akan menindaklanjuti minat Anda melalui kontak yang diberikan.</p><PillLink href="https://cams.rtiinstitute.id/next-academy/register" tone="navy" external>Daftar minat melalui CAMSRTI</PillLink></div>
         </div>
       </section>
       <section aria-labelledby="cams-portal-heading" className={`${container} pt-12 sm:pt-16`}>
         <div className="fx-panel flex flex-col gap-5 bg-[var(--surface-muted)] p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 id="cams-portal-heading" className="fx-heading">Portal Akademik CAMSRTI</h2>
-            <p className="mt-3 max-w-2xl leading-relaxed text-[var(--text-secondary)]">Jelajahi ekosistem pembelajaran dan layanan akademik RTI CyberAcademy. Pra-pendaftaran NeXT Basic 1 Jogja tetap dilakukan melalui formulir di halaman ini; jangan mengisi ulang formulir umum CAMSRTI.</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-[var(--text-secondary)]">Jelajahi ekosistem pembelajaran dan layanan akademik RTI CyberAcademy. Pra-pendaftaran NeXT Basic 1 Jogja dilakukan hanya melalui formulir khusus CAMSRTI; jangan mengisi ulang formulir umum.</p>
           </div>
           <div className="shrink-0"><PillLink href="https://cams.rtiinstitute.id/" tone="navy" external>Buka portal CAMSRTI</PillLink></div>
         </div>
