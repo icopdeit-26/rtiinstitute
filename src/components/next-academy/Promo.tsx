@@ -16,7 +16,7 @@ export function NextAcademyPromo() {
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
             <PillLink href="/next-academy" tone="gold">Lihat program <ArrowRight className="h-4 w-4" aria-hidden="true" /></PillLink>
-            <PillLink href="/next-academy#pendaftaran" tone="outlineLight">Daftar minat</PillLink>
+            <PillLink href="https://cams.rtiinstitute.id/next-academy/register" tone="outlineLight" external>Daftar minat</PillLink>
           </div>
         </div>
         <div className="relative min-h-56 md:min-h-full">
