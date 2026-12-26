@@ -12,7 +12,7 @@ import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Pusat Unduhan Katalog Pelatihan Perbankan & Dokumen Resmi 2027",
+  title: "Katalog Pelatihan Perbankan dan Dokumen 2027",
   description:
     "Unduh dokumen resmi Banking Learning & Development Catalog 2027: Katalog Lengkap PDF/Word, Executive Summary, Master Workbook Excel, Competency Matrix, Kalender, Pricing Matrix, TNA Form & Template RFQ.",
   canonicalPath: "/dokumen",
@@ -38,12 +38,12 @@ const CATEGORY_GROUPS: Array<{
   {
     key: "CATALOG",
     title: "Katalog Utama, Executive Summary & Brosur Flagship",
-    subtitle: "Dokumen presentasi dan katalog edisi cetak. Jumlah program terkini tersedia di katalog daring.",
+    subtitle: "Unduh presentasi dan katalog cetak. Untuk daftar program terbaru, buka katalog online.",
   },
   {
     key: "PLANNING",
     title: "Perencanaan Kurikulum, Matriks Kompetensi & Kalender 2027",
-    subtitle: "Workbook Excel master 10 sheet, peta 15 Learning Pathway, dan kalender 12 bulan.",
+    subtitle: "Workbook Excel (10 lembar), 15 jalur belajar, dan kalender pelatihan 12 bulan.",
   },
   {
     key: "PRICING",
@@ -58,7 +58,7 @@ const CATEGORY_GROUPS: Array<{
   {
     key: "TEMPLATE",
     title: "Formulir Resmi TNA 2027 & Permintaan Penawaran (RFQ)",
-    subtitle: "Dokumen Microsoft Word siap isi untuk koordinasi Divisi SDM dan pengajuan penawaran resmi.",
+    subtitle: "Formulir Word yang dapat diisi oleh Divisi SDM untuk menyiapkan kebutuhan dan meminta penawaran.",
   },
 ];
 

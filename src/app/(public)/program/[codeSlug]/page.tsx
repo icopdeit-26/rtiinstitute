@@ -91,12 +91,12 @@ const HERO_BENEFITS = [
   {
     icon: BookOpen,
     title: "Relevan & Update",
-    desc: "Sesuai tren bisnis & regulasi perbankan terkini",
+    desc: "Mengacu pada perkembangan bisnis dan regulasi perbankan",
   },
   {
     icon: Target,
     title: "Berorientasi Praktik",
-    desc: "Studi kasus, simulasi, dan penerapan langsung",
+    desc: "Belajar melalui studi kasus, simulasi, dan praktik",
   },
   {
     icon: Users,
@@ -106,7 +106,7 @@ const HERO_BENEFITS = [
   {
     icon: TrendingUp,
     title: "Dampak Nyata",
-    desc: "Meningkatkan kompetensi dan kinerja bisnis",
+    desc: "Mendukung kemampuan peserta dan kinerja bisnis",
   },
 ];
 
@@ -875,12 +875,12 @@ export default async function ProgramDetailPage({
               disclaimer={settings.pricing.disclaimerText}
             />
 
-            {/* Sidebar Card 3: Fokus dalam Learning Pathway */}
+            {/* Sidebar Card 3: Posisi dalam jalur belajar */}
             <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <div className="flex items-center gap-2">
                 <Network className="h-4.5 w-4.5 shrink-0 text-[#D4A039]" />
                 <h3 className="font-sans text-[15px] font-extrabold text-[#0F2342] dark:text-white">
-                  Fokus dalam Learning Pathway
+                  Posisi dalam jalur belajar
                 </h3>
               </div>
 
@@ -985,7 +985,7 @@ export default async function ProgramDetailPage({
         <ContextualLeadCta
           eyebrow={`IN-HOUSE & KUSTOMISASI · ${program.code}`}
           title={`Ingin Menyelenggarakan ${program.titleId} untuk Tim Anda?`}
-          description="Dapatkan draft silabus 25 elemen, rekomendasi trainer praktisi perbankan, dan estimasi investasi in-house maupun multi-batch dengan target 3 hari kerja."
+          description="Kami menargetkan rancangan silabus 25 elemen, rekomendasi trainer praktisi, dan estimasi biaya in-house atau beberapa batch dalam tiga hari kerja."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta silabus & penawaran untuk program ${program.code} — ${program.titleId}.`}
         />
@@ -996,7 +996,7 @@ export default async function ProgramDetailPage({
         title={`Pertanyaan Umum tentang ${program.titleId}`}
         items={faqs}
         ctaHref="/tna?tab=rfq"
-        ctaLabel="Minta Proposal Program Ini"
+        ctaLabel="Minta proposal program ini"
       />
     </div>
   );

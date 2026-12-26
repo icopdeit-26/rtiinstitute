@@ -231,7 +231,7 @@ export default async function InsightArticlePage({
 
             {topicPages.length > 0 && (
               <div className="rti-card p-5">
-                <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">Pelatihan dan Pendampingan Terkait</h2>
+                <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">Pelatihan terkait</h2>
                 <ul className="mt-3 space-y-3 text-xs">
                   {topicPages.map((page) => (
                     <li key={page.slug}>
@@ -290,8 +290,8 @@ export default async function InsightArticlePage({
 
         <ContextualLeadCta
           eyebrow="KONSULTASI PROGRAM PERBANKAN"
-          title="Diskusikan Kebutuhan Pelatihan & Proposal untuk Bank Anda"
-          description="Tim konsultan RTI Institute menyiapkan rekomendasi program, kualifikasi trainer praktisi, dan estimasi investasi dengan target 3 hari kerja."
+          title="Diskusikan kebutuhan pelatihan bank Anda"
+          description="Kami menargetkan rekomendasi program, kualifikasi trainer, dan estimasi biaya dalam tiga hari kerja."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, saya membaca artikel "${article.title}" dan ingin berkonsultasi mengenai pelatihan terkait.`}
           primaryHref="/tna?tab=rfq"

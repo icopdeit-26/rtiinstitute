@@ -27,13 +27,13 @@ export const metadata: Metadata = buildPageMetadata({
 const VETTING_STEPS = [
   {
     no: "01",
-    title: "Kesesuaian Domain & Segmen Bank",
-    desc: "Pemilihan praktisi senior yang memiliki rekam jejak langsung sesuai bidang (Kredit, GRC, Audit, Treasury, TI/Cyber, Syariah, atau Leadership) dan segmen klien.",
+    title: "Kesesuaian keahlian dan pengalaman",
+    desc: "Kami memilih praktisi senior dengan pengalaman langsung sesuai bidang dan segmen klien, seperti kredit, GRC, audit, treasury, TI/cyber, syariah, atau leadership.",
   },
   {
     no: "02",
-    title: "Kalibrasi Silabus 25 Elemen & Studi Kasus",
-    desc: "Penyelarasan materi ajar, latihan praktik, dan rujukan regulasi OJK/BI terkini bersama tim kurikulum RTI Institute sebelum pelaksanaan kelas.",
+    title: "Penyesuaian silabus 25 elemen dan studi kasus",
+    desc: "Sebelum kelas dimulai, trainer dan tim kurikulum menyelaraskan materi, latihan praktik, dan rujukan regulasi OJK/BI yang relevan.",
   },
   {
     no: "03",
@@ -227,8 +227,8 @@ export default async function TrainerStandardsPage() {
 
         <ContextualLeadCta
           eyebrow="REQUEST PROFIL & OPSI TRAINER"
-          title="Membutuhkan Opsi CV Trainer Praktisi untuk Proses Pengadaan Bank?"
-          description="Sampaikan topik pelatihan, level peserta, dan jadwal indikatif. Tim RTI Institute menyiapkan rekomendasi opsi trainer beserta silabus 25 elemen."
+          title="Perlu profil trainer untuk proses pengadaan?"
+          description="Sampaikan topik, tingkat peserta, dan perkiraan jadwal. Kami membantu menyiapkan pilihan trainer dan silabus 25 elemen."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta opsi profil & kualifikasi trainer untuk kebutuhan pelatihan bank kami.`}
           primaryHref="/tna?tab=rfq"

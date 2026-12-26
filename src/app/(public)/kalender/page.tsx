@@ -109,8 +109,8 @@ export default async function AnnualCalendarPage() {
 
         <ContextualLeadCta
           eyebrow="KALENDER IN-HOUSE & KONTRAK TAHUNAN"
-          title="Susun Kalender Pelatihan 12 Bulan Khusus Institusi Anda"
-          description="Amankan jadwal trainer praktisi dan efisiensi anggaran 6–21% dengan Annual Learning Partnership yang disesuaikan kalender RBB & audit internal bank Anda."
+          title="Susun kalender pelatihan tahunan untuk institusi Anda"
+          description="Rencanakan jadwal trainer sesuai kalender RBB dan audit internal. Annual Learning Partnership menawarkan estimasi penghematan 6–21%, sesuai paket."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin menyusun kalender pelatihan tahunan 2027 untuk institusi kami.`}
         />

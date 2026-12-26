@@ -68,7 +68,7 @@ const PROCESS_STEPS = [
   {
     icon: Target,
     title: "Pilih Program",
-    desc: "Sesuai kebutuhan kompetensi & prioritas bank Anda.",
+    desc: "Sesuai kebutuhan tim dan prioritas bank Anda.",
   },
   {
     icon: CalendarDays,
@@ -78,12 +78,12 @@ const PROCESS_STEPS = [
   {
     icon: Users,
     title: "Diskusikan Kustomisasi",
-    desc: "Sesuaikan materi, studi kasus, dan target kompetensi.",
+    desc: "Materi, studi kasus, dan tujuan belajar dapat disesuaikan.",
   },
   {
     icon: TrendingUp,
     title: "Dapatkan Dampak Nyata",
-    desc: "Peningkatan kompetensi & kinerja organisasi.",
+    desc: "Mendukung kemampuan tim dan kinerja organisasi.",
   },
 ];
 
@@ -229,8 +229,7 @@ export default async function ProgramExplorerPage({
             </h1>
 
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-200/90 sm:text-[15px]">
-              Pilihan program training yang komprehensif, relevan dengan regulasi
-              dan kebutuhan bisnis bank, dari level Basic – Intermediate – Advanced.
+              Temukan program pelatihan sesuai kebutuhan bisnis, regulasi, dan tingkat pengalaman tim Anda, dari Basic hingga Advanced.
             </p>
 
             {/* 3 Inline Highlights */}
@@ -289,7 +288,7 @@ export default async function ProgramExplorerPage({
 
       {/* Bottom 4-Step Process Strip */}
       <section
-        aria-label="Alur Pemilihan Program Pelatihan"
+        aria-label="Cara memilih program pelatihan"
         className="bg-gradient-to-r from-[#0C1E3A] via-[#122C54] to-[#0C1E3A] py-8 text-white"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

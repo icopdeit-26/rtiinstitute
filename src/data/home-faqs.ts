@@ -13,29 +13,29 @@ export function getHomeFaqs(stats: { academies: number; programs: number; flagsh
       `RTI Institute menyediakan ${stats.academies} Academy spesialis, ${stats.programs} program terstruktur, ${stats.flagships} Program Flagship, dan ${stats.pathways} Learning Pathway mencakup GRC, Kepatuhan OJK & BI, Digital Banking & AI, Cybersecurity, Credit, Treasury, Sharia Banking, Operations, CX, hingga Leadership.`,
   },
   {
-    question: "Apakah pelatihan bisa diselenggarakan secara In-House dan dikustomisasi sesuai studi kasus bank?",
+    question: "Apakah pelatihan bisa disesuaikan dengan kebutuhan bank kami?",
     answer:
-      "Ya. Seluruh program dapat dijalankan secara In-House (kapasitas standar 25–30 peserta per kelas), Online/Live Virtual, Hybrid, maupun Kelas Publik. Materi, studi kasus, dan deliverables disesuaikan dengan profil risiko, segmen institusi (Bank Umum, BPD, Bank Syariah, BPR, Multifinance/LJK), serta target RBB Anda.",
+      "Bisa. Anda dapat memilih kelas in-house (25–30 peserta per kelas), online, hybrid, atau kelas publik. Materi, studi kasus, dan hasil yang diharapkan kami sesuaikan dengan profil risiko, jenis institusi, dan target Rencana Bisnis Bank (RBB) Anda.",
   },
   {
-    question: "Berapa lama proses pengajuan proposal, silabus, dan estimasi biaya untuk HRD/Procurement?",
+    question: "Kapan kami bisa menerima usulan pelatihan dan estimasi biaya?",
     answer:
-      "Setelah Anda mengirimkan kebutuhan melalui halaman TNA/RFQ, Request Tema Kustom, atau WhatsApp resmi, tim konsultan kami menyiapkan draft silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dengan target 3 hari kerja.",
+      "Sampaikan kebutuhan melalui formulir TNA/RFQ, permintaan tema khusus, atau WhatsApp resmi. Kami menargetkan rancangan silabus 25 elemen, pilihan trainer praktisi, dan estimasi awal biaya dalam tiga hari kerja.",
   },
   {
-    question: "Bagaimana mekanisme efisiensi anggaran dengan Annual Learning Partnership?",
+    question: "Apakah ada paket pelatihan tahunan?",
     answer:
-      "Untuk institusi yang merencanakan 12 kelas atau lebih dalam satu tahun anggaran, skema Annual Learning Partnership (12 hingga 60+ Learning Credits) memberikan efisiensi anggaran sekitar 6–21% dibanding tarif per kelas, satu kontrak induk, kalender pembelajaran 12 bulan, serta pelaporan evaluasi terpusat.",
+      "Ada. Jika institusi Anda merencanakan sedikitnya 12 kelas per tahun, Annual Learning Partnership menawarkan 12 hingga 60+ Learning Credits, satu kontrak, jadwal tahunan, dan laporan evaluasi terpusat. Estimasi penghematan dibanding tarif per kelas sekitar 6–21%, sesuai paket.",
   },
   {
-    question: "Apa saja yang termasuk dalam biaya pelatihan in-house dan laporan evaluasi yang diterima HRD?",
+    question: "Apa saja yang termasuk dalam biaya pelatihan in-house?",
     answer:
-      "Biaya standar mencakup trainer praktisi perbankan, kustomisasi materi & studi kasus, modul digital & workbook/template kerja, pre-test & post-test (evaluasi Kirkpatrick Level 1–2), sertifikat resmi, serta laporan pelaksanaan dan rekomendasi tindak lanjut untuk pertanggungjawaban HRD.",
+      "Biaya standar mencakup trainer praktisi, penyesuaian materi dan studi kasus, modul digital, workbook, pre-test dan post-test (evaluasi Kirkpatrick Level 1–2), sertifikat, serta laporan dan rekomendasi tindak lanjut bagi HRD.",
   },
   {
-    question: "Bagaimana kepatuhan tata kelola data dan privasi klien di RTI Institute?",
+    question: "Bagaimana data pribadi kami dilindungi?",
     answer:
-      "Seluruh pengajuan konsultasi, TNA, dan permintaan penawaran dikelola sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) dengan pencatatan persetujuan eksplisit, kontrol akses berbasis peran, dan jalur kontak Pejabat Pelindungan Data Pribadi (DPO).",
+      "Kami mengelola data konsultasi, TNA, dan permintaan penawaran sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Persetujuan dicatat, akses dibatasi sesuai peran, dan Anda dapat menghubungi Pejabat Pelindungan Data Pribadi (DPO).",
   },
 ];
 }

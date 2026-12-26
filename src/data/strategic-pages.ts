@@ -45,9 +45,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan ICoFR untuk bank dan LJK: scoping akun signifikan, Risk Control Matrix, uji desain dan efektivitas, serta evaluasi defisiensi. Minta proposal in-house.",
     keywords: ["pelatihan ICoFR", "training ICOFR perbankan", "POJK 15 2024", "risk control matrix", "test of design test of effectiveness"],
-    h1: "Pelatihan ICoFR untuk bank yang harus membuktikan kontrolnya bekerja",
+    h1: "Pelatihan ICoFR: memahami dan menguji pengendalian internal",
     lead:
-      "Banyak bank sudah memiliki kontrol atas pelaporan keuangan, tetapi belum bisa menunjukkan buktinya. Program ini membawa tim akuntansi, risiko, dan audit dari daftar akun signifikan sampai kertas kerja pengujian yang dapat ditelaah pihak ketiga.",
+      "Pelajari cara mendokumentasikan dan menguji pengendalian pelaporan keuangan. Tim akuntansi, risiko, dan audit akan berlatih mulai dari menentukan akun signifikan hingga menyusun kertas kerja yang dapat ditelaah pihak ketiga.",
     problemsTitle: "Kendala yang biasanya muncul",
     problems: [
       { title: "Ruang lingkup melebar", text: "Semua akun dianggap penting, sehingga tim mendokumentasikan ratusan kontrol tanpa dasar materialitas." },
@@ -93,9 +93,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan CRMS perbankan: struktur tujuh buku panduan OJK 2026, metodologi emisi, asumsi skenario, risiko fisik, dan stress testing iklim. Konsultasikan implementasinya.",
     keywords: ["pelatihan CRMS", "CRMS OJK 2026", "climate stress testing bank", "analisis skenario iklim", "emisi pembiayaan"],
-    h1: "Pelatihan CRMS untuk tim yang harus menghitung, bukan hanya memahami",
+    h1: "Pelatihan CRMS: analisis skenario dan risiko iklim perbankan",
     lead:
-      "Panduan CRMS Perbankan 2026 terdiri atas tujuh buku. Tantangannya bukan membaca, melainkan mengubahnya menjadi kebutuhan data, asumsi, dan perhitungan yang bisa dipertanggungjawabkan oleh tim risiko, kredit, dan keberlanjutan.",
+      "Pelajari tujuh buku Panduan CRMS Perbankan 2026 melalui latihan. Tim risiko, kredit, dan keberlanjutan akan memetakan kebutuhan data, menyusun asumsi, dan melakukan perhitungan yang dapat dipertanggungjawabkan.",
     problemsTitle: "Titik yang paling sering menghambat",
     problems: [
       { title: "Data debitur belum siap", text: "Lokasi agunan, sektor, dan data emisi tersebar di beberapa sistem dengan format yang berbeda." },
@@ -137,9 +137,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan cybersecurity perbankan untuk pegawai, tim SOC, dan direksi: awareness, risiko siber, respons insiden, dan tabletop exercise mengacu SEOJK 29/2022.",
     keywords: ["pelatihan cybersecurity perbankan", "training keamanan siber bank", "tabletop exercise siber", "SEOJK 29 2022", "security awareness bank"],
-    h1: "Pelatihan cybersecurity yang berbeda untuk pegawai, tim teknis, dan direksi",
+    h1: "Pelatihan cybersecurity sesuai peran dan tanggung jawab",
     lead:
-      "Satu materi awareness untuk semua orang jarang mengubah perilaku. Kami memisahkan jalur belajar menurut peran: apa yang harus dikenali pegawai, apa yang harus dilakukan tim teknis, dan apa yang harus diputuskan pimpinan saat insiden terjadi.",
+      "Setiap peran memiliki kebutuhan belajar yang berbeda. Pegawai belajar mengenali risiko, tim teknis memperkuat respons, dan pimpinan berlatih mengambil keputusan saat insiden terjadi.",
     problemsTitle: "Mengapa program siber sering tidak berdampak",
     problems: [
       { title: "Awareness hanya setahun sekali", text: "Pegawai lulus kuis, tetapi pelaporan email mencurigakan tidak bertambah." },
@@ -180,9 +180,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan AI untuk perbankan: generative AI untuk pekerjaan kantor, tata kelola dan risiko model, serta responsible AI mengacu panduan OJK 2025. Diskusikan kebutuhan tim Anda.",
     keywords: ["pelatihan AI untuk perbankan", "generative AI bank", "AI governance bank", "tata kelola AI OJK", "responsible AI"],
-    h1: "Pelatihan AI untuk bank yang ingin cepat tanpa kehilangan kendali",
+    h1: "Pelatihan AI untuk produktivitas dan tata kelola perbankan",
     lead:
-      "Pegawai sudah memakai AI, dengan atau tanpa izin. Program ini membekali tim dengan cara kerja yang produktif dan batas yang jelas: data apa yang boleh dipakai, siapa yang memeriksa keluaran, dan model mana yang harus masuk inventaris.",
+      "Pelajari cara menggunakan AI secara produktif dan bertanggung jawab. Peserta akan membahas data yang boleh digunakan, cara memeriksa hasil, dan model AI yang perlu dicatat dalam inventaris.",
     problemsTitle: "Risiko bila AI dibiarkan berjalan sendiri",
     problems: [
       { title: "Data nasabah masuk ke alat publik", text: "Belum ada aturan praktis yang bisa diikuti pegawai ketika mereka menyalin dokumen ke chatbot." },
@@ -223,9 +223,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan audit internal bank: audit universe, perencanaan berbasis risiko, audit kredit, cabang, TI dan siber, penulisan laporan, dan tindak lanjut sesuai standar IIA.",
     keywords: ["pelatihan audit internal bank", "risk based internal audit", "training SKAI", "global internal audit standards", "audit kredit bank"],
-    h1: "Pelatihan audit internal bank, dari rencana berbasis risiko sampai tindak lanjut",
+    h1: "Pelatihan audit internal bank berbasis risiko",
     lead:
-      "Nilai SKAI tidak diukur dari jumlah temuan, melainkan dari risiko yang berhasil diturunkan. Program ini memperkuat cara memilih objek audit, menguji kontrol yang penting, dan menulis laporan yang mendorong perbaikan.",
+      "Perkuat kemampuan tim SKAI untuk memilih objek audit berdasarkan risiko, menguji kontrol penting, menulis laporan yang jelas, dan mendorong tindak lanjut atas temuan.",
     problemsTitle: "Gejala yang sering kami dengar dari SKAI",
     problems: [
       { title: "Rencana audit mengikuti tahun lalu", text: "Siklus audit tetap sama, padahal profil risiko dan produk bank sudah berubah." },
@@ -266,9 +266,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan manajemen risiko bank: ERM, selera dan toleransi risiko, RCSA, KRI, loss event, risiko kredit, pasar dan likuiditas, serta stress testing. Susun jalur belajarnya.",
     keywords: ["pelatihan manajemen risiko bank", "training RCSA", "key risk indicator", "risk appetite", "enterprise risk management bank"],
-    h1: "Pelatihan manajemen risiko bank yang mengubah laporan menjadi keputusan",
+    h1: "Pelatihan manajemen risiko untuk keputusan bisnis bank",
     lead:
-      "Profil risiko disusun setiap triwulan, tetapi belum tentu dibaca saat keputusan bisnis diambil. Kami melatih unit risiko dan unit bisnis dengan alat yang sama, sehingga selera risiko, RCSA, dan KRI saling terhubung.",
+      "Hubungkan laporan profil risiko dengan keputusan bisnis sehari-hari. Tim risiko dan unit bisnis berlatih menggunakan selera risiko, RCSA, serta KRI sebagai dasar keputusan yang konsisten.",
     problemsTitle: "Tanda kerangka risiko belum bekerja",
     problems: [
       { title: "RCSA menjadi formalitas", text: "Unit kerja menyalin penilaian periode sebelumnya karena tidak melihat manfaatnya." },
@@ -310,9 +310,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Branch Manager Development Program: kepemimpinan bisnis cabang, portofolio dan risiko, pengelolaan tim, layanan dan kepatuhan, hingga Branch Business Plan.",
     keywords: ["branch manager development program", "pelatihan pemimpin cabang bank", "training kepala cabang", "branch business plan"],
-    h1: "Branch Manager Development Program: menyiapkan pemimpin cabang secara utuh",
+    h1: "Branch Manager Development Program: pengembangan pemimpin cabang",
     lead:
-      "Pemimpin cabang yang baik biasanya tumbuh dari penjualan, operasional, atau kredit, dan membawa titik buta dari fungsi asalnya. Program ini melengkapi kemampuan tersebut lewat rencana bisnis cabang yang disusun sendiri oleh peserta.",
+      "Pemimpin cabang perlu memahami bisnis, kredit, operasional, risiko, dan pengelolaan tim. Peserta mengembangkan pemahaman lintas fungsi tersebut melalui penyusunan rencana bisnis cabang.",
     problemsTitle: "Tantangan saat menjadi pemimpin cabang",
     problems: [
       { title: "Terjebak urusan harian", text: "Waktu habis untuk eskalasi, sementara peta potensi wilayah dan rencana pertumbuhan tidak diperbarui." },
@@ -353,9 +353,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan climate risk management untuk bank: tata kelola iklim, saluran transmisi risiko fisik dan transisi, integrasi ke ERM, dan pengungkapan PSPK 1 dan 2.",
     keywords: ["climate risk management", "risiko iklim bank", "PSPK 1 PSPK 2", "integrasi ESG ERM", "keuangan berkelanjutan"],
-    h1: "Pelatihan climate risk management: dari isu keberlanjutan menjadi risiko bank",
+    h1: "Pelatihan climate risk management untuk perbankan",
     lead:
-      "Banjir, perubahan kebijakan energi, dan pergeseran pasar memengaruhi debitur sebelum memengaruhi neraca bank. Program ini membantu direksi dan fungsi risiko menempatkan risiko iklim di dalam kerangka yang sudah ada, bukan sebagai proyek terpisah.",
+      "Banjir, perubahan kebijakan energi, dan perubahan pasar dapat memengaruhi debitur dan kondisi keuangan bank. Program ini membantu direksi serta fungsi risiko memasukkan risiko iklim ke dalam kerangka manajemen risiko yang sudah ada.",
     problemsTitle: "Yang membuat risiko iklim sulit dikelola",
     problems: [
       { title: "Tidak ada pemilik yang jelas", text: "Unit keberlanjutan menyusun laporan, sementara keputusan kredit tetap berjalan tanpa masukan tersebut." },
@@ -397,9 +397,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan ISO/IEC 27001:2022 untuk bank dan LJK: ruang lingkup ISMS, penilaian risiko, kontrol Annex A, audit internal ISMS, dan rencana implementasi. Minta silabus.",
     keywords: ["pelatihan ISO 27001", "training ISMS", "ISO 27001:2022 bank", "annex A", "audit internal ISMS"],
-    h1: "Pelatihan ISO 27001:2022 untuk membangun ISMS yang benar-benar dipakai",
+    h1: "Pelatihan ISO 27001:2022 untuk penerapan ISMS",
     lead:
-      "Sertifikat bukan tujuan akhir. Yang melindungi bank adalah penilaian risiko yang jujur, kontrol yang dijalankan, dan perbaikan yang berkelanjutan. Peserta pulang dengan rencana implementasi ISMS untuk ruang lingkup yang mereka pilih.",
+      "ISO 27001 membantu organisasi mengelola keamanan informasi melalui penilaian risiko, pengendalian, dan perbaikan berkelanjutan. Peserta berlatih menyusun rencana penerapan ISMS sesuai ruang lingkup yang dipilih.",
     problemsTitle: "Penyebab proyek ISMS tersendat",
     problems: [
       { title: "Ruang lingkup tidak realistis", text: "Seluruh organisasi dimasukkan sekaligus, lalu tim kehabisan waktu sebelum audit." },
@@ -439,9 +439,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan ISO 22301 dan Business Continuity Management untuk bank: Business Impact Analysis, strategi pemulihan, BCP dan DRP, serta uji coba berkala. Konsultasikan.",
     keywords: ["pelatihan ISO 22301", "training BCM bank", "business impact analysis", "disaster recovery plan", "ketahanan operasional"],
-    h1: "Pelatihan ISO 22301: memastikan layanan penting tetap berjalan",
+    h1: "Pelatihan ISO 22301 untuk kesinambungan layanan",
     lead:
-      "Rencana kelangsungan usaha diuji pada hari yang paling buruk. Peserta menyusun Business Impact Analysis dan rencana pemulihan untuk layanan kritis unitnya, lalu mencobanya dengan skenario gangguan.",
+      "Siapkan layanan penting agar lebih siap menghadapi gangguan. Peserta berlatih membuat Business Impact Analysis dan rencana pemulihan, kemudian mengujinya melalui skenario gangguan.",
     problemsTitle: "Celah yang terlihat saat gangguan terjadi",
     problems: [
       { title: "Semua proses disebut kritis", text: "Tanpa prioritas, tim pemulihan tidak tahu layanan mana yang harus hidup lebih dahulu." },
@@ -481,9 +481,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan UU PDP untuk bank dan LJK: dasar pemrosesan, hak subjek data, DPIA, notifikasi insiden 3x24 jam, peran PPDP, dan pemetaan ke ISO/IEC 27701:2025.",
     keywords: ["pelatihan UU PDP", "training pelindungan data pribadi", "DPIA", "pejabat pelindungan data pribadi", "ISO 27701:2025"],
-    h1: "Pelatihan UU PDP: dari pasal undang-undang ke proses kerja bank",
+    h1: "Pelatihan UU PDP dan pelindungan data pribadi di bank",
     lead:
-      "UU 27 Tahun 2022 berlaku untuk hampir setiap proses di bank, dari pembukaan rekening sampai rekrutmen. Peserta belajar menentukan dasar pemrosesan, menilai dampak, dan menyiapkan respons ketika data bocor.",
+      "Pelindungan data pribadi berkaitan dengan berbagai proses bank, mulai dari pembukaan rekening hingga rekrutmen. Peserta belajar menentukan dasar pemrosesan, menilai dampak, dan menyiapkan respons saat terjadi kebocoran data berdasarkan UU 27 Tahun 2022.",
     problemsTitle: "Pertanyaan yang belum terjawab di banyak institusi",
     problems: [
       { title: "Data apa ada di mana?", text: "Catatan pemrosesan belum lengkap, sehingga permintaan akses atau penghapusan sulit dipenuhi tepat waktu." },
@@ -528,14 +528,14 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     slug: "apu-ppt",
     updatedAt: "2026-12-26",
     label: "APU PPT dan PPPSPM",
-    teaser: "Pelatihan tahunan yang membuat pegawai mengenali transaksi janggal, bukan sekadar hadir.",
+    teaser: "Pelatihan tahunan untuk membantu pegawai mengenali transaksi mencurigakan.",
     seoTitle: "Pelatihan APU PPT dan PPPSPM untuk Bank dan LJK",
     seoDescription:
       "Pelatihan APU PPT dan PPPSPM sesuai POJK 8/2023 untuk pegawai lini depan, unit kerja khusus, dan direksi: CDD, EDD, red flag, dan pelaporan. Minta proposal in-house.",
     keywords: ["pelatihan APU PPT", "training APU PPT bank", "PPPSPM", "POJK 8 2023", "customer due diligence", "transaksi keuangan mencurigakan"],
-    h1: "Pelatihan APU PPT dan PPPSPM yang berbeda untuk teller, analis, dan direksi",
+    h1: "Pelatihan APU PPT dan PPPSPM sesuai peran",
     lead:
-      "Kewajiban pelatihan sering dipenuhi dengan satu paparan untuk semua orang. Padahal teller perlu mengenali perilaku nasabah, analis perlu menulis alasan pelaporan, dan direksi perlu menilai apakah programnya berjalan. Kami menyusun kelas menurut tugas tersebut.",
+      "Kami menyusun materi sesuai tanggung jawab peserta: teller belajar mengenali indikator transaksi mencurigakan, analis berlatih menyusun alasan pelaporan, dan direksi menilai efektivitas program.",
     problemsTitle: "Tanda program belum bekerja",
     problems: [
       { title: "Semua nasabah berisiko sama", text: "Penilaian risiko nasabah diisi seragam, sehingga uji tuntas lanjut tidak pernah dipicu oleh profil yang memang berbeda." },
@@ -586,9 +586,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan anti-fraud perbankan menurut empat pilar POJK 12/2024: pencegahan, deteksi, investigasi, dan pemantauan. Tersedia kelas pegawai, unit anti-fraud, dan auditor.",
     keywords: ["pelatihan anti fraud perbankan", "strategi anti fraud POJK 12 2024", "fraud risk assessment", "whistleblowing system", "investigasi fraud bank"],
-    h1: "Pelatihan anti-fraud perbankan yang mencakup keempat pilar strategi",
+    h1: "Pelatihan anti-fraud perbankan berdasarkan empat pilar",
     lead:
-      "Dokumen strategi anti-fraud biasanya sudah ada. Yang sering tertinggal adalah kemampuan orang yang menjalankannya: pegawai yang berani melapor, analis yang bisa membaca pola, dan investigator yang buktinya dapat dipakai.",
+      "Pelajari penerapan empat pilar anti-fraud sesuai peran masing-masing. Pegawai belajar mengenali dan melaporkan indikasi fraud, analis membaca pola, dan investigator menata bukti yang dapat digunakan.",
     problemsTitle: "Celah yang membuat fraud terlambat diketahui",
     problems: [
       { title: "Saluran pelaporan sepi", text: "Pegawai tidak yakin identitasnya terlindungi, sehingga indikasi baru muncul setelah kerugian membesar." },
@@ -635,9 +635,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan treasury dan ALCO bank: LCR, NSFR, ILAAP, IRRBB, FTP, dan simulasi rapat ALCO dengan lembar kerja. Untuk tim treasury, ALM, risiko, dan anggota ALCO.",
     keywords: ["pelatihan treasury bank", "training ALCO", "LCR NSFR", "IRRBB", "funds transfer pricing", "ILAAP bank"],
-    h1: "Pelatihan treasury dan ALCO untuk keputusan neraca yang bisa dijelaskan",
+    h1: "Pelatihan treasury dan ALCO untuk pengelolaan neraca bank",
     lead:
-      "Rapat ALCO yang baik menghasilkan keputusan tentang harga dana, tenor, dan limit. Kelas ini melatih tim treasury menyiapkan angkanya, dan melatih anggota ALCO mengajukan pertanyaan yang tepat atas angka tersebut.",
+      "Program ini membantu tim treasury menyiapkan data dan anggota ALCO menelaahnya untuk mendukung keputusan tentang harga dana, tenor, dan batas risiko.",
     problemsTitle: "Yang sering terjadi di ruang ALCO",
     problems: [
       { title: "Paparan panjang, keputusan sedikit", text: "Materi berisi puluhan grafik posisi, sementara pilihan tindakan dan dampaknya ke margin tidak disajikan." },
@@ -689,9 +689,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pelatihan analisis kredit perbankan: laporan keuangan, arus kas, struktur fasilitas, penilaian agunan, pemantauan, dan restrukturisasi. Pilih kelas menurut segmen debitur.",
     keywords: ["pelatihan analisis kredit", "training kredit perbankan", "cash flow based lending", "penilaian agunan bank", "restrukturisasi kredit"],
-    h1: "Pelatihan analisis kredit yang dimulai dari sumber pembayaran debitur",
+    h1: "Pelatihan analisis kredit berbasis kemampuan membayar",
     lead:
-      "Kredit bermasalah jarang disebabkan rumus yang salah. Lebih sering, analisis berhenti pada rasio historis dan agunan, tanpa menguji dari mana kewajiban akan dibayar. Kelas ini melatih analis menjawab pertanyaan itu lebih dahulu.",
+      "Analisis kredit perlu memperhatikan kemampuan debitur membayar kewajiban, selain rasio historis dan agunan. Peserta berlatih menilai sumber pembayaran sebagai dasar analisis kredit.",
     problemsTitle: "Kelemahan yang muncul di berkas kredit",
     problems: [
       { title: "Proyeksi menyalin permintaan debitur", text: "Angka penjualan diterima apa adanya, tanpa dibandingkan dengan kapasitas usaha dan mutasi rekening." },
@@ -734,9 +734,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Annual Learning Partnership untuk bank dan LJK: learning credits lintas academy, kalender tahunan selaras RBB, dan pelaporan terpusat. Susun roadmap bersama RTI Institute.",
     keywords: ["annual learning partnership", "corporate learning partnership bank", "rencana pelatihan tahunan bank", "learning credits", "training needs analysis bank"],
-    h1: "Annual Learning Partnership: rencanakan pelatihan setahun, bukan satu per satu",
+    h1: "Annual Learning Partnership: rencana pelatihan dalam satu tahun",
     lead:
-      "Pengadaan per kelas menyita waktu divisi SDM dan sulit dikaitkan dengan sasaran bank. Dalam kemitraan tahunan, kebutuhan dipetakan di awal, kelas dijadwalkan dalam satu kalender, dan hasilnya dilaporkan bersama.",
+      "Kelola kebutuhan pelatihan selama satu tahun dengan lebih terencana. Bersama tim SDM, kami memetakan kebutuhan di awal, menyusun kalender kelas, dan merangkum hasil dalam satu laporan.",
     problemsTitle: "Kapan kemitraan tahunan masuk akal",
     problems: [
       { title: "Kelas dipilih berdasarkan permintaan", text: "Anggaran terpakai, tetapi sulit menjelaskan kontribusinya terhadap RBB." },
@@ -776,9 +776,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Konsultasi dan pendampingan untuk bank dan LJK: regulatory gap assessment, penyusunan SOP, workshop risiko, asesmen kompetensi, dan perbaikan proses. Diskusikan lingkupnya.",
     keywords: ["konsultan pelatihan perbankan", "regulatory gap assessment", "pendampingan implementasi regulasi", "penyusunan SOP bank", "competency assessment"],
-    h1: "Consulting dan advisory yang menyelesaikan pekerjaan setelah kelas",
+    h1: "Consulting dan advisory untuk penerapan hasil pelatihan",
     lead:
-      "Pelatihan memberi kemampuan. Sebagian institusi masih memerlukan bantuan untuk menuliskan kebijakan, memetakan kesenjangan, atau menjalankan putaran pertama. Layanan ini dirancang untuk tahap tersebut, dengan lingkup dan keluaran yang disepakati di awal.",
+      "Setelah pelatihan, tim Anda mungkin membutuhkan dukungan dalam menyusun kebijakan, menilai kesenjangan, atau menjalankan tahapan awal penerapan. Kami siap mendampingi sesuai ruang lingkup dan hasil yang disepakati bersama.",
     problemsTitle: "Situasi yang cocok untuk pendampingan",
     problems: [
       { title: "Regulasi baru, tenggat dekat", text: "Tim perlu mengetahui kesenjangan dan urutan pekerjaan sebelum menambah kebijakan." },
@@ -819,9 +819,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pendampingan implementasi ICoFR untuk bank: scoping, Risk Control Matrix, uji desain dan efektivitas, evaluasi defisiensi, dan serah terima kertas kerja sesuai POJK 15/2024.",
     keywords: ["konsultan ICoFR", "pendampingan implementasi ICoFR", "jasa ICoFR bank", "POJK 15 2024", "risk control matrix bank"],
-    h1: "Pendampingan implementasi ICoFR sampai tim Anda bisa menjalankannya sendiri",
+    h1: "Pendampingan implementasi ICoFR untuk tim bank",
     lead:
-      "POJK 15/2024 mewajibkan bank memiliki pengendalian internal dalam proses pelaporan keuangan. Kami mendampingi tim Anda menyelesaikan putaran pertama, lalu menyerahkan metode dan kertas kerjanya agar putaran berikutnya tidak bergantung pada konsultan.",
+      "POJK 15/2024 mewajibkan pengendalian internal dalam proses pelaporan keuangan bank. Kami mendampingi tim Anda pada tahap penerapan pertama, lalu menyerahkan metode dan kertas kerja agar tim dapat melanjutkannya secara mandiri.",
     problemsTitle: "Kapan pendampingan diperlukan",
     problems: [
       { title: "Kebijakan sudah terbit, pelaksanaan belum", text: "Prosedur telah disahkan, tetapi pemilik proses belum memahami dokumen dan bukti yang harus mereka hasilkan." },
@@ -869,9 +869,9 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
     seoDescription:
       "Pendampingan Shariah Restricted Investment Account (SRIA) untuk bank syariah: gap assessment POJK 4/2026 dan PADK 14/2026, komite investasi, IDD, LPP, dan pelatihan tim.",
     keywords: ["pendampingan SRIA", "shariah restricted investment account", "POJK 4 2026", "PADK 14 2026", "produk investasi perbankan syariah"],
-    h1: "Pendampingan SRIA: menyiapkan bank syariah menawarkan produk investasi terikat",
+    h1: "Pendampingan SRIA untuk bank syariah",
     lead:
-      "SRIA memisahkan dana investasi dari simpanan, dan risiko investasinya ditanggung nasabah investor. Karena itu, tata kelola, penilaian investor, dan pengungkapannya berbeda dari produk pendanaan biasa. Kami membantu tim memetakan kesenjangan dan menyiapkan dokumennya.",
+      "Dana investasi SRIA berbeda dari simpanan, dan risiko investasi ditanggung nasabah investor. Kami membantu tim bank syariah memahami kebutuhan tata kelola, penilaian investor, pengungkapan, serta menyiapkan dokumentasinya.",
     problemsTitle: "Pekerjaan yang biasanya belum siap",
     problems: [
       { title: "Struktur pengambilan keputusan", text: "Komite investasi harus terpisah dari komite pembiayaan, sementara orang dan kewenangannya sering masih sama." },

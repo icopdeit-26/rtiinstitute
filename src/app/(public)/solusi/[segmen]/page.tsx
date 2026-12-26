@@ -154,7 +154,7 @@ export default async function SegmentSolutionPage({
                 Kurikulum khusus segmen ini sedang disiapkan
               </strong>
               <p className="mt-1 text-[var(--text-secondary)]">
-                Program di bawah ini adalah program Katalog 2027 yang relevan untuk segmen ini. Untuk kurasi sesuai profil institusi Anda, hubungi tim RTI melalui{" "}
+                Berikut program dari katalog 2027 yang relevan untuk segmen Anda. Untuk memilih program sesuai kebutuhan institusi, hubungi kami melalui{" "}
                 <Link href="/kontak" className="font-semibold text-[var(--royal)] underline">
                   halaman kontak
                 </Link>
@@ -222,7 +222,7 @@ export default async function SegmentSolutionPage({
             </h3>
 
             <p className="mt-2.5 border-y border-[var(--border-subtle)] py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Seluruh program dapat disesuaikan dengan profil risiko, kebijakan internal, dan studi kasus institusi Anda.
+              Kami dapat menyesuaikan program dengan profil risiko, kebijakan internal, dan studi kasus institusi Anda.
             </p>
 
             <div className="mt-auto grid w-full gap-2.5 pt-5">
@@ -233,7 +233,7 @@ export default async function SegmentSolutionPage({
                 className="group inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0B1F3A] px-5 text-[13px] font-semibold tracking-tight text-white shadow-xs transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528] dark:hover:bg-[#E2C78E]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0 text-[#E2C78E] dark:text-[#071528]" />
-                <span>Konsultasi Segmen Ini via WhatsApp</span>
+                <span>Diskusi melalui WhatsApp</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-80 transition-transform group-hover:translate-x-0.5" />
               </a>
 
@@ -242,7 +242,7 @@ export default async function SegmentSolutionPage({
                 className="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#0F766E]/30 bg-[#0F766E]/[0.06] px-4 text-[13px] font-semibold tracking-tight text-[#0F766E] transition hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white dark:border-[#2DD4BF]/35 dark:bg-[#2DD4BF]/10 dark:text-[#5EEAD4] dark:hover:bg-[#0F766E] dark:hover:text-white"
               >
                 <Compass className="h-4 w-4 shrink-0" />
-                <span>Lihat Semua Program di Explorer</span>
+                <span>Lihat semua program</span>
               </Link>
             </div>
           </div>

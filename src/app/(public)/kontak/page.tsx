@@ -69,12 +69,12 @@ export default async function ContactPage({
           <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
             {isEn
               ? "Contact Our Business & Training Consultation Team"
-              : "Hubungi Tim Business & Training Consultation"}
+              : "Hubungi tim RTI Institute"}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {isEn
               ? "Schedule a training needs discussion, in-house proposal, or annual learning partnership simulation with the RTI Institute advisory team."
-              : "Jadwalkan diskusi kebutuhan pelatihan, in-house proposal, atau simulasi paket kemitraan tahunan bersama tim RTI Institute."}
+              : "Ceritakan kebutuhan pelatihan Anda. Kami siap berdiskusi tentang program in-house, penawaran, atau paket tahunan."}
           </p>
         </div>
       </section>
@@ -176,7 +176,7 @@ export default async function ContactPage({
 
           <div className="rti-card flex flex-col items-center justify-center p-6 text-center lg:col-span-5">
             <h2 className="font-sans text-lg font-bold text-[var(--text-primary)]">
-              {isEn ? "Scan QR for Quick Consultation" : "Pindai QR untuk Konsultasi Cepat"}
+              {isEn ? "Scan QR for Quick Consultation" : "Pindai QR untuk menghubungi kami"}
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
               {isEn

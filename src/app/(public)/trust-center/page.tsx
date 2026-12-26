@@ -14,8 +14,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const sections = [
-  { title: "Kualifikasi associate trainer", text: "Tinjau standar kompetensi dan proses kurasi fasilitator. Profil kandidat diberikan kepada klien sesuai kebutuhan dan izin publikasi.", href: "/trainer", label: "Lihat standar trainer" },
-  { title: "Kurikulum & hasil pembelajaran", text: "Tinjau silabus program, metode pembelajaran dan keluaran yang direncanakan. Ruang lingkup akhir mengikuti penawaran yang disepakati.", href: "/program", label: "Lihat katalog program" },
+  { title: "Kualifikasi associate trainer", text: "Baca standar kompetensi dan cara kami memilih trainer. Profil kandidat diberikan sesuai kebutuhan dan izin publikasi.", href: "/trainer", label: "Lihat standar trainer" },
+  { title: "Kurikulum & hasil pembelajaran", text: "Lihat silabus, metode belajar, dan hasil belajar yang direncanakan. Ruang lingkup akhir mengikuti penawaran yang disepakati.", href: "/program", label: "Lihat katalog program" },
   { title: "Dokumen pengadaan", text: "Akses dokumen katalog yang tersedia dan ajukan permintaan dokumen legalitas, profil kandidat, atau referensi melalui tim konsultasi.", href: "/dokumen", label: "Lihat dokumen" },
   { title: "Pelindungan data pribadi", text: "Pelajari kebijakan pemrosesan data untuk konsultasi dan layanan, termasuk kanal kontak dan hak subjek data.", href: "/privasi", label: "Baca kebijakan privasi" },
   { title: "Mutu dan koreksi konten", text: "Lihat sumber yang kami pakai, alur peninjauan artikel, serta cara melaporkan isi yang keliru atau mengirim pengaduan.", href: "/kebijakan-editorial", label: "Baca kebijakan editorial" },
@@ -36,7 +36,7 @@ export default async function TrustCenterPage() {
       <Breadcrumbs items={[{ label: "Trust Center" }]} />
       <p className="text-xs font-bold uppercase tracking-wider text-[var(--royal)]">HRD & Procurement</p>
       <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">Trust Center</h1>
-      <p className="mt-4 max-w-3xl leading-relaxed text-[var(--text-secondary)]">Informasi untuk membantu institusi melakukan due diligence sebelum memilih mitra pembelajaran. Identitas trainer, testimoni, logo dan referensi klien hanya boleh dipublikasikan setelah verifikasi dan persetujuan yang sesuai.</p>
+      <p className="mt-4 max-w-3xl leading-relaxed text-[var(--text-secondary)]">Informasi ini membantu institusi menilai RTI Institute sebelum bekerja sama. Identitas trainer, testimoni, logo, dan referensi klien hanya dipublikasikan setelah verifikasi dan persetujuan yang sesuai.</p>
         </div>
       </section>
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -51,7 +51,7 @@ export default async function TrustCenterPage() {
       </div>
       <div className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-6">
         <h2 className="text-xl font-bold">Membutuhkan bukti atau dokumen tambahan?</h2>
-        <p className="mt-2 text-sm text-[var(--text-secondary)]">Sampaikan kebutuhan verifikasi institusi Anda. Ketersediaan dan hak pengungkapan dokumen akan dikonfirmasi oleh tim RTI Institute.</p>
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">Beri tahu kami dokumen yang Anda perlukan. Tim RTI Institute akan mengonfirmasi ketersediaan dan izin pengungkapannya.</p>
         <Link href="/kontak#quick-inquiry" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#0B1F3A] px-5 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Hubungi tim konsultasi</Link>
       </div>
       </div>

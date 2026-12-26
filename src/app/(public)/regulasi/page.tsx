@@ -96,7 +96,7 @@ export default async function RegulatoryReferencePage() {
       <JsonLd data={[breadcrumbJsonLd, itemListJsonLd]} nonce={nonce} />
       <section className="border-b border-[var(--border-subtle)] py-12 rti-page-aura">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: "Referensi Regulasi & Dinamika Bisnis 2027" }]} />
+          <Breadcrumbs items={[{ label: "Referensi regulasi dan perkembangan bisnis 2027" }]} />
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2C78E]">
@@ -269,7 +269,7 @@ export default async function RegulatoryReferencePage() {
 
           <div className="my-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-5">
             <h3 className="text-lg font-bold text-[var(--text-primary)]">Checklist Training Regulasi 2027 untuk HRD</h3>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">Unduh matriks kerja CSV yang dapat dibuka di Excel. Kategori, cakupan dan tautan sumber mengikuti pemetaan di halaman ini; lengkapi PIC, peserta, jadwal dan bukti pelaksanaan. Validasi kewajiban, frekuensi dan perubahan regulasi bersama Compliance sebelum menetapkan rencana tahunan.</p>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">Unduh matriks kerja (CSV) yang bisa dibuka di Excel. Lengkapi penanggung jawab, peserta, jadwal, dan bukti pelaksanaan. Pastikan kewajiban, frekuensi, serta perubahan regulasi telah ditinjau bersama Compliance sebelum menetapkan rencana tahunan.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <a href="/api/resources/annual-training-checklist" download className="inline-flex min-h-11 items-center rounded-full bg-[#0B1F3A] px-4 text-sm font-bold text-white dark:bg-[#D4B474] dark:text-[#071528]">Unduh checklist CSV</a>
               <a href="/kontak#quick-inquiry" className="inline-flex min-h-11 items-center rounded-full border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--text-primary)]">Diskusikan rencana training</a>
@@ -949,8 +949,8 @@ export default async function RegulatoryReferencePage() {
 
         <ContextualLeadCta
           eyebrow="KESIAPAN KEPATUHAN OJK & BI 2027"
-          title="Butuh Pelatihan Penyelarasan Regulasi Terbaru (POJK 17/2026, CRMS, ICOFR, UU PDP)?"
-          description="Tim konsultan dan praktisi perbankan RTI Institute siap merancang in-house workshop maupun pendampingan implementasi sesuai temuan audit dan agenda kepatuhan bank Anda."
+          title="Perlu pelatihan terkait POJK 17/2026, CRMS, ICoFR, atau UU PDP?"
+          description="Kami dapat membantu merancang workshop in-house atau pendampingan penerapan sesuai temuan audit dan kebutuhan kepatuhan bank Anda."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai pelatihan kepatuhan regulasi OJK/BI 2027 untuk bank kami.`}
         />

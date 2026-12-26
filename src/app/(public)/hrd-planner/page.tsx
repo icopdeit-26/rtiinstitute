@@ -12,7 +12,7 @@ import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo/structured-
 export const metadata: Metadata = buildPageMetadata({
   title: "HRD Training Planner: Susun Rencana Pelatihan Bank",
   description:
-    "Alat interaktif untuk HRD, L&D & Corporate University bank: petakan kebutuhan kompetensi, dapatkan rekomendasi dari katalog program 2027, estimasi format/skema, dan ajukan proposal resmi.",
+    "Susun kebutuhan kompetensi tim Anda, lihat rekomendasi program 2027 dan pilihan pelaksanaan, lalu ajukan proposal resmi.",
   canonicalPath: "/hrd-planner",
   keywords: [
     "HRD training planner bank",
@@ -90,7 +90,7 @@ export default async function HrdTrainingPlannerPage() {
     ]),
     buildServiceJsonLd({
       siteUrl,
-      name: "HRD Training Planner — Perencanaan Pelatihan Perbankan 2027",
+      name: "HRD Training Planner — Rencana Pelatihan Perbankan 2027",
       description:
         `Alat perencanaan pelatihan interaktif untuk memilih program dari ${catalogItems.length} program RTI Institute dan mengajukan permintaan proposal resmi.`,
       path: "/hrd-planner",
@@ -118,9 +118,7 @@ export default async function HrdTrainingPlannerPage() {
             HRD Training Planner — Petakan Kebutuhan &amp; Dapatkan Rekomendasi Program
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Bantu Divisi HRD, L&amp;D, dan User Division menyusun ringkasan kebutuhan pelatihan,
-            menemukan program paling relevan dari {catalogItems.length} program Katalog 2027, dan
-            langsung mengajukan permintaan proposal resmi.
+            Susun kebutuhan pelatihan bersama HRD, L&amp;D, dan unit kerja. Pilih dari {catalogItems.length} program dalam katalog 2027, lalu ajukan permintaan proposal resmi.
           </p>
           <div className="mt-5 flex flex-wrap gap-6 text-xs font-semibold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-1.5">

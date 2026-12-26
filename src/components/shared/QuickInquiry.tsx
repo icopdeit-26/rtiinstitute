@@ -74,7 +74,7 @@ export function QuickInquiry({
       });
       const data = await response.json();
       if (!response.ok || !data.ok || typeof data.referenceCode !== "string") {
-        setError(isEn ? "We could not submit your request. Check your details and try again." : (data.error || "Pengajuan belum berhasil. Silakan coba kembali."));
+        setError(isEn ? "We could not submit your request. Check your details and try again." : (data.error || "Permintaan belum terkirim. Silakan coba lagi."));
         return;
       }
       setResult({ reference: data.referenceCode, via: contact.email ? "email" : "WhatsApp" });
@@ -82,7 +82,7 @@ export function QuickInquiry({
       dispatchAnalyticsEvent("consultation_request", { source, need });
       dispatchAnalyticsEvent("generate_lead", { source, lead_type: "inquiry" });
     } catch {
-      setError(isEn ? "Connection error. Please try again." : "Koneksi gagal. Silakan coba kembali.");
+      setError(isEn ? "Connection error. Please try again." : "Koneksi terputus. Silakan coba lagi.");
     } finally {
       busy.current = false;
       setPending(false);
@@ -97,7 +97,7 @@ export function QuickInquiry({
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
             {isEn
               ? "Tell us how to reach you and what you need. Our team will follow up to discuss it. No purchase commitment."
-              : "Beri tahu cara menghubungi Anda dan jenis kebutuhannya. Tim kami akan menindaklanjuti, tanpa komitmen pembelian."}
+              : "Ceritakan kebutuhan Anda dan cara kami menghubungi Anda. Tim kami siap membantu, tanpa kewajiban untuk membeli."}
           </p>
           <Link className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#1B4B8A] underline underline-offset-4 dark:text-[#E2C78E]" href="/tna?tab=rfq">
             {isEn ? "Ready for procurement? Open the formal RFQ" : "Sudah siap pengadaan? Isi RFQ resmi"}
@@ -106,7 +106,7 @@ export function QuickInquiry({
         <div className="lg:col-span-7">
           {result ? (
             <div role="status" className="fx-panel bg-[var(--card-bg)] p-6 text-[var(--text-primary)] sm:p-10">
-              <p className="font-editorial text-2xl font-semibold">{isEn ? "Request received" : "Permintaan berhasil diterima"}</p>
+              <p className="font-editorial text-2xl font-semibold">{isEn ? "Request received" : "Terima kasih, permintaan Anda sudah diterima"}</p>
               <p className="mt-3">{isEn ? "Reference number" : "Nomor referensi"}: <strong className="break-all">{result.reference}</strong></p>
               <p className="mt-2 text-[var(--text-secondary)]">
                 {isEn ? `Our team will contact you by ${result.via}.` : `Tim kami akan menghubungi Anda melalui ${result.via} yang diberikan.`}

@@ -54,7 +54,7 @@ export default async function PrivacyPage() {
               {settings.brand.name} ({settings.brand.legalName}) menggunakan data pada formulir untuk menanggapi pengajuan Anda, termasuk permintaan estimasi harga, penawaran pelatihan, dan konsultasi kebutuhan kompetensi (TNA). Kami mencatat persetujuan untuk setiap pengajuan beserta versi kebijakan dan waktunya. Staf yang menangani pengajuan dapat menggunakan email atau WhatsApp yang Anda isi untuk menindaklanjuti permintaan.
             </p>
             <p className="mt-1.5">
-              Persetujuan untuk menanggapi pengajuan terpisah dari preferensi cookie analitik dan pemasaran. Notifikasi kepada staf, melalui email, WhatsApp, atau layanan relay, hanya memuat nomor referensi dan jenis pengajuan.
+              Persetujuan penggunaan data untuk menanggapi permintaan Anda terpisah dari pilihan cookie analitik dan pemasaran. Notifikasi kepada staf, melalui email, WhatsApp, atau layanan relay, hanya memuat nomor referensi dan jenis pengajuan.
             </p>
             <PrivacyPreferencesButton />
           </section>
@@ -85,7 +85,7 @@ export default async function PrivacyPage() {
               4. Data Associate Trainer
             </h2>
             <p className="mt-1.5">
-              Data pendaftaran trainer, termasuk CV, kami pakai untuk seleksi, penugasan, dan pembayaran honor. Setelah trainer diterima, nama, bidang, dan kontaknya dikirim ke sistem internal kami, RTICORE. CV dan catatan pendaftaran tidak ikut dikirim.
+              Data pendaftaran trainer, termasuk CV, kami pakai untuk seleksi, penugasan, dan pembayaran honor. Setelah trainer diterima, nama, bidang, dan kontaknya dikirim ke sistem internal kami, RTICORE. Kami tidak mengirimkan CV dan catatan pendaftaran ke sistem tersebut.
             </p>
             <p className="mt-1.5">
               Profil hanya tampil di situs dan dalam penawaran bila trainer memberi izin terpisah, dan izin itu dapat ditarik kapan saja. Bila data dihapus, catatan penugasan dan honor tetap kami simpan selama diwajibkan oleh ketentuan keuangan dan perpajakan.

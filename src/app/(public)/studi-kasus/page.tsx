@@ -127,8 +127,8 @@ export default async function IndustryCasesPage() {
 
         <ContextualLeadCta
           eyebrow="KELAS BERBASIS KASUS"
-          title="Bahas kasus yang paling dekat dengan bank Anda"
-          description="Sebutkan kasus dan unit kerja yang akan ikut. Tim kami menyiapkan usulan program dan latihannya."
+          title="Bahas kasus yang relevan bagi tim Anda"
+          description="Ceritakan kasus yang ingin dibahas dan unit kerja yang akan ikut. Kami membantu menyiapkan usulan program dan latihan."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami tertarik mengadakan pelatihan berbasis studi kasus industri.`}
           primaryHref="/tna?tab=rfq"

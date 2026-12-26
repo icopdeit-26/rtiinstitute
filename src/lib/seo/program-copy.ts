@@ -50,7 +50,7 @@ export function programFaqs(program: {
   const deliverables = joinId(program.deliverables.slice(0, 4));
   return [
     {
-      question: `Siapa yang sebaiknya mengikuti pelatihan ${title}?`,
+      question: `Untuk siapa pelatihan ${title} ini?`,
       answer: `${sentence(program.target)} Prasyarat: ${sentence(lowerFirst(program.prerequisite))}`,
     },
     {
@@ -58,12 +58,12 @@ export function programFaqs(program: {
       answer: `Selama ${durationText(program.days)}, peserta membahas ${joinId(program.topics.map(lowerFirst))}.${program.caseStudy ? ` Studi kasusnya: ${sentence(lowerFirst(program.caseStudy))}` : ""}`,
     },
     ...(deliverables ? [{
-      question: `Keluaran apa yang dibawa pulang peserta ${title}?`,
-      answer: `Peserta menyusun ${deliverables}. Pencapaian dinilai melalui ${sentence(lowerFirst(program.evaluation))}`,
+      question: `Apa hasil belajar dari pelatihan ${title}?`,
+      answer: `Peserta menyusun ${deliverables}. Hasil belajar dinilai melalui ${sentence(lowerFirst(program.evaluation))}`,
     }] : []),
     ...(program.regulatoryRelevance.trim() ? [{
       question: `Regulasi atau standar apa yang menjadi acuan ${title}?`,
-      answer: `Katalog program ini mencantumkan ${sentence(program.regulatoryRelevance)} Kami menyesuaikan materi dengan ketentuan yang berlaku saat kelas dilaksanakan; naskah resmi tetap menjadi rujukan akhir.`,
+      answer: `Acuan program ini adalah ${sentence(program.regulatoryRelevance)} Materi disesuaikan dengan ketentuan yang berlaku saat kelas berlangsung. Naskah resmi tetap menjadi rujukan utama.`,
     }] : []),
     ...(program.nextProgram ? [{
       question: `Apa program lanjutan setelah ${title}?`,
