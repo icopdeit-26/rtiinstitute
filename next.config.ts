@@ -72,6 +72,37 @@ const nextConfig: NextConfig = {
     maximumRedirects: 0,
     contentDispositionType: "attachment",
   },
+  async redirects() {
+    // Alamat yang lazim diketik atau pernah direncanakan, diarahkan ke halaman yang benar-benar ada.
+    return [
+      ["/training", "/training-perbankan"],
+      ["/training/:slug", "/pelatihan/:slug"],
+      ["/pelatihan", "/training-perbankan"],
+      ["/layanan", "/solusi-hrd-bank"],
+      ["/solusi", "/solusi-hrd-bank"],
+      ["/consulting", "/layanan/consulting-advisory"],
+      ["/topik", "/regulasi"],
+      ["/insights", "/insight"],
+      ["/insights/regulatory-radar", "/regulasi"],
+      ["/learning-pathway", "/pathway"],
+      ["/jadwal-training", "/kalender"],
+      ["/favicon.ico", "/icon.png"],
+    ].map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
+  async rewrites() {
+    return {
+      // Beranda versi Markdown untuk agen yang memintanya. Browser, dan klien yang menyebut
+      // text/html lebih dulu, tetap menerima HTML. Aturan ini sengaja tidak ditaruh di proxy:
+      // rewrite di sana memakai URL absolut dan gagal bila host internal berbeda dari host publik.
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "header", key: "accept", value: "(?!.*text/html.*text/markdown).*text/markdown.*" }],
+          destination: "/index.md",
+        },
+      ],
+    };
+  },
   async headers() {
     return [
       {

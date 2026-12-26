@@ -55,6 +55,26 @@ export function normalizePageTitle(rawTitle: string, brandName = DEFAULT_SITE_SE
     .trim();
 }
 
+/** Mesin pencari memotong judul dan deskripsi yang lebih panjang dari kira-kira batas ini. */
+export const TITLE_LIMIT = 65;
+export const DESCRIPTION_LIMIT = 165;
+
+/** Pilih judul pertama yang muat; kandidat disusun dari yang paling lengkap. */
+export function pickTitle(candidates: string[], limit = TITLE_LIMIT): string {
+  return candidates.find((candidate) => candidate.length <= limit) ?? candidates[candidates.length - 1];
+}
+
+/** Potong deskripsi di akhir kalimat bila memungkinkan, selain itu di batas kata. */
+export function fitDescription(text: string, limit = DESCRIPTION_LIMIT): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= limit) return clean;
+  // "No. 27" bukan akhir kalimat.
+  const sentences = clean.slice(0, limit + 1).match(/^.*(?<!\bNo)[.!?](?=\s)/)?.[0];
+  if (sentences && sentences.length >= limit * 0.55) return sentences;
+  const cut = clean.slice(0, limit - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:·(–—-]+$/, "")}…`;
+}
+
 export function buildPageMetadata(options: {
   title: string;
   description: string;
@@ -70,6 +90,7 @@ export function buildPageMetadata(options: {
   const brandName = options.brandName ?? DEFAULT_SITE_SETTINGS.brand.name;
   const cleanTitle = normalizePageTitle(options.title, brandName);
   const fullTitle = `${cleanTitle} | ${brandName}`;
+  const description = fitDescription(options.description);
   const ogImage = options.ogImagePath ?? "/opengraph-image";
   const ogImageAlt = options.ogImageAlt ?? `${cleanTitle} — ${brandName}`;
   const explicitImages = options.useRouteOgImage
@@ -84,8 +105,9 @@ export function buildPageMetadata(options: {
       ];
 
   return {
-    title: cleanTitle,
-    description: options.description,
+    // Nama situs sudah tampil terpisah di hasil pencarian, jadi dilepas bila judul menjadi terlalu panjang.
+    title: fullTitle.length > TITLE_LIMIT ? { absolute: cleanTitle } : cleanTitle,
+    description,
     keywords: options.keywords ? [...options.keywords, brandName] : undefined,
     alternates: {
       canonical: options.canonicalPath,
@@ -98,13 +120,13 @@ export function buildPageMetadata(options: {
       siteName: brandName,
       url: options.canonicalPath,
       title: fullTitle,
-      description: options.description,
+      description,
       ...(explicitImages ? { images: explicitImages } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description: options.description,
+      description,
       ...(options.useRouteOgImage ? {} : { images: [ogImage] }),
     },
   };

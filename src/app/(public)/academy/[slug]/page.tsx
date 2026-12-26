@@ -4,6 +4,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db/prisma";
 import { checkSlugRedirectOrNotFound } from "@/lib/seo/redirect";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { ACADEMY_SEARCH_TITLES, academySearchDescription } from "@/data/search-snippets";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
@@ -30,8 +31,8 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `Pelatihan ${ac.nameId.replace(/ Academy$/, "")}`,
-    description: `${ac.focusId} Tersedia ${ac._count.programs} program in-house & publik level Basic hingga Executive sesuai regulasi OJK & kebutuhan bank.`,
+    title: ACADEMY_SEARCH_TITLES[ac.code] ?? `Pelatihan ${ac.nameId.replace(/ Academy$/, "")}`,
+    description: academySearchDescription(ac.focusId, ac._count.programs),
     canonicalPath: `/academy/${ac.slug}`,
     keywords: [
       `pelatihan ${ac.nameId}`,

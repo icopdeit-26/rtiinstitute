@@ -17,7 +17,7 @@ import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "15 Program Flagship Pelatihan Perbankan 2027 (4-Stage Learning Journey)",
+  title: "15 Program Flagship Pelatihan Perbankan 2027",
   description:
     "15 program unggulan perbankan dengan learning journey 4 tahap (Diagnose, Learn, Apply, Review), studi kasus OJK/BI, dan pilihan opsi investasi A/B/C untuk bank & LJK.",
   canonicalPath: "/flagship",

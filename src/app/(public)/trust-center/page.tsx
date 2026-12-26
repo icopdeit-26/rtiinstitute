@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getSiteSettings } from "@/lib/cms/settings";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Trust Center & Vendor Due Diligence Training Perbankan",
@@ -17,11 +22,17 @@ const sections = [
   { title: "Penawaran resmi & persetujuan", text: "Sampaikan kebutuhan, anggaran, dan persyaratan procurement untuk mendapatkan ruang lingkup dan penawaran yang dapat ditinjau institusi.", href: "/tna?tab=rfq", label: "Ajukan RFQ resmi" },
 ];
 
-export default function TrustCenterPage() {
+export default async function TrustCenterPage() {
+  const [settings, requestHeaders] = await Promise.all([getSiteSettings(), headers()]);
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(resolveSiteUrl(settings), [{ name: "Beranda", path: "/" }, { name: "Trust Center", path: "/trust-center" }])}
+        nonce={requestHeaders.get("x-nonce") ?? undefined}
+      />
       <section className="rti-page-aura py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ label: "Trust Center" }]} />
       <p className="text-xs font-bold uppercase tracking-wider text-[var(--royal)]">HRD & Procurement</p>
       <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">Trust Center</h1>
       <p className="mt-4 max-w-3xl leading-relaxed text-[var(--text-secondary)]">Informasi untuk membantu institusi melakukan due diligence sebelum memilih mitra pembelajaran. Identitas trainer, testimoni, logo dan referensi klien hanya boleh dipublikasikan setelah verifikasi dan persetujuan yang sesuai.</p>

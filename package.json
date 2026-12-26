@@ -25,6 +25,7 @@
     "db:studio": "prisma studio",
     "test": "vitest run",
     "test:production": "tsx scripts/verify-production.ts",
+    "test:seo": "node scripts/seo/audit.mjs",
     "test:seo:live": "node scripts/verify-live-seo.mjs",
     "test:watch": "vitest",
     "git:sync": "node scripts/git-auto-sync.mjs --once",

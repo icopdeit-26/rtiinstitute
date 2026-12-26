@@ -176,6 +176,29 @@ async function main() {
     assert.equal(robots.status, 200);
     assert.match(await robots.text(), /^Disallow: \/\s*$/m);
     assert.equal((await request("/sitemap.xml")).status, 200);
+    const llms = await request("/llms.txt");
+    assert.equal(llms.status, 200);
+    assert.match(llms.headers.get("x-robots-tag") ?? "", /noindex/);
+    assert.match(await llms.text(), /^# .+\n\n> /);
+    // Diuji lewat HTTP, bukan dengan mengimpor next.config: Hostinger mengganti berkas itu saat build.
+    for (const [accept, type] of [
+      ["text/markdown", "text/markdown"],
+      ["text/markdown, text/plain;q=0.5", "text/markdown"],
+      ["text/markdown, text/html, */*", "text/markdown"],
+      ["text/html, text/markdown;q=0.5", "text/html"],
+      ["text/html,application/xhtml+xml,*/*;q=0.8", "text/html"],
+      ["*/*", "text/html"],
+    ]) {
+      const home = await request("/", { headers: { Accept: accept } });
+      assert.equal(home.headers.get("content-type")?.split(";", 1)[0], type, `Accept: ${accept}`);
+    }
+    const serverCard = await (await request("/.well-known/mcp/server-card.json")).json();
+    assert.equal(serverCard.remotes[0].url, `${canonical}/api/mcp`);
+    const mcpSearch = await request("/api/mcp", json({
+      jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_program", arguments: { code: program.slug } },
+    }));
+    assert.equal(mcpSearch.status, 200);
+    assert.equal((await mcpSearch.json()).result.structuredContent.url, `${canonical}/program/${program.slug}`);
     const tracked = "/?utm_source=uji";
     assert.ok(!(await request(tracked)).headers.getSetCookie().some(value => value.startsWith("rti_utm=")));
     const consentData = { essential: true, analytics: true, marketing: false };

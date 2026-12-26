@@ -397,9 +397,9 @@ export function PricingComparisonInfographic() {
                   {opt.badge}
                 </span>
               </div>
-              <h3 className="mt-3.5 font-sans text-sm font-bold text-[var(--text-primary)]">
+              <h2 className="mt-3.5 font-sans text-sm font-bold text-[var(--text-primary)]">
                 {opt.title}
-              </h3>
+              </h2>
               <p
                 className="mt-1 font-editorial text-xl font-semibold"
                 style={{ color: opt.featured ? "var(--gold-ink)" : opt.accent }}

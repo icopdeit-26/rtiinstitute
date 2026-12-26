@@ -15,6 +15,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProgramCard } from "@/components/catalog/ProgramCard";
 import { LevelBadge } from "@/components/shared/LevelBadge";
 import { HOT_TOPICS_PRIORITY_2027 } from "@/data/catalog-reference-2027";
+import { TOPIC_SEARCH_SNIPPETS } from "@/data/search-snippets";
 import type { CompetencyLevel } from "@prisma/client";
 
 export async function generateMetadata({
@@ -30,9 +31,10 @@ export async function generateMetadata({
       robots: { index: false, follow: false },
     };
   }
+  const snippet = TOPIC_SEARCH_SNIPPETS[ht.slug];
   return buildPageMetadata({
-    title: `${ht.titleId}`,
-    description: `${ht.whyNowId} Lihat program pelatihan prioritas, regulasi OJK/BI terkait, dan deliverable praktis untuk bank Anda.`,
+    title: snippet?.title ?? ht.titleId,
+    description: snippet?.description ?? ht.whyNowId,
     canonicalPath: `/topik/${ht.slug}`,
     keywords: [
       ht.titleId,

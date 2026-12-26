@@ -15,7 +15,12 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: "/icon.png",
-        sizes: "512x512",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        src: "/brand/rti-emblem.png",
+        sizes: "588x588",
         type: "image/png",
       },
     ],

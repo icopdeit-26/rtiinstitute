@@ -22,7 +22,7 @@ export async function generateMetadata({
   const sp = await searchParams;
   const hasFilter = typeof sp.pillar === "string" && sp.pillar.trim().length > 0;
   return buildPageMetadata({
-    title: "Insight & Resource Center HRD Perbankan — Panduan TNA, Regulasi & L&D",
+    title: "Insight Perbankan: TNA, Regulasi, dan SDM Bank",
     description:
       "Kumpulan panduan praktis untuk HRD, L&D & Corporate University bank: menyusun TNA, Annual Training Plan, memilih vendor training, evaluasi Kirkpatrick, GRC, Audit, Cyber & ESG.",
     canonicalPath: "/insight",
