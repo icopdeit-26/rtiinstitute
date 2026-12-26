@@ -8,8 +8,10 @@ import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
-import { getPublishedInsightBySlug, INSIGHT_ARTICLES_2027 } from "@/data/insights-2027";
+import { getPublishedInsightBySlug } from "@/data/insights-2027";
+import { strategicPath } from "@/data/strategic-pages";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
+import { programCodesForArticle, relatedArticles, strategicPagesForArticle } from "@/lib/seo/related";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
 export async function generateMetadata({
@@ -43,12 +45,13 @@ export default async function InsightArticlePage({
   const article = getPublishedInsightBySlug(slug);
   if (!article) notFound();
 
+  const linkedCodes = programCodesForArticle(article.slug);
   const [relatedPrograms, settings, requestHeaders] = await Promise.all([
     prisma.program.findMany({
       where: {
         status: "PUBLISHED",
         deletedAt: null,
-        academy: { code: { in: article.relatedAcademyCodes } },
+        ...(linkedCodes.length ? { code: { in: linkedCodes } } : { academy: { code: { in: article.relatedAcademyCodes } } }),
       },
       orderBy: [{ isFlagship: "desc" }, { popularityScore: "desc" }],
       take: 6,
@@ -65,9 +68,8 @@ export default async function InsightArticlePage({
     headers(),
   ]);
 
-  const relatedArticles = INSIGHT_ARTICLES_2027.filter(
-    (a) => a.status === "PUBLISHED" && a.slug !== article.slug
-  ).slice(0, 4);
+  const nextArticles = relatedArticles(article);
+  const topicPages = strategicPagesForArticle(article.slug);
 
   const siteUrl = resolveSiteUrl(settings);
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
@@ -186,6 +188,10 @@ export default async function InsightArticlePage({
                 Artikel ini disusun sebagai referensi perencanaan SDM dan bukan nasihat hukum;
                 ketentuan regulator dapat berubah sesuai pembaruan resmi OJK/BI.
               </p>
+              <p className="mt-2 text-[11px] text-[var(--text-secondary)]">
+                Menemukan kekeliruan?{" "}
+                <Link href="/kebijakan-editorial#koreksi" className="font-semibold text-[var(--royal)] underline underline-offset-2">Baca kebijakan editorial dan cara mengirim koreksi</Link>.
+              </p>
             </div>
           </article>
 
@@ -219,6 +225,20 @@ export default async function InsightArticlePage({
               </div>
             </div>
 
+            {topicPages.length > 0 && (
+              <div className="rti-card p-5">
+                <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">Pelatihan dan Pendampingan Terkait</h2>
+                <ul className="mt-3 space-y-3 text-xs">
+                  {topicPages.map((page) => (
+                    <li key={page.slug}>
+                      <Link href={strategicPath(page)} className="font-semibold text-[var(--royal)] hover:underline">{page.label}</Link>
+                      <p className="mt-0.5 text-[var(--text-secondary)]">{page.teaser}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {relatedPrograms.length > 0 && (
               <div className="rti-card p-5">
                 <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">
@@ -246,10 +266,10 @@ export default async function InsightArticlePage({
 
             <div className="rti-card p-5">
               <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">
-                Panduan HRD Lainnya
+                Artikel Terkait
               </h2>
               <ul className="mt-3 space-y-2 text-xs">
-                {relatedArticles.map((ra) => (
+                {nextArticles.map((ra) => (
                   <li key={ra.slug}>
                     <Link
                       href={`/insight/${ra.slug}`}

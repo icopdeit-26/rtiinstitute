@@ -127,7 +127,8 @@ test("tautan internal beranda, header, dan footer tidak rusak", async ({ page, r
 
 test("beranda memuat 12 seksi inti dan CTA yang benar @cross", async ({ page }, info) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Membangun Kompetensi\.\s*Memperkuat Institusi\.\s*Mendorong Transformasi\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pelatihan Perbankan dan Pengembangan Kompetensi Profesional");
+  await expect(page.getByText(/Membangun Kompetensi\.\s*Memperkuat Institusi\.\s*Mendorong Transformasi\./)).toBeVisible();
   for (const name of [
     "Temukan perjalanan belajar yang tepat", "Mulai dari kebutuhan institusi Anda", "Program unggulan",
     /^(Pelatihan mendatang|Rencana pelatihan 2027)$/, "Diskusikan kebutuhan Anda",
@@ -243,7 +244,7 @@ test("konsultasi singkat tervalidasi dan menerima nomor WhatsApp", async ({ page
 
 test("landing page strategis memiliki metadata unik, canonical, dan data terstruktur valid", async ({ request }) => {
   const paths = (await sitemapPaths(request)).filter((path) => /^\/(pelatihan|layanan)\//.test(path));
-  expect(paths.length).toBe(13);
+  expect(paths.length).toBe(19);
   const titles = new Set();
   for (const path of paths) {
     const html = await (await request.get(path)).text();

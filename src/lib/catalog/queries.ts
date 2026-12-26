@@ -665,15 +665,11 @@ export async function getProgramDetailBySlugOrCode(codeSlug: string) {
   const nextProgram = next?.status === "PUBLISHED" && !next.deletedAt
     && next.academy.status === "PUBLISHED" && !next.academy.deletedAt ? next : null;
 
-  const related = await prisma.program.findMany({
-    where: {
-      academyId: program.academyId,
-      id: { not: program.id },
-      ...published,
-      priceTier: { deletedAt: null },
-    },
-    orderBy: { popularityScore: "desc" },
-    take: 4,
+  // Program satu klaster lebih relevan daripada program terpopuler di academy, yang sama untuk semua halaman.
+  const siblings = (where: Prisma.ProgramWhereInput, take: number) => prisma.program.findMany({
+    where: { academyId: program.academyId, ...published, priceTier: { deletedAt: null }, ...where },
+    orderBy: [{ popularityScore: "desc" }, { code: "asc" }],
+    take,
     include: {
       academy: { select: { code: true, slug: true, nameId: true, shortName: true, colorHex: true } },
       cluster: { select: { key: true, nameId: true } },
@@ -682,6 +678,10 @@ export async function getProgramDetailBySlugOrCode(codeSlug: string) {
       regulations: { include: { regulation: { select: { code: true, title: true } } } },
     },
   });
+  const cluster = program.clusterId ? await siblings({ clusterId: program.clusterId, id: { not: program.id } }, 4) : [];
+  const related = cluster.length === 4
+    ? cluster
+    : [...cluster, ...await siblings({ id: { notIn: [program.id, ...cluster.map(({ id }) => id)] } }, 4 - cluster.length)];
 
   return {
     program: { ...program, nextProgram },

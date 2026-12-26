@@ -194,7 +194,7 @@ export async function StrategicLandingPage({ section, slug }: { section: Strateg
       <section className="bg-[var(--paper)]">
         <div className={`${SECTION} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div>
-            <h2 className="fx-heading">{section === "pelatihan" ? "Rujukan yang dipakai" : "Bahan sebelum berdiskusi"}</h2>
+            <h2 className="fx-heading">{page.references.some(({ url }) => url?.startsWith("/")) && section === "layanan" ? "Bahan sebelum berdiskusi" : "Rujukan yang dipakai"}</h2>
             <ul className="mt-5">
               {page.references.map((reference) => (
                 <li key={reference.name} className="fx-row py-4">
@@ -207,7 +207,7 @@ export async function StrategicLandingPage({ section, slug }: { section: Strateg
                 </li>
               ))}
             </ul>
-            {section === "pelatihan" && (
+            {(section === "pelatihan" || page.references.some(({ url }) => url?.startsWith("http"))) && (
               <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
                 Pastikan versi terbaru ketentuan pada situs regulator sebelum mengambil keputusan kepatuhan.
               </p>
