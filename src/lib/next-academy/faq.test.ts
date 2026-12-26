@@ -41,6 +41,12 @@ describe("NeXT Academy public FAQ", () => {
     expect(FAQ_FALLBACK).toContain("WhatsApp admin RTI");
   });
 
+  it("reflects February 2027 and open registration without promising seats", () => {
+    expect(findNextFaq("Kapan kelas dimulai?")?.answer).toMatch(/Februari 2027/);
+    expect(findNextFaq("cara daftar")?.answer).toMatch(/dibuka sekarang.*kuota terbatas/);
+    expect(findNextFaq("cara daftar")?.answer).toMatch(/belum menjamin kursi/);
+  });
+
   it("uses the correct admin and existing one-door registration", () => {
     const wa = new URL(FAQ_WHATSAPP_URL);
     expect(wa.origin).toBe("https://wa.me");
@@ -49,3 +55,4 @@ describe("NeXT Academy public FAQ", () => {
     expect(FAQ_REGISTRATION_URL).toBe("https://cams.rtiinstitute.id/next-academy/register");
   });
 });
+

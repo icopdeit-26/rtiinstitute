@@ -5,8 +5,8 @@ export const NEXT_ACADEMY_SEGMENT = "next-academy";
 export const NEXT_ACADEMY_PROGRAM = {
   code: "NEXT-BASIC-1-2027",
   title: "NeXT Academy – Basic 1: Dasar Keamanan Siber",
-  registration: "Februari 2027",
-  period: "3–25 April 2027",
+  registration: "Dibuka sekarang",
+  period: "Februari 2027",
   location: "Yogyakarta",
   format: "Hybrid",
   duration: "40 jam · 4 akhir pekan (8 sesi)",
@@ -26,3 +26,4 @@ export const NextAcademySchema = z.object({
   adult: z.literal(true),
   pdpConsent: z.literal(true),
 });
+
