@@ -53,11 +53,14 @@ export function HomeHero({ badge }: { badge?: string | null }) {
     <section className="fx-hero text-white">
       <div className={`${CONTAINER} grid items-center gap-10 pb-16 pt-10 sm:pb-20 sm:pt-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-14 lg:pb-24`}>
         <div className="lg:col-span-6">
-          <h1 className="text-[clamp(2.1rem,1.35rem+3vw,3.9rem)] font-semibold leading-[1.08]">
+          <h1 className="font-sans text-base font-semibold leading-snug text-slate-200 sm:text-lg">
+            Pelatihan Perbankan dan Pengembangan Kompetensi Profesional
+          </h1>
+          <p className="mt-3 font-editorial text-[clamp(2.1rem,1.35rem+3vw,3.9rem)] font-semibold leading-[1.08]">
             <span className="block">Membangun Kompetensi.</span>{" "}
             <span className="block">Memperkuat Institusi.</span>{" "}
             <span className="block text-[#E2C78E]">Mendorong Transformasi.</span>
-          </h1>
+          </p>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
             RTI Institute membantu perbankan dan lembaga jasa keuangan mengembangkan kompetensi, memperkuat tata kelola, mengelola risiko, dan menghadapi transformasi digital melalui pelatihan serta pendampingan profesional.
           </p>

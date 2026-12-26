@@ -41,6 +41,7 @@ const MAIN_PAGES: Entry[] = [
 
 const POLICY_PAGES: Entry[] = [
   { name: "Trust Center", path: "/trust-center", note: "informasi uji tuntas vendor" },
+  { name: "Kebijakan editorial", path: "/kebijakan-editorial", note: "sumber, alur peninjauan, dan koreksi" },
   { name: "Kebijakan privasi", path: "/privasi" },
   { name: "Syarat dan ketentuan", path: "/terms" },
 ];
@@ -118,7 +119,7 @@ export function buildLlmsTxt(content: AgentContent): string {
 export function buildHomeMarkdown(content: AgentContent): string {
   const { siteUrl, brand, stats } = content;
   return [
-    `# ${brand.name}: Training Perbankan & LJK Indonesia`,
+    `# ${brand.name}: Pelatihan Perbankan dan Pengembangan Kompetensi Profesional`,
     homeDescription(stats.programs),
     `${brand.positioning}. Katalog memuat ${stats.academies} Academy, ${stats.programs} program, ${stats.flagships} Program Flagship, dan ${stats.pathways} Learning Pathway.`,
     ...sections(siteUrl, [

@@ -127,7 +127,7 @@ export default async function HrdTrainingPlannerPage() {
               <ClipboardCheck className="h-4 w-4 text-[#1B4B8A]" /> Rekomendasi Berbasis Katalog Resmi
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[var(--gold-ink)]" /> Draft Silabus &amp; Estimasi &lt; 24 Jam Kerja
+              <Clock className="h-4 w-4 text-[var(--gold-ink)]" /> Target Silabus &amp; Estimasi: 3 Hari Kerja
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-[#0F766E]" /> Kepatuhan Privasi UU PDP 27/2022

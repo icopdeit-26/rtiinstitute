@@ -135,7 +135,7 @@ export function buildPageMetadata(options: {
 export function buildRootMetadata(settings: SiteSettings): Metadata {
   const indexed = canIndexPublicSite(settings);
   const siteUrl = resolveSiteUrl(settings);
-  const defaultTitle = `${settings.brand.name} | Training Perbankan & LJK Indonesia`;
+  const defaultTitle = `${settings.brand.name} | Training Perbankan & In-House Training`;
   const defaultDescription =
     "Mitra strategis pelatihan in-house, kelas publik, sertifikasi, dan Annual Learning Partnership untuk bank & LJK Indonesia. Academy spesialis, program berbasis regulasi OJK & BI, dan konsultasi kebutuhan pelatihan.";
 

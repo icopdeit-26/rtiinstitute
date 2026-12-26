@@ -198,6 +198,9 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             <Link href="/privasi" className="hover:text-[#0F2342] dark:hover:text-white">
               Kebijakan Privasi (UU PDP)
             </Link>
+            <Link href="/kebijakan-editorial" className="hover:text-[#0F2342] dark:hover:text-white">
+              Kebijakan Editorial
+            </Link>
             <a href="/sitemap.xml" className="hover:text-[#0F2342] dark:hover:text-white">
               Sitemap
             </a>

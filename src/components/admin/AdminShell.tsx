@@ -16,6 +16,7 @@ import {
   LayoutTemplate,
   LogOut,
   Menu,
+  SearchCheck,
   Settings,
 } from "lucide-react";
 import type { AdminSessionPayload } from "@/lib/auth/session";
@@ -33,6 +34,7 @@ const NAV_ITEMS: Array<{
   { href: "/admin/harga", label: "Harga & Simulator", icon: DollarSign, permission: "pricing:read" },
   { href: "/admin/prospek", label: "Prospek", icon: Inbox, permission: "crm:manage" },
   { href: "/admin/halaman", label: "Page Builder", icon: LayoutTemplate, permission: "pages:read" },
+  { href: "/admin/seo", label: "SEO & Konten", icon: SearchCheck, permission: "pages:read" },
   { href: "/admin/segmen", label: "10 Segmen", icon: Globe, permission: "catalog:read" },
   { href: "/admin/pengaturan", label: "Parameter & Tema", icon: Settings, permission: "settings:write" },
   { href: "/admin/audit", label: "Audit Log", icon: FileClock, permission: "audit:read" },

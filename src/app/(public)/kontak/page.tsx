@@ -63,8 +63,8 @@ export default async function ContactPage({
           <Breadcrumbs items={[{ label: isEn ? "Contact & Consultation" : "Kontak & Konsultasi" }]} />
           <span className="inline-flex rounded-full bg-[var(--teal)]/12 px-3 py-1 text-xs font-bold text-[var(--teal)]">
             {isEn
-              ? `Response SLA < ${settings.system.leadSlaMinutes} Minutes (Business Hours)`
-              : `SLA Respons < ${settings.system.leadSlaMinutes} Menit Jam Kerja`}
+              ? "First response within 1 business day"
+              : "Respons awal maksimal 1 hari kerja"}
           </span>
           <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
             {isEn

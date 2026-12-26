@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
+import { dispatchAnalyticsEvent } from "@/lib/analytics/events";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { formSubmissionAttempt, type FormSubmissionAttempt } from "@/lib/leads/submission-request";
 
@@ -129,6 +130,8 @@ export function CustomTopicRequestForm({
         return;
       }
       attempt.current = null;
+      dispatchAnalyticsEvent("submit_topic_request", { academy_code: academyCode, delivery_mode: format });
+      dispatchAnalyticsEvent("generate_lead", { source: "request_tema", lead_type: "topic" });
       setSubmitted({
         requestCode: data.requestCode,
         leadCode: data.leadCode,
@@ -185,7 +188,7 @@ export function CustomTopicRequestForm({
               Request Tema Pelatihan Berhasil Dikirim
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Terima kasih, <strong className="text-[var(--text-primary)]">{name}</strong> ({submitted.organization}). Tim konsultan kurikulum kami akan menyiapkan rancangan silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam <strong className="text-[var(--text-primary)]">&lt; 24 jam kerja</strong>.
+              Terima kasih, <strong className="text-[var(--text-primary)]">{name}</strong> ({submitted.organization}). Tim konsultan kurikulum kami akan menyiapkan rancangan silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dengan target <strong className="text-[var(--text-primary)]">3 hari kerja</strong>.
             </p>
           </div>
         </div>

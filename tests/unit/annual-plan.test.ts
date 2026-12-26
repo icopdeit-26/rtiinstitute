@@ -12,5 +12,5 @@ describe("annual plan", () => {
   });
   it("calculates public fees per participant",()=>expect(annualBudget(annualPlanRows([program],2027,1,10,"PUBLIC"),100,0,"PUBLIC").total).toBe(1000));
   it("handles no programs and protects exports",()=>{expect(annualBudget([],100,0,"INHOUSE").perSeat).toBe(0);expect(csvCell("=1+1")).toBe("\"'=1+1\"");expect(escapeHtml("<script>")).toBe("&lt;script&gt;");});
-  it("does not expose raw or administrative routes to analytics",()=>{expect(analyticsPagePath("/program/example")).toBe("/program/detail");expect(analyticsPagePath("/admin/prospek/private")).toBeNull();expect(analyticsPagePath("/hrd-planner?email=test")).toBeNull();});
+  it("does not expose raw or administrative routes to analytics",()=>{expect(analyticsPagePath("/program/budi@example.com")).toBe("/program/detail");expect(analyticsPagePath("/admin/prospek/private")).toBeNull();expect(analyticsPagePath("/hrd-planner?email=test")).toBeNull();});
 });

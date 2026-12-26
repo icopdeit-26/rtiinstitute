@@ -36,6 +36,8 @@ const SERVICE_LINKS: HeaderLink[] = [
   { label: "In-House Training", desc: "Kelas khusus dengan studi kasus institusi Anda", href: "/in-house-training-perbankan" },
   { label: "Annual Learning Partnership", desc: "Satu rencana belajar tahunan untuk seluruh unit", href: "/layanan/annual-learning-partnership" },
   { label: "Consulting & Advisory", desc: "Pendampingan regulasi, SOP, risiko, dan kompetensi", href: "/layanan/consulting-advisory" },
+  { label: "Pendampingan ICoFR", desc: "Dari scoping sampai kertas kerja pengujian", href: "/layanan/pendampingan-icofr" },
+  { label: "Pendampingan SRIA", desc: "Kesiapan produk investasi bank syariah", href: "/layanan/pendampingan-sria" },
   { label: "Solusi HRD & Corporate University", desc: "TNA, kesenjangan kompetensi, dan evaluasi", href: "/solusi-hrd-bank" },
   { label: "HRD Training Planner", desc: "Rekomendasi awal langsung dari katalog program", href: "/hrd-planner" },
   { label: "Solusi per Segmen Institusi", desc: "Bank umum, BPD, dan segmen lainnya", href: "/solusi/bank-umum-bpd" },
@@ -55,6 +57,10 @@ const TOPIC_LINKS: HeaderLink[] = [
   { label: "ISO 27001", href: "/pelatihan/iso-27001" },
   { label: "ISO 22301", href: "/pelatihan/iso-22301" },
   { label: "UU PDP dan ISO 27701", href: "/pelatihan/uu-pdp" },
+  { label: "APU PPT dan PPPSPM", href: "/pelatihan/apu-ppt" },
+  { label: "Anti-fraud", href: "/pelatihan/anti-fraud-perbankan" },
+  { label: "Analisis kredit", href: "/pelatihan/analisis-kredit" },
+  { label: "Treasury dan ALCO", href: "/pelatihan/treasury-alco" },
 ];
 
 const PROGRAM_MENU_PATHS = new Set(["/program", "/training-perbankan", "/flagship", "/kalender", "/pathway"]);

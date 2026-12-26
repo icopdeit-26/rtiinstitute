@@ -191,7 +191,7 @@ export function TnaRfqClient({
       attempt.current = null;
       setResult({ docCode: json.docCode, leadCode: json.leadCode, tab, organization, directorate });
       dispatchAnalyticsEvent("generate_lead", { source: "tna_rfq", lead_type: tab });
-      dispatchAnalyticsEvent(tab === "rfq" ? "submit_rfq" : "submit_request_proposal", {
+      dispatchAnalyticsEvent(tab === "rfq" ? "rfq_submit" : "submit_request_proposal", {
         submission_type: tab === "tna" ? "TNA" : "RFQ",
         program_count: programs.length,
         format: formatPreference,
@@ -221,23 +221,23 @@ export function TnaRfqClient({
             {result.docCode}
           </span>{" "}
           (Lead ID: <span className="font-mono font-semibold">{result.leadCode}</span>). Tim
-          konsultan RTI Institute menargetkan penyampaian usulan program &amp; penawaran resmi dalam{" "}
-          <strong>3 hari kerja</strong>.
+          konsultan RTI Institute merespons maksimal <strong>1 hari kerja</strong> dan menargetkan usulan program
+          serta penawaran resmi dalam <strong>3 hari kerja</strong>.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0F766E] px-6 text-sm font-bold text-white transition hover:brightness-110"
           >
             <MessageCircle className="h-4 w-4" />
-            Konfirmasi via WhatsApp RTI
+            Percepat respons: kirim via WhatsApp
           </a>
           <button
             type="button"
             onClick={() => { setResult(null); setPdpConsent(false); setPrograms([EMPTY_PROGRAM]); setGaps([]); }}
-            className="rounded-lg border border-[var(--border-strong)] px-5 py-2.5 text-xs font-bold text-[var(--text-primary)]"
+            className="min-h-12 rounded-full border border-[var(--border-strong)] px-6 text-sm font-bold text-[var(--text-primary)]"
           >
             Isi Formulir Lainnya
           </button>

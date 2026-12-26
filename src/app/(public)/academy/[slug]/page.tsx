@@ -168,7 +168,7 @@ export default async function AcademyDetailPage({
         <ContextualLeadCta
           eyebrow={`ACADEMY #${academy.no} · ${academy.code}`}
           title={`Susun Program In-House ${academy.shortName} untuk Tim Anda`}
-          description={`Konsultasikan kebutuhan pelatihan lintas level di ${academy.nameId}. Tim RTI Institute menyiapkan silabus kustom, opsi trainer praktisi, dan estimasi paket multi-batch dalam < 24 jam kerja.`}
+          description={`Konsultasikan kebutuhan pelatihan lintas level di ${academy.nameId}. Tim RTI Institute menyiapkan silabus kustom, opsi trainer praktisi, dan estimasi paket multi-batch dengan target 3 hari kerja.`}
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai pelatihan pada ${academy.code} — ${academy.nameId}.`}
         />
