@@ -8,7 +8,7 @@ export type PriceVisibilityMode = "RANGE" | "GATED" | "REQUEST_ONLY" | "PUBLIC";
 export { isPublicHeaderHref, normalizeThemeColor } from "./site-settings-schema";
 
 export const PRICE_DISCLAIMER_TEXT =
-  "Nilai harga merupakan estimasi awal dan berlaku untuk wilayah Jakarta dan sekitarnya. Pelaksanaan di luar wilayah tersebut dikenakan penyesuaian harga terkait transportasi dan akomodasi. Harga dapat berubah pasca pembahasan detail scope pelatihan, opsi trainer, dan deliverables yang dibutuhkan. Belum termasuk PPN.";
+  "Harga ini merupakan estimasi awal untuk Jakarta dan sekitarnya, belum termasuk PPN. Pelaksanaan di luar wilayah tersebut dapat memerlukan biaya transportasi dan akomodasi. Biaya akhir akan disesuaikan dengan ruang lingkup pelatihan, pilihan trainer, dan hasil belajar yang disepakati.";
 
 export interface SiteSettings {
   brand: {
@@ -155,7 +155,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   pdp: {
     policyVersion: "2027.1",
     consentBannerTextId:
-      "Kami menghormati privasi data Anda sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Pilih preferensi cookie dan pemrosesan data Anda.",
+      "Kami menghormati privasi Anda sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Anda dapat memilih pengaturan cookie dan penggunaan data.",
     consentBannerTextEn:
       "We respect your data privacy in compliance with Indonesia Personal Data Protection Law (UU 27/2022). Manage your cookie and data processing preferences.",
     dataRetentionDays: 730,

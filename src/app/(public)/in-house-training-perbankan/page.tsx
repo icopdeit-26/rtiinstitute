@@ -43,23 +43,23 @@ export const metadata: Metadata = buildPageMetadata({
 const INHOUSE_STEPS = [
   {
     no: "01",
-    title: "Diagnosa Kebutuhan & Konteks Bank",
-    desc: "Memetakan target RBB, profil risiko, temuan audit, dan level jabatan peserta melalui TNA atau sesi briefing singkat bersama HRD & user division.",
+    title: "Memahami kebutuhan bank",
+    desc: "Kami membahas target RBB, profil risiko, temuan audit, dan jabatan peserta bersama HRD dan unit kerja melalui TNA atau diskusi singkat.",
   },
   {
     no: "02",
-    title: "Kustomisasi Silabus & Studi Kasus",
-    desc: "Menyesuaikan pokok bahasan, contoh kasus transaksi/produk, dan template kertas kerja agar relevan dengan SOP dan kebijakan internal bank.",
+    title: "Menyesuaikan silabus dan studi kasus",
+    desc: "Materi, contoh transaksi atau produk, dan kertas kerja disesuaikan dengan SOP serta kebijakan internal bank.",
   },
   {
     no: "03",
     title: "Eksekusi Praktis (On-Site / Online / Hybrid)",
-    desc: "Fasilitasi interaktif oleh trainer praktisi perbankan melalui simulasi, role-play, analisis kasus, dan penyusunan action plan 30–60–90 hari.",
+    desc: "Trainer praktisi memandu simulasi, role-play, pembahasan kasus, dan penyusunan rencana tindak lanjut 30–60–90 hari.",
   },
   {
     no: "04",
     title: "Evaluasi & Laporan Pertanggungjawaban HRD",
-    desc: "Pengukuran pre-test, post-test, evaluasi reaksi (Kirkpatrick Level 1–2), penerbitan sertifikat resmi, serta laporan hasil dan rekomendasi tindak lanjut.",
+    desc: "Kami mengukur hasil melalui pre-test, post-test, dan evaluasi peserta (Kirkpatrick Level 1–2). Sertifikat, laporan, dan rekomendasi tindak lanjut diberikan sesuai program.",
   },
 ];
 
@@ -75,9 +75,9 @@ const INHOUSE_FAQS: FaqSchemaItem[] = [
       "Ya. RTI Institute menyelenggarakan in-house training di seluruh kota di Indonesia maupun secara Live Online/Hybrid. Untuk on-site di luar Jabodetabek, penyesuaian biaya transportasi dan akomodasi fasilitator disampaikan secara transparan di awal penawaran.",
   },
   {
-    question: "Apakah materi bisa disesuaikan dengan SOP, temuan audit, atau produk internal bank kami?",
+    question: "Bisakah materi mengikuti SOP, temuan audit, atau produk bank kami?",
     answer:
-      "Ya. Kustomisasi materi dan studi kasus termasuk dalam cakupan standar in-house training kami, dengan tetap menjaga kerahasiaan data dan dokumen internal bank Anda.",
+      "Bisa. Penyesuaian materi dan studi kasus sudah termasuk dalam cakupan standar kelas in-house, dengan tetap menjaga kerahasiaan data dan dokumen internal Anda.",
   },
   {
     question: "Bagaimana jika bank membutuhkan pelaksanaan beberapa batch atau program sepanjang tahun?",
@@ -150,9 +150,7 @@ export default async function InHouseTrainingPage() {
               In-House Training Perbankan yang Disesuaikan dengan Profil Risiko &amp; Target Bank Anda
             </h1>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Tingkatkan kompetensi satu unit kerja sekaligus secara lebih hemat dan fokus. Materi,
-              studi kasus, serta template kertas kerja diselaraskan dengan produk, SOP, regulasi OJK/BI,
-              dan prioritas RBB institusi Anda—tersedia on-site di seluruh Indonesia, online, maupun hybrid.
+              Belajar bersama tim dalam satu kelas sesuai kebutuhan institusi Anda. Kami menyesuaikan materi, studi kasus, dan kertas kerja dengan produk, SOP, regulasi OJK/BI, serta prioritas RBB. Tersedia kelas tatap muka di seluruh Indonesia, online, atau hybrid.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -185,8 +183,7 @@ export default async function InHouseTrainingPage() {
                 Efisien Mulai 9 Peserta
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Kapasitas standar 25–30 peserta per kelas memberikan biaya per peserta jauh lebih rendah
-                dibanding mengirim tim ke kelas publik.
+                Kapasitas standar 25–30 peserta per kelas membantu menekan biaya per peserta dibanding kelas publik.
               </p>
             </div>
             <div className="rti-card p-5">
@@ -195,8 +192,7 @@ export default async function InHouseTrainingPage() {
                 Studi Kasus &amp; Kerahasiaan Terjaga
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Diskusi terbuka terkait tantangan kredit, temuan audit, atau kendala operasional khusus
-                internal bank dalam ruang kelas eksklusif.
+                Peserta dapat membahas tantangan kredit, temuan audit, atau kendala operasional internal bank dalam kelas khusus.
               </p>
             </div>
             <div className="rti-card p-5">
@@ -243,7 +239,7 @@ export default async function InHouseTrainingPage() {
             Simulasi Titik Impas: In-House Training vs Kelas Publik
           </h2>
           <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
-            Uji efisiensi anggaran pelatihan berdasarkan tier program dan jumlah peserta unit kerja Anda.
+            Bandingkan biaya berdasarkan tingkat program dan jumlah peserta tim Anda.
           </p>
           <div className="mt-4">
             <BreakevenCalculator
@@ -317,8 +313,8 @@ export default async function InHouseTrainingPage() {
 
         <ContextualLeadCta
           eyebrow="PROPOSAL IN-HOUSE TRAINING"
-          title="Diskusikan Kebutuhan In-House Training Unit Kerja Anda"
-          description="Sampaikan topik, estimasi jumlah peserta, dan target jadwal. Tim konsultan kami menyiapkan draft silabus 25 elemen dan simulasi biaya."
+          title="Mari diskusikan kebutuhan pelatihan tim Anda"
+          description="Ceritakan topik, perkiraan jumlah peserta, dan jadwal yang diinginkan. Kami akan membantu menyiapkan rancangan silabus 25 elemen dan estimasi biaya."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta proposal In-House Training Perbankan untuk tim kami.`}
           primaryHref="/tna?tab=rfq"

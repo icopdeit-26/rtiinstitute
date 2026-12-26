@@ -99,10 +99,7 @@ export default async function AboutPage() {
                 {settings.brand.name} — {settings.brand.positioning}
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {settings.brand.tagline} RTI Institute adalah unit pembelajaran dan pengembangan
-                kapabilitas dari Riset Teknologi Indonesia yang membantu perbankan merancang,
-                menjalankan, mengukur, dan menanamkan kompetensi guna mencapai target Rencana Bisnis
-                Bank (RBB).
+                {settings.brand.tagline} RTI Institute adalah unit pengembangan kompetensi Riset Teknologi Indonesia. Kami membantu bank merencanakan pelatihan, menjalankannya, dan mengukur hasil belajar sesuai target Rencana Bisnis Bank (RBB).
               </p>
 
               <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-6">
@@ -185,11 +182,10 @@ export default async function AboutPage() {
             STRATEGIC PARTNERSHIP MODEL
           </span>
           <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)]">
-            Dari Pelatihan Individual ke Kemitraan Kompetensi Berkelanjutan
+            Dari pelatihan individu hingga kemitraan jangka panjang
           </h2>
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-            Hubungan kerja sama tumbuh bertahap: dari peningkatan kompetensi individu menuju
-            kapabilitas unit kerja, perubahan proses, hingga ketahanan institusi.
+            Kami mendampingi pengembangan kemampuan individu dan tim, perbaikan proses kerja, hingga penguatan ketahanan institusi.
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -333,7 +329,7 @@ export default async function AboutPage() {
           <div className="mt-5 flex flex-col gap-3 rounded-xl bg-[#0B1F3A] p-4 text-white sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div className="min-w-0">
               <p className="text-sm font-bold">Butuh metode yang tepat untuk tim Anda?</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-200">Diskusikan format, durasi, dan target kompetensi bersama RTI Institute.</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-200">Mari pilih format, durasi, dan tujuan belajar sesuai kebutuhan tim Anda.</p>
             </div>
             <Link href="/request-tema" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#E2C78E] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#F0D9AA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Konsultasi Pelatihan <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />

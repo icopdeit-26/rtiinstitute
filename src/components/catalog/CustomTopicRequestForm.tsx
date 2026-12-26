@@ -126,7 +126,7 @@ export function CustomTopicRequestForm({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Gagal mengirim permintaan tema pelatihan.");
+        setError(data.error || "Permintaan tema belum terkirim. Silakan coba lagi.");
         return;
       }
       attempt.current = null;
@@ -140,7 +140,7 @@ export function CustomTopicRequestForm({
       });
       showToast(`Permintaan tema berhasil dicatat (${data.requestCode})`);
     } catch {
-      setError("Koneksi bermasalah. Silakan coba kembali beberapa saat lagi.");
+      setError("Koneksi terputus. Silakan coba lagi dalam beberapa saat.");
     } finally {
       setSubmitting(false);
     }

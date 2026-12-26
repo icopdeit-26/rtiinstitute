@@ -53,7 +53,7 @@ export default async function TnaRfqPage() {
     siteUrl,
     name: "Training Needs Analysis (TNA) & Request for Quotation (RFQ) Perbankan 2027",
     description:
-      "Layanan pemetaan kesenjangan kompetensi unit kerja dan penyusunan penawaran resmi pelatihan in-house perbankan.",
+      "Kenali kebutuhan kompetensi tim Anda dan ajukan penawaran resmi untuk pelatihan in-house.",
     path: "/tna",
     serviceType: "Training Needs Analysis & Corporate Proposal Advisory",
     providerName: settings.brand.name,
@@ -72,9 +72,7 @@ export default async function TnaRfqPage() {
             Training Needs Analysis (TNA) 2027 &amp; Request for Quotation (RFQ)
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Petakan kesenjangan kompetensi unit kerja berdasarkan sasaran RBB 2027 atau ajukan
-            permintaan penawaran resmi. Anda juga dapat mengunduh dokumen Microsoft Word resmi untuk
-            persetujuan berjenjang di Divisi SDM.
+            Petakan kebutuhan kompetensi tim berdasarkan target RBB 2027 atau ajukan penawaran resmi. Anda juga dapat mengunduh formulir Word untuk proses persetujuan di Divisi SDM.
           </p>
           <div className="mt-5 flex flex-wrap gap-6 text-xs font-semibold text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-1.5">
@@ -88,7 +86,7 @@ export default async function TnaRfqPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mb-5 rounded-lg border border-[var(--border-subtle)] p-4 text-sm text-[var(--text-secondary)]">Baru ingin berdiskusi? <Link className="font-semibold text-[var(--royal)] underline" href="/kontak#quick-inquiry">Gunakan formulir konsultasi singkat</Link> sebelum mengisi RFQ lengkap.</div>
+        <div className="mb-5 rounded-lg border border-[var(--border-subtle)] p-4 text-sm text-[var(--text-secondary)]">Baru ingin berdiskusi? <Link className="font-semibold text-[var(--royal)] underline" href="/kontak#quick-inquiry">Isi formulir konsultasi singkat</Link> sebelum mengisi RFQ lengkap.</div>
         <TnaRfqClient catalogOptions={catalogOptions} />
       </section>
     </div>

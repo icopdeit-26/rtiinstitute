@@ -197,7 +197,7 @@ export function TnaRfqClient({
         format: formatPreference,
       });
     } catch {
-      setError("Gagal terhubung ke server. Silakan coba lagi.");
+      setError("Koneksi terputus. Silakan coba lagi.");
     } finally {
       setSubmitting(false);
     }

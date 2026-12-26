@@ -57,16 +57,16 @@ export function HomeHero({ badge }: { badge?: string | null }) {
             Pelatihan Perbankan dan Pengembangan Kompetensi Profesional
           </h1>
           <p className="mt-3 font-editorial text-[clamp(2.1rem,1.35rem+3vw,3.9rem)] font-semibold leading-[1.08]">
-            <span className="block">Membangun Kompetensi.</span>{" "}
-            <span className="block">Memperkuat Institusi.</span>{" "}
-            <span className="block text-[#E2C78E]">Mendorong Transformasi.</span>
+            <span className="block">Belajar dengan Tujuan.</span>{" "}
+            <span className="block">Terapkan di Tempat Kerja.</span>{" "}
+            <span className="block text-[#E2C78E]">Tumbuh Bersama.</span>
           </p>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            RTI Institute membantu perbankan dan lembaga jasa keuangan mengembangkan kompetensi, memperkuat tata kelola, mengelola risiko, dan menghadapi transformasi digital melalui pelatihan serta pendampingan profesional.
+            Kami membantu bank dan lembaga jasa keuangan mengembangkan kemampuan tim. Melalui pelatihan dan pendampingan, kami mendukung kebutuhan bisnis, tata kelola, pengelolaan risiko, dan transformasi digital Anda.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <PillLink href="/kontak#quick-inquiry" tone="gold">Diskusikan Kebutuhan Anda</PillLink>
-            <PillLink href="/program" tone="outlineLight">Jelajahi Program Pelatihan</PillLink>
+            <PillLink href="/kontak#quick-inquiry" tone="gold">Diskusikan kebutuhan Anda</PillLink>
+            <PillLink href="/program" tone="outlineLight">Lihat program pelatihan</PillLink>
           </div>
           {badge && <p className="mt-7 text-sm text-slate-300">{badge}</p>}
         </div>
@@ -187,8 +187,8 @@ export function LearningJourneyFinder({
 }) {
   return (
     <section className={SECTION}>
-      <h2 className="fx-heading max-w-2xl">Temukan perjalanan belajar yang tepat</h2>
-      <p className={LEAD}>Pilih industri, kompetensi, tingkat pengalaman, atau metode belajar. Hasilnya langsung dari katalog program.</p>
+      <h2 className="fx-heading max-w-2xl">Temukan pelatihan yang sesuai</h2>
+      <p className={LEAD}>Pilih bidang, tingkat pengalaman, atau metode belajar yang Anda perlukan.</p>
 
       <form action="/program" method="get" role="search" aria-label="Pencari program" className="fx-panel mt-8 bg-[var(--surface-muted)] p-5 sm:p-8 lg:p-10">
         <div className="grid gap-4 sm:grid-cols-2 lg:mr-12 lg:grid-cols-4">
@@ -221,15 +221,15 @@ export function LearningJourneyFinder({
 /** Kebutuhan bisnis pelanggan, bukan nama produk internal. Setiap baris menuju satu halaman yang menjawabnya. */
 const BUSINESS_NEEDS = [
   { title: "Business & Banking Development", text: "Pertumbuhan dana, kredit, dan produktivitas cabang.", href: "/academy/banking-sales-business-growth" },
-  { title: "Leadership & Human Capital", text: "Pemimpin cabang dan talenta yang siap naik peran.", href: "/pelatihan/branch-manager-development-program" },
-  { title: "Risk Management", text: "Selera risiko, RCSA, KRI, dan stress test yang dipakai.", href: "/pelatihan/manajemen-risiko-bank" },
+  { title: "Leadership & Human Capital", text: "Pengembangan calon pemimpin dan pimpinan cabang.", href: "/pelatihan/branch-manager-development-program" },
+  { title: "Risk Management", text: "Penerapan selera risiko, RCSA, KRI, dan stress test.", href: "/pelatihan/manajemen-risiko-bank" },
   { title: "Governance & Compliance", text: "Tata kelola, kepatuhan, APU PPT, dan anti-fraud.", href: "/academy/governance-risk-compliance" },
   { title: "Internal Audit & Assurance", text: "Audit berbasis risiko dan temuan yang ditindaklanjuti.", href: "/pelatihan/audit-internal-bank" },
   { title: "Finance & Accounting", text: "Kontrol pelaporan keuangan yang terdokumentasi dan teruji.", href: "/pelatihan/icofr" },
   { title: "Digital Transformation & AI", text: "Produktivitas AI yang aman dan bisa diaudit.", href: "/pelatihan/ai-untuk-perbankan" },
-  { title: "Cybersecurity & Digital Trust", text: "Kesadaran pegawai sampai simulasi krisis direksi.", href: "/pelatihan/cybersecurity-perbankan" },
-  { title: "Operational Resilience", text: "BCM dan pemulihan yang diuji sebelum dibutuhkan.", href: "/pelatihan/iso-22301" },
-  { title: "Sustainability & Climate Risk", text: "Risiko iklim di dalam kebijakan dan limit bank.", href: "/pelatihan/climate-risk-management" },
+  { title: "Cybersecurity & Digital Trust", text: "Dari kesadaran keamanan siber hingga simulasi krisis bagi direksi.", href: "/pelatihan/cybersecurity-perbankan" },
+  { title: "Operational Resilience", text: "Kesinambungan bisnis dan latihan pemulihan operasional.", href: "/pelatihan/iso-22301" },
+  { title: "Sustainability & Climate Risk", text: "Memasukkan risiko iklim dalam kebijakan dan batas risiko bank.", href: "/pelatihan/climate-risk-management" },
 ];
 
 export function ExpertiseAreas({
@@ -243,7 +243,7 @@ export function ExpertiseAreas({
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <h2 className="fx-heading">Mulai dari kebutuhan institusi Anda</h2>
-            <p className={LEAD}>Pilih persoalan yang ingin diselesaikan. Setiap topik langsung menuju program yang relevan.</p>
+            <p className={LEAD}>Pilih topik yang paling dekat dengan kebutuhan tim Anda.</p>
             <div className="fx-hex relative mt-8 hidden w-64 lg:block">
               <Image src="/brand/cat-risk-grc.jpg" alt="" fill sizes="256px" className="object-cover" />
             </div>
@@ -366,10 +366,10 @@ const SOLUTIONS = [
   { title: "In-house training", text: "Kelas khusus institusi Anda dengan studi kasus yang relevan.", href: "/in-house-training-perbankan" },
   { title: "Kelas publik", text: "Jadwal terbuka dan tema bulanan sepanjang tahun.", href: "/kalender" },
   { title: "Consulting & advisory", text: "Pendampingan kebijakan, SOP, risiko, dan perbaikan proses.", href: "/layanan/consulting-advisory" },
-  { title: "Pendampingan regulasi", text: "Pemetaan kesenjangan dan rencana aksi atas ketentuan baru.", href: "/kontak?need=REGULATORY&topic=Pendampingan+implementasi+regulasi#quick-inquiry" },
+  { title: "Pendampingan regulasi", text: "Kenali kesenjangan kepatuhan dan susun langkah untuk memenuhi ketentuan baru.", href: "/kontak?need=REGULATORY&topic=Pendampingan+implementasi+regulasi#quick-inquiry" },
   { title: "Pengembangan kompetensi", text: "TNA, asesmen, dan rancangan corporate university.", href: "/solusi-hrd-bank" },
   { title: "Annual Learning Partnership", text: "Satu rencana belajar tahunan untuk seluruh unit.", href: "/layanan/annual-learning-partnership" },
-  { title: "Learning roadmap", text: "Susun jalur belajar per jabatan dengan HRD Planner.", href: "/hrd-planner" },
+  { title: "Learning roadmap", text: "Gunakan HRD Planner untuk menyusun rencana pelatihan sesuai jabatan.", href: "/hrd-planner" },
 ];
 
 export function CorporateSolutions() {
@@ -377,13 +377,13 @@ export function CorporateSolutions() {
     <section className="rti-hex-grid text-white">
       <div className={`${SECTION} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="lg:col-span-5">
-          <h2 className="fx-heading !text-white">Solusi korporat untuk seluruh siklus pengembangan SDM</h2>
+          <h2 className="fx-heading !text-white">Cara kami mendukung pengembangan SDM</h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">
-            Mulai dari pemetaan kebutuhan, pelaksanaan, hingga penerapan di unit kerja.
+            Kami membantu Anda mengenali kebutuhan, memilih pelatihan, dan menerapkan hasil belajar di unit kerja.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <PillLink href="/kontak#quick-inquiry" tone="gold">Diskusikan Kebutuhan Anda</PillLink>
-            <PillLink href="/tna?tab=rfq" tone="outlineLight">Minta Proposal</PillLink>
+            <PillLink href="/kontak#quick-inquiry" tone="gold">Diskusikan kebutuhan Anda</PillLink>
+            <PillLink href="/tna?tab=rfq" tone="outlineLight">Minta proposal</PillLink>
           </div>
         </div>
         <ul className="lg:col-span-7">
@@ -484,9 +484,9 @@ export function KnowledgeCenter({ articles }: { articles: InsightArticle[] }) {
 }
 
 const TRUST_LINKS = [
-  { title: "Standar trainer", text: "Kriteria kualifikasi praktisi dan proses kurasi.", href: "/trainer" },
-  { title: "Trust Center", text: "Informasi due diligence untuk HRD dan procurement.", href: "/trust-center" },
-  { title: "Profil dan legalitas", text: "Identitas penyelenggara dan kanal administrasi vendor.", href: "/tentang" },
+  { title: "Standar trainer", text: "Kualifikasi dan cara kami memilih trainer.", href: "/trainer" },
+  { title: "Trust Center", text: "Informasi untuk membantu HRD dan pengadaan menilai calon mitra.", href: "/trust-center" },
+  { title: "Profil dan legalitas", text: "Profil perusahaan dan kontak administrasi.", href: "/tentang" },
   { title: "Pelindungan data", text: "Kebijakan pemrosesan data sesuai UU No. 27 Tahun 2022.", href: "/privasi" },
 ];
 
@@ -494,7 +494,7 @@ export function TrustSection({ deliverables }: { deliverables: Array<{ id: strin
   return (
     <section className={`${SECTION} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
       <div className="lg:col-span-5">
-        <h2 className="fx-heading">Dapat diperiksa sebelum Anda memilih</h2>
+        <h2 className="fx-heading">Kenali kami sebelum bekerja sama</h2>
         <p className={LEAD}>Logo dan testimoni klien hanya kami tampilkan setelah ada persetujuan tertulis.</p>
         <ul className="mt-6">
           {TRUST_LINKS.map((item) => (
@@ -513,7 +513,7 @@ export function TrustSection({ deliverables }: { deliverables: Array<{ id: strin
         </div>
         {deliverables.length > 0 && (
           <>
-            <h3 className="mt-8 font-sans text-base font-bold text-[var(--text-primary)]">Contoh keluaran pelatihan</h3>
+            <h3 className="mt-8 font-sans text-base font-bold text-[var(--text-primary)]">Contoh hasil pelatihan</h3>
             <ul className="mt-3 grid gap-x-8 sm:grid-cols-3">
               {deliverables.map((item) => (
                 <li key={item.id} className="fx-row py-4">
@@ -552,12 +552,12 @@ export function AcquisitionCta({ whatsappUrl }: { whatsappUrl: string }) {
   return (
     <section className="rti-hex-grid text-white">
       <div className={`${CONTAINER} py-16 sm:py-24`}>
-        <h2 className="fx-heading max-w-3xl !text-white">Mari Rancang Roadmap Pengembangan Kompetensi Institusi Anda.</h2>
+        <h2 className="fx-heading max-w-3xl !text-white">Mari susun rencana pelatihan yang tepat untuk tim Anda.</h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200">
-          Sampaikan sasaran, jadwal, dan unit kerja yang terlibat. Tim RTI membantu menyusun langkah berikutnya.
+          Ceritakan kebutuhan, jadwal, dan siapa yang akan ikut. Tim kami akan membantu menentukan langkah berikutnya.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <PillLink href="#quick-inquiry" tone="gold">Diskusikan Kebutuhan Anda</PillLink>
+          <PillLink href="#quick-inquiry" tone="gold">Diskusikan kebutuhan Anda</PillLink>
           <PillLink href={whatsappUrl} tone="outlineLight" external>
             <MessageCircle className="h-4 w-4" aria-hidden="true" /> Hubungi via WhatsApp
           </PillLink>

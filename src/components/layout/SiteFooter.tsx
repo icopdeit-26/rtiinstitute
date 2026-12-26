@@ -67,8 +67,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             </Link>
 
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#4B5B73] dark:text-slate-300">
-              {settings.brand.positioning} ({settings.brand.legalName}). Academy spesialis dan program
-              berbasis regulasi OJK &amp; BI, serta Annual Learning Partnership untuk perbankan &amp; LJK Indonesia.
+              {settings.brand.positioning} ({settings.brand.legalName}). Kami menyediakan program pelatihan spesialis, materi berbasis regulasi OJK &amp; BI, serta kemitraan belajar tahunan bagi bank dan lembaga jasa keuangan di Indonesia.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2.5">
@@ -138,7 +137,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
           {/* Column 4: Kontak & Alamat Resmi (NAP Consistency for Local SEO) */}
           <div className="lg:col-span-3">
             <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-white">
-              Business &amp; Training Desk
+              Kontak dan konsultasi
             </h3>
             <address className="mt-3.5 not-italic">
               <ul className="space-y-2.5 text-[13px] text-[#334663] dark:text-slate-300">

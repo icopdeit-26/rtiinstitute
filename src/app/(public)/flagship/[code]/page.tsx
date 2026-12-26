@@ -160,10 +160,10 @@ export default async function FlagshipDetailPage({
       answer: `Opsi A adalah pelaksanaan 1 batch in-house (${flg.durationLabel}, 25–30 peserta) lengkap dengan workbook dan evaluasi Level 1–2. Opsi B menambahkan pendampingan implementasi (${flg.addonLabel}) agar materi diterapkan di unit kerja. Opsi C mencakup rollout ${flg.rolloutBatches} batch lintas cabang/divisi dengan potongan multi-batch otomatis.`,
     },
     {
-      question: "Apakah program Flagship ini bisa menggunakan Learning Credit Annual Learning Partnership?",
+      question: "Bisakah program ini menggunakan Learning Credit?",
       answer: extraMeta?.learningCredit
         ? `Ya. ${flg.code} setara dengan ${extraMeta.learningCredit} Learning Credit dalam skema Annual Learning Partnership RTI Institute.`
-        : "Ya. Seluruh program Flagship dapat dikonversi menggunakan Learning Credit pada kontrak Annual Learning Partnership sesuai tabel konversi resmi 2027.",
+        : "Bisa. Penggunaan Learning Credit untuk program unggulan mengikuti tabel konversi Annual Learning Partnership 2027.",
     },
     {
       question: `Siapa target peserta utama untuk ${flg.titleId}?`,
@@ -399,7 +399,7 @@ export default async function FlagshipDetailPage({
                 </span>
               </div>
               <p className="mt-4 flex-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Pelaksanaan penuh 1 batch in-house ({flg.durationLabel}, 25–30 peserta), kustomisasi studi kasus, workbook, dan laporan evaluasi Level 1–2.
+                Satu kelas in-house ({flg.durationLabel}, 25–30 peserta), dengan studi kasus yang disesuaikan, workbook, dan laporan evaluasi Level 1–2.
               </p>
               <div className="mt-6">
                 <ProgramDetailActions
@@ -470,7 +470,7 @@ export default async function FlagshipDetailPage({
                 </span>
               </div>
               <p className="mt-4 flex-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Rollout serentak untuk {flg.rolloutBatches} batch lintas cabang/divisi dengan potongan multi-batch otomatis sesuai Pricing Matrix.
+                Pelatihan untuk {flg.rolloutBatches} batch lintas cabang atau divisi, dengan potongan harga otomatis sesuai Pricing Matrix.
               </p>
               <div className="mt-6">
                 <ProgramDetailActions

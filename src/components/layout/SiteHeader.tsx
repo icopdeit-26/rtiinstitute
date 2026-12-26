@@ -393,7 +393,7 @@ export function SiteHeader({
                 aria-label="Cari program pelatihan"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari program training, regulasi OJK, sertifikasi, atau topik..."
+                placeholder="Cari pelatihan, regulasi OJK, atau sertifikasi..."
                 autoFocus
                 className="h-12 w-full rounded-full border border-slate-300 bg-slate-50 pl-10 pr-4 text-base text-[#0F2342] focus:border-[#D4A039] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#091527] dark:text-white"
               />
@@ -417,7 +417,7 @@ export function SiteHeader({
               aria-label="Cari program pelatihan"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari program training..."
+              placeholder="Cari pelatihan..."
               className="h-12 min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 text-base text-[#0F2342] dark:border-white/15 dark:bg-[#091527] dark:text-white"
             />
             <button

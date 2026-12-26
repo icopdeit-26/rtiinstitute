@@ -109,12 +109,12 @@ export default async function PathwayMatrixIndexPage() {
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
     { name: "Beranda", path: "/" },
-    { name: "Pathway & Matriks Kompetensi", path: "/pathway" },
+    { name: "Jalur belajar dan matriks kompetensi", path: "/pathway" },
   ]);
   const itemListJsonLd = buildItemListJsonLd({
     siteUrl,
     name: "15 Learning Pathway Spesialis Perbankan 2027",
-    description: "Jalur pengembangan kompetensi berjenjang dari level Basic hingga Executive.",
+    description: "Rencana belajar dari tingkat Basic hingga Executive.",
     path: "/pathway",
     items: pathways.map((pw) => ({
       name: pw.nameId,
@@ -204,7 +204,7 @@ export default async function PathwayMatrixIndexPage() {
               </h2>
             </div>
             <p className="text-xs text-[var(--text-secondary)]">
-              Klik jalur mana pun untuk melihat urutan program, level, dan estimasi investasi.
+              Pilih jalur belajar untuk melihat urutan program, tingkat, dan perkiraan biaya.
             </p>
           </div>
 
@@ -415,8 +415,8 @@ export default async function PathwayMatrixIndexPage() {
 
         <ContextualLeadCta
           eyebrow="PENYUSUNAN IDP & CORPORATE ACADEMY"
-          title="Butuh Pemetaan Kompetensi & Rancangan IDP Unit Kerja Anda?"
-          description="Tim konsultan RTI Institute membantu menyelaraskan matriks kompetensi, jalur karier spesialis, dan paket Annual Learning Partnership dengan target RBB bank Anda."
+          title="Perlu bantuan menyusun rencana pengembangan tim?"
+          description="Kami membantu menyusun matriks kompetensi dan jalur karier, serta memilih paket tahunan sesuai target RBB bank Anda."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai penyusunan Learning Pathway & Competency Matrix untuk institusi kami.`}
         />

@@ -228,25 +228,25 @@ export const RTI_FOUR_ROLES = [
     no: "01",
     title: "Learning Architect",
     description:
-      "Menerjemahkan RBB, KPI, dan hasil TNA menjadi kurikulum, pathway, dan kalender pembelajaran tahunan.",
+      "Menyusun kurikulum, jalur belajar, dan kalender pelatihan berdasarkan RBB, KPI, dan hasil TNA.",
   },
   {
     no: "02",
     title: "Capability Builder",
     description:
-      "Menyelenggarakan program berbasis praktik, studi kasus bank, dan deliverable yang langsung dipakai di unit kerja.",
+      "Menyelenggarakan pelatihan dengan latihan praktik, studi kasus bank, dan hasil belajar yang bisa diterapkan di unit kerja.",
   },
   {
     no: "03",
     title: "Implementation Partner",
     description:
-      "Mendampingi penerapan hasil pelatihan menjadi SOP, dashboard, kebijakan, dan perubahan proses nyata.",
+      "Mendampingi tim menerapkan hasil belajar ke dalam SOP, dashboard, kebijakan, dan proses kerja.",
   },
   {
     no: "04",
     title: "Strategic Advisor",
     description:
-      "Memberi masukan berkelanjutan atas isu regulasi, risiko, dan bisnis yang memengaruhi kebutuhan kompetensi.",
+      "Memberikan masukan terkait regulasi, risiko, dan kebutuhan bisnis yang memengaruhi kompetensi tim.",
   },
 ] as const;
 
@@ -254,7 +254,7 @@ export const PARTNERSHIP_STAGES = [
   {
     stage: "01",
     title: "Pelatihan Individual",
-    scope: "Kelas sesuai kebutuhan unit kerja; pay per class atau pay per participant.",
+    scope: "Kelas sesuai kebutuhan unit kerja, dengan biaya per kelas atau per peserta.",
     result: "Kompetensi individu",
   },
   {
@@ -266,7 +266,7 @@ export const PARTNERSHIP_STAGES = [
   {
     stage: "03",
     title: "Pendampingan Implementasi",
-    scope: "Coaching, action project, penyusunan SOP, dashboard, dan RCM pascapelatihan.",
+    scope: "Coaching, proyek penerapan, serta penyusunan SOP, dashboard, dan RCM setelah pelatihan.",
     result: "Perubahan proses & perilaku",
   },
   {
@@ -301,18 +301,18 @@ export const PARTNERSHIP_GOVERNANCE = [
 ] as const;
 
 export const CAPABILITY_MODEL_6_STEPS = [
-  { step: "01", title: "Diagnose", caption: "TNA, competency mapping, dan analisis gap terhadap RBB dan KPI." },
-  { step: "02", title: "Design", caption: "Kurikulum, studi kasus, dan deliverable yang dikustomisasi untuk setiap bank." },
-  { step: "03", title: "Deliver", caption: "Pembelajaran experiential: workshop, simulasi, role-play, dan masterclass." },
-  { step: "04", title: "Apply", caption: "Action plan, action learning project, dan penerapan langsung di unit kerja." },
-  { step: "05", title: "Reinforce", caption: "Coaching, microlearning, clinic, dan komunitas praktik pascapelatihan." },
-  { step: "06", title: "Measure", caption: "Evaluasi Kirkpatrick Level 1–4 dan learning analytics terukur." },
+  { step: "01", title: "Diagnose", caption: "Memetakan kebutuhan dan kesenjangan kompetensi berdasarkan RBB dan KPI." },
+  { step: "02", title: "Design", caption: "Menyesuaikan kurikulum, studi kasus, dan hasil belajar dengan kebutuhan bank." },
+  { step: "03", title: "Deliver", caption: "Belajar melalui workshop, simulasi, role-play, dan masterclass." },
+  { step: "04", title: "Apply", caption: "Menyusun rencana aksi dan menerapkan hasil belajar di unit kerja." },
+  { step: "05", title: "Reinforce", caption: "Memperkuat penerapan hasil belajar melalui coaching, microlearning, klinik, dan komunitas praktik." },
+  { step: "06", title: "Measure", caption: "Mengukur hasil belajar melalui evaluasi Kirkpatrick Level 1–4 dan analisis pembelajaran." },
 ] as const;
 
 export const DESIGN_PRINCIPLES_5 = [
   {
     title: "Business-first",
-    description: "Program dimulai dari masalah bisnis dan sasaran RBB, bukan sekadar judul materi.",
+    description: "Setiap program dimulai dari kebutuhan bisnis dan sasaran RBB.",
   },
   {
     title: "Regulation-aware",
@@ -367,21 +367,21 @@ export const WHY_RTI_12 = [
   { no: "01", title: "Banking industry-focused learning", desc: "Kurikulum dirancang khusus untuk perbankan, dengan konteks bank umum, BPD, syariah, dan digital." },
   { no: "02", title: "Regulatory-responsive curriculum", desc: "Materi dipetakan ke POJK, SEOJK, pedoman OJK/BI, dan standar terbaru 2026–2027." },
   { no: "03", title: "Practitioner-based learning", desc: "Difasilitasi praktisi yang memahami realitas bisnis, risiko, dan operasional bank." },
-  { no: "04", title: "Expert associate trainer network", desc: "Trainer dipilih per program melalui competency matching dan verifikasi sertifikasi." },
-  { no: "05", title: "Customized learning solutions", desc: "Studi kasus, data, dan deliverable disesuaikan dengan kebijakan internal bank." },
+  { no: "04", title: "Expert associate trainer network", desc: "Trainer dipilih berdasarkan kesesuaian keahlian dengan program dan verifikasi sertifikasi." },
+  { no: "05", title: "Customized learning solutions", desc: "Studi kasus, data, dan hasil belajar disesuaikan dengan kebijakan internal bank." },
   { no: "06", title: "Practical tools and deliverables", desc: "Workbook, template, model Excel, dan playbook yang dipakai setelah kelas." },
   { no: "07", title: "Business case-based methodology", desc: "Pembelajaran berangkat dari masalah bisnis nyata, bukan sekadar teori." },
   { no: "08", title: "Competency-based learning pathways", desc: "4 level kompetensi dan 15 pathway dari staf hingga eksekutif." },
-  { no: "09", title: "Flexible commercial arrangement", desc: "Pay per class, learning credit, multi-batch, hingga kemitraan tahunan." },
+  { no: "09", title: "Flexible commercial arrangement", desc: "Pilihan biaya per kelas, Learning Credit, beberapa batch, hingga kemitraan tahunan." },
   { no: "10", title: "Measurable learning outcomes", desc: "Evaluasi Kirkpatrick dengan target terukur dan laporan per program." },
   { no: "11", title: "Integrated training and consulting", desc: "Pelatihan dapat dilanjutkan dengan pendampingan implementasi dan advisory." },
   { no: "12", title: "Sustainable learning partnership", desc: "Hubungan jangka panjang yang tumbuh bersama prioritas strategis bank." },
 ] as const;
 
 export const REGISTRATION_PROCESS_6 = [
-  { step: "01", title: "Konsultasi kebutuhan", desc: "Diskusi awal dengan SDM/unit pengguna; pengisian TNA Form." },
+  { step: "01", title: "Konsultasi kebutuhan", desc: "Diskusi awal bersama SDM dan unit kerja, lalu pengisian formulir TNA." },
   { step: "02", title: "Usulan & penawaran", desc: "Rekomendasi program, metode, jadwal, dan penawaran harga (target 3 hari kerja)." },
-  { step: "03", title: "Kustomisasi", desc: "Penyesuaian kurikulum, studi kasus internal, dan profil trainer terverifikasi." },
+  { step: "03", title: "Kustomisasi", desc: "Penyesuaian kurikulum dan studi kasus, serta peninjauan profil trainer yang telah diverifikasi." },
   { step: "04", title: "Konfirmasi", desc: "Persetujuan proposal, penerbitan PO/SPK, dan rencana logistik." },
   { step: "05", title: "Pelaksanaan", desc: "Pre-test, kelas interaktif, monitoring keaktifan, dan post-test." },
   { step: "06", title: "Evaluasi & laporan", desc: "Laporan evaluasi pelaksanaan, rekomendasi, dan tindak lanjut 30–60–90 hari." },

@@ -19,7 +19,7 @@ const STEPS = [
   { title: "Draf", text: "Penulis menyusun draf dari sumber primer dan mencantumkan rujukannya." },
   { title: "Tinjauan ahli", text: "Praktisi pada bidangnya memeriksa ketepatan istilah, contoh, dan langkah kerja." },
   { title: "Tinjauan kepatuhan", text: "Dilakukan bila isi menafsirkan regulasi atau menyebut kewajiban lembaga." },
-  { title: "Tinjauan SEO dan bahasa", text: "Memastikan judul, ringkasan, dan tautan sesuai dengan isi, bukan sebaliknya." },
+  { title: "Tinjauan SEO dan bahasa", text: "Kami memastikan judul, ringkasan, dan tautan mencerminkan isi artikel." },
   { title: "Persetujuan dan publikasi", text: "Penanggung jawab konten menyetujui versi akhir beserta tanggal terbitnya." },
   { title: "Peninjauan berkala", text: "Artikel ditinjau ulang secara berkala, atau lebih cepat ketika ketentuan yang dirujuk berubah." },
 ];
@@ -27,7 +27,7 @@ const STEPS = [
 const PRINCIPLES = [
   { title: "Sumber resmi lebih dulu", text: "Untuk regulasi, kami merujuk naskah OJK, Bank Indonesia, LPS, dan pemerintah. Untuk standar, kami merujuk penerbitnya, misalnya ISO, COSO, IIA, ISACA, NIST, dan Basel Committee." },
   { title: "Fakta dipisahkan dari pandangan", text: "Contoh ilustratif ditandai sebagai contoh. Pendapat penulis tidak disajikan sebagai ketentuan regulator." },
-  { title: "Tanpa bukti yang dikarang", text: "Kami tidak menampilkan testimoni, statistik, sertifikasi, atau profil ahli yang tidak dapat diverifikasi. Logo dan nama klien hanya tampil dengan persetujuan tertulis." },
+  { title: "Informasi yang dapat diverifikasi", text: "Kami tidak menampilkan testimoni, statistik, sertifikasi, atau profil ahli yang tidak dapat diverifikasi. Logo dan nama klien hanya tampil dengan persetujuan tertulis." },
   { title: "Bukan nasihat hukum", text: "Isi situs membantu perencanaan dan pembelajaran. Keputusan kepatuhan tetap perlu merujuk naskah resmi terbaru." },
 ];
 
@@ -62,7 +62,7 @@ export default async function EditorialPolicyPage() {
           <Breadcrumbs items={[{ label: "Kebijakan Editorial" }]} />
           <h1 className="text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">Kebijakan editorial dan koreksi</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-            Halaman ini menjelaskan bagaimana {settings.brand.name} menyusun artikel dan halaman program, serta cara melaporkan isi yang keliru. Alur peninjauan di bawah berlaku untuk artikel yang terbit atau diperbarui setelah kebijakan ini. Isi yang terbit sebelumnya belum semuanya melewati seluruh tahap.
+            Bagaimana artikel dan halaman program {settings.brand.name} disusun? Di sini Anda dapat membaca proses peninjauan dan cara melaporkan kekeliruan. Proses ini berlaku untuk artikel yang terbit atau diperbarui setelah kebijakan ini. Konten lama belum semuanya melalui setiap tahap.
           </p>
         </div>
       </section>

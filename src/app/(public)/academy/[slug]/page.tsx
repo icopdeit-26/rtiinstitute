@@ -120,11 +120,11 @@ export default async function AcademyDetailPage({
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rti-card p-5">
-            <h2 className="font-sans text-sm font-bold text-[var(--royal)]">Mengapa Academy Ini Penting</h2>
+            <h2 className="font-sans text-sm font-bold text-[var(--royal)]">Mengapa bidang ini penting</h2>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">{academy.whyId}</p>
           </div>
           <div className="rti-card p-5">
-            <h2 className="font-sans text-sm font-bold text-[var(--teal)]">Sasaran &amp; KPI Utama</h2>
+            <h2 className="font-sans text-sm font-bold text-[var(--teal)]">Tujuan dan indikator utama</h2>
             <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
               {academy.kpi.map((k, i) => (
                 <li key={i}>• {k}</li>
@@ -132,7 +132,7 @@ export default async function AcademyDetailPage({
             </ul>
           </div>
           <div className="rti-card p-5">
-            <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">Standar Trainer &amp; Evaluasi</h2>
+            <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">Standar trainer dan evaluasi</h2>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
               {academy.trainerQual}
             </p>

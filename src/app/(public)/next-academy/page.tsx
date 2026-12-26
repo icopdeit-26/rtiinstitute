@@ -21,9 +21,9 @@ export const metadata: Metadata = buildPageMetadata({
 const container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 const registrationUrl = "https://cams.rtiinstitute.id/next-academy/register";
 const topics = [
-  { icon: ShieldCheck, title: "Fondasi keamanan siber", text: "Kenali konsep keamanan informasi, risiko digital, dan praktik perlindungan yang bertanggung jawab." },
-  { icon: Laptop, title: "Belajar dengan praktik", text: "Perkuat pemahaman teori melalui latihan dan simulasi dalam lingkungan belajar yang terkendali." },
-  { icon: GraduationCap, title: "Persiapan pengembangan karier", text: "Bangun dasar untuk melanjutkan pengembangan kompetensi keamanan siber." },
+  { icon: ShieldCheck, title: "Fondasi keamanan siber", text: "Pahami dasar keamanan informasi, risiko digital, dan cara melindungi data secara bertanggung jawab." },
+  { icon: Laptop, title: "Belajar dengan praktik", text: "Latih pemahaman Anda melalui praktik dan simulasi di lingkungan belajar yang aman dan terkendali." },
+  { icon: GraduationCap, title: "Persiapan pengembangan karier", text: "Siapkan dasar pengetahuan untuk belajar keamanan siber lebih lanjut." },
 ];
 
 const learningFacts = [
@@ -54,7 +54,7 @@ export default async function NextAcademyPage() {
               NeXT <span className="text-[#E2C78E]">Cybersecurity</span> Academy
             </h1>
             <h2 className="mt-5 text-xl font-semibold text-white sm:text-2xl">Basic 1 · Dasar Keamanan Siber</h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">Mulai perjalanan Anda di dunia keamanan siber. Dirancang untuk mahasiswa, fresh graduate, profesional, dan pemula yang ingin membangun kompetensi dasar.</p>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">Ingin mulai belajar keamanan siber? Program ini cocok untuk mahasiswa, lulusan baru, profesional, dan siapa saja yang ingin memahami dasarnya.</p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200">Kelas direncanakan mulai Februari 2027. Tanggal pasti, biaya, dan pelaksanaan final akan dikonfirmasi penyelenggara.</p>
             <p className="mt-5 flex items-center gap-2 text-sm font-bold text-[#E2C78E] sm:text-base"><CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" /> Pendaftaran dibuka sekarang · Kuota terbatas</p>
             <div className="mt-4 flex flex-wrap gap-3">
@@ -98,8 +98,8 @@ export default async function NextAcademyPage() {
       <section id="materi" aria-labelledby="next-learning-heading" className="scroll-mt-24 bg-[var(--paper)]">
         <div className={`${container} grid gap-8 py-12 sm:py-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16`}>
           <div>
-            <h2 id="next-learning-heading" className="fx-heading max-w-[18ch]">Apa yang akan Anda kembangkan?</h2>
-            <p className="mt-3 max-w-md leading-relaxed text-[var(--text-secondary)]">Gambaran fokus pembelajaran; rincian silabus akan diinformasikan saat pembukaan resmi.</p>
+            <h2 id="next-learning-heading" className="fx-heading max-w-[18ch]">Apa yang akan Anda pelajari?</h2>
+            <p className="mt-3 max-w-md leading-relaxed text-[var(--text-secondary)]">Berikut gambaran materinya. Silabus lengkap akan disampaikan saat pembukaan resmi.</p>
           </div>
           <div className="space-y-1">
             {topics.map(({ icon: Icon, title, text }) => (
@@ -121,7 +121,7 @@ export default async function NextAcademyPage() {
           <div className="relative grid items-center gap-6 p-6 sm:gap-10 sm:p-10 lg:grid-cols-[1fr_auto] lg:p-14">
             <div>
               <h2 id="next-register-heading" className="font-editorial text-3xl font-semibold leading-tight text-white sm:text-4xl">Pendaftaran awal peserta</h2>
-              <p className="mt-4 max-w-2xl leading-relaxed text-slate-200">Pendaftaran dibuka sekarang untuk rencana kelas Februari 2027 dengan kuota terbatas. Isi formulir resmi CAMSRTI; tim kami akan mengonfirmasi ketentuan angkatan perdana. Pendaftaran awal tidak memerlukan pembayaran dan belum menjamin kursi.</p>
+              <p className="mt-4 max-w-2xl leading-relaxed text-slate-200">Pendaftaran awal untuk rencana kelas Februari 2027 sudah dibuka dengan kuota terbatas. Isi formulir resmi CAMSRTI, lalu tim kami akan menghubungi Anda untuk mengonfirmasi ketentuan angkatan perdana. Belum ada biaya pendaftaran awal dan pengisian formulir belum menjamin kursi.</p>
               <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-slate-200"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#E2C78E]" aria-hidden="true" /> Formulir untuk calon peserta berusia 18 tahun ke atas. Data Anda diisi langsung di CAMSRTI, bukan melalui halaman promosi ini.</p>
             </div>
             <div className="flex min-w-0 flex-col items-start gap-3">

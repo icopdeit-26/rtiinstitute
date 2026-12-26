@@ -60,7 +60,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "TNA perbankan yang efektif tidak berhenti pada pengumpulan daftar judul kelas dari unit kerja. Artikel ini memaparkan kerangka 4 tahap menyelaraskan TNA dengan Rencana Bisnis Bank (RBB), profil risiko, dan matriks kompetensi 4 jenjang.",
+      "Training Needs Analysis (TNA) membantu bank memilih pelatihan yang benar-benar dibutuhkan. Artikel ini membahas empat tahap menyusun TNA berdasarkan Rencana Bisnis Bank (RBB), profil risiko, dan matriks kompetensi empat jenjang.",
     keyTakeaways: [
       "Mulai TNA dari sasaran RBB, KPI direktorat, perubahan regulasi OJK/BI, dan temuan audit internal.",
       "Bedakan masalah kompetensi (dapat dijawab training) dengan masalah sistem/SOP atau insentif.",
@@ -69,16 +69,16 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     ],
     sections: [
       {
-        heading: "1. Mengapa TNA Berbasis Daftar Keinginan Sering Tidak Berdampak",
+        heading: "1. Mengapa TNA perlu dikaitkan dengan sasaran bisnis",
         paragraphs: [
-          "Banyak unit L&D bank menerima usulan pelatihan yang bersifat reaktif di awal tahun tanpa keterkaitan yang jelas terhadap target pertumbuhan kredit, CASA, kualitas aset (NPL), atau agenda kepatuhan OJK.",
-          "Dengan memulai analisis dari dokumen RBB, laporan profil risiko, serta catatan pemeriksaan internal maupun eksternal, HRD dapat membangun argumen anggaran yang objektif di hadapan Direksi dan Komite SDM.",
+          "Usulan pelatihan dari unit kerja sering muncul di awal tahun. Agar lebih tepat sasaran, kaitkan usulan tersebut dengan pertumbuhan kredit, dana murah (CASA), kualitas aset (NPL), dan agenda kepatuhan OJK.",
+          "Gunakan RBB, laporan profil risiko, dan hasil pemeriksaan sebagai titik awal. Dengan data tersebut, HRD dapat menjelaskan kebutuhan anggaran kepada direksi dan Komite SDM secara lebih objektif.",
         ],
       },
       {
         heading: "2. Empat Sumber Data Wajib dalam TNA Perbankan",
         paragraphs: [
-          "Agar pemetaan kebutuhan bersifat menyeluruh, gabungkan data strategis dan operasional dari empat sumber utama:",
+          "Untuk memetakan kebutuhan secara menyeluruh, gunakan empat sumber data berikut:",
         ],
         bullets: [
           "Target RBB & KPI Direktorat: pertumbuhan dana murah (CASA), ekspansi kredit produktif, efisiensi BOPO, dan transformasi digital.",
@@ -124,7 +124,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Menyusun kalender pelatihan tahunan bank memerlukan sinkronisasi antara momentum bisnis, siklus pelaporan semester, kesiapan audit, serta periode penyusunan RBB tahun berikutnya.",
+      "Kalender pelatihan perlu mengikuti agenda kerja bank. Pelajari cara menyesuaikan jadwal belajar dengan siklus bisnis, pelaporan semester, audit, dan penyusunan RBB tahun berikutnya.",
     keyTakeaways: [
       "Q1 difokuskan pada kick-off bisnis, penguatan fondasi sales/kredit, dan penyelarasan kepatuhan awal tahun.",
       "Q2–Q3 menjadi jendela utama workshop teknis mendalam (GRC, Audit, IT/Cyber, Treasury, ESG).",
@@ -178,7 +178,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Proses seleksi vendor training di perbankan menuntut keseimbangan antara kualitas substansi perbankan, kepatuhan tata kelola pengadaan, serta efisiensi anggaran tahunan.",
+      "Memilih mitra pelatihan bank perlu mempertimbangkan kualitas materi, tata kelola pengadaan, dan anggaran. Artikel ini membantu HRD serta tim pengadaan menilai pilihan yang tersedia.",
     keyTakeaways: [
       "Evaluasi kedalaman silabus sebelum melihat harga: pastikan mencakup relevansi regulasi, studi kasus, dan deliverables.",
       "Verifikasi pengalaman praktisi trainer di industri jasa keuangan, bukan sekadar motivator umum.",
@@ -230,7 +230,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Evaluasi pelatihan perbankan perlu melampaui kuesioner kepuasan di akhir sesi. Pelajari bagaimana menerapkan instrumen Level 1 sampai Level 4 secara realistis tanpa klaim berlebihan.",
+      "Kepuasan peserta adalah salah satu bagian dari evaluasi pelatihan. Kenali cara menerapkan Kirkpatrick Level 1–4 untuk menilai reaksi, pembelajaran, penerapan, dan hasil secara realistis.",
     keyTakeaways: [
       "Level 1 (Reaction) & Level 2 (Learning) wajib diterapkan di setiap kelas melalui survei & pre/post-test.",
       "Level 3 (Behavior) diukur 30–60 hari pasca kelas melalui review action plan bersama atasan langsung.",
@@ -277,7 +277,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Keterbatasan anggaran L&D bukan halangan untuk mencapai target jam belajar bank. Dengan perhitungan breakeven dan konsolidasi kontrak tahunan, efisiensi 6–21% dapat dicapai secara transparan.",
+      "Bagaimana merencanakan pelatihan dengan anggaran yang tersedia? Bandingkan biaya kelas publik, in-house, dan paket tahunan dengan menghitung titik impas. Estimasi penghematan paket tahunan berkisar 6–21%, sesuai paket.",
     keyTakeaways: [
       "Bandingkan biaya per peserta: In-House umumnya lebih hemat mulai 9 peserta untuk topik yang sama.",
       "Gabungkan kelas lintas cabang ke skema Multi-Batch (3–5 batch hemat 5%, 6–11 batch hemat 8%).",
@@ -323,7 +323,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Kualitas portofolio kredit sangat ditentukan oleh ketajaman analisis di tahap inisiasi, objektifitas penilaian agunan, serta kecepatan deteksi dini penurunan kinerja debitur.",
+      "Analisis kredit yang baik mencakup penilaian sejak pengajuan, penilaian agunan secara objektif, dan deteksi dini penurunan kinerja debitur. Ketiga kemampuan ini mendukung kualitas portofolio kredit bank.",
     keyTakeaways: [
       "Analis kredit modern wajib menguasai cash-flow based lending (DSCR, sensitivitas arus kas), bukan sekadar rasio historis.",
       "Penilaian agunan memerlukan verifikasi yuridis, kondisi fisik, marketability, dan haircut likuidasi.",
@@ -370,7 +370,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Manajemen risiko perbankan tidak hanya menjadi tanggung jawab Risk Management Unit, melainkan lini pertama (business & operations) hingga Direksi. Kurikulum harus dibedakan per peran dan jenjang.",
+      "Manajemen risiko melibatkan unit risiko, lini pertama (bisnis dan operasional), hingga direksi. Karena tanggung jawabnya berbeda, kebutuhan pelatihan setiap peran dan jenjang juga berbeda.",
     keyTakeaways: [
       "Lini pertama membutuhkan pemahaman praktis identifikasi risiko operasional, RCSA, dan pelaporan LED.",
       "Lini kedua memerlukan penguasaan KRI, stress testing, ICAAP/ILAAP, dan pemantauan Risk Appetite Statement.",
@@ -417,7 +417,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Fungsi SKAI dituntut bergerak dari pemeriksaan kepatuhan prosedural menuju assurance berbasis risiko yang proaktif, mencakup keandalan pelaporan keuangan (ICOFR) dan kontrol sistem teknologi.",
+      "Audit internal tidak hanya menilai kepatuhan prosedur. Pelajari bagaimana SKAI mengembangkan audit berbasis risiko, termasuk pengendalian pelaporan keuangan (ICoFR) dan sistem teknologi.",
     keyTakeaways: [
       "RBIA memprioritaskan sumber daya audit pada area dengan risiko inheren dan residual tertinggi.",
       "Pengujian ICOFR menuntut ketepatan Risk Control Matrix (RCM), Test of Design (ToD), dan Test of Operating Effectiveness (ToE).",
@@ -464,7 +464,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Risiko kejahatan keuangan digital, skema fraud internal/eksternal, dan pelindungan data nasabah menuntut peningkatan kewaspadaan dari frontline cabang hingga unit kepatuhan pusat.",
+      "Kejahatan keuangan digital, fraud internal maupun eksternal, serta pelindungan data nasabah perlu dipahami seluruh tim. Artikel ini membahas kebutuhan kompetensi dari petugas cabang hingga fungsi kepatuhan pusat.",
     keyTakeaways: [
       "Program APU PPT perlu menyertakan studi kasus tipologi pencucian uang digital & CDD/EDD praktis.",
       "Pencegahan fraud menggabungkan penguatan kontrol 4 pilar anti-fraud dan simulasi red-flag detection.",
@@ -512,7 +512,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Sebagian besar insiden keamanan siber berawal dari faktor manusia. Mengombinasikan pelatihan cyber awareness seluruh pegawai dengan latihan tabletop BCM memperkuat ketahanan operasional bank.",
+      "Perilaku pegawai berperan penting dalam keamanan siber. Pelatihan kesadaran keamanan dan latihan tabletop BCM dapat membantu bank meningkatkan kesiapan menghadapi gangguan operasional.",
     keyTakeaways: [
       "Seluruh pegawai bank memerlukan pelatihan cyber hygiene, anti-phishing, dan keamanan kerja hibrida.",
       "Tim TI & keamanan memerlukan pendalaman SOC awareness, kerangka VAPT, dan respons insiden.",
@@ -558,7 +558,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Integrasi risiko iklim dan prinsip ESG ke dalam keputusan kredit, manajemen risiko, serta pelaporan keberlanjutan menjadi agenda strategis perbankan Indonesia menjelang 2027.",
+      "Risiko iklim dan prinsip ESG semakin relevan bagi keputusan kredit, manajemen risiko, dan pelaporan keberlanjutan. Artikel ini membahas kompetensi yang perlu dikembangkan bank menjelang 2027.",
     keyTakeaways: [
       "Risiko fisik dan risiko transisi iklim memengaruhi kualitas portofolio kredit sektor-sektor strategis.",
       "Tim risiko & bisnis perlu memahami kerangka CRMS, klasifikasi aktivitas berkelanjutan, dan pelaporan keberlanjutan.",
@@ -599,7 +599,7 @@ export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
     reviewer: "Tim Kurikulum RTI Institute",
     status: "PUBLISHED",
     summary:
-      "Pertumbuhan dana murah (CASA), kualitas layanan nasabah, dan pengelolaan likuiditas/margin (ALCO) saling terhubung erat dalam menentukan kinerja keuangan bank.",
+      "Pertumbuhan dana murah (CASA), kualitas layanan nasabah, dan pengelolaan likuiditas serta margin (ALCO) saling berkaitan. Kenali kemampuan yang membantu tim cabang, layanan, dan treasury bekerja lebih selaras.",
     keyTakeaways: [
       "Branch Manager berperan ganda sebagai motor bisnis (funding/lending), pengendali kontrol cabang, dan coach tim.",
       "Service excellence dan penanganan keluhan yang sigap membangun customer trust serta loyalitas dana murah.",

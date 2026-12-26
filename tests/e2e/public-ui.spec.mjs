@@ -128,12 +128,12 @@ test("tautan internal beranda, header, dan footer tidak rusak", async ({ page, r
 test("beranda memuat 12 seksi inti dan CTA yang benar @cross", async ({ page }, info) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pelatihan Perbankan dan Pengembangan Kompetensi Profesional");
-  await expect(page.getByText(/Membangun Kompetensi\.\s*Memperkuat Institusi\.\s*Mendorong Transformasi\./)).toBeVisible();
+  await expect(page.getByText(/Belajar dengan Tujuan\.\s*Terapkan di Tempat Kerja\.\s*Tumbuh Bersama\./)).toBeVisible();
   for (const name of [
-    "Temukan perjalanan belajar yang tepat", "Mulai dari kebutuhan institusi Anda", "Program unggulan",
+    "Temukan pelatihan yang sesuai", "Mulai dari kebutuhan institusi Anda", "Program unggulan",
     /^(Pelatihan mendatang|Rencana pelatihan 2027)$/, "Diskusikan kebutuhan Anda",
-    "Solusi korporat untuk seluruh siklus pengembangan SDM", "Insight dan pembaruan regulasi",
-    "Dapat diperiksa sebelum Anda memilih", "Pertanyaan umum", /Mari Rancang Roadmap/,
+    "Cara kami mendukung pengembangan SDM", "Insight dan pembaruan regulasi",
+    "Kenali kami sebelum bekerja sama", "Pertanyaan umum", /Mari susun rencana pelatihan/,
   ]) await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   await expect(page.getByRole("region", { name: "Cakupan katalog" })).toBeVisible();
   await dismissConsent(page);

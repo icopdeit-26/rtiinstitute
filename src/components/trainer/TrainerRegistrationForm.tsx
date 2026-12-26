@@ -70,7 +70,7 @@ export function TrainerRegistrationForm({ academies, brandName }: { academies: A
       setRegistrationNumber(result.registrationNumber);
       window.scrollTo({ top: 0 });
     } catch {
-      setError("Koneksi bermasalah. Data belum terkirim, silakan coba lagi.");
+      setError("Koneksi terputus. Data Anda belum terkirim, silakan coba lagi.");
     } finally {
       setBusy(false);
     }
@@ -80,7 +80,7 @@ export function TrainerRegistrationForm({ academies, brandName }: { academies: A
     return (
       <div role="status" className="rti-card p-6 sm:p-8">
         <CheckCircle2 className="h-8 w-8 text-[#0F766E]" aria-hidden="true" />
-        <h2 className="mt-3 text-2xl font-bold text-[var(--text-primary)]">Pendaftaran Anda sudah diterima</h2>
+        <h2 className="mt-3 text-2xl font-bold text-[var(--text-primary)]">Terima kasih, pendaftaran Anda sudah diterima</h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
           Nomor pendaftaran: <strong className="font-mono text-[var(--text-primary)]">{registrationNumber}</strong>. Simpan nomor ini untuk menanyakan status, memperbaiki data, atau menarik persetujuan. Tim {brandName} menghubungi Anda lewat email atau WhatsApp yang Anda isi.
         </p>

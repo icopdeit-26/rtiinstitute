@@ -681,12 +681,12 @@ export function ProgramExplorerClient({
                 <p className="mx-auto mt-2 max-w-md break-words text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {requestedTopic
                     ? (isEn ? <>No programs match &ldquo;{requestedTopic}&rdquo; with your current filters.</> : <>Belum ada program yang sesuai dengan &ldquo;{requestedTopic}&rdquo; pada filter saat ini.</>)
-                    : (isEn ? "No programs match your current filters." : "Tidak ada program yang sesuai dengan filter saat ini.")}
+                    : (isEn ? "No programs match your current filters." : "Belum ada program yang sesuai. Coba ubah pilihan pencarian Anda.")}
                 </p>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {isEn
                     ? "RTI Institute can design a custom syllabus, recommend trainers, and prepare an initial proposal for your institution."
-                    : "RTI Institute siap merancang silabus, merekomendasikan trainer, dan menyiapkan penawaran awal sesuai kebutuhan institusi Anda."}
+                    : "Ceritakan kebutuhan tim Anda. Kami dapat membantu menyusun silabus, memilih trainer, dan menyiapkan penawaran awal."}
                 </p>
                 <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
                   <Link
@@ -786,7 +786,7 @@ export function ProgramExplorerClient({
               </button>
             </div>
             {savedPrograms.length === 0 ? (
-              <p className="mt-4 text-sm text-[var(--text-secondary)]">Gunakan tombol Simpan pada kartu program untuk menambahkannya di sini.</p>
+              <p className="mt-4 text-sm text-[var(--text-secondary)]">Pilih Simpan pada program yang Anda minati. Program tersebut akan muncul di sini.</p>
             ) : (
               <ul className="mt-3 divide-y divide-[var(--border-subtle)]">
                 {savedPrograms.map((program) => (

@@ -149,14 +149,14 @@ export async function StrategicLandingPage({ section, slug }: { section: Strateg
       {programs.length > 0 && (
         <section className={SECTION}>
           <h2 className="fx-heading">Program dalam katalog</h2>
-          <p className={`mt-3 max-w-2xl ${BODY}`}>Setiap program dapat dijalankan sendiri atau digabung menjadi satu jalur belajar.</p>
+          <p className={`mt-3 max-w-2xl ${BODY}`}>Anda dapat memilih satu program atau menggabungkannya dalam satu rencana pelatihan.</p>
           <ul className="mt-6">
             {programs.map((program) => (
               <li key={program.code} className="fx-row">
                 <Link href={`/program/${program.slug}`} className="group grid gap-x-8 gap-y-1.5 py-5 md:grid-cols-[1.3fr_1fr_auto] md:items-baseline">
                   <span className="text-lg font-bold leading-snug text-[var(--text-primary)] group-hover:underline">{program.titleId}</span>
                   <span className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {program.deliverables[0] ? `Keluaran: ${program.deliverables[0]}` : `Peserta: ${program.target}`}
+                    {program.deliverables[0] ? `Hasil belajar: ${program.deliverables[0]}` : `Peserta: ${program.target}`}
                   </span>
                   <span className="text-sm font-semibold text-[var(--gold-ink)] md:text-right">
                     {Number(program.days).toLocaleString("id-ID")} hari, {LEVEL_LABELS[program.level] ?? program.level}
@@ -170,7 +170,7 @@ export async function StrategicLandingPage({ section, slug }: { section: Strateg
               <h3 className="max-w-2xl font-editorial text-2xl font-semibold leading-tight text-[var(--text-primary)]">{flagship.titleId}</h3>
               <p className={`mt-2 max-w-2xl ${BODY}`}>{flagship.taglineId}. {flagship.durationLabel}, {flagship.format.toLowerCase()}.</p>
               <Link href={`/flagship/${flagship.slug}`} className={`mt-4 inline-flex min-h-11 items-center gap-2 ${TEXT_LINK}`}>
-                Lihat program flagship <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Lihat program unggulan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           )}
@@ -194,7 +194,7 @@ export async function StrategicLandingPage({ section, slug }: { section: Strateg
       <section className="bg-[var(--paper)]">
         <div className={`${SECTION} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div>
-            <h2 className="fx-heading">{page.references.some(({ url }) => url?.startsWith("/")) && section === "layanan" ? "Bahan sebelum berdiskusi" : "Rujukan yang dipakai"}</h2>
+            <h2 className="fx-heading">{page.references.some(({ url }) => url?.startsWith("/")) && section === "layanan" ? "Informasi sebelum konsultasi" : "Regulasi dan standar rujukan"}</h2>
             <ul className="mt-5">
               {page.references.map((reference) => (
                 <li key={reference.name} className="fx-row py-4">

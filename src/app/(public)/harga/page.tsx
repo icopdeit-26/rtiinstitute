@@ -36,19 +36,19 @@ import {
 
 const PRICING_FAQS: FaqSchemaItem[] = [
   {
-    question: "Berapa kapasitas peserta standar untuk pelatihan In-House di RTI Institute?",
+    question: "Berapa jumlah peserta dalam satu kelas in-house?",
     answer:
-      "Kapasitas standar setiap kelas In-House adalah 25–30 peserta per batch. Apabila jumlah peserta melebihi 30 orang, peserta tambahan dikenakan biaya 60% dari tarif kelas publik per peserta.",
+      "Satu kelas in-house berisi 25–30 peserta. Jika lebih dari 30 orang, biaya tiap peserta tambahan sebesar 60% dari tarif kelas publik.",
   },
   {
     question: "Kapan pelatihan In-House lebih hemat dibanding mengirim pegawai ke Kelas Publik?",
     answer:
-      "Secara umum, In-House Training lebih efisien secara biaya ketika institusi mengirimkan 9 peserta atau lebih untuk topik yang sama. Anda dapat mensimulasikan titik impas (breakeven) langsung pada kalkulator di halaman ini.",
+      "Kelas in-house umumnya lebih hemat jika ada sembilan peserta atau lebih untuk topik yang sama. Gunakan kalkulator di halaman ini untuk membandingkan biaya.",
   },
   {
-    question: "Bagaimana potongan multi-batch dan efisiensi Annual Learning Partnership bekerja?",
+    question: "Bagaimana potongan harga untuk beberapa kelas atau paket tahunan?",
     answer:
-      "Pemesanan 3–5 batch mendapatkan diskon multi-batch 5%, dan 6–11 batch mendapatkan diskon 8%. Untuk kebutuhan 12 kelas atau lebih per tahun, paket Annual Learning Partnership (12–60+ Learning Credits) memberikan efisiensi anggaran 6–21% dengan satu perjanjian induk.",
+      "Pemesanan 3–5 batch mendapat potongan 5%, sedangkan 6–11 batch mendapat potongan 8%. Bagi institusi dengan 12 kelas atau lebih per tahun, paket Annual Learning Partnership (12–60+ Learning Credits) menawarkan estimasi penghematan 6–21% dalam satu kontrak.",
   },
   {
     question: "Apakah estimasi tarif sudah termasuk PPN dan pelaksanaan di luar Jakarta?",
@@ -99,7 +99,7 @@ export default async function PricingPage() {
   ]);
   const serviceJsonLd = buildServiceJsonLd({
     siteUrl,
-    name: "Skema Investasi Pelatihan Perbankan & Annual Learning Partnership 2027",
+    name: "Biaya Pelatihan dan Paket Tahunan 2027",
     description:
       "Layanan In-House Training, Kelas Publik, Online/Hybrid, 5 paket Annual Learning Partnership (efisiensi 6–21%), dan 9 bundel Training + Consulting.",
     path: "/harga",
@@ -139,7 +139,7 @@ export default async function PricingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: isEn ? "Pricing & Partnerships" : "Harga & Paket" }]} />
           <span className="inline-flex items-center rounded-full bg-[var(--teal)]/12 px-3 py-1 text-xs font-bold text-[var(--teal)]">
-            {isEn ? "Institutional Investment & Partnership Schemes" : "Skema Investasi Institusi & Kemitraan"}
+            {isEn ? "Institutional Investment & Partnership Schemes" : "Pilihan biaya dan paket pelatihan"}
           </span>
           <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
             {isEn ? "2027 Investment Schemes & Annual Partnerships" : "Skema Investasi & Kemitraan Tahunan 2027"}
@@ -151,8 +151,8 @@ export default async function PricingPage() {
                   <>
                     Bandingkan tier program, titik impas in-house vs publik, dan efisiensi 6–21% paket Annual Learning Partnership.{" "}
                     {settings.pricing.visibilityMode === "RANGE"
-                      ? "Seluruh harga ditampilkan dalam bentuk kisaran estimasi awal; nilai final disampaikan melalui penawaran resmi."
-                      : "Estimasi nominal rate card tersedia khusus bagi institusi yang telah mengisi profil singkat atau melalui penawaran resmi."}
+                      ? "Harga di halaman ini merupakan kisaran awal. Biaya akhir akan kami sampaikan melalui penawaran resmi."
+                      : "Anda dapat melihat estimasi biaya dengan mengisi profil institusi atau meminta penawaran resmi."}
                   </>
                 )}
           </p>

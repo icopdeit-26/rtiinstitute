@@ -19,8 +19,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 const STEPS = [
   { title: "Kirim profil", text: "Isi keahlian, pengalaman, dan kontak. CV dapat dilampirkan." },
-  { title: "Seleksi", text: "Tim mencocokkan bidang Anda dengan kebutuhan program dan memeriksa bukti sertifikasi." },
-  { title: "Terdaftar", text: "Anda dihubungi saat ada penugasan yang sesuai. Jadwal dan honor disepakati per penugasan." },
+  { title: "Seleksi", text: "Kami mencocokkan keahlian Anda dengan kebutuhan program dan meninjau bukti sertifikasi." },
+  { title: "Terdaftar", text: "Kami akan menghubungi Anda jika ada penugasan yang sesuai. Jadwal dan honor disepakati untuk setiap penugasan." },
 ];
 
 export default async function TrainerRegistrationPage() {

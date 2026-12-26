@@ -185,7 +185,7 @@ export function HrdTrainingPlannerClient({
   const goToStep3 = () => {
     setError(null);
     if (selectedCodes.length === 0 && customTopicTitle.trim().length < 3) {
-      setError("Pilih minimal 1 program rekomendasi atau tulis topik khusus terlebih dahulu.");
+      setError("Pilih setidaknya satu program atau tulis topik yang Anda perlukan.");
       return;
     }
     dispatchAnalyticsEvent("planner_completed", { program_count: selectedPrograms.length });
@@ -198,7 +198,7 @@ export function HrdTrainingPlannerClient({
     setError(null);
 
     if (!organization.trim() || !picName.trim() || !picTitle.trim() || !email.trim() || !whatsapp.trim()) {
-      setError("Mohon lengkapi nama institusi, nama PIC, jabatan, email perusahaan, dan nomor WhatsApp.");
+      setError("Lengkapi nama institusi, penanggung jawab, jabatan, email perusahaan, dan nomor WhatsApp.");
       return;
     }
     if (!pdpConsent) {
@@ -279,7 +279,7 @@ export function HrdTrainingPlannerClient({
       });
       const data = await response.json();
       if (!response.ok) {
-        setError(data?.error || "Pengajuan gagal diproses. Mohon periksa isian Anda.");
+        setError(data?.error || "Permintaan belum berhasil dikirim. Silakan periksa isian Anda.");
         return;
       }
 
@@ -309,7 +309,7 @@ export function HrdTrainingPlannerClient({
         );
       }
     } catch {
-      setError("Terjadi gangguan koneksi saat mengirim permintaan. Silakan coba kembali.");
+      setError("Koneksi terputus saat mengirim permintaan. Silakan coba lagi.");
     } finally {
       setSubmitting(false);
     }
@@ -391,7 +391,7 @@ export function HrdTrainingPlannerClient({
         <ol className="grid gap-3 sm:grid-cols-3">
           {[
             { id: 1 as const, label: "1. Profil Kebutuhan & Sasaran", sub: "Kategori, peserta, metode & tujuan" },
-            { id: 2 as const, label: "2. Rekomendasi Katalog 2027", sub: "Kurasi program, format & skema" },
+            { id: 2 as const, label: "2. Rekomendasi Katalog 2027", sub: "Pilihan program, metode dan paket" },
             { id: 3 as const, label: "3. Data PIC & Kirim Inquiry", sub: "Nomor referensi & tindak lanjut proposal" },
           ].map((item) => {
             const active = step === item.id;

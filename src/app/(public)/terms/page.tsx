@@ -9,9 +9,9 @@ import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Syarat & Ketentuan Layanan Institusi",
+  title: "Syarat dan Ketentuan Layanan Institusi",
   description:
-    "Ketentuan penggunaan situs katalog, estimasi tarif awal, pengajuan penawaran (RFQ/TNA), hak kekayaan intelektual materi, dan kepatuhan privasi RTI Institute.",
+    "Ketentuan penggunaan katalog, estimasi biaya, pengajuan penawaran (RFQ/TNA), hak kekayaan intelektual materi, dan privasi.",
   canonicalPath: "/terms",
 });
 

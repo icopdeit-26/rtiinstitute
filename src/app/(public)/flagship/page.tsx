@@ -51,7 +51,7 @@ export default async function FlagshipListPage() {
   const itemListJsonLd = buildItemListJsonLd({
     siteUrl,
     name: "15 Program Flagship Pelatihan Perbankan 2027",
-    description: "Program unggulan perbankan RTI Institute dengan 4-Stage Learning Journey & Opsi Investasi A/B/C.",
+    description: "Program unggulan RTI Institute dengan empat tahap belajar dan tiga pilihan pelaksanaan.",
     path: "/flagship",
     items: flagships.map((flg) => ({
       name: `${flg.code} — ${flg.titleId}`,
@@ -70,12 +70,12 @@ export default async function FlagshipListPage() {
             <Sparkles className="h-3.5 w-3.5" /> {isEn ? "15 Flagship Programs 2027" : "15 Program Flagship 2027"}
           </span>
           <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
-            {isEn ? "Flagship Programs with 4-Stage Learning Journeys" : "Program Unggulan dengan Learning Journey 4 Tahap"}
+            {isEn ? "Flagship Programs with 4-Stage Learning Journeys" : "Empat tahap dalam program unggulan"}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {isEn
               ? "Each Flagship combines Diagnose → Learn → Apply → Review to drive measurable operational outcomes across critical banking functions."
-              : "Setiap Flagship menggabungkan Diagnose → Learn → Apply → Review untuk mendorong hasil kerja nyata lintas fungsi kritis jasa keuangan."}
+              : "Kami mulai dengan memahami kebutuhan, belajar, menerapkan materi, lalu meninjau hasilnya. Keempat tahap ini membantu peserta menerapkan pembelajaran di unit kerja."}
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <CatalogDownloadLink label="Brosur Flagship 2027"
@@ -153,8 +153,8 @@ export default async function FlagshipListPage() {
 
         <ContextualLeadCta
           eyebrow="FLAGSHIP ROLLOUT & PENDAMPINGAN"
-          title="Ingin Menjalankan Program Flagship untuk Divisi atau Lintas Cabang?"
-          description="Pilih Opsi A (Core Flagship), Opsi B (+ Pendampingan Implementasi Unit), atau Opsi C (Multi-Batch Rollout dengan potongan otomatis)."
+          title="Ingin menyelenggarakan program untuk divisi atau beberapa cabang?"
+          description="Pilih program inti (A), tambah pendampingan penerapan di unit kerja (B), atau beberapa batch dengan potongan otomatis (C)."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai Program Flagship 2027 (Opsi A/B/C) untuk institusi kami.`}
         />

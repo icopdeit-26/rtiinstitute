@@ -187,7 +187,7 @@ export default async function PathwayPage({
         <ContextualLeadCta
           eyebrow={`JALUR KARIER · ${pathway.steps.length} TAHAP`}
           title={`Jalankan Seluruh ${pathway.steps.length} Tahap ${pathway.nameId} sebagai Program Tahunan`}
-          description="Gabungkan tahapan dalam pathway ini ke dalam paket Multi-Batch atau Annual Learning Partnership untuk efisiensi anggaran 6–21% dan evaluasi kompetensi berjenjang."
+          description="Anda dapat menggabungkan tahapan belajar dalam paket Multi-Batch atau Annual Learning Partnership, dengan estimasi penghematan 6–21% dan evaluasi kompetensi di setiap tingkat."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami tertarik menjalankan Learning Pathway: ${pathway.nameId} untuk tim kami.`}
         />

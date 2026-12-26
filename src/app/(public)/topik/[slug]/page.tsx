@@ -323,7 +323,7 @@ export default async function HotTopicDetailPage({
         <ContextualLeadCta
           eyebrow={`PRIORITAS STRATEGIS #0${topic.no}`}
           title={`Siapkan Tim Anda Menghadapi Agenda ${topic.titleId}`}
-          description="Dapatkan rancangan program in-house & workshop implementasi yang selaras dengan ketentuan OJK/BI serta target RBB bank Anda."
+          description="Diskusikan rancangan pelatihan in-house atau workshop penerapan yang sesuai dengan ketentuan OJK/BI dan target RBB bank Anda."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin mendiskusikan program pelatihan untuk Hot Topic 2027: ${topic.titleId}.`}
         />

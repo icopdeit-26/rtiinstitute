@@ -68,8 +68,8 @@ export default async function CustomTopicRequestPage({
         { no: "04", title: "Scope & Proposal Finalization", desc: "Official proposal aligned with scope, location, and delivery schedule." },
       ]
     : [
-        { no: "01", title: "Terima Brief & TNA", desc: "Tim konsultan menelaah tema, target jabatan, dan konteks regulasi institusi Anda." },
-        { no: "02", title: "Draft Silabus 25 Elemen", desc: "Rancangan modul, studi kasus, dan deliverables dikirim dengan target 3 hari kerja." },
+        { no: "01", title: "Terima Brief & TNA", desc: "Kami meninjau topik, jabatan peserta, dan regulasi yang relevan bagi institusi Anda." },
+        { no: "02", title: "Draft Silabus 25 Elemen", desc: "Kami menargetkan rancangan modul, studi kasus, dan hasil belajar dalam tiga hari kerja." },
         { no: "03", title: "Kurasi Opsi Trainer", desc: "Pemilihan fasilitator praktisi senior sesuai segmen dan kebutuhan teknis bank." },
         { no: "04", title: "Finalisasi Scope & Proposal", desc: "Penawaran resmi sesuai ruang lingkup, lokasi, dan jadwal pelaksanaan." },
       ];
@@ -96,12 +96,12 @@ export default async function CustomTopicRequestPage({
           <h1 className="mt-3 max-w-3xl text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
             {isEn
               ? "Request a Custom Training Topic for Your Institution"
-              : "Request Tema Pelatihan Khusus Institusi Anda"}
+              : "Ajukan tema pelatihan khusus"}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {isEn
               ? "Looking for a tailored syllabus outside our training catalog or combining multiple RBB compliance themes? Share your team's objectives and we will craft a custom curriculum."
-              : "Belum menemukan judul yang persis sama di katalog pelatihan, atau ingin menggabungkan beberapa topik khusus RBB? Sampaikan kebutuhan tim Anda untuk kami rancangkan silabus kustom."}
+              : "Belum menemukan program yang sesuai? Atau ingin menggabungkan beberapa topik untuk kebutuhan RBB? Ceritakan kebutuhan tim Anda. Kami akan membantu menyusun silabus yang tepat."}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-[var(--text-primary)]">
@@ -177,12 +177,12 @@ export default async function CustomTopicRequestPage({
                 {isEn ? "PREFER A DIRECT DISCUSSION?" : "BUTUH DISKUSI LANGSUNG?"}
               </p>
               <h2 className="mt-1.5 font-sans text-sm font-bold text-[var(--text-primary)]">
-                {isEn ? "Direct Consultation with Our Curriculum Team" : "Konsultasi Cepat dengan Tim Kurikulum"}
+                {isEn ? "Direct Consultation with Our Curriculum Team" : "Diskusikan tema dengan tim kurikulum"}
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {isEn
                   ? "For urgent requirements or multi-batch rollouts across divisions, connect directly with our learning advisors."
-                  : "Untuk kebutuhan mendesak atau permintaan multi-batch lintas divisi, hubungi konsultan kami secara langsung."}
+                  : "Jika kebutuhan Anda mendesak atau melibatkan beberapa kelas lintas divisi, hubungi tim kami langsung."}
               </p>
               <ul className="mt-3 space-y-1.5 text-[11.5px] text-[var(--text-secondary)]">
                 <li className="flex items-center gap-2">

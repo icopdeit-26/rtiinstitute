@@ -53,9 +53,9 @@ const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
       "RTI Institute melayani Bank Umum Konvensional (KBMI 1–4), Bank Pembangunan Daerah (BPD), Bank Umum Syariah & UUS, BPR/BPRS, perusahaan pembiayaan (multifinance), asuransi, fintech, dan lembaga jasa keuangan lainnya di seluruh Indonesia.",
   },
   {
-    question: "Apakah program pelatihan perbankan RTI Institute bisa disesuaikan dengan kebutuhan spesifik bank?",
+    question: "Bisakah program pelatihan disesuaikan dengan kebutuhan bank kami?",
     answer:
-      "Ya. Seluruh program dalam katalog dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
+      "Bisa. Studi kasus, simulasi, dan kertas kerja dapat kami sesuaikan dengan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) institusi Anda.",
   },
   {
     question: "Format penyelenggaraan apa saja yang tersedia?",
@@ -63,9 +63,9 @@ const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
       "Tersedia In-House Training (on-site di kantor bank atau hotel, kapasitas standar 25–30 peserta), Live Online / Virtual Classroom, Blended / Hybrid Learning, serta Kelas Publik per peserta.",
   },
   {
-    question: "Bagaimana proses permintaan silabus, profil trainer, dan proposal resmi?",
+    question: "Bagaimana cara meminta silabus, profil trainer, dan proposal?",
     answer:
-      "HRD atau tim Procurement dapat mengisi HRD Training Planner atau Formulir TNA/RFQ. Tim konsultan RTI Institute menyiapkan draft silabus 25 elemen, kualifikasi trainer praktisi, dan estimasi awal dengan target 3 hari kerja.",
+      "Tim HRD atau pengadaan dapat mengisi HRD Training Planner atau formulir TNA/RFQ. Kami menargetkan rancangan silabus 25 elemen, kualifikasi trainer, dan estimasi awal dalam tiga hari kerja.",
   },
 ];
 
@@ -519,8 +519,8 @@ export default async function TrainingPerbankanPage() {
 
         <ContextualLeadCta
           eyebrow="VENDOR TRAINING PERBANKAN TERSTRUKTUR"
-          title="Siap Menyusun Program Training Perbankan untuk Tahun Anggaran Anda?"
-          description="Gunakan HRD Training Planner untuk memperoleh rekomendasi awal dari katalog program atau ajukan Request for Quotation (RFQ) resmi."
+          title="Mari susun rencana pelatihan untuk tahun anggaran Anda"
+          description="Gunakan HRD Training Planner untuk melihat rekomendasi program atau ajukan permintaan penawaran resmi (RFQ)."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai kebutuhan training perbankan untuk institusi kami.`}
           primaryHref="/hrd-planner"

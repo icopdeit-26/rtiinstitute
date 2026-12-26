@@ -93,7 +93,7 @@ export default async function InsightCenterPage({
                 Insight &amp; Panduan Praktis Pengembangan SDM Perbankan
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Referensi substantif bagi Head of Human Capital, L&amp;D Manager, dan User Division
+                Bahan bacaan untuk tim Human Capital, L&amp;D, dan unit kerja
                 bank: mulai dari penyusunan TNA, optimalisasi anggaran, hingga kesiapan regulasi
                 OJK/BI dan evaluasi efektivitas pelatihan.
               </p>
@@ -207,7 +207,7 @@ export default async function InsightCenterPage({
               Matriks Kompetensi 13 Fungsi × 4 Level
             </h3>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Rujukan pemetaan IDP pegawai bank dan 15 Learning Pathway spesialis perbankan.
+              Panduan menyusun rencana pengembangan individu (IDP) dan 15 jalur belajar perbankan.
             </p>
           </Link>
           <Link href="/trainer" className="rti-card rti-card-hover p-5">
@@ -216,15 +216,15 @@ export default async function InsightCenterPage({
               Standar Kualifikasi Associate Trainer
             </h3>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Tinjau standar fasilitator praktisi perbankan RTI Institute dan ajukan permintaan CV trainer.
+              Kenali standar trainer kami dan ajukan permintaan profil atau CV.
             </p>
           </Link>
         </div>
 
         <ContextualLeadCta
           eyebrow="DARI INSIGHT KE IMPLEMENTASI"
-          title="Butuh Pendampingan Menyusun TNA atau Program In-House untuk Tim Anda?"
-          description="Diskusikan kebutuhan kompetensi unit kerja Anda bersama tim konsultan RTI Institute atau susun rancangan awal di HRD Training Planner."
+          title="Perlu bantuan menyusun TNA atau pelatihan in-house?"
+          description="Diskusikan kebutuhan tim bersama kami atau mulai menyusun rencana melalui HRD Training Planner."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, saya membaca panduan di Insight Center dan ingin berkonsultasi mengenai pelatihan SDM bank kami.`}
           primaryHref="/hrd-planner"
