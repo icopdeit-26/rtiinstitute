@@ -18,12 +18,10 @@ Tidak ada automasi yang menerbitkan konten atau mengubah layanan luar. Pengirima
 ## Backlog
 | Prioritas | Pekerjaan | Pemilik | Ketergantungan |
 |---|---|---|---|
-| P0 | Terapkan silabus dan regulasi ke produksi dengan `npm run db:content` | Pemilik | Tinjauan kurikulum, akses database produksi |
+| P1 | Tinjau subtopik dan pembagian jam silabus yang sudah tampil | Kurikulum | Ahli tiap academy |
 | P0 | Bing Webmaster Tools, impor dari Search Console | Pemilik | Akun Microsoft |
 | P1 | GA4 | Pemilik | ID aliran web |
 | P1 | Tinjau tiga draf ICoFR dan enam landing page baru | Kurikulum | Ahli bernama |
-| P1 | Perbarui regulasi pada 22 program | Kurikulum | |
-| P1 | Silabus per sesi, 25 program prioritas | Kurikulum | |
 | P1 | Terbitkan segmen Bank Syariah, BPR, dan BUMN | Pemilik | Tinjauan isi |
 | P2 | Profil trainer dan schema Person | Pemilik | Izin tertulis |
 | P2 | Jadwal kelas publik dan schema Event | Operasional | Jadwal nyata |

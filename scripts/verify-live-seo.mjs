@@ -39,7 +39,19 @@ function checkIndexable(response, html) {
     }
   }
 }
+// CDN menolak permintaan yang mengaku Googlebot tetapi tidak berasal dari alamat Google. Itu perlindungan yang
+// benar dan bukan bukti bahwa Googlebot asli terblokir; pastikan lewat Live Test di Search Console.
+async function rejectsImpostor(agent) {
+  if (agent !== "Googlebot") return false;
+  const response = await request(origin + "/robots.txt", { headers: { "User-Agent": agent } }).catch(() => null);
+  await response?.body?.cancel();
+  return response?.status === 403;
+}
 for (const agent of agents) {
+  if (await rejectsImpostor(agent)) {
+    console.log("SKIP", agent, "CDN menolak identitas tiruan (HTTP 403)");
+    continue;
+  }
   await check(agent + " /robots.txt", async () => {
     const { body } = await get("/robots.txt", agent);
     requireCondition(!/^disallow:\s*\/\s*$/im.test(body), "Entire site disallowed");
