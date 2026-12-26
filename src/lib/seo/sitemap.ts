@@ -23,7 +23,7 @@ const PUBLISHED = { status: "PUBLISHED", deletedAt: null } as const;
 const EDITORIAL_PATHS = [
   "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/hrd-planner", "/harga", "/tna",
   "/request-tema", "/kalender", "/regulasi", "/trust-center", "/trainer", "/dokumen", "/kontak", "/tentang",
-  "/kebijakan-editorial", "/privasi", "/terms",
+  "/studi-kasus", "/kebijakan-editorial", "/privasi", "/terms",
 ];
 
 /**

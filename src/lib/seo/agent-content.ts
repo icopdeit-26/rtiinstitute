@@ -33,6 +33,7 @@ const MAIN_PAGES: Entry[] = [
   { name: "Solusi HRD bank", path: "/solusi-hrd-bank", note: "dukungan perencanaan kompetensi untuk HRD dan corporate university" },
   { name: "Kalender pelatihan", path: "/kalender", note: "rencana jadwal pelatihan tahunan" },
   { name: "Regulasi", path: "/regulasi", note: "regulasi yang menjadi rujukan program" },
+  { name: "Studi kasus industri", path: "/studi-kasus", note: "kasus nyata dari sumber publik beserta pelajaran dan program terkait" },
   { name: "Harga dan paket", path: "/harga", note: "skema investasi dan Annual Learning Partnership" },
   { name: "TNA dan RFQ", path: "/tna", note: "formulir analisis kebutuhan pelatihan dan permintaan penawaran" },
   { name: "Tentang kami", path: "/tentang" },

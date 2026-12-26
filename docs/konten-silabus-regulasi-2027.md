@@ -33,11 +33,19 @@ POJK 1/POJK.03/2019 dan POJK 46/POJK.03/2017 **tidak dicabut** oleh POJK 17/2023
 
 Sumber: [naskah POJK 17/2023](https://jdih.ojk.go.id/Web/ViewPeraturan/PreviewDokumen/5743b55e-7e2b-4246-5379-d624a9d9a877), [FAQ POJK 17/2023](https://jdih.ojk.go.id/Web/ViewPeraturan/PreviewDokumen/a5a0ebe2-c403-9778-9144-de4ba4dea48f), [POJK 15/2024](https://ojk.go.id/id/regulasi/Pages/POJK-15-Tahun-2024-Integritas-Pelaporan-Keuangan-Bank.aspx), [POJK 19/2024](https://peraturan.go.id/filespengundangan/peraturan-ojk-no-19-tahun-2024.pdf), [POJK 20/2024](https://peraturan.go.id/filespengundangan/peraturan-ojk-no-20-tahun-2024.pdf).
 
-## Menambah peninjau, trainer, dan studi kasus
+## Kasus industri dari sumber publik
+`src/data/industry-cases.ts` memuat 17 kasus nyata, sebagian besar dari 2024 sampai 2026, yang tertaut ke 192 program di seluruh academy. Uraian lengkapnya tampil di `/studi-kasus` dan ringkasannya di halaman program terkait. Isinya ada di kode, jadi langsung tampil setelah deployment tanpa menjalankan `db:content`.
+
+- Fakta hanya boleh berasal dari sumber yang ditautkan. Pelajaran dan pertanyaan diskusi adalah analisis RTI dan perlu dibaca peninjau.
+- Nama perorangan tidak ditulis. Bank domestik dalam perkara hukum atau insiden disebut secara umum, walaupun artikel sumbernya menyebut nama.
+- Tinjau tiap enam bulan, atau lebih cepat bila ada putusan atau aturan baru. Perbarui `checkedOn` hanya setelah sumbernya dibuka kembali.
+- Kasus pengadaan iklan di sebuah bank daerah belum dimuat karena masih dalam penyidikan. Kasus pencabutan izin BPR belum dimuat karena tautan sumbernya perlu dilengkapi.
+
+## Menambah peninjau, trainer, dan studi kasus klien
 Ketiganya masih kosong karena nama dan izin harus berasal dari RTI. Selama kosong, halaman tampil seperti sebelumnya.
 
 - Peninjau dan trainer: tambahkan ke `EXPERTS` di `src/data/experts.ts`, lengkap dengan tanggal dan nomor arsip persetujuan. Trainer langsung tampil di `/trainer`.
 - Artikel: isi `reviewedBy` dengan slug peninjau, setelah ia benar-benar membaca artikelnya, lalu perbarui `updatedAt`.
-- Studi kasus: tambahkan ke `CASE_STUDIES` di `src/data/case-studies.ts`. Studi kasus tampil di halaman program terkait.
+- Studi kasus klien: tambahkan ke `CASE_STUDIES` di `src/data/case-studies.ts`. Studi kasus tampil di halaman program terkait.
 
 Uji otomatis menolak entri tanpa persetujuan, peninjau di luar bidangnya, dan kontak pribadi. Simpan surat persetujuan di arsip internal, bukan di repositori publik ini.
