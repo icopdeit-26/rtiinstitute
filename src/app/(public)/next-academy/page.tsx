@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { headers } from "next/headers";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getSiteSettings } from "@/lib/cms/settings";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 import { CalendarDays, Clock3, MapPin, ShieldCheck, GraduationCap, Laptop } from "lucide-react";
 import { PillLink } from "@/components/home/FluidHome";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { NEXT_ACADEMY_PROGRAM as program } from "@/lib/leads/next-academy";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -19,9 +24,16 @@ const topics = [
   { icon: GraduationCap, title: "Persiapan pengembangan karier", text: "Bangun dasar untuk melanjutkan pengembangan kompetensi keamanan siber." },
 ];
 
-export default function NextAcademyPage() {
+export default async function NextAcademyPage() {
+  const [settings, requestHeaders] = await Promise.all([getSiteSettings(), headers()]);
+  const breadcrumb = buildBreadcrumbJsonLd(resolveSiteUrl(settings), [
+    { name: "Beranda", path: "/" },
+    { name: "NeXT Academy", path: "/next-academy" },
+  ]);
   return (
     <>
+      <JsonLd data={breadcrumb} nonce={requestHeaders.get("x-nonce") ?? undefined} />
+      <div className={`${container} pt-4`}><Breadcrumbs items={[{ label: "NeXT Academy" }]} /></div>
       <section className="fx-hero text-white">
         <div className={`${container} grid items-center gap-8 py-12 sm:py-20 md:grid-cols-2 lg:gap-16`}>
           <div>
