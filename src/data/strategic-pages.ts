@@ -8,6 +8,8 @@ import type { InquiryNeed } from "@/lib/leads/inquiry-needs";
 export interface StrategicPage {
   section: "pelatihan" | "layanan";
   slug: string;
+  /** Tanggal isi halaman terbit atau terakhir berubah (YYYY-MM-DD), untuk lastmod di sitemap. */
+  updatedAt?: string;
   /** Label pendek untuk navigasi, beranda, dan tautan antarhalaman. */
   label: string;
   /** Satu kalimat manfaat untuk daftar di beranda. */
@@ -524,6 +526,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
   {
     section: "pelatihan",
     slug: "apu-ppt",
+    updatedAt: "2026-12-26",
     label: "APU PPT dan PPPSPM",
     teaser: "Pelatihan tahunan yang membuat pegawai mengenali transaksi janggal, bukan sekadar hadir.",
     seoTitle: "Pelatihan APU PPT dan PPPSPM untuk Bank dan LJK",
@@ -576,6 +579,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
   {
     section: "pelatihan",
     slug: "anti-fraud-perbankan",
+    updatedAt: "2026-12-26",
     label: "Anti-fraud",
     teaser: "Empat pilar strategi anti-fraud, dari budaya pegawai sampai investigasi.",
     seoTitle: "Pelatihan Anti-Fraud Perbankan sesuai POJK 12/2024",
@@ -624,6 +628,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
   {
     section: "pelatihan",
     slug: "treasury-alco",
+    updatedAt: "2026-12-26",
     label: "Treasury dan ALCO",
     teaser: "Likuiditas, suku bunga, dan margin dibahas dalam satu rapat yang sama.",
     seoTitle: "Pelatihan Treasury dan ALCO Bank: LCR, NSFR, IRRBB",
@@ -677,6 +682,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
   {
     section: "pelatihan",
     slug: "analisis-kredit",
+    updatedAt: "2026-12-26",
     label: "Analisis kredit",
     teaser: "Dari arus kas debitur sampai struktur, agunan, dan pemantauan.",
     seoTitle: "Pelatihan Analisis Kredit Perbankan Berbasis Arus Kas",
@@ -806,6 +812,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
   {
     section: "layanan",
     slug: "pendampingan-icofr",
+    updatedAt: "2026-12-26",
     label: "Pendampingan ICoFR",
     teaser: "Dari scoping sampai kertas kerja pengujian, dikerjakan bersama tim bank.",
     seoTitle: "Konsultan dan Pendampingan Implementasi ICoFR Bank",
@@ -855,6 +862,7 @@ export const STRATEGIC_PAGES: StrategicPage[] = [
   {
     section: "layanan",
     slug: "pendampingan-sria",
+    updatedAt: "2026-12-26",
     label: "Pendampingan SRIA",
     teaser: "Menyiapkan tata kelola dan dokumen produk investasi bank syariah.",
     seoTitle: "Pendampingan SRIA Bank Syariah sesuai POJK 4/2026",

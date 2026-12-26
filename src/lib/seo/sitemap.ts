@@ -19,12 +19,27 @@ export interface SitemapEntry {
 
 const PUBLISHED = { status: "PUBLISHED", deletedAt: null } as const;
 
-/** Halaman yang isinya ditulis di kode. Tanggal ubahnya tidak dicatat, jadi lastmod tidak dicantumkan. */
+/** Halaman yang isinya ditulis di kode. lastmod hanya dicantumkan bila tanggalnya ada di EDITORIAL_REVISIONS. */
 const EDITORIAL_PATHS = [
   "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/hrd-planner", "/harga", "/tna",
   "/request-tema", "/kalender", "/regulasi", "/trust-center", "/trainer", "/dokumen", "/kontak", "/tentang",
   "/kebijakan-editorial", "/privasi", "/terms",
 ];
+
+/**
+ * Tanggal terakhir kode mengubah judul, isi utama, tautan, atau data terstruktur suatu jenis halaman. Tanpa ini,
+ * lastmod hanya mengikuti database dan mesin pencari mengira halaman tidak berubah setelah rilis.
+ * Perbarui hanya untuk perubahan yang terlihat pembaca, bukan untuk perapian kode atau gaya.
+ */
+const CONTENT_REVISIONS = {
+  home: new Date("2026-12-26"),
+  academy: new Date("2026-12-26"),
+  program: new Date("2026-12-26"),
+  topic: new Date("2026-12-26"),
+};
+const EDITORIAL_REVISIONS: Record<string, Date | undefined> = {
+  "/kebijakan-editorial": new Date("2026-12-26"),
+};
 
 const latest = (dates: Date[]) => dates.reduce<Date | undefined>((max, date) => (!max || date > max ? date : max), undefined);
 
@@ -44,8 +59,9 @@ async function rows(model: "academy" | "program" | "flagship" | "pathway" | "hot
   }
 }
 
-const detail = (prefix: string, items: Array<{ slug: string; updatedAt: Date }>): SitemapEntry[] =>
-  items.map((item) => ({ path: `${prefix}/${item.slug}`, lastModified: item.updatedAt }));
+/** `revision` dipakai bila lebih baru daripada tanggal ubah data di database. */
+export const detail = (prefix: string, items: Array<{ slug: string; updatedAt: Date }>, revision?: Date): SitemapEntry[] =>
+  items.map((item) => ({ path: `${prefix}/${item.slug}`, lastModified: latest([item.updatedAt, ...(revision ? [revision] : [])]) }));
 
 export async function getSitemapEntries(section: SitemapSection): Promise<SitemapEntry[]> {
   switch (section) {
@@ -53,27 +69,27 @@ export async function getSitemapEntries(section: SitemapSection): Promise<Sitema
       const [programs, flagships, pathways] = await Promise.all([rows("program"), rows("flagship"), rows("pathway")]);
       const updated = (items: Array<{ updatedAt: Date }>) => latest(items.map((item) => item.updatedAt));
       return [
-        { path: "/", lastModified: updated([...programs, ...flagships]) },
+        { path: "/", lastModified: updated([...programs, ...flagships, { updatedAt: CONTENT_REVISIONS.home }]) },
         { path: "/program", lastModified: updated(programs) },
         { path: "/flagship", lastModified: updated(flagships) },
         { path: "/pathway", lastModified: updated(pathways) },
-        ...EDITORIAL_PATHS.map((path) => ({ path })),
+        ...EDITORIAL_PATHS.map((path) => ({ path, lastModified: EDITORIAL_REVISIONS[path] })),
       ];
     }
     case "layanan": {
       const [segments, topics] = await Promise.all([rows("segment"), rows("hotTopic")]);
       return [
-        ...STRATEGIC_PAGES.map((page) => ({ path: strategicPath(page) })),
+        ...STRATEGIC_PAGES.map((page) => ({ path: strategicPath(page), lastModified: page.updatedAt ? new Date(page.updatedAt) : undefined })),
         ...detail("/solusi", segments),
-        ...detail("/topik", topics),
+        ...detail("/topik", topics, CONTENT_REVISIONS.topic),
       ];
     }
     case "academy": {
       const [academies, flagships, pathways] = await Promise.all([rows("academy"), rows("flagship"), rows("pathway")]);
-      return [...detail("/academy", academies), ...detail("/flagship", flagships), ...detail("/pathway", pathways)];
+      return [...detail("/academy", academies, CONTENT_REVISIONS.academy), ...detail("/flagship", flagships), ...detail("/pathway", pathways)];
     }
     case "program":
-      return detail("/program", await rows("program"));
+      return detail("/program", await rows("program"), CONTENT_REVISIONS.program);
     case "insight": {
       const articles = INSIGHT_ARTICLES_2027.filter((article) => article.status === "PUBLISHED");
       return [
