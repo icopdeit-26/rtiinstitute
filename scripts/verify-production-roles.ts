@@ -6,13 +6,13 @@ import { authenticator } from "otplib";
 import { encryptTotpSecret } from "../src/lib/auth/totp";
 
 const commonPages = ["/admin", "/admin/katalog", "/admin/perangkat-training", "/admin/segmen"];
-const restrictedPages = ["/admin/harga", "/admin/prospek", "/admin/halaman", "/admin/pengaturan", "/admin/audit"];
+const restrictedPages = ["/admin/harga", "/admin/prospek", "/admin/trainer", "/admin/halaman", "/admin/pengaturan", "/admin/audit"];
 const extraPages: Record<RoleCode, string[]> = {
   SUPER_ADMIN: restrictedPages,
   CONTENT_EDITOR: ["/admin/harga", "/admin/halaman"],
   PRICING_MANAGER: ["/admin/harga", "/admin/audit"],
   SALES_AM: ["/admin/harga", "/admin/prospek"],
-  TRAINING_OPS: [],
+  TRAINING_OPS: ["/admin/trainer"],
   CHATBOT_MANAGER: [],
   VIEWER: ["/admin/harga", "/admin/halaman"],
 };

@@ -770,6 +770,7 @@ model ConsentRecord {
   consentedAt    DateTime  @default(now())
   revokedAt      DateTime?
   publicSubmission PublicLeadSubmission?
+  associateTrainer AssociateTrainer?
 
   @@index([sessionId])
 }
@@ -912,6 +913,65 @@ model LeadNotificationOutbox {
 
   @@index([status, nextAttemptAt])
   @@index([status, leaseUntil])
+}
+
+enum TrainerStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  INACTIVE
+  ERASED
+}
+
+/// Pendaftar dan associate trainer. Setelah disetujui, datanya dikirim ke RTICORE untuk penugasan dan honor.
+model AssociateTrainer {
+  id                   String        @id @default(uuid()) @db.Uuid
+  registrationNumber   String        @unique
+  idempotencyKey       String        @unique @db.VarChar(64)
+  payloadDigest        String        @db.VarChar(64)
+  status               TrainerStatus @default(SUBMITTED)
+  name                 String
+  email                String
+  whatsapp             String
+  city                 String
+  headline             String
+  academyCodes         String[]
+  deliveryModes        String[]
+  experience           String[]
+  credentials          String[]
+  linkedinUrl          String?
+  note                 String?
+  consentRecordId      String        @unique @db.Uuid
+  /// Izin menampilkan profil. Terpisah dari persetujuan pemrosesan data.
+  publicationConsentAt DateTime?
+  credentialsCheckedAt DateTime?
+  slug                 String?       @unique
+  publishedAt          DateTime?
+  reviewNotes          String?
+  reviewedById         String?       @db.Uuid
+  reviewedAt           DateTime?
+  /// Naik setiap kali data yang dikirim ke RTICORE berubah.
+  revision             Int           @default(1)
+  syncedRevision       Int           @default(0)
+  syncedAt             DateTime?
+  syncError            String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  consent              ConsentRecord @relation(fields: [consentRecordId], references: [id], onDelete: Restrict)
+  cv                   TrainerCv?
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model TrainerCv {
+  trainerId String           @id @db.Uuid
+  fileName  String
+  content   Bytes
+  createdAt DateTime         @default(now())
+
+  trainer   AssociateTrainer @relation(fields: [trainerId], references: [id], onDelete: Cascade)
 }
 
 model Quote {

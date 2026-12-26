@@ -18,6 +18,7 @@ import {
   Menu,
   SearchCheck,
   Settings,
+  Users,
 } from "lucide-react";
 import type { AdminSessionPayload } from "@/lib/auth/session";
 import { hasPermission, type Permission } from "@/lib/auth/rbac";
@@ -33,6 +34,7 @@ const NAV_ITEMS: Array<{
   { href: "/admin/perangkat-training", label: "Silabus & Perangkat", icon: FolderKanban, permission: "catalog:read" },
   { href: "/admin/harga", label: "Harga & Simulator", icon: DollarSign, permission: "pricing:read" },
   { href: "/admin/prospek", label: "Prospek", icon: Inbox, permission: "crm:manage" },
+  { href: "/admin/trainer", label: "Associate Trainer", icon: Users, permission: "trainers:manage" },
   { href: "/admin/halaman", label: "Page Builder", icon: LayoutTemplate, permission: "pages:read" },
   { href: "/admin/seo", label: "SEO & Konten", icon: SearchCheck, permission: "pages:read" },
   { href: "/admin/segmen", label: "10 Segmen", icon: Globe, permission: "catalog:read" },

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { ArrowRight, Award, CheckCircle2, ClipboardList, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, ClipboardList, ShieldCheck, UserPlus, Users } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContextualLeadCta } from "@/components/seo/SeoLeadSection";
-import { TRAINERS } from "@/data/experts";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
+import { getTrainerDirectory } from "@/lib/trainers/directory";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Standar Kualifikasi Trainer Perbankan",
@@ -48,7 +48,7 @@ const VETTING_STEPS = [
 ];
 
 export default async function TrainerStandardsPage() {
-  const [academies, settings, requestHeaders] = await Promise.all([
+  const [academies, settings, requestHeaders, { trainers, registrationOpen }] = await Promise.all([
     prisma.academy.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { sortOrder: "asc" },
@@ -63,6 +63,7 @@ export default async function TrainerStandardsPage() {
     }),
     getSiteSettings(),
     headers(),
+    getTrainerDirectory(),
   ]);
 
   const siteUrl = resolveSiteUrl(settings);
@@ -100,6 +101,15 @@ export default async function TrainerStandardsPage() {
                 <ClipboardList className="h-4 w-4" />
                 Minta Profil &amp; Opsi CV Trainer (RFQ)
               </Link>
+              {registrationOpen && (
+                <Link
+                  href="/trainer/daftar"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
+                >
+                  <UserPlus className="h-4 w-4" />
+                  Daftar sebagai Associate Trainer
+                </Link>
+              )}
               <Link
                 href="/tentang"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A]"
@@ -137,12 +147,12 @@ export default async function TrainerStandardsPage() {
           </div>
         </div>
 
-        {TRAINERS.length > 0 && (
+        {trainers.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-[var(--text-primary)]">Profil Trainer</h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">Ditampilkan dengan persetujuan tertulis dari setiap trainer.</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Ditampilkan dengan persetujuan setiap trainer.</p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {TRAINERS.map((trainer) => (
+              {trainers.map((trainer) => (
                 <article key={trainer.slug} id={trainer.slug} className="rti-card scroll-mt-24 p-5">
                   <h3 className="font-sans text-base font-bold text-[var(--text-primary)]">{trainer.name}</h3>
                   <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{trainer.headline}</p>

@@ -22,7 +22,8 @@ const submissionSelection = {
 
 class SubmissionConflict extends Error {}
 
-function digest(...parts: string[]): string {
+/** HMAC untuk kunci idempoten, sidik jari isi formulir, dan sidik jari IP. Nilai aslinya tidak disimpan. */
+export function formDigest(...parts: string[]): string {
   return createHmac("sha256", getAuthSecret("AUTH_RATE_LIMIT_SECRET"))
     .update(JSON.stringify(parts)).digest("hex");
 }
@@ -35,7 +36,7 @@ export async function readPublicForm(request: Request, maxBytes: number, namespa
 }
 
 export function publicConsentFingerprint(clientIp: string) {
-  return digest("request-ip", clientIp).slice(0, 32);
+  return formDigest("request-ip", clientIp).slice(0, 32);
 }
 
 export function formError(error: unknown, message: string, route: string) {
@@ -82,10 +83,10 @@ export async function savePublicSubmission(input: SubmissionInput) {
   if (rawKey && !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(rawKey)) {
     throw new SubmissionConflict("Kunci pengajuan tidak valid. Muat ulang formulir dan coba lagi.");
   }
-  const payloadDigest = digest("form-payload", input.kind, JSON.stringify(input.payload));
+  const payloadDigest = formDigest("form-payload", input.kind, JSON.stringify(input.payload));
   const idempotencyKey = rawKey
-    ? digest("form-key", input.kind, rawKey.toLowerCase())
-    : digest("form-legacy", input.kind, input.clientIp, payloadDigest, String(Math.floor(Date.now() / legacyRetryWindowMs)));
+    ? formDigest("form-key", input.kind, rawKey.toLowerCase())
+    : formDigest("form-legacy", input.kind, input.clientIp, payloadDigest, String(Math.floor(Date.now() / legacyRetryWindowMs)));
   const verifyReplay = (submission: Prisma.PublicLeadSubmissionGetPayload<{ select: typeof submissionSelection }>) => {
     if (submission.payloadDigest !== payloadDigest) {
       throw new SubmissionConflict("Kunci pengajuan sudah digunakan untuk data berbeda.");

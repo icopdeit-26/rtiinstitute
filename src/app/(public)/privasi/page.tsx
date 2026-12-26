@@ -80,6 +80,18 @@ export default async function PrivacyPage() {
             </p>
           </section>
 
+          <section id="associate-trainer" className="scroll-mt-24">
+            <h2 className="font-sans text-base font-bold text-[var(--text-primary)]">
+              4. Data Associate Trainer
+            </h2>
+            <p className="mt-1.5">
+              Data pendaftaran trainer, termasuk CV, kami pakai untuk seleksi, penugasan, dan pembayaran honor. Setelah trainer diterima, nama, bidang, dan kontaknya dikirim ke sistem internal kami, RTICORE. CV dan catatan pendaftaran tidak ikut dikirim.
+            </p>
+            <p className="mt-1.5">
+              Profil hanya tampil di situs dan dalam penawaran bila trainer memberi izin terpisah, dan izin itu dapat ditarik kapan saja. Bila data dihapus, catatan penugasan dan honor tetap kami simpan selama diwajibkan oleh ketentuan keuangan dan perpajakan.
+            </p>
+          </section>
+
           <section className="rounded-xl bg-[var(--surface-muted)] p-4">
             <h2 className="font-sans text-sm font-bold text-[var(--text-primary)]">
               Kontak Pejabat Pelindungan Data Pribadi (DPO)

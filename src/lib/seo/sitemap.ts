@@ -3,6 +3,7 @@ import { STRATEGIC_PAGES, strategicPath } from "@/data/strategic-pages";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { prisma } from "@/lib/db/prisma";
 import { canIndexPublicSite, getPublicSiteOrigin } from "@/lib/seo/publication";
+import { getTrainerDirectory } from "@/lib/trainers/directory";
 
 /**
  * Sitemap dipecah per jenis halaman agar laporan pengindeksan di Search Console dan Bing dapat dibaca
@@ -66,7 +67,7 @@ export const detail = (prefix: string, items: Array<{ slug: string; updatedAt: D
 export async function getSitemapEntries(section: SitemapSection): Promise<SitemapEntry[]> {
   switch (section) {
     case "halaman": {
-      const [programs, flagships, pathways] = await Promise.all([rows("program"), rows("flagship"), rows("pathway")]);
+      const [programs, flagships, pathways, { registrationOpen }] = await Promise.all([rows("program"), rows("flagship"), rows("pathway"), getTrainerDirectory()]);
       const updated = (items: Array<{ updatedAt: Date }>) => latest(items.map((item) => item.updatedAt));
       return [
         { path: "/", lastModified: updated([...programs, ...flagships, { updatedAt: CONTENT_REVISIONS.home }]) },
@@ -74,6 +75,7 @@ export async function getSitemapEntries(section: SitemapSection): Promise<Sitema
         { path: "/flagship", lastModified: updated(flagships) },
         { path: "/pathway", lastModified: updated(pathways) },
         ...EDITORIAL_PATHS.map((path) => ({ path, lastModified: EDITORIAL_REVISIONS[path] })),
+        ...(registrationOpen ? [{ path: "/trainer/daftar" }] : []),
       ];
     }
     case "layanan": {
