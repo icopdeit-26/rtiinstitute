@@ -76,6 +76,15 @@ export default function NextAcademyPage() {
           <div className="fx-panel bg-[var(--card-bg)] p-5 sm:p-8"><RegistrationForm /></div>
         </div>
       </section>
+      <section aria-labelledby="cams-portal-heading" className={`${container} pt-12 sm:pt-16`}>
+        <div className="fx-panel flex flex-col gap-5 bg-[var(--surface-muted)] p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 id="cams-portal-heading" className="fx-heading">Portal Akademik CAMSRTI</h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-[var(--text-secondary)]">Jelajahi ekosistem pembelajaran dan layanan akademik RTI CyberAcademy. Pra-pendaftaran NeXT Basic 1 Jogja tetap dilakukan melalui formulir di halaman ini; jangan mengisi ulang formulir umum CAMSRTI.</p>
+          </div>
+          <div className="shrink-0"><PillLink href="https://cams.rtiinstitute.id/" tone="navy" external>Buka portal CAMSRTI</PillLink></div>
+        </div>
+      </section>
       <section className={`${container} py-12 sm:py-16`}>
         <h2 className="fx-heading">Pertanyaan umum</h2>
         <div className="mt-5">
