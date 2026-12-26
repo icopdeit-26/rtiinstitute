@@ -53,7 +53,7 @@ const PRIORITY: Record<string, string> = { T: "Tinggi", S: "Sedang", R: "Rendah"
 // [path inside gapsJson, label]
 const GROUPS: [string, [string, string][]][] = [
   ["Kebutuhan pelatihan", [
-    ["topicTitle", "Topik"], ["needType", "Jenis kebutuhan"], ["message", "Pesan"], ["support.customizationNeeds", "Penyesuaian materi"], ["newRegulations", "Regulasi baru"],
+    ["adultConfirmed", "Pernyataan usia 18+"], ["participantProfile", "Profil peserta"], ["city", "Domisili"], ["topicTitle", "Topik"], ["needType", "Jenis kebutuhan"], ["message", "Pesan"], ["support.customizationNeeds", "Penyesuaian materi"], ["newRegulations", "Regulasi baru"],
     ["auditFindings", "Temuan audit"], ["plannedChanges", "Rencana perubahan"], ["support.evaluationNeeds", "Evaluasi"],
     ["support.certificationNeeds", "Sertifikasi"], ["support.postClassSupport", "Pendampingan setelah kelas"],
   ]],

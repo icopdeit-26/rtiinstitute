@@ -24,7 +24,7 @@ const PUBLISHED = { status: "PUBLISHED", deletedAt: null } as const;
 const EDITORIAL_PATHS = [
   "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/hrd-planner", "/harga", "/tna",
   "/request-tema", "/kalender", "/regulasi", "/trust-center", "/trainer", "/dokumen", "/kontak", "/tentang",
-  "/studi-kasus", "/kebijakan-editorial", "/privasi", "/terms",
+  "/studi-kasus", "/kebijakan-editorial", "/privasi", "/terms", "/next-academy",
 ];
 
 /**
@@ -40,6 +40,7 @@ const CONTENT_REVISIONS = {
 };
 const EDITORIAL_REVISIONS: Record<string, Date | undefined> = {
   "/kebijakan-editorial": new Date("2026-12-26"),
+  "/next-academy": new Date("2026-12-26"),
 };
 
 const latest = (dates: Date[]) => dates.reduce<Date | undefined>((max, date) => (!max || date > max ? date : max), undefined);
