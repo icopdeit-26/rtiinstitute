@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import masterData from "../../prisma/data/master-catalog-2027.json";
-import { getProgramEditorialCopy, planProgramEditorial } from "../../prisma/program-editorial";
+import { getProgramEditorialCopy, planProgramEditorial, projectPublicProgramEditorial } from "../../prisma/program-editorial-copy";
 
 describe("program editorial copy", () => {
   it("menyediakan revisi tujuan belajar untuk 318 program dengan hasil kerja yang tetap relevan", () => {
@@ -17,6 +17,9 @@ describe("program editorial copy", () => {
       if (patch.outcomes) {
         expect(patch.outcomes.join(" "), program.code).toContain(program.deliverables[0]);
       }
+      const projected = projectPublicProgramEditorial(program);
+      expect(projected, program.code).toEqual({ ...program, ...patch });
+      expect(program.objectives, program.code).toEqual(plan.before.objectives);
       const revised = { ...program, ...patch };
       expect(planProgramEditorial(program.code, revised).data, program.code).toEqual({});
     }
@@ -30,5 +33,11 @@ describe("program editorial copy", () => {
     expect(plan.skipped).toContain("objectives");
     expect(plan.data.outcomes).toEqual(getProgramEditorialCopy(program.code).outcomes);
     expect(plan.before.outcomes).toEqual(program.outcomes);
+    const projected = projectPublicProgramEditorial(changed);
+    expect(projected.objectives).toEqual(changed.objectives);
+    expect(projected.outcomes).toEqual(getProgramEditorialCopy(program.code).outcomes);
+    expect(projected.days).toEqual(program.days);
+    expect(projected.regulatoryRelevance).toEqual(program.regulatoryRelevance);
+    expect(projectPublicProgramEditorial({ ...program, code: "CUSTOM-001" })).toEqual({ ...program, code: "CUSTOM-001" });
   });
 });

@@ -10,3 +10,6 @@
 6. Setelah penerapan, jalankan pratinjau lagi, periksa jumlah program aktif (318), jumlah silabus, harga, serta halaman detail. Pemulihan menggunakan versi konten dan backup yang dibuat sebelum eksekusi.
    
 Tidak menjalankan seed produksi untuk menerapkan revisi. Seed hanya digunakan untuk inisialisasi lingkungan baru atau workflow yang telah disetujui.
+
+## Penayangan sementara tanpa penulisan database
+Detail program publik dapat menampilkan revisi yang sudah disetujui bila setiap bidang masih sama persis dengan baseline katalog. Query tetap hanya membaca program dan academy aktif; perubahan manual admin, harga, durasi, relasi, silabus, serta status tidak disentuh. Basis data admin dan dokumen yang dihasilkan dari data mentah tetap menggunakan nilai tersimpan sampai rekonsiliasi berjalan. Setelah rekonsiliasi, proyeksi menjadi no-op untuk teks yang sudah sesuai; tidak ada pembaruan otomatis ketika pengunjung membuka halaman. Jalankan rekonsiliasi melalui skrip terkontrol untuk menyamakan sumber data, versi konten, dan audit log.

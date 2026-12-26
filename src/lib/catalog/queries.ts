@@ -1,3 +1,4 @@
+import { projectPublicProgramEditorial } from "../../../prisma/program-editorial-copy";
 import { unstable_cache } from "next/cache";
 import { Prisma, type CompetencyLevel, type DeliveryFormat } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
@@ -684,7 +685,7 @@ export async function getProgramDetailBySlugOrCode(codeSlug: string) {
     : [...cluster, ...await siblings({ id: { notIn: [program.id, ...cluster.map(({ id }) => id)] } }, 4 - cluster.length)];
 
   return {
-    program: { ...program, nextProgram },
+    program: { ...projectPublicProgramEditorial(program), nextProgram },
     card: mapProgramToCardDTO(program),
     related: related.map(mapProgramToCardDTO),
   };
