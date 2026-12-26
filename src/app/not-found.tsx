@@ -52,7 +52,7 @@ export default function NotFound() {
             <ClipboardList className="h-5 w-5 shrink-0 text-[#0F766E]" />
             <div>
               <p className="text-sm font-bold text-[var(--text-primary)]">Request Tema Kustom</p>
-              <p className="text-xs text-[var(--text-secondary)]">Draft silabus dalam &lt; 24 jam</p>
+              <p className="text-xs text-[var(--text-secondary)]">Target draft 3 hari kerja</p>
             </div>
           </div>
           <ArrowRight className="h-4 w-4 text-slate-400" />

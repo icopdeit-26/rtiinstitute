@@ -83,7 +83,7 @@ export function ContextualLeadCta({
   whatsappNumber,
   whatsappMessage,
   primaryHref = "/tna?tab=rfq",
-  primaryLabel = "Ajukan Proposal & Silabus (< 24 Jam)",
+  primaryLabel = "Ajukan Proposal & Silabus",
   secondaryHref = "/request-tema",
   secondaryLabel = "Request Tema Kustom",
 }: {

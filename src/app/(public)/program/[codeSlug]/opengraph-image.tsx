@@ -150,7 +150,7 @@ export default async function ProgramOpenGraphImage({
               fontWeight: 700,
             }}
           >
-            Proposal &lt; 24 Jam · rtiinstitute.id
+            rtiinstitute.id
           </div>
         </div>
       </div>

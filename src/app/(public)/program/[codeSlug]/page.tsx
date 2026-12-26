@@ -978,7 +978,7 @@ export default async function ProgramDetailPage({
         <ContextualLeadCta
           eyebrow={`IN-HOUSE & KUSTOMISASI · ${program.code}`}
           title={`Ingin Menyelenggarakan ${program.titleId} untuk Tim Anda?`}
-          description="Dapatkan draft silabus 25 elemen, rekomendasi trainer praktisi perbankan, dan estimasi investasi in-house maupun multi-batch dalam < 24 jam kerja."
+          description="Dapatkan draft silabus 25 elemen, rekomendasi trainer praktisi perbankan, dan estimasi investasi in-house maupun multi-batch dengan target 3 hari kerja."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta silabus & penawaran untuk program ${program.code} — ${program.titleId}.`}
         />

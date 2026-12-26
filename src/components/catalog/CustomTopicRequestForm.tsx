@@ -188,7 +188,7 @@ export function CustomTopicRequestForm({
               Request Tema Pelatihan Berhasil Dikirim
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Terima kasih, <strong className="text-[var(--text-primary)]">{name}</strong> ({submitted.organization}). Tim konsultan kurikulum kami akan menyiapkan rancangan silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dalam <strong className="text-[var(--text-primary)]">&lt; 24 jam kerja</strong>.
+              Terima kasih, <strong className="text-[var(--text-primary)]">{name}</strong> ({submitted.organization}). Tim konsultan kurikulum kami akan menyiapkan rancangan silabus 25 elemen, opsi trainer praktisi, dan estimasi awal dengan target <strong className="text-[var(--text-primary)]">3 hari kerja</strong>.
             </p>
           </div>
         </div>

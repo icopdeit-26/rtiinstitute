@@ -755,7 +755,7 @@ export function SettingsEditorClient({
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1 font-bold">
-                Target SLA Respons Lead (Menit, Jam Kerja)
+                Target internal respons prospek (menit, jam kerja). Tidak ditampilkan di situs
                 <input
                   type="number"
                   min={1}

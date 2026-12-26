@@ -287,7 +287,7 @@ export default async function InsightArticlePage({
         <ContextualLeadCta
           eyebrow="KONSULTASI PROGRAM PERBANKAN"
           title="Diskusikan Kebutuhan Pelatihan & Proposal untuk Bank Anda"
-          description="Tim konsultan RTI Institute menyiapkan rekomendasi program, kualifikasi trainer praktisi, dan estimasi investasi dalam < 24 jam kerja."
+          description="Tim konsultan RTI Institute menyiapkan rekomendasi program, kualifikasi trainer praktisi, dan estimasi investasi dengan target 3 hari kerja."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, saya membaca artikel "${article.title}" dan ingin berkonsultasi mengenai pelatihan terkait.`}
           primaryHref="/tna?tab=rfq"
