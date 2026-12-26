@@ -53,12 +53,12 @@ export function NextAcademyFaqChat() {
       <div className="min-w-0 lg:pt-6">
         <span className="fx-hex inline-flex w-14 items-center justify-center bg-[#E2C78E] text-[#0B1F3A] sm:w-16" aria-hidden="true"><MessageCircle className="h-7 w-7" /></span>
         <h2 id="next-faq-heading" className="fx-heading mt-4 max-w-[18ch]">Mau tahu lebih banyak tentang NeXT?</h2>
-        <p className="mt-4 max-w-xl leading-relaxed text-[var(--text-secondary)]">Tanyakan program, biaya, jadwal, persyaratan, dan pendaftaran. Asisten FAQ akan membantu berdasarkan informasi yang tersedia.</p>
+        <p className="mt-4 max-w-xl leading-relaxed text-[var(--text-secondary)]">Kami siap membantu Anda mengenal program, memilih kelas, mengetahui jadwal, dan mempersiapkan pendaftaran.</p>
         <div className="mt-6 flex items-start gap-3 border-t border-[var(--border-subtle)] pt-5">
           <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#17643e]/12 text-[#17643e] dark:text-[#A7F3D0]"><MessageCircle className="h-5 w-5" aria-hidden="true" /></span>
           <div className="min-w-0">
             <p className="font-semibold text-[var(--text-primary)]">Ingin berdiskusi langsung?</p>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">Tim admin RTI siap membantu untuk pertanyaan yang belum terjawab.</p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">Tim admisi RTI Institute siap membantu Anda melalui WhatsApp.</p>
             <a href={FAQ_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 break-words rounded-full py-2 text-sm font-bold text-[#17643e] underline-offset-4 hover:underline dark:text-[#A7F3D0]">
               0878 8333 6017 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
@@ -72,7 +72,7 @@ export function NextAcademyFaqChat() {
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold text-[#E2C78E]">RTI Institute · NeXT Academy</p>
             <p className="mt-0.5 text-lg font-bold leading-tight sm:text-xl">Asisten NeXT Academy</p>
-            <p className="mt-1 text-xs leading-snug text-slate-200">Chat FAQ otomatis · Bahasa Indonesia</p>
+            <p className="mt-1 text-xs leading-snug text-slate-200">Informasi program otomatis · Tim admisi via WhatsApp</p>
           </div>
           <button type="button" aria-label="Mulai percakapan baru" title="Mulai percakapan baru" onClick={() => { setExchanges([]); setQuestion(""); input.current?.focus(); }} disabled={exchanges.length === 0} className="mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-white disabled:opacity-40 sm:mr-4"><RotateCcw className="h-5 w-5" aria-hidden="true" /></button>
         </div>
@@ -80,7 +80,7 @@ export function NextAcademyFaqChat() {
         <div ref={conversation} role="log" aria-label="Percakapan FAQ NeXT Academy" aria-live="polite" aria-relevant="additions" tabIndex={0} className="max-h-[min(28rem,50vh)] min-h-32 overflow-y-auto overscroll-contain bg-[var(--surface-muted)] px-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:px-6 sm:py-6">
           <div className="flex items-start gap-2 sm:gap-3">
             <span aria-hidden="true" className="fx-hex mt-1 flex w-7 shrink-0 items-center justify-center bg-[#E2C78E] text-[#0B1F3A] sm:w-8"><GraduationCap className="h-4 w-4" /></span>
-            <p className="max-w-[calc(100%-2.5rem)] rounded-[1.2rem] rounded-tl-sm bg-[var(--card-bg)] px-4 py-3 text-sm leading-relaxed text-[var(--text-primary)] shadow-sm sm:text-base">Halo Kak! Selamat datang di NeXT Cybersecurity Academy. Apa yang ingin Kakak ketahui hari ini?</p>
+            <p className="max-w-[calc(100%-2.5rem)] rounded-[1.2rem] rounded-tl-sm bg-[var(--card-bg)] px-4 py-3 text-sm leading-relaxed text-[var(--text-primary)] shadow-sm sm:text-base">Selamat datang di NeXT Cybersecurity Academy! Ada yang bisa kami bantu terkait program atau pendaftaran Anda?</p>
           </div>
           {exchanges.map((entry) => (
             <div key={entry.id} className="mt-4 space-y-3">
@@ -88,8 +88,8 @@ export function NextAcademyFaqChat() {
               <div className="flex items-start gap-2 sm:gap-3">
                 <span aria-hidden="true" className="fx-hex mt-1 flex w-7 shrink-0 items-center justify-center bg-[#E2C78E] text-[#0B1F3A] sm:w-8"><GraduationCap className="h-4 w-4" /></span>
                 <div className="min-w-0 max-w-[calc(100%-2.5rem)] break-words rounded-[1.2rem] rounded-tl-sm bg-[var(--card-bg)] px-4 py-3 text-sm leading-relaxed text-[var(--text-primary)] shadow-sm sm:text-base">
-                  <p><span className="sr-only">Asisten: </span>{entry.answer}</p>
-                  {entry.handoff && <a href={FAQ_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${whatsappClass} mt-3`}><MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> Hubungi admin RTI <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>}
+                  <p className="whitespace-pre-line"><span className="sr-only">Asisten: </span>{entry.answer}</p>
+                  {entry.handoff && <a href={FAQ_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`${whatsappClass} mt-3`}><MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> Diskusi dengan tim admisi <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>}
                   {entry.registration && <a href={FAQ_REGISTRATION_URL} target="_blank" rel="noopener noreferrer" className="mt-3 flex min-h-11 items-center gap-2 font-bold leading-snug text-[var(--text-primary)] underline underline-offset-4">Daftar sekarang melalui CAMSRTI <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>}
                 </div>
               </div>
@@ -110,7 +110,7 @@ export function NextAcademyFaqChat() {
           </div>
           <form onSubmit={submit} className="flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-muted)] p-1.5 focus-within:outline-2 focus-within:outline-[#A8843E] sm:gap-2">
             <label htmlFor="next-faq-question" className="sr-only">Tulis pertanyaan tentang NeXT Academy</label>
-            <input ref={input} id="next-faq-question" value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={300} autoComplete="off" placeholder="Tulis pertanyaan Kakak…" className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] outline-none" />
+            <input ref={input} id="next-faq-question" value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={300} autoComplete="off" placeholder="Tulis pertanyaan Anda…" className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] outline-none" />
             <button type="submit" disabled={!question.trim()} aria-label="Kirim pertanyaan" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0B1F3A] text-white transition-colors hover:bg-[#1B4B8A] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40 dark:bg-[#D4B474] dark:text-[#071528]"><Send className="h-5 w-5" aria-hidden="true" /></button>
           </form>
 
@@ -122,7 +122,7 @@ export function NextAcademyFaqChat() {
               ))}
             </ul>
           </details>
-          <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)]"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold-ink)]" aria-hidden="true" /> FAQ diproses di perangkat Kakak tanpa penyimpanan riwayat oleh fitur ini. Jangan masukkan data pribadi. WhatsApp dibuka hanya dengan pilihan Kakak; tulis pertanyaan di sana sebelum mengirim.</p>
+          <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)]"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold-ink)]" aria-hidden="true" /> Percakapan ini diproses di perangkat Anda dan tidak disimpan oleh fitur FAQ. Hindari memasukkan data pribadi. Anda dapat memilih untuk melanjutkan ke WhatsApp dan mengirim pertanyaan langsung.</p>
         </div>
       </div>
     </div>
