@@ -51,7 +51,9 @@ import { BreakevenCalculator } from "@/components/pricing/BreakevenCalculator";
 import { ASSET_CATEGORY_META, type SyllabusSession } from "@/lib/catalog/training-kits";
 import { resolveProgramCoverImage } from "@/lib/catalog/categories";
 import { ClientCaseStudies } from "@/components/shared/ClientCaseStudies";
+import { IndustryCases } from "@/components/shared/IndustryCases";
 import { caseStudiesForProgram } from "@/data/case-studies";
+import { industryCasesForProgram } from "@/data/industry-cases";
 
 export async function generateMetadata({
   params,
@@ -695,6 +697,7 @@ export default async function ProgramDetailPage({
             </div>
 
             <ClientCaseStudies items={caseStudiesForProgram(program.code)} />
+            <IndustryCases items={industryCasesForProgram(program.code)} />
 
             {/* Optional Structured Syllabus & Public Preview Assets (Managed in Admin) */}
             {(Array.isArray(program.syllabusJson) && program.syllabusJson.length > 0) ||

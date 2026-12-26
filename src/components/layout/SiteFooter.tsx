@@ -22,6 +22,7 @@ const SERVICE_LINKS = [
   { label: "Harga & Paket", href: "/harga" },
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
   { label: "Insight & Resource Center", href: "/insight" },
+  { label: "Studi Kasus Industri", href: "/studi-kasus" },
   { label: "Standar Associate Trainer", href: "/trainer" },
   { label: "Trust Center & Due Diligence", href: "/trust-center" },
 ];
