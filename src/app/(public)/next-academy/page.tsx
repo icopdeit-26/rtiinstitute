@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
+import { NextAcademyFaqChat } from "@/components/next-academy/FaqChat";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteSettings } from "@/lib/cms/settings";
@@ -45,6 +46,7 @@ export default async function NextAcademyPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <PillLink href="https://cams.rtiinstitute.id/next-academy/register" tone="gold" external>Daftar minat sekarang</PillLink>
               <PillLink href="#jadwal" tone="outlineLight">Lihat jadwal</PillLink>
+              <PillLink href="#faq-next-academy" tone="outlineLight">Tanya tentang kelas</PillLink>
             </div>
           </div>
           <div className="fx-photo relative aspect-[5/4] overflow-hidden">
@@ -96,22 +98,10 @@ export default async function NextAcademyPage() {
           <div className="shrink-0"><PillLink href="https://cams.rtiinstitute.id/" tone="navy" external>Buka portal CAMSRTI</PillLink></div>
         </div>
       </section>
-      <section className={`${container} py-12 sm:py-16`}>
-        <h2 className="fx-heading">Pertanyaan umum</h2>
-        <div className="mt-5">
-          {[
-            ["Kapan kelasnya berlangsung?", "Pendaftaran resmi direncanakan mulai Februari 2027, sedangkan kelas Basic 1 direncanakan 3–25 April 2027. Jadwal masih menunggu konfirmasi penyelenggara."],
-            ["Apakah perlu pengalaman cybersecurity?", "Program ini merupakan kelas dasar. Prasyarat dan perlengkapan belajar akan dikonfirmasi sebelum kelas."],
-            ["Berapa biaya dan bagaimana pembayaran?", "Biaya resmi dan mekanisme pembayaran akan diinformasikan sesudah disetujui penyelenggara. Tidak ada pembayaran melalui formulir ini."],
-            ["Apakah pra-pendaftaran menjamin kursi?", "Tidak. Tim akan menghubungi Anda untuk informasi dan proses pendaftaran resmi."],
-          ].map(([question, answer]) => (
-            <details key={question} className="fx-row">
-              <summary className="cursor-pointer py-4 font-semibold text-[var(--text-primary)]">{question}</summary>
-              <p className="pb-5 leading-relaxed text-[var(--text-secondary)]">{answer}</p>
-            </details>
-          ))}
-        </div>
+      <section id="faq-next-academy" aria-labelledby="next-faq-heading" className={`${container} scroll-mt-24 py-12 sm:py-16`}>
+        <NextAcademyFaqChat />
       </section>
     </>
   );
 }
+
