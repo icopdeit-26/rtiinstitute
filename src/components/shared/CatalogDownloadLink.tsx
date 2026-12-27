@@ -18,7 +18,7 @@ export function CatalogDownloadLink({ href, label, className, children }: {
     return (
       <button type="button" onClick={() => openPriceUnlockModal(label)} className={className}>
         <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        {settings.pricing.visibilityMode === "GATED" ? "Buka akses dokumen" : "Minta dokumen resmi"}
+        {settings.pricing.visibilityMode === "GATED" ? "Minta akses dokumen" : "Minta dokumen resmi"}
       </button>
     );
   }

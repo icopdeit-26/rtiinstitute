@@ -51,7 +51,7 @@ export function programFaqs(program: {
   return [
     {
       question: `Untuk siapa pelatihan ${title} ini?`,
-      answer: `${sentence(program.target)} Prasyarat: ${sentence(lowerFirst(program.prerequisite))}`,
+      answer: [`Peserta yang dituju: ${sentence(program.target)}`, sentence(program.prerequisite)].filter(Boolean).join(" "),
     },
     {
       question: `Apa saja yang dibahas dalam pelatihan ${title}?`,
@@ -59,11 +59,11 @@ export function programFaqs(program: {
     },
     ...(deliverables ? [{
       question: `Apa hasil belajar dari pelatihan ${title}?`,
-      answer: `Peserta menyusun ${deliverables}. Hasil belajar dinilai melalui ${sentence(lowerFirst(program.evaluation))}`,
+      answer: [`Peserta menyusun ${deliverables}.`, program.evaluation.trim() ? `Cara penilaian: ${sentence(program.evaluation)}` : ""].filter(Boolean).join(" "),
     }] : []),
     ...(program.regulatoryRelevance.trim() ? [{
       question: `Regulasi atau standar apa yang menjadi acuan ${title}?`,
-      answer: `Acuan program ini adalah ${sentence(program.regulatoryRelevance)} Materi disesuaikan dengan ketentuan yang berlaku saat kelas berlangsung. Naskah resmi tetap menjadi rujukan utama.`,
+      answer: `Acuan program ini adalah ${sentence(program.regulatoryRelevance)} Materi mengacu pada ketentuan yang berlaku saat kelas berlangsung. Gunakan naskah resmi sebagai rujukan utama.`,
     }] : []),
     ...(program.nextProgram ? [{
       question: `Apa program lanjutan setelah ${title}?`,
