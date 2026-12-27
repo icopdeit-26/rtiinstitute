@@ -18,8 +18,11 @@ describe("Nodemailer GHSA-ppgq-hq5v-jvjg regression", () => {
   it.each(ambiguousAddresses)("does not produce an SMTP recipient for %s", async (to) => {
     const transport = nodemailer.createTransport({ jsonTransport: true });
     try {
-      const info = await transport.sendMail({ from: sender, to, subject: "Test", text: "Test" });
-      expect(info.envelope.to).toEqual([]);
+      // Nodemailer 11 rejects a message with no valid recipients instead of returning an empty envelope.
+      await expect(transport.sendMail({ from: sender, to, subject: "Test", text: "Test" })).rejects.toMatchObject({
+        code: "EENVELOPE",
+        message: "Can\'t send mail - none of the recipients is a valid address",
+      });
     } finally {
       transport.close();
     }
