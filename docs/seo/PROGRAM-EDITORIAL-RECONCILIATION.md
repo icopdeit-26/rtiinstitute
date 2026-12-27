@@ -36,7 +36,7 @@ Edisi cetak memuat 306 program; daftar daring memuat 318. Jangan mencampur kedua
 | 12 TNA dan 13 RFQ (Word) | 7 dan 14 penggantian teks; struktur formulir dipertahankan, render tiga halaman per formulir diperiksa. |
 | 03, 05, 06, 07, 08, 11 (PDF) | Penyuntingan terbatas pada judul/pengantar halaman pertama, dengan 16 baris penggantian. Halaman lain (42 halaman) teks dan raster sama; area revisi diperiksa secara visual. |
 | 01 Katalog PDF utama | Belum disunting: pengambilan berkas besar melalui konektor gagal. Perlu file asli atau akses yang dapat mengunduhnya untuk meninjau dan mengganti aman. |
-| Template Import Katalog (Excel) | Belum disunting; diperlukan pemeriksaan kontrak impor sebelum mengganti label atau struktur. |
+| Template Import Katalog (Excel) | 9 keterangan pada Panduan Pengisian disederhanakan; kolom keterangan diperlebar. Tiga worksheet yang dibaca importer (Master Program, Pricing Matrix, Flagship) identik biner, termasuk header, contoh data, harga dan kode. Tidak menjalankan impor. |
 | Design Sheets (PDF) | Dokumen desain, bukan katalog pemasaran. Belum disunting. |
 
 Pembaruan dokumen ini merupakan tahap editorial awal; narasi teknis seluruh halaman dan edisi cetak 318 program belum selesai. Perubahan menjadi publik hanya setelah PR lulus pemeriksaan, digabung, dan deployment terverifikasi.
