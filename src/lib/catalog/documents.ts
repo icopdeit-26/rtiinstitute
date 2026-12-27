@@ -1,5 +1,9 @@
+// Keep the existing URL and gated storage path stable when the catalog edition changes.
+export const MAIN_CATALOG_DOCUMENT = "01_Banking_LD_Catalog_2027_RTI_Institute.pdf";
+export const MAIN_CATALOG_DOWNLOAD_NAME = "Katalog_Banking_LD_2027_Edisi_Umum_Desember_2026.pdf";
+
 export const PRICING_DOCUMENTS = [
-  "01_Banking_LD_Catalog_2027_RTI_Institute.pdf",
+  MAIN_CATALOG_DOCUMENT,
   "02_Katalog_Editable_Banking_LD_2027.docx",
   "03_Executive_Summary_Catalog_2027.pdf",
   "04_Master_Program_Pricing_Calendar_2027.xlsx",

@@ -118,7 +118,8 @@ export default async function DocumentCenterPage() {
                 {items.map((doc) => (
                   <article
                     key={doc.id}
-                    className="rti-card flex flex-col justify-between p-5"
+                    id={doc.id}
+                    className="rti-card scroll-mt-24 flex flex-col justify-between p-5"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -182,7 +183,7 @@ export default async function DocumentCenterPage() {
               Tentang Edisi Dokumen dan Materi Kelas
             </p>
             <p className="mt-1">
-              Dokumen ini menggunakan data per <strong>21 November 2026</strong>. Daftar program dan informasi terbaru tersedia di <Link href="/program" className="font-semibold underline underline-offset-2">katalog daring</Link>. Materi kelas yang disiapkan khusus untuk klien hanya dibagikan kepada peserta terkait melalui portal internal, dengan menjaga kerahasiaan institusi.
+              Katalog PDF utama adalah <strong>Edisi Umum Desember 2026</strong> dengan 318 program. Dokumen pendukung masih mengikuti edisi data 21 November 2026, termasuk workbook 306 program. Daftar program dan informasi terbaru tersedia di <Link href="/program" className="font-semibold underline underline-offset-2">katalog daring</Link>. Materi kelas yang disiapkan khusus untuk klien hanya dibagikan kepada peserta terkait melalui portal internal, dengan menjaga kerahasiaan institusi.
             </p>
           </div>
         </div>

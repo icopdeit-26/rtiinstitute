@@ -5,7 +5,7 @@ import { Readable } from "node:stream";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
 import { requireAdminPermission } from "@/lib/auth/session";
 import { getSiteSettings } from "@/lib/cms/settings";
-import { CATALOG_IMPORT_TEMPLATE, isPricingDocument } from "@/lib/catalog/documents";
+import { CATALOG_IMPORT_TEMPLATE, MAIN_CATALOG_DOCUMENT, MAIN_CATALOG_DOWNLOAD_NAME, isPricingDocument } from "@/lib/catalog/documents";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -41,12 +41,13 @@ export async function GET(_request: Request, context: { params: Promise<{ filena
   const file = await stat(document).catch(() => null);
   if (!file?.isFile()) return new Response("Dokumen tidak ditemukan.", { status: 404, headers });
 
+  const downloadName = filename === MAIN_CATALOG_DOCUMENT ? MAIN_CATALOG_DOWNLOAD_NAME : filename;
   return new Response(Readable.toWeb(createReadStream(document)) as ReadableStream<Uint8Array>, {
     headers: {
       ...headers,
       "Content-Type": contentTypes[path.extname(filename)],
       "Content-Length": String(file.size),
-      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Content-Disposition": `attachment; filename="${downloadName}"`,
     },
   });
 }
