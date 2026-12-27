@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import * as XLSX from "xlsx";
 import { afterAll, describe, expect, it } from "vitest";
@@ -6,7 +7,7 @@ import { PrismaClient } from "@prisma/client";
 import { calculatePricing, DEFAULT_PRICING_RULES } from "@/lib/pricing/engine";
 import { mapProgramToCardDTO, queryPrograms, publishProgramCard } from "@/lib/catalog/queries";
 import { CATALOG_DOWNLOADS_2027 } from "@/data/catalog-reference-2027";
-import { CATALOG_IMPORT_TEMPLATE, PRICING_DOCUMENTS, isPricingDocument } from "@/lib/catalog/documents";
+import { CATALOG_IMPORT_TEMPLATE, MAIN_CATALOG_DOCUMENT, MAIN_CATALOG_DOWNLOAD_NAME, PRICING_DOCUMENTS, isPricingDocument } from "@/lib/catalog/documents";
 import {
   ANNUAL_REGULATORY_CALENDAR_12M,
   ANNUAL_TRAINING_MATRIX,
@@ -301,6 +302,22 @@ describe("Catalog 2027 Database Integrity & 318-Program Pricing Consistency", ()
 
     // The Collateral Valuation kit is asserted above through its registered asset row; its
     // bytes live in TrainingAssetBinary, so no file on disk is asserted here.
+  });
+
+  it("serves the supplied December 2026 general catalog on the existing gated link", () => {
+    const doc = CATALOG_DOWNLOADS_2027.find((item) => item.id === "doc-01");
+    expect(doc?.fileUrl).toBe(`/downloads/${MAIN_CATALOG_DOCUMENT}`);
+    expect(doc?.sizeLabel).toBe("3,6 MB");
+    expect(doc?.description).toContain("318 program");
+    expect(doc?.description).toContain("48 halaman");
+    expect(MAIN_CATALOG_DOWNLOAD_NAME).toBe("Katalog_Banking_LD_2027_Edisi_Umum_Desember_2026.pdf");
+    expect(isPricingDocument(MAIN_CATALOG_DOCUMENT)).toBe(true);
+    const bytes = fs.readFileSync(path.join(process.cwd(), "storage", "catalog-price-documents", MAIN_CATALOG_DOCUMENT));
+    expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
+    expect(bytes.length).toBe(3612599);
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe("7ba491f800acd9bbb0357ab2c5d5b09fff5677e5b5e9cb558126f3664b51e6b9");
+    expect(fs.existsSync(path.join(process.cwd(), "public", "downloads", MAIN_CATALOG_DOCUMENT))).toBe(false);
+    expect(fs.existsSync(path.join(process.cwd(), "public", "downloads", MAIN_CATALOG_DOWNLOAD_NAME))).toBe(false);
   });
 
   it("stores every official 2027 document on the disk path its route serves it from", () => {

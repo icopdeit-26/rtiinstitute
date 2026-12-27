@@ -27,7 +27,7 @@ Rekonsiliasi sumber data selesai dan telah diverifikasi:
 
 ## Dokumen edisi 21 November 2026 — revisi editorial
 
-Edisi cetak memuat 306 program; daftar daring memuat 318. Jangan mencampur kedua edisi tanpa proses persetujuan dan rekonsiliasi bisnis. Revisi ini tidak menambah atau mengurangi program cetak dan tidak mengubah fakta komersial, jadwal, atau regulasi.
+Dokumen pendukung edisi November memuat 306 program; daftar daring memuat 318. Katalog PDF utama Edisi Umum Desember kini memuat 318 program. Jangan mencampur kedua edisi tanpa proses persetujuan dan rekonsiliasi bisnis. Revisi ini tidak menambah atau mengurangi program cetak dan tidak mengubah fakta komersial, jadwal, atau regulasi.
 
 | Berkas | Perubahan dan pemeriksaan |
 |---|---|
@@ -35,15 +35,15 @@ Edisi cetak memuat 306 program; daftar daring memuat 318. Jangan mencampur kedua
 | 04 Master Program (Excel) | 306 program, 1.836 bidang editorial + dua judul kolom dan satu penjelasan edisi. Seluruh 781 rumus identik; sheet, style, formula, angka, dan entri paket selain dua worksheet yang disunting tetap sama. |
 | 12 TNA dan 13 RFQ (Word) | 7 dan 14 penggantian teks; struktur formulir dipertahankan, render tiga halaman per formulir diperiksa. |
 | 03, 05, 06, 07, 08, 11 (PDF) | Penyuntingan terbatas pada judul/pengantar halaman pertama, dengan 16 baris penggantian. Halaman lain (42 halaman) teks dan raster sama; area revisi diperiksa secara visual. |
-| 01 Katalog PDF utama | Belum disunting: pengambilan berkas besar melalui konektor gagal. Perlu file asli atau akses yang dapat mengunduhnya untuk meninjau dan mengganti aman. |
+| 01 Katalog PDF utama | File Edisi Umum Desember 2026 dari pemilik konten menggantikan PDF lama melalui PR terpisah, tanpa penyuntingan byte. 48 halaman, 3.612.599 byte; 318 kode program dan 318 tautan unik detail program identik dengan kode/slug master katalog. URL lama dan pengendalian akses harga dipertahankan. |
 | Template Import Katalog (Excel) | 9 keterangan pada Panduan Pengisian disederhanakan; kolom keterangan diperlebar. Tiga worksheet yang dibaca importer (Master Program, Pricing Matrix, Flagship) identik biner, termasuk header, contoh data, harga dan kode. Tidak menjalankan impor. |
 | Design Sheets (PDF) | Dokumen desain, bukan katalog pemasaran. Belum disunting. |
 
-Pembaruan dokumen ini merupakan tahap editorial awal; narasi teknis seluruh halaman dan edisi cetak 318 program belum selesai. Perubahan menjadi publik hanya setelah PR lulus pemeriksaan, digabung, dan deployment terverifikasi.
+Pembaruan dokumen pendukung merupakan tahap editorial awal; narasi teknis seluruh halaman dan penyelarasan workbook/Word ke edisi 318 program masih merupakan tindak lanjut. Perubahan menjadi publik hanya setelah PR lulus pemeriksaan, digabung, dan deployment terverifikasi.
 
 ## Pengukuran dan tindak lanjut
 
 - Verifikasi unduhan publik dan unduhan yang memerlukan akses sesuai perilaku semula; jangan memperlonggar izin.
-- Perbarui katalog PDF utama dari sumber layout asli dan lakukan rekonsiliasi 12 program tambahan sebelum menerbitkan edisi 318 program.
+- Katalog PDF Edisi Umum Desember 2026 yang diberikan pemilik konten sudah mencakup 318 kode program; verifikasi rilis unduhan. Selaraskan dokumen pendukung 306 program melalui proses terpisah.
 - Pantau pembacaan katalog, klik CTA konsultasi/WhatsApp, penyelesaian form RFQ/TNA, dan tingkat konversi sebelum/sesudah (periode pembanding setara). Jangan mengklaim naiknya konversi atau penurunan penolakan membaca sebelum data memadai.
 - Pertahankan audit halaman publik, kualitas aksesibilitas, pengujian mobile, dan tata kelola SEO berkala.
