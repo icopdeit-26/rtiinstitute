@@ -37,6 +37,9 @@ export function createSmtpTransport() {
   const { from, ...smtpConfig } = assertSmtpConfigured();
   const transporter = nodemailer.createTransport({
     ...smtpConfig,
+    requireTLS: true,
+    disableFileAccess: true,
+    disableUrlAccess: true,
     connectionTimeout: 10_000,
     greetingTimeout: 10_000,
     socketTimeout: 15_000,
