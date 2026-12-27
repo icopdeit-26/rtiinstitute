@@ -12,4 +12,38 @@
 Tidak menjalankan seed produksi untuk menerapkan revisi. Seed hanya digunakan untuk inisialisasi lingkungan baru atau workflow yang telah disetujui.
 
 ## Penayangan sementara tanpa penulisan database
-Detail program publik dapat menampilkan revisi yang sudah disetujui bila setiap bidang masih sama persis dengan baseline katalog. Query tetap hanya membaca program dan academy aktif; perubahan manual admin, harga, durasi, relasi, silabus, serta status tidak disentuh. Basis data admin dan dokumen yang dihasilkan dari data mentah tetap menggunakan nilai tersimpan sampai rekonsiliasi berjalan. Setelah rekonsiliasi, proyeksi menjadi no-op untuk teks yang sudah sesuai; tidak ada pembaruan otomatis ketika pengunjung membuka halaman. Jalankan rekonsiliasi melalui skrip terkontrol untuk menyamakan sumber data, versi konten, dan audit log.
+Detail program publik dapat menampilkan revisi yang sudah disetujui bila setiap bidang masih sama persis dengan baseline katalog. Query tetap hanya membaca program dan academy aktif; perubahan manual admin, harga, durasi, relasi, silabus, serta status tidak disentuh. Basis data admin dan dokumen yang dihasilkan dari data mentah tetap menggunakan nilai tersimpan sampai rekonsiliasi berjalan. Setelah rekonsiliasi produksi 27 Desember 2026, proyeksi menjadi no-op untuk teks yang sudah sesuai; tidak ada pembaruan otomatis ketika pengunjung membuka halaman. Jalankan rekonsiliasi melalui skrip terkontrol untuk menyamakan sumber data, versi konten, dan audit log.
+
+## Status penerapan produksi — 27 Desember 2026
+
+Rekonsiliasi sumber data selesai dan telah diverifikasi:
+
+- 318 dari 318 program aktif cocok dengan nilai editorial yang disetujui; 1.864 bidang berubah.
+- 318 versi konten dan 318 catatan audit terkait tercatat, tanpa duplikasi.
+- Backup sebelum perubahan diverifikasi; penerapan canary dan batch pada branch terisolasi lulus sebelum produksi.
+- Penerapan menggunakan SQL transaksional yang ekuivalen dengan skrip rekonsiliasi (CLI tidak tersedia dalam sesi tersebut), dengan guard nilai baseline/waktu perubahan, penguncian alokasi versi, serta pembandingan digest bidang yang dilindungi.
+- Pemeriksaan ulang produksi menunjukkan nol perubahan bidang terlindungi: harga, durasi, identitas, relasi, silabus teknis, regulasi dan status publikasi.
+- Tidak menjalankan seed produksi. Untuk perubahan baru, gunakan alur pratinjau, persetujuan, backup, dan rekonsiliasi sesuai prosedur di atas.
+
+## Dokumen edisi 21 November 2026 — revisi editorial
+
+Edisi cetak memuat 306 program; daftar daring memuat 318. Jangan mencampur kedua edisi tanpa proses persetujuan dan rekonsiliasi bisnis. Revisi ini tidak menambah atau mengurangi program cetak dan tidak mengubah fakta komersial, jadwal, atau regulasi.
+
+| Berkas | Perubahan dan pemeriksaan |
+|---|---|
+| 02 Katalog Editable (Word) | 418 perubahan teks (termasuk label hasil kerja per program dan ajakan konsultasi berulang); struktur 371 tabel tetap; 165 halaman hasil render, diperiksa pada pratinjau semua halaman dan pemeriksaan batas teks. Daftar isi tetap berupa field Word yang dapat diperbarui. |
+| 04 Master Program (Excel) | 306 program, 1.836 bidang editorial + dua judul kolom dan satu penjelasan edisi. Seluruh 781 rumus identik; sheet, style, formula, angka, dan entri paket selain dua worksheet yang disunting tetap sama. |
+| 12 TNA dan 13 RFQ (Word) | 7 dan 14 penggantian teks; struktur formulir dipertahankan, render tiga halaman per formulir diperiksa. |
+| 03, 05, 06, 07, 08, 11 (PDF) | Penyuntingan terbatas pada judul/pengantar halaman pertama, dengan 16 baris penggantian. Halaman lain (42 halaman) teks dan raster sama; area revisi diperiksa secara visual. |
+| 01 Katalog PDF utama | Belum disunting: pengambilan berkas besar melalui konektor gagal. Perlu file asli atau akses yang dapat mengunduhnya untuk meninjau dan mengganti aman. |
+| Template Import Katalog (Excel) | Belum disunting; diperlukan pemeriksaan kontrak impor sebelum mengganti label atau struktur. |
+| Design Sheets (PDF) | Dokumen desain, bukan katalog pemasaran. Belum disunting. |
+
+Pembaruan dokumen ini merupakan tahap editorial awal; narasi teknis seluruh halaman dan edisi cetak 318 program belum selesai. Perubahan menjadi publik hanya setelah PR lulus pemeriksaan, digabung, dan deployment terverifikasi.
+
+## Pengukuran dan tindak lanjut
+
+- Verifikasi unduhan publik dan unduhan yang memerlukan akses sesuai perilaku semula; jangan memperlonggar izin.
+- Perbarui katalog PDF utama dari sumber layout asli dan lakukan rekonsiliasi 12 program tambahan sebelum menerbitkan edisi 318 program.
+- Pantau pembacaan katalog, klik CTA konsultasi/WhatsApp, penyelesaian form RFQ/TNA, dan tingkat konversi sebelum/sesudah (periode pembanding setara). Jangan mengklaim naiknya konversi atau penurunan penolakan membaca sebelum data memadai.
+- Pertahankan audit halaman publik, kualitas aksesibilitas, pengujian mobile, dan tata kelola SEO berkala.

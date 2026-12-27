@@ -287,7 +287,7 @@ async function seedCatalog(prisma: SeedDatabase) {
     segMap.set(seg.slug, saved.id);
   }
 
-  // 3. Clean up obsolete placeholder programs/clusters/pathways/hotTopics before upserting official 306
+  // 3. Clean up obsolete placeholder programs/clusters/pathways/hotTopics before upserting official programs
   const officialProgramCodes = masterData.programs.map((p) => p.code);
   await prisma.flagshipProgram.deleteMany({});
   await prisma.pathwayStep.deleteMany({});
@@ -381,7 +381,7 @@ async function seedCatalog(prisma: SeedDatabase) {
     where: { key: { notIn: officialClusterKeys } },
   });
 
-  // 5. All 306 Official Programs (with 25 bespoke elements!)
+  // 5. Official programs (25 elements per program)
   const programIdByCode = new Map<string, string>();
   for (let i = 0; i < masterData.programs.length; i++) {
     const source = masterData.programs[i];
@@ -511,7 +511,7 @@ async function seedCatalog(prisma: SeedDatabase) {
     }
   }
 
-  // Wire nextProgramId links across 306 programs
+  // Wire nextProgramId links across official programs
   for (const p of masterData.programs) {
     if (p.nextProgramCode && programIdByCode.has(p.nextProgramCode)) {
       const id = programIdByCode.get(p.code)!;
@@ -741,12 +741,12 @@ async function seedCmsHomeAndSlides(prisma: SeedDatabase) {
       data: [
         {
           badgeId: "Banking Learning & Development Catalog 2027",
-          titleId: "Developing People. Strengthening Institutions. Transforming Banking.",
+          titleId: "Pengembangan kompetensi untuk perbankan",
           subtitleId:
-            "Strategic Learning & Human Capital Development Partner untuk perbankan Indonesia: 12 Academy, 306 program (25 elemen), 15 Flagship, Kalender 2027, dan Annual Learning Partnership.",
+            "Temukan program pelatihan, kelas unggulan, kalender 2027, dan pilihan kemitraan tahunan yang sesuai dengan kebutuhan bank Anda.",
           mediaType: "pattern",
           accentHex: "#C4A05C",
-          ctaPrimaryJson: { labelId: "Jelajahi 306 Program", labelEn: "Explore 306 Programs", href: "/program" },
+          ctaPrimaryJson: { labelId: "Lihat program pelatihan", labelEn: "Explore training programs", href: "/program" },
           ctaSecondaryJson: { labelId: "Unduh Katalog 2027", labelEn: "Download 2027 Catalog", href: "/dokumen" },
           targetSegments: ["bank-umum-bpd", "bumn-bumd-korporasi"],
           sortOrder: 1,
@@ -804,7 +804,7 @@ async function seedCmsHomeAndSlides(prisma: SeedDatabase) {
       titleEn: "Home — RTI Institute",
       seoTitle: "RTI Institute | Strategic Learning & Human Capital Partner Perbankan 2027",
       seoDescription:
-        "306 program pelatihan perbankan & jasa keuangan lintas 12 Academy, 15 Flagship, 15 Learning Pathway, Kalender 2027, dan Annual Learning Partnership.",
+        "Pelatihan perbankan dan jasa keuangan, program unggulan, jalur belajar, kalender 2027, serta kemitraan pengembangan kompetensi tahunan.",
       status: "PUBLISHED",
       publishedAt: new Date(),
     },
