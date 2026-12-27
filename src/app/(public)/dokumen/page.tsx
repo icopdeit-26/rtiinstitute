@@ -14,7 +14,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata: Metadata = buildPageMetadata({
   title: "Katalog Pelatihan Perbankan dan Dokumen 2027",
   description:
-    "Unduh dokumen resmi Banking Learning & Development Catalog 2027: Katalog Lengkap PDF/Word, Executive Summary, Master Workbook Excel, Competency Matrix, Kalender, Pricing Matrix, TNA Form & Template RFQ.",
+    "Unduh katalog pelatihan perbankan 2027, ringkasan eksekutif, kalender pelatihan, matriks kompetensi, informasi biaya, formulir TNA, dan template RFQ.",
   canonicalPath: "/dokumen",
   keywords: [
     "download katalog pelatihan perbankan 2027",
@@ -37,27 +37,27 @@ const CATEGORY_GROUPS: Array<{
 }> = [
   {
     key: "CATALOG",
-    title: "Katalog Utama, Executive Summary & Brosur Flagship",
+    title: "Katalog, Ringkasan Eksekutif, dan Brosur",
     subtitle: "Unduh presentasi dan katalog cetak. Untuk daftar program terbaru, buka katalog online.",
   },
   {
     key: "PLANNING",
-    title: "Perencanaan Kurikulum, Matriks Kompetensi & Kalender 2027",
-    subtitle: "Workbook Excel (10 lembar), 15 jalur belajar, dan kalender pelatihan 12 bulan.",
+    title: "Perencanaan Pelatihan 2027",
+    subtitle: "Gunakan workbook Excel (10 lembar), 15 jalur belajar, dan kalender 12 bulan untuk menyusun rencana pelatihan.",
   },
   {
     key: "PRICING",
-    title: "Investasi & Pricing Matrix 2027",
-    subtitle: "Struktur tier harga, titik impas, paket Annual Learning Partnership, dan benchmark pasar.",
+    title: "Biaya dan Pilihan Paket Pelatihan",
+    subtitle: "Informasi kategori biaya, titik impas, paket kemitraan tahunan, dan pembanding pasar.",
   },
   {
     key: "REGULATION",
-    title: "Referensi Regulasi & Dinamika Bisnis 2027",
+    title: "Referensi Regulasi dan Perbankan 2027",
     subtitle: "Indikator OJK/BI/BPS, Radar Regulasi 2027, dan 30 acuan ketentuan/standar perbankan.",
   },
   {
     key: "TEMPLATE",
-    title: "Formulir Resmi TNA 2027 & Permintaan Penawaran (RFQ)",
+    title: "Formulir Kebutuhan dan Permintaan Penawaran",
     subtitle: "Formulir Word yang dapat diisi oleh Divisi SDM untuk menyiapkan kebutuhan dan meminta penawaran.",
   },
 ];
@@ -80,22 +80,20 @@ export default async function DocumentCenterPage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2C78E]">
-                <FolderDown className="h-3.5 w-3.5" /> Official 2027 Catalog Package
+                <FolderDown className="h-3.5 w-3.5" /> Dokumen Pelatihan 2027
               </span>
               <h1 className="mt-3 text-3xl font-bold text-[var(--text-primary)] sm:text-5xl">
-                Pusat Unduhan Katalog &amp; Dokumen Resmi 2027
+                Katalog dan Dokumen Pelatihan 2027
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Seluruh paket dokumen resmi Banking Learning &amp; Development Catalog 2027 RTI
-                Institute — siap diunduh untuk keperluan rapat Direksi, perencanaan anggaran SDM,
-                penyusunan TNA unit kerja, dan pengajuan penawaran.
+                Temukan dokumen untuk perencanaan pelatihan, pembahasan anggaran SDM, dan permintaan penawaran. Untuk daftar program terbaru, gunakan katalog daring.
               </p>
             </div>
             <Link
               href="/tna"
               className="inline-flex w-fit items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
             >
-              Isi TNA / RFQ Secara Online
+              Isi Formulir TNA atau RFQ
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -181,14 +179,10 @@ export default async function DocumentCenterPage() {
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0F766E]" />
           <div>
             <p className="font-bold text-[var(--text-primary)]">
-              Catatan Tata Kelola Dokumen &amp; Perangkat Training Internal
+              Tentang Edisi Dokumen dan Materi Kelas
             </p>
             <p className="mt-1">
-              Seluruh dokumen katalog di atas berstatus data per <strong>21 November 2026</strong>.
-              Perangkat materi kelas khusus klien (seperti slide deck masterclass ter-kustomisasi)
-              dikelola secara aman di dalam portal internal Training Kit RTI Institute dan hanya
-              dibagikan kepada peserta program yang bersangkutan sesuai kepatuhan kerahasiaan
-              institusi.
+              Dokumen ini menggunakan data per <strong>21 November 2026</strong>. Daftar program dan informasi terbaru tersedia di <Link href="/program" className="font-semibold underline underline-offset-2">katalog daring</Link>. Materi kelas yang disiapkan khusus untuk klien hanya dibagikan kepada peserta terkait melalui portal internal, dengan menjaga kerahasiaan institusi.
             </p>
           </div>
         </div>

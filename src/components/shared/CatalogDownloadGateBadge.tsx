@@ -15,10 +15,10 @@ export function CatalogDownloadGateBadge({ href }: { href: string }) {
   return (
     <span
       className="inline-flex items-center gap-1 rounded border border-amber-600/30 bg-amber-500/12 px-2 py-0.5 font-mono text-[10.5px] font-bold text-amber-800 dark:text-amber-300"
-      title="Dokumen investasi resmi — tersedia setelah permintaan akses disetujui."
+      title="Dokumen tersedia setelah permintaan akses disetujui."
     >
       <Lock className="h-3 w-3" aria-hidden="true" />
-      Berpagar
+      Perlu akses
     </span>
   );
 }

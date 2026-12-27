@@ -72,18 +72,18 @@ const PROCESS_STEPS = [
   },
   {
     icon: CalendarDays,
-    title: "Tentukan Skema",
+    title: "Pilih Format Kelas",
     desc: "In-Class, Online, Blended, atau In-House.",
   },
   {
     icon: Users,
-    title: "Diskusikan Kustomisasi",
+    title: "Diskusikan Kebutuhan",
     desc: "Materi, studi kasus, dan tujuan belajar dapat disesuaikan.",
   },
   {
     icon: TrendingUp,
-    title: "Dapatkan Dampak Nyata",
-    desc: "Mendukung kemampuan tim dan kinerja organisasi.",
+    title: "Terapkan Hasil Belajar",
+    desc: "Gunakan hasil belajar dalam pekerjaan sehari-hari.",
   },
 ];
 
@@ -229,7 +229,7 @@ export default async function ProgramExplorerPage({
             </h1>
 
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-200/90 sm:text-[15px]">
-              Temukan program pelatihan sesuai kebutuhan bisnis, regulasi, dan tingkat pengalaman tim Anda, dari Basic hingga Advanced.
+              Temukan pelatihan sesuai kebutuhan bisnis, regulasi, dan pengalaman tim Anda, dari tingkat dasar hingga eksekutif.
             </p>
 
             {/* 3 Inline Highlights */}

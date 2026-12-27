@@ -49,6 +49,7 @@ import {
 } from "@/components/catalog/ProgramDetailActions";
 import { BreakevenCalculator } from "@/components/pricing/BreakevenCalculator";
 import { ASSET_CATEGORY_META, type SyllabusSession } from "@/lib/catalog/training-kits";
+import { syllabusMethodLabel, syllabusTopicLabel } from "@/lib/catalog/syllabus-copy";
 import { resolveProgramCoverImage } from "@/lib/catalog/categories";
 import { ClientCaseStudies } from "@/components/shared/ClientCaseStudies";
 import { IndustryCases } from "@/components/shared/IndustryCases";
@@ -90,13 +91,13 @@ export async function generateMetadata({
 const HERO_BENEFITS = [
   {
     icon: BookOpen,
-    title: "Relevan & Update",
-    desc: "Mengacu pada perkembangan bisnis dan regulasi perbankan",
+    title: "Materi yang Relevan",
+    desc: "Memperhatikan kebutuhan bisnis dan regulasi perbankan",
   },
   {
     icon: Target,
-    title: "Berorientasi Praktik",
-    desc: "Belajar melalui studi kasus, simulasi, dan praktik",
+    title: "Belajar Lewat Praktik",
+    desc: "Studi kasus, simulasi, dan latihan",
   },
   {
     icon: Users,
@@ -105,8 +106,8 @@ const HERO_BENEFITS = [
   },
   {
     icon: TrendingUp,
-    title: "Dampak Nyata",
-    desc: "Mendukung kemampuan peserta dan kinerja bisnis",
+    title: "Bekal untuk Bekerja",
+    desc: "Mendukung kemampuan yang dibutuhkan di tempat kerja",
   },
 ];
 
@@ -461,7 +462,7 @@ export default async function ProgramDetailPage({
             {/* Card 1: Latar Belakang, Relevansi Bisnis & Regulasi */}
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
-                Latar Belakang, Relevansi Bisnis &amp; Regulasi
+                Mengapa Program Ini Relevan
               </h2>
 
               <div className="mt-5 grid items-center gap-5 md:grid-cols-12">
@@ -479,7 +480,7 @@ export default async function ProgramDetailPage({
                     {program.whyId}
                   </p>
                   <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    Dirancang khusus bagi <strong className="text-[#0F2342] dark:text-white">{program.target}</strong> dengan pendekatan aplikatif dan studi kasus industri jasa keuangan terkini.
+                    Peserta yang dituju: <strong className="text-[#0F2342] dark:text-white">{program.target}</strong>.
                   </p>
                 </div>
               </div>
@@ -551,7 +552,7 @@ export default async function ProgramDetailPage({
             {/* Card 2: Tujuan Pembelajaran, Kompetensi & Pokok Bahasan */}
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
-                Tujuan Pembelajaran, Kompetensi &amp; Pokok Bahasan
+                Apa yang Akan Dipelajari
               </h2>
 
               <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -573,12 +574,12 @@ export default async function ProgramDetailPage({
                   </ul>
                 </div>
 
-                {/* Right box: Pokok Bahasan Utama */}
+                {/* Right box: Pokok Bahasan */}
                 <div className="rounded-xl border border-slate-200/70 bg-[#F7F9FC] p-5 dark:border-white/10 dark:bg-[#0B192E]">
                   <div className="flex items-center gap-2">
                     <BookOpen className="h-4.5 w-4.5 shrink-0 text-[#D4A039]" />
                     <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-white">
-                      Pokok Bahasan Utama
+                      Pokok Bahasan
                     </h3>
                   </div>
                   <ul className="mt-3.5 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -617,19 +618,19 @@ export default async function ProgramDetailPage({
               )}
             </div>
 
-            {/* Card 3: Deliverable Kegiatan, Learning Outcomes & Metodologi */}
+            {/* Card 3: Deliverable Kegiatan, Learning Outcomes & Cara Belajar */}
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#0F2342] dark:text-white">
-                Keluaran, Dampak &amp; Metodologi
+                Hasil Kerja dan Cara Belajar
               </h2>
 
               <div className="mt-5 grid gap-4 md:grid-cols-3">
-                {/* Col 1: Deliverable / Outputs (Soft Lavender) */}
+                {/* Col 1: Hasil Kerja Peserta (Soft Lavender) */}
                 <div className="rounded-xl bg-[#F3F2FA] p-4.5 dark:bg-[#161F38]">
                   <div className="flex items-center gap-2">
                     <ClipboardCheck className="h-4.5 w-4.5 shrink-0 text-[#4C3D99] dark:text-[#A5B4FC]" />
                     <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-white">
-                      Deliverable / Outputs
+                      Hasil Kerja Peserta
                     </h3>
                   </div>
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -660,12 +661,12 @@ export default async function ProgramDetailPage({
                   </ul>
                 </div>
 
-                {/* Col 3: Metodologi (Soft Warm Cream) */}
+                {/* Col 3: Cara Belajar (Soft Warm Cream) */}
                 <div className="rounded-xl bg-[#FBF7EE] p-4.5 dark:bg-[#221E18]">
                   <div className="flex items-center gap-2">
                     <Layers className="h-4.5 w-4.5 shrink-0 text-[#C99632]" />
                     <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-white">
-                      Metodologi
+                      Cara Belajar
                     </h3>
                   </div>
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -706,7 +707,7 @@ export default async function ProgramDetailPage({
                 {Array.isArray(program.syllabusJson) && program.syllabusJson.length > 0 && (
                   <div>
                     <h2 className="font-sans text-lg font-extrabold text-[#0F2342] dark:text-white">
-                      Silabus &amp; Rundown Sesi
+                      Silabus dan Jadwal Sesi
                     </h2>
                     <div className="mt-3.5 space-y-2.5">
                       {(program.syllabusJson as unknown as SyllabusSession[]).map((ses) => (
@@ -719,7 +720,7 @@ export default async function ProgramDetailPage({
                               {ses.day} &middot; Sesi {ses.sessionNo} ({ses.timeRange})
                             </span>
                             <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300">
-                              {ses.method}
+                              {syllabusMethodLabel(ses.method)}
                             </span>
                           </div>
                           <p className="mt-1.5 text-sm font-bold text-[#0F2342] dark:text-white">
@@ -728,7 +729,7 @@ export default async function ProgramDetailPage({
                           {ses.subtopics?.length > 0 && (
                             <ul className="mt-2 space-y-1 text-slate-600 dark:text-slate-300">
                               {ses.subtopics.map((sub, sIdx) => (
-                                <li key={sIdx}>&bull; {sub}</li>
+                                <li key={sIdx}>&bull; {syllabusTopicLabel(sub)}</li>
                               ))}
                             </ul>
                           )}
@@ -741,7 +742,7 @@ export default async function ProgramDetailPage({
                 {program.trainingAssets.length > 0 && (
                   <div>
                     <h2 className="font-sans text-base font-extrabold text-[#0F2342] dark:text-white">
-                      Pratinjau Silabus &amp; Perangkat Program
+                      Contoh Silabus dan Materi
                     </h2>
                     <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                       {program.trainingAssets.map((asset) => (
@@ -809,26 +810,26 @@ export default async function ProgramDetailPage({
                   <Coins className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#D4A039]" />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      Investasi Program (In-House 25–30 peserta)
+                      Estimasi Biaya In-House (25–30 peserta)
                     </p>
                     <div className="mt-0.5">
                       <GatedPriceValue
                         price={publicCard.inhousePrice}
                         compact={isRange}
                         contextLabel={`${program.code} — ${program.titleId}`}
-                        lockedLabel="Buka Estimasi In-House"
+                        lockedLabel="Lihat Estimasi Biaya"
                         className="font-sans text-lg font-extrabold text-[#0F2342] dark:text-[#F3CB6E]"
                       />
                     </div>
 
                     <p className="mt-2.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      Opsi Pelaksanaan:
+                      Pilihan Kelas:
                     </p>
                     <ul className="mt-1.5 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                       <li className="flex items-center gap-2">
                         <Check className="h-3.5 w-3.5 shrink-0 stroke-[2.5] text-[#1B4B8A] dark:text-[#93C5FD]" />
                         <span>
-                          In-House &middot; Tier {program.priceTier.key}
+                          In-House &middot; Kategori {program.priceTier.key}
                         </span>
                       </li>
                       {card.publicPrice && (
@@ -843,7 +844,7 @@ export default async function ProgramDetailPage({
                               lockedLabel="Lihat Tarif"
                               className="font-bold text-[#0F2342] dark:text-white"
                             />
-                            <span>/org</span>
+                            <span>/peserta</span>
                           </span>
                         </li>
                       )}
@@ -875,12 +876,12 @@ export default async function ProgramDetailPage({
               disclaimer={settings.pricing.disclaimerText}
             />
 
-            {/* Sidebar Card 3: Posisi dalam jalur belajar */}
+            {/* Sidebar Card 3: Jalur Belajar */}
             <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_6px_24px_-12px_rgba(15,35,66,0.12)] dark:border-white/10 dark:bg-[#102038]">
               <div className="flex items-center gap-2">
                 <Network className="h-4.5 w-4.5 shrink-0 text-[#D4A039]" />
                 <h3 className="font-sans text-[15px] font-extrabold text-[#0F2342] dark:text-white">
-                  Posisi dalam jalur belajar
+                  Jalur Belajar
                 </h3>
               </div>
 
@@ -983,9 +984,9 @@ export default async function ProgramDetailPage({
         )}
 
         <ContextualLeadCta
-          eyebrow={`IN-HOUSE & KUSTOMISASI · ${program.code}`}
-          title={`Ingin Menyelenggarakan ${program.titleId} untuk Tim Anda?`}
-          description="Kami menargetkan rancangan silabus 25 elemen, rekomendasi trainer praktisi, dan estimasi biaya in-house atau beberapa batch dalam tiga hari kerja."
+          eyebrow={`PELATIHAN UNTUK TIM · ${program.code}`}
+          title={`Tertarik dengan ${program.titleId} untuk Tim Anda?`}
+          description="Ceritakan kebutuhan tim Anda. Kami menargetkan usulan silabus, rekomendasi trainer, dan estimasi biaya dalam tiga hari kerja."
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin meminta silabus & penawaran untuk program ${program.code} — ${program.titleId}.`}
         />

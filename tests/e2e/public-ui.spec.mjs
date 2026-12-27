@@ -272,3 +272,15 @@ test("tangkapan layar halaman utama", async ({ page, request }) => {
     }
   }
 });
+
+test("program dan pusat unduhan menggunakan bahasa editorial baru", async ({ page }) => {
+  await page.goto("/program/sbg-f01-fundamental-banking-funding");
+  await expect(page.getByRole("heading", { name: "Apa yang Akan Dipelajari", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Silabus dan Jadwal Sesi", exact: true })).toBeVisible();
+  await expect(page.getByText(/Hasil kerja: Funding Product Map & Pitch Script/)).toBeVisible();
+  await page.goto("/dokumen");
+  await expect(page.getByRole("heading", { level: 1, name: "Katalog dan Dokumen Pelatihan 2027" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Katalog Pelatihan Perbankan 2027 (PDF)", exact: true })).toBeVisible();
+  await expect(page.getByText(/Edisi cetak berisi 306 program/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Lihat katalog terbaru", exact: true })).toHaveAttribute("href", "/program");
+});

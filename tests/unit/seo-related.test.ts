@@ -32,6 +32,8 @@ describe("program FAQ", () => {
   it("answers from catalog fields and keeps acronyms intact", () => {
     const faqs = programFaqs(program);
     expect(faqs).toHaveLength(5);
+    expect(faqs[0].answer).toBe("Peserta yang dituju: SKAI, data analyst. Pengalaman 3 tahun.");
+    expect(faqs[2].answer).toBe("Peserta menyusun Continuous Audit Plan. Cara penilaian: Pre/post-test.");
     expect(faqs[1].answer).toBe("Selama 2 hari, peserta membahas konsep dan KRI. Studi kasusnya: pemantauan override.");
     expect(faqs[4].answer).toContain("Continuous Control Monitoring (IAC-13)");
   });
