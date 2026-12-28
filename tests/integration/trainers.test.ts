@@ -83,6 +83,32 @@ it("menyimpan pendaftaran satu kali dan hanya menerima CV PDF", async () => {
   expect(file.headers.get("content-disposition")).toContain("attachment");
 });
 
+it("menerima pendaftaran dari server trainer.rtiinstitute.id hanya dengan token yang benar", async () => {
+  const token = "p".repeat(40);
+  const forward = (headers: Record<string, string>) => {
+    const body = new FormData();
+    body.set("data", JSON.stringify({ ...profile, statementConsent: true, dataConsent: true }));
+    return register(new Request(`${origin}/api/requests/trainer`, { method: "POST", headers: { "Idempotency-Key": randomUUID(), ...headers }, body }));
+  };
+  const valid = { Authorization: `Bearer ${token}`, "X-RTI-Visitor-IP": "203.0.113.7" };
+
+  // Tanpa token yang terpasang di server, jalur ini tertutup walau pengirim membawa token.
+  expect((await forward(valid)).status).toBe(401);
+  vi.stubEnv("RTI_TRAINER_INTAKE_TOKEN", token);
+  expect((await forward({ ...valid, Authorization: `Bearer ${"x".repeat(40)}` })).status).toBe(401);
+  expect((await forward({ ...valid, "X-RTI-Visitor-IP": "bukan-ip" })).status).toBe(400);
+  expect((await forward({ Origin: "https://trainer.rtiinstitute.id" })).status).toBe(403);
+
+  const created = await forward(valid);
+  expect(created.status).toBe(201);
+  expect(await find((await created.json()).registrationNumber)).toMatchObject({ status: "SUBMITTED", publicationConsentAt: null });
+
+  // Batas percobaan dihitung per pengunjung, bukan per server trainer.
+  for (let count = 0; count < 9; count++) await forward(valid);
+  expect((await forward(valid)).status).toBe(429);
+  expect((await forward({ ...valid, "X-RTI-Visitor-IP": "203.0.113.8" })).status).toBe(201);
+});
+
 it("menampilkan profil hanya setelah disetujui, diizinkan, dan sertifikasinya diperiksa", async () => {
   const { registrationNumber } = await (await submit({ name: `Publik ${marker}`, email: `publik-${marker}@example.invalid` })).json();
   const { id } = await find(registrationNumber);

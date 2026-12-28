@@ -33,3 +33,12 @@ Untuk menyambungkan RTICORE setelah migrasi 0095 di sana diterapkan:
 4. Buka satu trainer aktif, pilih Kirim ulang, dan pastikan kartu RTICORE berubah menjadi Terkirim.
 
 Mengosongkan salah satu variabel mematikan sambungan tanpa mengubah data.
+
+## Menerima pendaftaran dari trainer.rtiinstitute.id
+Form di trainer.rtiinstitute.id meneruskan isian ke `POST /api/requests/trainer` dari servernya. Situs itu tidak menyimpan data trainer.
+
+1. Terapkan migrasi trainer lebih dulu seperti di atas.
+2. Buat token acak dengan perintah yang sama, lalu isi nilai yang sama sebagai `RTI_TRAINER_INTAKE_TOKEN` di kedua situs.
+3. Isi `RTI_TRAINER_INTAKE_URL=https://rtiinstitute.id/api/requests/trainer` di situs trainer, lalu jalankan ulang keduanya.
+
+Permintaan dari browser di subdomain itu tetap ditolak. Mengosongkan token menutup jalur ini tanpa memengaruhi `/trainer/daftar`.
