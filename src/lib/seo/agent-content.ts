@@ -28,7 +28,8 @@ export interface AgentContent {
 const MAIN_PAGES: Entry[] = [
   { name: "Katalog program", path: "/program", note: "seluruh program pelatihan, dapat disaring menurut academy, level, dan format" },
   { name: "Program Flagship", path: "/flagship", note: "program unggulan multi-tahap" },
-  { name: "Training perbankan", path: "/training-perbankan", note: "gambaran layanan pelatihan bank dan LJK" },
+  { name: "Training perbankan", path: "/training-perbankan", note: "gambaran layanan pelatihan bank" },
+  { name: "Pelatihan lembaga jasa keuangan", path: "/training-lembaga-jasa-keuangan", note: "pelatihan SDM untuk multifinance, asuransi, fintech dan LJK nonbank" },
   { name: "In-house training", path: "/in-house-training-perbankan", note: "pelatihan di institusi klien dengan studi kasus yang disesuaikan" },
   { name: "Solusi HRD bank", path: "/solusi-hrd-bank", note: "dukungan perencanaan kompetensi untuk HRD dan corporate university" },
   { name: "Kalender pelatihan", path: "/kalender", note: "rencana jadwal pelatihan tahunan" },
@@ -120,7 +121,7 @@ export function buildLlmsTxt(content: AgentContent): string {
 export function buildHomeMarkdown(content: AgentContent): string {
   const { siteUrl, brand, stats } = content;
   return [
-    `# ${brand.name}: Pelatihan Perbankan dan Pengembangan Kompetensi Profesional`,
+    `# ${brand.name}: Mitra Training Perbankan dan Lembaga Jasa Keuangan`,
     homeDescription(stats.programs),
     `${brand.positioning}. Katalog memuat ${stats.academies} Academy, ${stats.programs} program, ${stats.flagships} Program Flagship, dan ${stats.pathways} Learning Pathway.`,
     ...sections(siteUrl, [

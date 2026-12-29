@@ -70,6 +70,8 @@ describe("crawler and Markdown discovery", () => {
     expect(llms).toContain(`- [GRC: Tata \\[Kelola\\]](${origin}/academy/grc): Baris satu baris dua`);
     expect(llms).toContain("0878 8333 6017");
     expect(llms).not.toContain("## Program Flagship");
+    expect(llms).toContain(`${origin}/training-lembaga-jasa-keuangan`);
+    expect(buildHomeMarkdown(content)).toContain(`${origin}/training-lembaga-jasa-keuangan`);
     expect(buildHomeMarkdown(content)).toContain("## Pertanyaan umum");
   });
 });

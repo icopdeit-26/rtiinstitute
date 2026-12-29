@@ -70,10 +70,13 @@ for (const agent of agents) {
       urls.push(...locations);
     }
     requireCondition(urls.includes(origin + "/program"), "Catalogue missing");
+    for (const path of ["/training-perbankan", "/training-lembaga-jasa-keuangan", "/in-house-training-perbankan"]) {
+      requireCondition(urls.includes(origin + path), path + " missing from sitemap");
+    }
     requireCondition(urls.every((url) => new URL(url).origin === origin), "Noncanonical sitemap URL");
     requireCondition(new Set(urls).size === urls.length, "Duplicate sitemap URL");
   });
-  for (const path of ["/", "/program", "/tentang", "/kontak"]) {
+  for (const path of ["/", "/program", "/tentang", "/kontak", "/training-perbankan", "/training-lembaga-jasa-keuangan", "/in-house-training-perbankan"]) {
     await check(agent + " " + path, async () => {
       const { response, body } = await get(path, agent);
       checkIndexable(response, body);
@@ -97,6 +100,7 @@ await check("Content-Signal in robots.txt", async () => {
 await check("/llms.txt", async () => {
   const { body } = await get("/llms.txt", agents[0]);
   requireCondition(body.startsWith("# ") && body.includes("](" + origin + "/"), "llms.txt is empty or has no absolute links");
+  requireCondition(body.includes(origin + "/training-lembaga-jasa-keuangan"), "LJK landing page missing from llms.txt");
 });
 await check("Markdown homepage", async () => {
   const response = await request(origin + "/", { headers: { Accept: "text/markdown" } });
