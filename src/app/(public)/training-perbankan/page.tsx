@@ -30,13 +30,14 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Training Perbankan: In-House dan Kelas Publik",
+  title: "Training Perbankan: Pelatihan SDM Bank",
   description:
-    "Penyedia training perbankan & pengembangan SDM bank terstruktur: academy spesialis, program berbasis regulasi OJK & BI, flagship, in-house, dan Annual Learning Partnership.",
+    "Provider training perbankan untuk bank umum, BPD, bank syariah dan BPR/BPRS. Pilih pelatihan in-house atau publik dan ajukan proposal pengembangan SDM bank.",
   canonicalPath: "/training-perbankan",
   keywords: [
     "training perbankan",
     "pelatihan perbankan",
+    "provider training perbankan",
     "vendor training perbankan",
     "jasa training bank",
     "jasa pelatihan karyawan bank",
@@ -165,10 +166,10 @@ export default async function TrainingPerbankanPage() {
               <Building2 className="h-3.5 w-3.5" /> Banking Training &amp; Human Capital Development Partner
             </span>
             <h1 className="mt-4 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-5xl">
-              Solusi Training Perbankan untuk Membangun Kompetensi &amp; Kinerja SDM Bank
+              Training Perbankan untuk Pengembangan Kompetensi SDM Bank
             </h1>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              RTI Institute ({settings.brand.legalName}) menyediakan {programCount} program pelatihan
+              Sebagai penyedia training perbankan, RTI Institute ({settings.brand.legalName}) menawarkan {programCount} program pelatihan
               perbankan lintas {academies.length} Academy spesialis—dirancang bagi Divisi Human Capital,
               L&amp;D, Corporate University, dan Procurement untuk menjawab target bisnis, penguatan
               manajemen risiko, dan kepatuhan regulasi OJK &amp; Bank Indonesia.
@@ -451,6 +452,7 @@ export default async function TrainingPerbankanPage() {
           <h2 className="text-2xl font-bold text-[var(--text-primary)]">
             Kurasi Pelatihan Berdasarkan Jenis Institusi Keuangan
           </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Untuk perusahaan pembiayaan, asuransi, fintech, dan lembaga jasa keuangan nonbank, lihat <Link href="/training-lembaga-jasa-keuangan" className="font-semibold text-[var(--royal)] hover:underline">pelatihan khusus lembaga jasa keuangan</Link> dan konsultasikan kebutuhan tim Anda.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {segments.map((seg) => (
               <Link

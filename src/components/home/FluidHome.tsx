@@ -54,7 +54,7 @@ export function HomeHero({ badge }: { badge?: string | null }) {
       <div className={`${CONTAINER} grid items-center gap-10 pb-16 pt-10 sm:pb-20 sm:pt-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-14 lg:pb-24`}>
         <div className="lg:col-span-6">
           <h1 className="font-sans text-base font-semibold leading-snug text-slate-200 sm:text-lg">
-            Pelatihan Perbankan dan Pengembangan Kompetensi Profesional
+            Mitra Training Perbankan dan Lembaga Jasa Keuangan
           </h1>
           <p className="mt-3 font-editorial text-[clamp(2.1rem,1.35rem+3vw,3.9rem)] font-semibold leading-[1.08]">
             <span className="block">Belajar dengan Tujuan.</span>{" "}
@@ -62,11 +62,16 @@ export function HomeHero({ badge }: { badge?: string | null }) {
             <span className="block text-[#E2C78E]">Tumbuh Bersama.</span>
           </p>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            Kami membantu bank dan lembaga jasa keuangan mengembangkan kemampuan tim. Melalui pelatihan dan pendampingan, kami mendukung kebutuhan bisnis, tata kelola, pengelolaan risiko, dan transformasi digital Anda.
+            RTI Institute membantu bank dan lembaga jasa keuangan mengembangkan kemampuan tim melalui in-house training, kelas publik, dan pendampingan. Materi dapat disesuaikan dengan kebutuhan bisnis, tata kelola, risiko, dan transformasi digital.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <PillLink href="/kontak#quick-inquiry" tone="gold">Diskusikan kebutuhan Anda</PillLink>
             <PillLink href="/program" tone="outlineLight">Lihat program pelatihan</PillLink>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-slate-200">
+            <Link className="underline-offset-4 hover:underline focus-visible:underline" href="/training-perbankan">Training perbankan</Link>
+            <Link className="underline-offset-4 hover:underline focus-visible:underline" href="/training-lembaga-jasa-keuangan">Pelatihan LJK nonbank</Link>
+            <Link className="underline-offset-4 hover:underline focus-visible:underline" href="/in-house-training-perbankan">In-house training</Link>
           </div>
           {badge && <p className="mt-7 text-sm text-slate-300">{badge}</p>}
         </div>

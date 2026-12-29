@@ -22,7 +22,7 @@ const PUBLISHED = { status: "PUBLISHED", deletedAt: null } as const;
 
 /** Halaman yang isinya ditulis di kode. lastmod hanya dicantumkan bila tanggalnya ada di EDITORIAL_REVISIONS. */
 const EDITORIAL_PATHS = [
-  "/training-perbankan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/hrd-planner", "/harga", "/tna",
+  "/training-perbankan", "/training-lembaga-jasa-keuangan", "/in-house-training-perbankan", "/solusi-hrd-bank", "/hrd-planner", "/harga", "/tna",
   "/request-tema", "/kalender", "/regulasi", "/trust-center", "/trainer", "/dokumen", "/kontak", "/tentang",
   "/studi-kasus", "/kebijakan-editorial", "/privasi", "/terms", "/next-academy",
 ];
@@ -33,12 +33,14 @@ const EDITORIAL_PATHS = [
  * Perbarui hanya untuk perubahan yang terlihat pembaca, bukan untuk perapian kode atau gaya.
  */
 const CONTENT_REVISIONS = {
-  home: new Date("2026-12-26"),
+  home: new Date("2026-12-29"),
   academy: new Date("2026-12-26"),
   program: new Date("2026-12-26"),
   topic: new Date("2026-12-26"),
 };
 const EDITORIAL_REVISIONS: Record<string, Date | undefined> = {
+  "/training-perbankan": new Date("2026-12-29"),
+  "/training-lembaga-jasa-keuangan": new Date("2026-12-29"),
   "/kebijakan-editorial": new Date("2026-12-26"),
   "/next-academy": new Date("2026-12-26"),
 };

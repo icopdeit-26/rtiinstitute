@@ -5,7 +5,9 @@ Satu maksud pencarian memiliki satu halaman utama. Volume dan tingkat kesulitan:
 ## P0
 | Kata kunci | URL utama | Maksud | Catatan |
 |---|---|---|---|
-| training perbankan, pelatihan perbankan Indonesia | `/training-perbankan` | Komersial | Beranda memakai judul yang serupa sesuai arahan; pantau di GSC |
+| provider training perbankan dan LJK | `/` | Navigasi merek, komersial | Gambaran penyedia pelatihan; pantau konversi dan query non-brand di GSC |
+| training perbankan, pelatihan perbankan Indonesia, vendor training bank | `/training-perbankan` | Komersial | Utamakan kebutuhan HRD bank |
+| pelatihan lembaga jasa keuangan, training LJK, training multifinance, asuransi, fintech | `/training-lembaga-jasa-keuangan` | Komersial | Fokus nonbank, materi disesuaikan per jenis institusi |
 | training perbankan 2027, jadwal training perbankan | `/kalender` | Komersial | Tahun diperbarui setiap siklus |
 | in-house training perbankan | `/in-house-training-perbankan` | Komersial | |
 | pelatihan ICoFR | `/pelatihan/icofr` | Komersial | `/program/iac-14-...` menargetkan nama lengkap program |

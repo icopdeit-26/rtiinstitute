@@ -7,6 +7,7 @@ import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/utils";
 
 const CATALOG_LINKS = [
   { label: "Training Perbankan", href: "/training-perbankan" },
+  { label: "Pelatihan LJK", href: "/training-lembaga-jasa-keuangan" },
   { label: "In-House Training Bank", href: "/in-house-training-perbankan" },
   { label: "Katalog Program 2027", href: "/program" },
   { label: "Program Flagship", href: "/flagship" },
